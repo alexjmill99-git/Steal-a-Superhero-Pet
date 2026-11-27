@@ -1,0 +1,29 @@
+{
+  "name": "Steal a Superhero Pet",
+  "servePort": 34874,
+  "tree": {
+    "$path": "code.project.json",
+    "$ignoreUnknownInstances": true,
+    "ServerStorage": {
+      "$className": "ServerStorage",
+      "$ignoreUnknownInstances": true,
+      "PetTemplates": {
+        "$className": "Folder",
+        "$ignoreUnknownInstances": true
+      }
+    },
+    "Workspace": {
+      "$className": "Workspace",
+      "$ignoreUnknownInstances": true,
+      "DevelopmentSpawn": {
+        "$className": "SpawnLocation",
+        "$properties": {
+          "Anchored": true,
+          "Neutral": true,
+          "Duration": 0,
+          "Size": [48, 1, 48]
+        }
+      }
+    }
+  }
+}

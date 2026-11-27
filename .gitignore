@@ -1,0 +1,22 @@
+# Raw reference footage stays beside the tracked analysis and frame atlas.
+/BaseGameReference.mp4
+/BaseGameReference2.mp4
+/GameReference2.mp4
+/PetReference.mp4
+
+# Generated places, packages and local development state
+/*.rbxl
+/*.rbxlx
+*.rbxl.lock
+*.rbxlx.lock
+/Packages/
+/sourcemap.json
+/node_modules/
+/build/
+/tmp/
+/.tmp/
+/.aftman-home/
+__pycache__/
+.env
+.env.*
+!.env.example

@@ -1,0 +1,6 @@
+{
+  "name": "SuperheroPetSnapshot",
+  "tree": {
+    "$path": "Snapshot.server.luau"
+  }
+}

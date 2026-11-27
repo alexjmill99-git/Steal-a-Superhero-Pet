@@ -1,0 +1,10 @@
+{
+  "name": "steal-a-superhero-pet",
+  "private": true,
+  "scripts": {
+    "build": "rojo build default.project.json -o SuperheroPets.rbxlx",
+    "serve": "rojo serve code.project.json",
+    "lint": "selene src",
+    "sourcemap": "rojo sourcemap default.project.json --include-non-scripts -o sourcemap.json"
+  }
+}

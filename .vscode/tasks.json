@@ -1,0 +1,35 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Rojo: Serve code",
+      "type": "process",
+      "command": "rojo",
+      "args": ["serve", "code.project.json"],
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Rojo: Build place",
+      "type": "process",
+      "command": "rojo",
+      "args": ["build", "default.project.json", "-o", "SuperheroPets.rbxlx"],
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Selene: Lint source",
+      "type": "process",
+      "command": "selene",
+      "args": ["src"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Wally: Install packages",
+      "type": "process",
+      "command": "wally",
+      "args": ["install"],
+      "problemMatcher": []
+    }
+  ]
+}
