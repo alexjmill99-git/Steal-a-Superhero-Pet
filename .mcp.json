@@ -1,8 +1,12 @@
 {
   "mcpServers": {
+    "AgentBridge": {
+      "command": "uv",
+      "args": ["run", "--script", "tools/agent_bridge/bridge_mcp.py"]
+    },
     "Roblox_Studio": {
-      "command": "cmd.exe",
-      "args": ["/c", "%LOCALAPPDATA%\\Roblox\\mcp.bat"]
+      "command": "uv",
+      "args": ["run", "--script", "tools/agent_bridge/bridge_mcp.py", "--studio-proxy"]
     }
   }
 }

@@ -1,0 +1,11 @@
+[mcp_servers.AgentBridge]
+command = "uv"
+args = ["run", "--script", "tools/agent_bridge/bridge_mcp.py"]
+startup_timeout_sec = 60
+tool_timeout_sec = 240
+
+[mcp_servers.Roblox_Studio]
+command = "uv"
+args = ["run", "--script", "tools/agent_bridge/bridge_mcp.py", "--studio-proxy"]
+startup_timeout_sec = 60
+tool_timeout_sec = 180
