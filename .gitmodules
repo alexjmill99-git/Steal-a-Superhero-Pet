@@ -1,0 +1,3 @@
+[submodule "agent-bridge"]
+	path = tools/agent_bridge
+	url = https://github.com/alexjmill99-git/agent-bridge.git
