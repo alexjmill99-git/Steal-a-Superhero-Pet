@@ -1,0 +1,4 @@
+interface:
+  display_name: "Interface Build"
+  short_description: "Match each screen's structure and states in our own style"
+  default_prompt: "Use $interface-build to build this screen with the reference's contents, hierarchy, states and flow in our visual style."

@@ -1,0 +1,1006 @@
+{
+ "id": "S28",
+ "name": "Inkwake",
+ "extends": "tools/pet_forge/species/S28.json",
+ "template_pilot": {
+  "template": "cephalopod",
+  "worker": "claude-pilot-cephalopod-1129",
+  "brief": "reference-analysis/build/production/template-pilot-handoff.md",
+  "budget_credits": 230,
+  "budget_note": "Owner approved a second P2 mesh on 29 Nov (via the coordinator) after mesh 1 came out with about 14 arms: 100 + 100 + 10 texture + 20 rig = 230. No rig retry included; ask before any further spend."
+ },
+ "topology": "octopod",
+ "topology_fallback": "others",
+ "bodyplan": "bodyplans/cephalopod.json",
+ "work": "D:/Roblox/SuperheroPets/pet-forge/S28/blender",
+ "game": {
+  "fit_axis": "y",
+  "studs_per_unit": 6.0,
+  "fit_studs": 6.0,
+  "fit_note": "Fit to the live v185 Inkwake height (mantle top at 5.96 studs, pet-rebuild-handoff.md S28) so follower spacing, label clearance and passive placements keep their scale beside the 5.51-stud R15 avatar. designs.json size 3.0 x 2.7 x 3.2 is the sheet proportion only.",
+  "palette": {
+   "wine": "692d50",
+   "plum": "763455",
+   "rose": "a96183",
+   "blush": "bb7598",
+   "teal": "5ba593",
+   "sea_glass": "77b6a1",
+   "recess_green": "316d69",
+   "ivory": "fae1c7",
+   "well": "ccac94",
+   "eye": "f2c21b"
+  },
+  "palette_note": "Pack card and the approved v185 region palette; colours come from Tripo's base colour, names only.",
+  "size_note": "fit 6.0 to match live v185; card size is the ratio reference"
+ },
+ "studs": {
+  "basecolor": "D:/Roblox/SuperheroPets/pet-forge/S28/blender/tex-v2/Inkwake-raw-basecolor.png",
+  "surface": "D:/Roblox/SuperheroPets/pet-forge/S28/blender/tex-v2/surface-for-bake.npz",
+  "out": "D:/Roblox/SuperheroPets/pet-forge/S28/blender/tex-v2/stud-finish",
+  "fit_axis_blender": 2,
+  "fit_studs": 6.0,
+  "front": "low_y",
+  "colour": [
+   [
+    "r",
+    ">",
+    95
+   ],
+   [
+    "r",
+    "<",
+    130
+   ],
+   [
+    "g",
+    ">",
+    38
+   ],
+   [
+    "g",
+    "<",
+    62
+   ],
+   [
+    "b",
+    ">",
+    70
+   ],
+   [
+    "b",
+    "<",
+    96
+   ]
+  ],
+  "colour_note": "plum 116,51,84 and wine 103,44,79 courses only; rose plates, lids, mouth, cream, teal, ivory and eyes stay smooth",
+  "studded": [
+   {
+    "up": [
+     0.55,
+     1.01
+    ],
+    "front": [
+     0.22,
+     1.01
+    ]
+   },
+   {
+    "up": [
+     -0.01,
+     0.3
+    ]
+   },
+   {
+    "up": [
+     0.3,
+     0.75
+    ],
+    "absx": [
+     0.25,
+     0.6
+    ]
+   }
+  ],
+  "studded_note": "mantle courses above the brow, the low arm backs and crown, and the rising arms away from the head; the head, brow and face stay smooth (surface npz is in the bake frame, snout -Y)"
+ },
+ "rig": {
+  "blender_front": "+X",
+  "rig_name": "InkwakeRig",
+  "local_content": "SuperheroPetTemplatePilots",
+  "sockets": {
+   "CastOrigin": {
+    "parent": "Siphon",
+    "at": "extreme",
+    "bone": "Siphon",
+    "axis": "-z",
+    "note": "Siphon mouth on the creature left cheek; M1 jets, E curtain pour and R reverse flow leave here (roster-4 S28). Replaces v185 CastOrigin/CastOriginL/R (overhaul kit uses one origin)."
+   },
+   "MantleTop": {
+    "parent": "Body",
+    "at": "extreme",
+    "bone": "Body",
+    "axis": "+y",
+    "note": "Q Midnight mantle canopy source."
+   },
+   "PortraitAim": {
+    "parent": "Body",
+    "at": "frac",
+    "frac": [
+     0,
+     0.5,
+     -0.36
+    ],
+    "note": "Between the eyes (v2)."
+   },
+   "GroundFX": {
+    "parent": "Root",
+    "at": "floor_centre",
+    "note": "Ink pools, F stain travel."
+   },
+   "Label": {
+    "parent": "Root",
+    "at": "above_top",
+    "clearance_studs": 0.6,
+    "note": "Clears the mantle top."
+   }
+  },
+  "region_bones_note": "Mantle stays rigid on Body unless a cast needs it to move (coordinator, 29 Nov).",
+  "bone_budget": {
+   "limit": 26,
+   "bones": "Root + Body + Siphon + 8 Arm{N}{S} + 8 ArmTip{N}{S} = 19",
+   "sockets": 5,
+   "total": 24,
+   "note": "Arm tips use bone ends and anchors, not 8 extra sockets, to stay under 26."
+  },
+  "anchors": [
+   {
+    "bone": "Body",
+    "name": "Hood shoulder stud",
+    "at": "frac",
+    "frac": [
+     -0.2,
+     0.62,
+     0.13
+    ],
+    "side": "L",
+    "note": "Left mantle shoulder; frac set from the rig at S4. @pair picks the leftmost and rightmost part of this name."
+   },
+   {
+    "bone": "Body",
+    "name": "Hood shoulder stud",
+    "at": "frac",
+    "frac": [
+     0.2,
+     0.62,
+     0.13
+    ],
+    "side": "R",
+    "note": "Right mantle shoulder (mirror of L)."
+   },
+   {
+    "bone": "ArmTip3L",
+    "name": "Returning hook",
+    "at": "extreme",
+    "axis": "+y"
+   },
+   {
+    "bone": "ArmTip3R",
+    "name": "Returning hook",
+    "at": "extreme",
+    "axis": "+y"
+   },
+   {
+    "bone": "ArmTip4L",
+    "name": "Returning hook",
+    "at": "extreme",
+    "axis": "+y"
+   },
+   {
+    "bone": "ArmTip4R",
+    "name": "Returning hook",
+    "at": "extreme",
+    "axis": "+y"
+   }
+  ],
+  "anchors_note": "StarterBlockArt.Bind moves each BlockArt folder with the bone of the same name and asserts that the bone exists (coordinator, 29 Nov), so the folders use real bone names. PetPassiveCatalog S28 diff at integration: aura = \"Body/Hood shoulder stud@pair\", trail = \"ArmTip3*/Returning hook@back,ArmTip4*/Returning hook@back\" (replaces Mantle/... and Tendril5Tip..8Tip/...). The +y extreme of each rear tip bone is its upturned curl.",
+  "regions": [
+   {
+    "bone": "Siphon",
+    "parent": "Body",
+    "box": {
+     "x": [
+      -0.26,
+      -0.05
+     ],
+     "y": [
+      0.36,
+      0.49
+     ],
+     "z": [
+      -0.24,
+      -0.04
+     ]
+    },
+    "pivot": [
+     -0.104,
+     0.426,
+     -0.073
+    ],
+    "feather": 0.02,
+    "shells_only": true,
+    "reason": "Species card rig line: \"a separately aimable siphon under the forward eye line\" (designs.json S28); M1, E and R release from it. Coordinator confirmed 29 Nov.",
+    "note": "Measured on body v2: siphon shells span x -0.232..-0.075, y .388..456, z -0.213..-0.073 (game fractions)."
+   }
+  ],
+  "source_fbx": "D:/Roblox/SuperheroPets/pet-forge/S28/blender/rig-v2/Inkwake-source.fbx",
+  "tripo_rigged": "D:/Roblox/SuperheroPets/pet-forge/S28/blender/rig-v2/Inkwake-proxy-rigged.fbx",
+  "tripo_rigged_note": "Blender route: proxy armature with construction weights (rig_inkwake.py), not a Tripo rig.",
+  "studs_per_unit": 6.0,
+  "body_bone": "proxy_body",
+  "mirror_pivots": true,
+  "maps": {
+   "Color": "D:/Roblox/SuperheroPets/pet-forge/S28/blender/tex-v2/stud-finish/Inkwake-BaseColor.png",
+   "Normal": "D:/Roblox/SuperheroPets/pet-forge/S28/blender/tex-v2/stud-finish/Inkwake-Normal.png",
+   "Roughness": "D:/Roblox/SuperheroPets/pet-forge/S28/blender/tex-v2/stud-finish/Inkwake-Roughness.png"
+  }
+ },
+ "motion": {
+  "kind": "cephalopod",
+  "lead_joint": "Body",
+  "note": "S5 29 Nov on the Blender-route rig. Cast performances are drafts so every slot has a distinct physical performance; the ability overhaul (claude-ability-coordinator-1128, #1456) owns and may replace them.",
+  "cycle": {
+   "idle_s": 3.0,
+   "travel_s": 1.1
+  },
+  "breath": {
+   "amp": 0.06,
+   "period_s": 3.0
+  },
+  "bob": {
+   "idle": 0,
+   "travel": 0
+  },
+  "mantle": {
+   "breath_pitch_deg": 3
+  },
+  "arms": [
+   {
+    "azimuth_deg": 39.8
+   },
+   {
+    "azimuth_deg": 63.5
+   },
+   {
+    "azimuth_deg": 131.7
+   },
+   {
+    "azimuth_deg": 160.2
+   }
+  ],
+  "explore": {
+   "period_s": 3.0,
+   "lift_deg": 7,
+   "sweep_deg": 6,
+   "tip_deg": 12
+  },
+  "jet": {
+   "frac": 0.3,
+   "sweep_deg": 26,
+   "lift_deg": 13,
+   "tip_deg": -16,
+   "surge": 0.22,
+   "pitch_deg": -9,
+   "trail_deg": 9,
+   "glide_tip_deg": 15
+  },
+  "turn": {
+   "full_rate": 3,
+   "lean_deg": 8,
+   "gather_deg": 16,
+   "reach_deg": 12,
+   "rear_trail_deg": 8,
+   "head_lead_deg": 0
+  },
+  "siphon": {
+   "idle_pitch_deg": 6,
+   "idle_yaw_deg": 8,
+   "jet_pitch_deg": -12,
+   "turn_yaw_deg": 12
+  },
+  "springs": {
+   "Body": 16,
+   "Siphon": 22,
+   "Arm1{S}": 20,
+   "Arm2{S}": 20,
+   "Arm3{S}": 20,
+   "Arm4{S}": 20,
+   "ArmTip1{S}": 11,
+   "ArmTip2{S}": 11,
+   "ArmTip3{S}": 11,
+   "ArmTip4{S}": 11
+  },
+  "idle_accent": {
+   "name": "siphon puff",
+   "period_s": 6.5,
+   "delay_s": 3.0,
+   "duration_s": 0.8,
+   "pose": {
+    "Siphon": [
+     24,
+     10,
+     0
+    ],
+    "Body": [
+     -4,
+     0,
+     0
+    ]
+   }
+  },
+  "recovery": {
+   "body_drop": 0.3,
+   "breath_amp": 0.05,
+   "breath_period_s": 4.0,
+   "pose": {
+    "Arm1{S}": [
+     -6.2,
+     5.7,
+     5.8
+    ],
+    "ArmTip1{S}": [
+     19.7,
+     -2.9,
+     -16.3
+    ],
+    "Arm2{S}": [
+     -6.2,
+     3.3,
+     12.9
+    ],
+    "ArmTip2{S}": [
+     12.9,
+     -3.1,
+     -26.6
+    ],
+    "Arm3{S}": [
+     4.0,
+     -3.8,
+     4.8
+    ],
+    "ArmTip3{S}": [
+     -14.4,
+     2.1,
+     -16.3
+    ],
+    "Arm4{S}": [
+     3.8,
+     -3.9,
+     1.6
+    ],
+    "ArmTip4{S}": [
+     -16.9,
+     0.9,
+     -6.0
+    ],
+    "Body": [
+     6,
+     0,
+     0
+    ],
+    "Siphon": [
+     -12,
+     0,
+     0
+    ]
+   }
+  },
+  "casts": {
+   "S28SiphonDrop": {
+    "slot": 1,
+    "lead": "Siphon",
+    "socket": "CastOrigin",
+    "timing": {
+     "clock": "server",
+     "beats": 3,
+     "note": "three siphon jets lob ink blobs; front pair braces, siphon swings up then snaps forward on each beat"
+    },
+    "windup": {
+     "Arm1{S}": [
+      -7.7,
+      -6.4,
+      5.6
+     ],
+     "ArmTip1{S}": [
+      -9.2,
+      -0.6,
+      7.6
+     ],
+     "Arm2{S}": [
+      3.6,
+      -0.2,
+      -7.2
+     ],
+     "ArmTip2{S}": [
+      4.5,
+      -0.3,
+      -8.9
+     ],
+     "Siphon": [
+      22,
+      10,
+      0
+     ],
+     "Body": [
+      -6,
+      0,
+      0
+     ]
+    },
+    "follow": {
+     "Arm1{S}": [
+      -3.1,
+      -2.1,
+      2.5
+     ],
+     "ArmTip1{S}": [
+      -4.6,
+      -0.2,
+      3.8
+     ],
+     "Siphon": [
+      -14,
+      -6,
+      0
+     ],
+     "Body": [
+      5,
+      0,
+      0
+     ]
+    },
+    "body": {
+     "windup": [
+      0,
+      -0.12,
+      0.08
+     ],
+     "follow": [
+      0,
+      0.06,
+      -0.12
+     ]
+    }
+   },
+   "S28BrineCurtain": {
+    "slot": 2,
+    "lead": "Arm2{S}",
+    "socket": "CastOrigin",
+    "timing": {
+     "clock": "server",
+     "note": "the raised side pair lifts a curtain that pours and sweeps the lane"
+    },
+    "windup": {
+     "Arm2{S}": [
+      14.9,
+      -13.6,
+      -27.5
+     ],
+     "ArmTip2{S}": [
+      12.9,
+      -3.1,
+      -26.6
+     ],
+     "Arm1{S}": [
+      9.3,
+      -6.5,
+      -6.7
+     ],
+     "ArmTip1{S}": [
+      7.7,
+      -0.4,
+      -6.4
+     ],
+     "Body": [
+      -8,
+      0,
+      0
+     ],
+     "Siphon": [
+      10,
+      0,
+      0
+     ]
+    },
+    "follow": {
+     "Arm2{S}": [
+      -2.9,
+      23.8,
+      6.6
+     ],
+     "ArmTip2{S}": [
+      -8.8,
+      -1.4,
+      17.8
+     ],
+     "Arm1{S}": [
+      -3.2,
+      13.9,
+      3.3
+     ],
+     "ArmTip1{S}": [
+      -7.7,
+      -0.4,
+      6.4
+     ],
+     "Body": [
+      6,
+      0,
+      0
+     ]
+    },
+    "body": {
+     "windup": [
+      0,
+      0.18,
+      0.05
+     ],
+     "follow": [
+      0,
+      -0.05,
+      -0.2
+     ]
+    }
+   },
+   "S28Undertint": {
+    "slot": 3,
+    "lead": "Body",
+    "socket": "GroundFX",
+    "timing": {
+     "clock": "server",
+     "note": "sinks into its shadow (crown down, arms gathered), then erupts with all eight arms spread"
+    },
+    "windup": {
+     "Arm1{S}": [
+      16.9,
+      -7.8,
+      -12.1
+     ],
+     "ArmTip1{S}": [
+      25.5,
+      -4.8,
+      -21.0
+     ],
+     "Arm2{S}": [
+      9.7,
+      -7.6,
+      -18.6
+     ],
+     "ArmTip2{S}": [
+      14.5,
+      -3.9,
+      -30.1
+     ],
+     "Arm3{S}": [
+      -14.6,
+      7.9,
+      -14.8
+     ],
+     "ArmTip3{S}": [
+      -21.9,
+      4.9,
+      -24.8
+     ],
+     "Arm4{S}": [
+      -20.8,
+      6.9,
+      -5.2
+     ],
+     "ArmTip4{S}": [
+      -31.8,
+      3.1,
+      -10.9
+     ],
+     "Body": [
+      8,
+      0,
+      0
+     ]
+    },
+    "follow": {
+     "Arm1{S}": [
+      -10.7,
+      3.1,
+      9.7
+     ],
+     "ArmTip1{S}": [
+      -21.2,
+      -3.3,
+      17.5
+     ],
+     "Arm2{S}": [
+      -5.3,
+      3.5,
+      11.1
+     ],
+     "ArmTip2{S}": [
+      -12.1,
+      -2.7,
+      24.9
+     ],
+     "Arm3{S}": [
+      9.3,
+      -3.1,
+      11.1
+     ],
+     "ArmTip3{S}": [
+      18.2,
+      3.3,
+      20.6
+     ],
+     "Arm4{S}": [
+      11.3,
+      -3.5,
+      4.8
+     ],
+     "ArmTip4{S}": [
+      24.4,
+      1.8,
+      8.5
+     ],
+     "Body": [
+      -6,
+      0,
+      0
+     ]
+    },
+    "body": {
+     "windup": [
+      0,
+      -0.45,
+      0
+     ],
+     "follow": [
+      0,
+      0.3,
+      0
+     ]
+    }
+   },
+   "S28NegativeTide": {
+    "slot": 4,
+    "lead": "Arm1{S}",
+    "socket": "CastOrigin",
+    "timing": {
+     "clock": "server",
+     "note": "arms reach out over the fan, then haul back as the siphon reverses and the pools drain in"
+    },
+    "windup": {
+     "Arm1{S}": [
+      -8.0,
+      -16.3,
+      4.2
+     ],
+     "ArmTip1{S}": [
+      -18.2,
+      -2.4,
+      15.1
+     ],
+     "Arm2{S}": [
+      -3.7,
+      -14.2,
+      6.3
+     ],
+     "ArmTip2{S}": [
+      -9.6,
+      -1.7,
+      19.6
+     ],
+     "Arm3{S}": [
+      4.0,
+      -9.8,
+      5.2
+     ],
+     "ArmTip3{S}": [
+      11.9,
+      1.4,
+      13.4
+     ],
+     "Siphon": [
+      -10,
+      -14,
+      0
+     ],
+     "Body": [
+      -8,
+      0,
+      0
+     ]
+    },
+    "follow": {
+     "Arm1{S}": [
+      14.6,
+      20.0,
+      -16.8
+     ],
+     "ArmTip1{S}": [
+      22.6,
+      -3.8,
+      -18.7
+     ],
+     "Arm2{S}": [
+      7.5,
+      19.0,
+      -16.8
+     ],
+     "ArmTip2{S}": [
+      12.1,
+      -2.7,
+      -24.9
+     ],
+     "Arm3{S}": [
+      -8.2,
+      14.5,
+      -7.0
+     ],
+     "ArmTip3{S}": [
+      -14.4,
+      2.1,
+      -16.3
+     ],
+     "Siphon": [
+      16,
+      12,
+      0
+     ],
+     "Body": [
+      8,
+      0,
+      0
+     ]
+    },
+    "body": {
+     "windup": [
+      0,
+      -0.05,
+      -0.15
+     ],
+     "follow": [
+      0,
+      0.08,
+      0.22
+     ]
+    }
+   },
+   "S28MidnightMantle": {
+    "slot": 5,
+    "lead": "Body",
+    "socket": "MantleTop",
+    "timing": {
+     "clock": "server",
+     "note": "rises with every arm raised high, then slams the arms down one pair after another as the ink sea forms"
+    },
+    "windup": {
+     "Arm1{S}": [
+      23.1,
+      -11.2,
+      -15.6
+     ],
+     "ArmTip1{S}": [
+      21.2,
+      -3.3,
+      -17.5
+     ],
+     "Arm2{S}": [
+      13.9,
+      -9.3,
+      -26.9
+     ],
+     "ArmTip2{S}": [
+      13.7,
+      -3.5,
+      -28.4
+     ],
+     "Arm3{S}": [
+      -17.1,
+      6.7,
+      -18.0
+     ],
+     "ArmTip3{S}": [
+      -17.0,
+      2.9,
+      -19.1
+     ],
+     "Arm4{S}": [
+      -22.7,
+      7.1,
+      -5.6
+     ],
+     "ArmTip4{S}": [
+      -22.5,
+      1.6,
+      -7.9
+     ],
+     "Body": [
+      -12,
+      0,
+      0
+     ],
+     "Siphon": [
+      18,
+      0,
+      0
+     ]
+    },
+    "follow": {
+     "Arm1{S}": [
+      -12.3,
+      4.8,
+      11.4
+     ],
+     "ArmTip1{S}": [
+      -18.2,
+      -2.4,
+      15.1
+     ],
+     "Arm2{S}": [
+      -7.1,
+      5.1,
+      15.0
+     ],
+     "ArmTip2{S}": [
+      -10.5,
+      -2.0,
+      21.3
+     ],
+     "Arm3{S}": [
+      9.3,
+      -5.1,
+      11.4
+     ],
+     "ArmTip3{S}": [
+      14.4,
+      2.1,
+      16.3
+     ],
+     "Arm4{S}": [
+      11.3,
+      -5.5,
+      5.2
+     ],
+     "ArmTip4{S}": [
+      18.8,
+      1.1,
+      6.7
+     ],
+     "Body": [
+      10,
+      0,
+      0
+     ]
+    },
+    "body": {
+     "windup": [
+      0,
+      0.4,
+      0.1
+     ],
+     "follow": [
+      0,
+      -0.18,
+      -0.1
+     ]
+    }
+   }
+  },
+  "hover": {
+   "studs": 0,
+   "note": "Sits on its arms: pins the floor pivot to the ground. Without it PetController falls back to the legacy atlas recipe groundLift (1.45 studs, the v185 brick crown) and the octopus floats (seen in S6 Play, 29 Nov). 0 is truthy in Luau, so the profile path wins."
+  }
+ },
+ "casts": [
+  "S28SiphonDrop",
+  "S28BrineCurtain",
+  "S28Undertint",
+  "S28NegativeTide",
+  "S28MidnightMantle"
+ ],
+ "casts_source": "reference-analysis/build/production/pet-ability-overhaul/roster-4-creatures-craft-and-elements.md (S28 Inkwake: M1 Siphon drop, E Brine curtain, F Undertint, R Negative tide, Q Midnight mantle)",
+ "kit": {
+  "source_note": "Template pilot 29 Nov. Image 1 is the S28 holo card front cropped to the octopus. Images 2-3 are the owner-approved PetReference3 Mesa Ram gameplay frames (1:09 and 1:14) used for Prismhorn kit 7, borrowed for depth around the eye and for overlapping courses changing an outline. Earlier attempts 1-5 in this kit folder are the pre-kit-7 calibration sheets and are not candidates. Revision 29 Nov (owner approved option 1): diagonal-pair arm layout after mesh 1 came out with about 14 arms.",
+  "pack_render": "D:/Roblox/SuperheroPets/pet-forge/S28/kit/pack-render.png",
+  "pack_render_source": {
+   "file": "D:/Roblox/SuperheroPets/holo-cards/fronts/S28.png",
+   "crop_xywh": [
+    70,
+    270,
+    620,
+    520
+   ]
+  },
+  "construction": [
+   {
+    "path": "D:/Roblox/SuperheroPets/pet-forge/Prismhorn-reference-only-prompt/02-mesa-ram-quarter.jpg",
+    "borrow": "the depth between the brow, eye and cheek and how a toy animal carries its weight over its limbs",
+    "timestamp": "PetReference3 1:09"
+   },
+   {
+    "path": "D:/Roblox/SuperheroPets/pet-forge/Prismhorn-reference-only-prompt/03-mesa-ram-flank.jpg",
+    "borrow": "the way broad overlapping courses step down a body and change its outline",
+    "timestamp": "PetReference3 1:14"
+   }
+  ],
+  "identity": "Inkwake, a plum-colored common octopus that feeds a living ink shadow through its siphon",
+  "identity_borrow": "the tall plum mantle with rose spots, the large yellow eyes under heavy dark lids, the cream face and throat, the cream siphon with a green ring on one cheek, the sea-green arm undersides and the ivory suckers",
+  "form": "Sit Inkwake upright and alert on its arms, not swimming. A tall egg-shaped mantle rises well above the eyes and leans back over a small central arm crown. Exactly eight muscular arms leave the crown in four pairs, one pair on each diagonal: front-left, front-right, back-left and back-right, so no arm points straight at the front, back or side. The two arms of each pair fan slightly apart with clear daylight between them. The two front pairs sweep forward and outward past the face at mid height and curl their tips up and outward, staying clear of the face and never crossing in front of it. The two back pairs lie lower, resting along the ground behind the crown, with only their tips curling up. Within every pair, the upper arm arches a little higher than the lower one, so no two arms line up in any view. Each arm starts broad at the crown, keeps one smooth arc to its tip and ends in one open curl showing the pale underside. In the front and back views, show exactly four arm tips on each side, mirrored left to right, at different heights; in each profile, show the four near-side arms as two forward and two backward tips, with the far-side arms hidden behind them and not drawn as extra tips. On the creature's left cheek, set one short cream siphon tube under the eye line, pointing forward and slightly outward, with a sea-green ring at its open mouth.",
+  "construction_text": "Build the mantle from broad plum courses stacked in offset bands that widen through the middle of the dome and narrow toward the crown and the top, each lower edge lifted slightly so a thin darker seam shows beneath it, with flat dusty-rose spot plates set into the upper courses. Build each arm from overlapping plum plates on its back that grow smaller toward the tip, and roll the arm so its sea-green underside turns outward through every bend, carrying two rows of raised ivory sucker rings with recessed centers. Give the cream throat and crown a separate smooth panel where the arms meet beneath the head.",
+  "expression": "Give Inkwake the pack's sly, cheerful expression. Raise two large rounded eye turrets from the front of the head where the mantle meets the crown, each holding a big yellow eye with a round black pupil under a thick dark upper lid that sweeps back into a pointed corner, and a short brow ridge above it. Below the eyes, give it a cream face patch with a small open smiling mouth. In profile, the brow, the eye turret, the lid edge and the siphon tube should each break the contour, and the front must read clearly as the face while the back of the mantle stays a plain dome. Keep the expression legible in single-color clay.",
+  "lead": "face",
+  "baseline": "arm baseline",
+  "lowest": "arm undersides",
+  "landmarks": [
+   "the eye turrets",
+   "the siphon",
+   "the top of the mantle",
+   "the arm tip heights"
+  ],
+  "margins": [
+   "the arm tips",
+   "the top of the mantle",
+   "the siphon"
+  ],
+  "detail": "Show the thickness of the mantle course edges, the raised rim of each sucker and the open mouth of the siphon.",
+  "anatomy_checks": [
+   "exactly eight arms in four diagonal pairs, each with one root at the crown and one separate curled tip",
+   "no arm points straight at the front, back or side camera, and no arm crosses in front of the face",
+   "front and back views: four tips per side, mirrored, none overlapping",
+   "profiles: two forward and two backward near-side tips",
+   "mantle rises above the eyes and leans back; one siphon on the creature left cheek only; face only at the front"
+  ],
+  "size_studs": [
+   3.0,
+   2.7,
+   3.2
+  ],
+  "size_note": "designs.json card size (width x height x length).",
+  "symmetric": false,
+  "symmetry_reason": "card model: one siphon on the left cheek",
+  "expected_large_components": {},
+  "generator": "Codex CLI image_generation (owner ChatGPT allowance) via generate_sheets.py",
+  "form_v1": "Sit Inkwake upright and alert on its arms, not swimming. A tall egg-shaped mantle rises well above the eyes and leans back over a small central arm crown. Exactly eight muscular arms in four pairs radiate from that crown in an evenly spaced, slightly raised star: one front pair sweeping forward past the face, two side pairs reaching out left and right, and one rear pair reaching back. Each arm starts broad at the crown, arches down to touch the ground at its middle and lifts its tapering tip in an open outward curl that shows the pale underside. Keep a clear gap between every pair of neighboring arms and between each arm and the ground under its root, so all eight roots and all eight tips can be traced separately and no tip overlaps another. On the creature's left cheek, set one short cream siphon tube under the eye line, pointing forward and slightly outward, with a sea-green ring at its open mouth.",
+  "revision_history": [
+   {
+    "date": "2026-11-29",
+    "from": "attempt 8 (mesh 1 had about 14 arms)",
+    "change": "arms on the 45/135/225/315 diagonals in pairs at different heights (coordinator spec plus height tiers)"
+   }
+  ]
+ },
+ "placement": {
+  "roster": "S28 Inkwake (new InkwakeRig replacing the v185 brick body)",
+  "pack": "Secret",
+  "drop": "per paid-pet-build-handoff.md Secret pool",
+  "shop": "per pack",
+  "card_portrait": "existing S28 holo card art (4:5 and 2:3 via shared card renderer)",
+  "note": "Existing species: keep ID, role and existing sockets working (pet-rebuild-handoff.md scope change)."
+ },
+ "tripo_topology": "octopod",
+ "route": {
+  "kind": "blender",
+  "decided": "2026-11-29",
+  "by": "owner, directly in the S28 session: \"too complex to relay to tripo. Use blender here and match it as close as possible to the end goal style\"",
+  "build": "D:/Roblox/SuperheroPets/pet-forge/S28/blender/build_inkwake.py",
+  "texture": "D:/Roblox/SuperheroPets/pet-forge/S28/blender/texture_inkwake.py",
+  "target": "kit attempt 12 (diagonal arm pairs) and PetReference3 kit-7 look",
+  "tripo_spend": 100,
+  "note": "Tripo mesh 1 (14 arms) is reference only; no Tripo texture or rig.",
+  "body": "D:/Roblox/SuperheroPets/pet-forge/S28/model-v2/inkwake-v2.blend (session s28-octopus-model; build_inkwake_v2.py), owner said proceed with v2 on 29 Nov",
+  "superseded": "blender/build_inkwake.py v9 (owner: arms problematic)"
+ },
+ "casts_note": "Full action ids (PetController matches p.casts[castName] on the action id), from roster-4 S28.",
+ "gate": {
+  "static_bones": [
+   "Root"
+  ],
+  "note": "Root is the template's synthetic floor pivot (cephalopod.json bones.Root synthetic); it never moves by design. Same as S55."
+ }
+}

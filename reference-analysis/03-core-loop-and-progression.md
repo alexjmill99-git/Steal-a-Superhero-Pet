@@ -2,7 +2,20 @@
 
 The first expedition teaches the value of leaving. The second demonstrates that a player can pass an available exit, beat another boss and come home with two packs. The third answers the question the first two leave open: the player can lose the entire carried stack while retaining the cards already working at home. These are three different outcomes of the same underlying loop.
 
-## Three expeditions in one recording
+## Fresh account and the World 1 route
+
+The [fresh-session progression guide](17-fresh-world-one-progression.md) follows the same player for 40:58 and separates the opening from later paid acceleration. From first control at 00:49, the starter needs **27 seconds to reach Level 10, about 41 seconds to defeat Noob King and about 70 seconds to bank the first Rookie Pack**. The player earns 120 Power on the bench, groups Noobs on the way to the court and arrives at Level 17 with 6.45K. Walking across the hub boundary banks the pack. Outlaw also falls before the first paid multiplier at 07:17.
+
+| Fresh video time | Progression checkpoint | What to carry into the pet game |
+| --- | --- | --- |
+| 11:58–12:10 → 15:37 | Frigidus kills the player at Lv36 / 89.1K. Gear purchases and a Frost Ninja farming pass lead to a win at Lv47 / 467K. | Keep weaker groups within reach of a difficult court. Let the player choose when to risk the wrappers again. |
+| 20:44 → 25:46 | The player retreats from Infernus, fills the carrier by re-clearing Frigidus, banks five, claims two Index rewards and equips a new card. Winning the Volcano rematch opens Toxic Wasteland and the Card Shrine. | A retreat can fund a stronger primary, a more productive pen and a successful return. Score chest results separately from wrappers admitted to cargo. |
+| 31:20–33:42 | Seven normal rebirths. First reset takes Lv92 / 223M to Lv1 / 0. The developed bench, card income and earlier boss checks survive. | Save trained Power, species evolution, station investment and boss discovery separately. |
+| 35:02–40:58 | The player retreats from Vespertilio at Lv102 / 1.01B, groups Toxic Scavengers and wins at Lv129 / about 40.7B. Aureus survives. A repeat Vespertilio win supplies the sixth wrapper for a final bank at Lv165 / 6.5T. | Measure progress by unique boss checks as well as packs banked. There are ten bosses in the reference's World 1. |
+
+[Level chart](evidence/fresh-level-progression.png) · [Opening and first bank](17a-fresh-opening.md) · [Boss fights and full-bag test](17b-fresh-middle.md) · [Prestige and late World 1](17c-fresh-late.md)
+
+## Three expeditions in the original 11:48 recording
 
 | Route | Return decision | Observed outcome |
 | --- | --- | --- |
@@ -52,10 +65,10 @@ The separate [bench recording](12-second-recording.md) demonstrates a later trai
 
 - **Bench tiers.** The Level 1 → 2 sign asks $250 or a 1-Robux option. After the upgrade at 03:47 the next tier quotes $315. The first bench displays +5 bursts. The upgraded bench displays +7/+8 during the 07:17–07:25 return. Other bonuses are active by then; the isolated per-tier gain remains unmeasured.
 - **Build strength.** Max Health, Crit Chance, Ability Cooldown, Streak Time and Carry Capacity affect different constraints. Movement comes from trails. Auras advertise multipliers on both Power and HP. These create ways of progressing during a period when enemy difficulty outruns raw level gains. [Economy and upgrade ledger](08-collection-and-economy.md)
-- **Rebirth.** At 01:00–01:01 the panel shows zero rebirths, Level 4/10, and a first step from ×1 to ×1.5 Cash and Power. The panel states that Power resets and cash is kept. A 15-Robux skip says it resets nothing. The player reaches eligibility and continues playing with zero rebirths. The reset treatment of cards, holders and area access needs observation of an actual rebirth.
+- **Rebirth.** At 01:00–01:01 the panel shows zero rebirths, Level 4/10, and a first step from ×1 to ×1.5 Cash and Power. The panel states that Power resets and cash is kept. A 15-Robux skip says it resets nothing. The player reaches eligibility and continues playing with zero rebirths. The fresh session later verifies normal rebirths, persistent producers, station and upgrades, and prior boss checks. Its first eight required levels are 10, 20, 30, 40, 50, 75, 100 and 150. [Prestige ledger](17c-fresh-late.md)
 - **Collection depth.** A 77-entry Index, rarity-set rewards and duplicate fusion give repeated packs a use after a route becomes easy. Slots labeled Merge 2 and Merge 4 preview later combat breadth. The first recording leaves them locked. The later [evolution test](15-duplicate-placement-and-evolution.md) unlocks R at displayed Level 3 and shows the remaining countdown to the fifth move. Each verified card and the observed loadout consequence are in [the collection chapter](08-collection-and-economy.md).
-- **Geographic difficulty.** Ruins, Forest, Desert and Frozen Peaks retain a field → court → gate pattern while making survival progressively less certain. The snow boss ends this expedition. Enemy numbers, attack shapes and evidence for multiplayer involvement are in [the combat chapter](07-enemies-and-combat.md).
+- **Geographic difficulty.** Ruins, Forest, Desert and Frozen Peaks retain a field → court → gate pattern while making survival progressively less certain. The snow boss ends the third expedition in A. Fresh follows the route through Volcano and Toxic Wasteland into Thunder Peaks. Enemy numbers, attack shapes and evidence for multiplayer involvement are in [the combat chapter](07-enemies-and-combat.md).
 
 ## Timing to preserve in a prototype
 
-Use the intervals as comparisons within this playthrough. About **10 seconds** separate first plot control and visible lifting feedback. Roughly **40 seconds** separate the first encounter with normal mobs and arriving back with a pack (02:12–02:52). The first pack then occupies about **25 seconds** from the tutorial’s Open Your Pack screen to Collect (02:52–03:17), and first holder income appears by 03:42. The return sequence is substantial play time in its own right. Measure that players can explain what they earned and what to do with it, as well as how fast they can get back outside.
+These intervals describe recording A, which uses the free Power offer. Use the fresh-session clock above for the opening without that claim. About **10 seconds** separate first plot control and visible lifting feedback. Roughly **40 seconds** separate the first encounter with normal mobs and arriving back with a pack (02:12–02:52). The first pack then occupies about **25 seconds** from the tutorial’s Open Your Pack screen to Collect (02:52–03:17), and first holder income appears by 03:42. The return sequence is substantial play time in its own right. Measure that players can explain what they earned and what to do with it, as well as how fast they can get back outside.

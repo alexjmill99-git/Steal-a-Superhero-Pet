@@ -1,0 +1,211 @@
+{
+  "SpringJab": {
+    "hash": "f54f33fada379cfb3f9aa64bda999666967b548787d18c507679f06d0ef3b4f9",
+    "operation": "operations/2967cf38-0615-451a-b8a0-69895dc3519b",
+    "assetId": "121763974966629"
+  },
+  "PressureWave": {
+    "hash": "d0aaec390cd70a65ffcb6434a3767458077080f92b59b81bccbec7920550e4a0",
+    "operation": "operations/2c55ad1d-32f8-474f-beb5-8ec937c93f0f",
+    "assetId": "118507109100244"
+  },
+  "RatchetReturn": {
+    "hash": "c17cc27ba6747cb10dd39daf5d2ae73b94175c2dcf380952267f5fb21ab12b2f",
+    "operation": "operations/4a9e63d1-a367-4856-a362-8c8a07abd93c",
+    "assetId": "86104731938663"
+  },
+  "DoubleWind": {
+    "hash": "c901147b661541cedc2c10535ac14eadaee59868eab8235ee0bc7ab526d5148d",
+    "operation": "operations/afce1b01-07b9-4ee0-92bf-3d3a15996ee4",
+    "assetId": "84560094528128"
+  },
+  "Unstrung": {
+    "hash": "2add79348977fd300f7185bde5cfa6783531c5a0d5bfe3ce956b95d19119d109",
+    "operation": "operations/c1705e36-0449-47a2-9290-7a0e0b4fab49",
+    "assetId": "112065406906564"
+  },
+  "PrismRam": {
+    "hash": "e3ecf92ad79bc24686ab8f21e02ecfb40e792c63af56b22464f40b3244c30fac",
+    "operation": "operations/014c0367-9cab-44a3-b8e3-2afb3eaeccba",
+    "assetId": "85800460346667"
+  },
+  "SplitBarrier": {
+    "hash": "8c4d89cfda3c47a40529e447ae94f8f402c4847670a548164a981f7de15fadb2",
+    "operation": "operations/c53358b2-b9b8-440c-b6e5-2479a527696d",
+    "assetId": "106723945166230"
+  },
+  "FacetHinge": {
+    "hash": "22372b125d022f95b57737fa4d1f73455c031b222d3ba2775e12e62635699beb",
+    "operation": "operations/d0323c47-6b25-4e06-8a38-8c49ccaa65a5",
+    "assetId": "103140578539458"
+  },
+  "BevelLock": {
+    "hash": "315cb86fc8785f87ef43d1e13b122994b8933cd1d987392ace3f0cce823c5c8f",
+    "operation": "operations/a03ba44b-a2f9-48ec-825f-c7bdedb89e46",
+    "assetId": "130681748872332"
+  },
+  "VaultOfFacets": {
+    "hash": "6b06bfd00881b2ec7b9061831b3a24b381f3e2855fe7a096b191a2351805a10b",
+    "operation": "operations/e0d93b22-f4d4-4950-81dc-4cf8368c6f7f",
+    "assetId": "112150284482448"
+  },
+  "previousVersions": [
+    {
+      "name": "PrismRam",
+      "hash": "7450612f0829b733806371b85202f5bc26bc770768585aee37199d64ee55f014",
+      "operation": "operations/00c4f893-df26-4137-8037-13dcd891f1fb",
+      "assetId": "89744183550762"
+    },
+    {
+      "name": "BevelLock",
+      "hash": "d3856dd3ae47b41540c3d5e9fb9f2a53671182fdfca7b7eabe5da22108865eb7",
+      "operation": "operations/2436913e-9531-4379-8a59-1b8c3e20f059",
+      "assetId": "102560652287340"
+    },
+    {
+      "name": "SpringJab",
+      "hash": "7fda60bfea646ac0d7802a13b816dd5e2d7ae22f38758295ae8dc52db65fec70",
+      "operation": "operations/fb5afc79-0652-4261-a429-8a3804dafcde",
+      "assetId": "105379783433539"
+    },
+    {
+      "name": "PressureWave",
+      "hash": "12d16b3f4fcb0d9cae8e3ce49aa469c0b6bd77d5f2c5a6e0fe70141c22ab1840",
+      "operation": "operations/a70d7697-f6a6-4836-8d04-2e7a73bc3f4e",
+      "assetId": "120079320489911"
+    },
+    {
+      "name": "RatchetReturn",
+      "hash": "7ca0f444b50980fd22635ac1fadcde69ed9c33f7f5bd7516e0fcccd1a774cb2c",
+      "operation": "operations/8bc2a7aa-e8dc-48ff-a4e9-5b98c19675fa",
+      "assetId": "117323084953938"
+    },
+    {
+      "name": "DoubleWind",
+      "hash": "fbcc895529fddb72dfe616a7c5cc2790b6424cf82de990360beb93ec7808665a",
+      "operation": "operations/3a0d896e-fb96-48db-8a66-4f34447e0747",
+      "assetId": "108914729845924"
+    },
+    {
+      "name": "Unstrung",
+      "hash": "1be4707595e6c9400453e2acadc9f164031be11c04a6a8c2d28e2ee7a443ea5d",
+      "operation": "operations/41cd2943-4f19-42f2-a7f0-07bf8d741ac1",
+      "assetId": "100019599692027"
+    },
+    {
+      "name": "ResonantBurst",
+      "hash": "04d45de6bbc22c6d3cddb3f2bccb64c784009632c55e51bf6b17916c39363ed9",
+      "operation": "operations/e0c62bc0-4c12-4481-b120-4ee232c9d80b",
+      "assetId": "83557117437015"
+    },
+    {
+      "name": "SpringJab",
+      "hash": "ac9e2447eb21617c922489a5941e40e90733ab3f75efa385e3db6e89bf0133c9",
+      "operation": "operations/d2cc01b3-6f1f-4e1c-b8db-a05375ec2cde",
+      "assetId": "71005812842246"
+    },
+    {
+      "name": "PressureWave",
+      "hash": "f7eee0daac7992f0c8adf5d03d31b45aed7fd77c1c8b91abe7ab2735c921434c",
+      "operation": "operations/f62aaaeb-fe93-4355-ac32-92c62068e790",
+      "assetId": "125494688618052"
+    },
+    {
+      "name": "RatchetReturn",
+      "hash": "2a450c92597875e376581bd5456cf4d7de9fbbd3a25ab2ea1308e140c0e05d4b",
+      "operation": "operations/cbaa3399-7d8d-4670-959b-16e1032fd6d3",
+      "assetId": "125647545474621"
+    },
+    {
+      "name": "DoubleWind",
+      "hash": "c273467749381f6cce267848fb69983e8e953a54257ea27119519cbc1bd40b9f",
+      "operation": "operations/1f556668-035c-4478-9d98-c7f5af32c95e",
+      "assetId": "74211324161679"
+    },
+    {
+      "name": "Unstrung",
+      "hash": "5024cb7b5db0b0cf7e4d66c2797c4542dcb5dd5d973a0f2f716bf8923ecb966e",
+      "operation": "operations/b1d7a274-480f-4808-a295-21ca1fd22d87",
+      "assetId": "86181389636527"
+    },
+    {
+      "name": "PrismRam",
+      "hash": "0748c5bb3044fa72b9a0d469fe32ac2ef8d4285b9a2a12a798a31183305b8311",
+      "operation": "operations/abce03ad-9f13-48e0-b3ff-e38249d0037c",
+      "assetId": "121905307890146"
+    },
+    {
+      "name": "SplitBarrier",
+      "hash": "3718b16a5f377032ed39f3edde6a40dbab55e69ee3084d3ac67e747d5f6d1c28",
+      "operation": "operations/efe76235-d260-45a6-94c5-1b6149b7842f",
+      "assetId": "125043570535316"
+    },
+    {
+      "name": "FacetHinge",
+      "hash": "d3856dd3ae47b41540c3d5e9fb9f2a53671182fdfca7b7eabe5da22108865eb7",
+      "operation": "operations/b0a986ab-3112-447a-8227-e76968113c33",
+      "assetId": "119085469833941"
+    },
+    {
+      "name": "BevelLock",
+      "hash": "ca32db3b8a90f7d0d1e0914587f9b5693993f981ab87aa479d6fa8388d340c68",
+      "operation": "operations/ac99260a-3b28-4e9c-9100-415c614864c9",
+      "assetId": "75720897664190"
+    },
+    {
+      "name": "VaultOfFacets",
+      "hash": "938c0cf3740572071d4a5b6a420a216de5b2ab211a8985092146f5b34baab291",
+      "operation": "operations/e4e0075c-5391-4262-8979-545b8e38f093",
+      "assetId": "107804289612334"
+    },
+    {
+      "name": "EchoSweep",
+      "hash": "414682b85191257f64a000481d8aa4d0681be97a454940a12c626d46bd7617db",
+      "operation": "operations/16b4f651-a222-4e8c-ad23-70af140c26d8",
+      "assetId": "102385977153528"
+    },
+    {
+      "name": "NeedleNote",
+      "hash": "fe89ffe8394da3a0710848733971f047c3ee628f9435af09244e7fa4d07b4c39",
+      "operation": "operations/d68a5e2c-27e8-4977-9a2c-24e0a3ee67aa",
+      "assetId": "119362873616973"
+    },
+    {
+      "name": "EchoFan",
+      "hash": "9be4fb1f176d17a61244e776fcc63b641b0f83f1205c913cbae6770d9aa694e8",
+      "operation": "operations/ba4476b3-121f-4260-926e-86bfa9afce87",
+      "assetId": "138187774725026"
+    },
+    {
+      "name": "OverdriveChorus",
+      "hash": "45153c95b0875386b99243991d576bf859779efa25383358acf3dd287cd1b296",
+      "operation": "operations/877d679b-15cd-445a-928f-5ce1116c001a",
+      "assetId": "74569235315183"
+    }
+  ],
+  "EchoSweep": {
+    "hash": "64cf5eb3617f350630eef01238f645d18543ea847c6524e4a78add3fef630efa",
+    "operation": "operations/d2375942-7605-4729-9753-a0c66bf0a03c",
+    "assetId": "134865526364089"
+  },
+  "ResonantBurst": {
+    "hash": "91c6c177f48f63eff556b5403e09ed8047335dd19f45b1c28bb93cd69f350e0e",
+    "operation": "operations/840ffc04-77c7-4c20-b2d6-c5e39103ced9",
+    "assetId": "115740898660078"
+  },
+  "NeedleNote": {
+    "hash": "d79fb2713896a566e92f844243e04d610245d0d1e5dca5699b714cdc030e12c8",
+    "operation": "operations/ddb629bf-c841-4519-84f3-2cff8987ec03",
+    "assetId": "71672153027001"
+  },
+  "EchoFan": {
+    "hash": "6df8b537461ece40eb554c31cab0a69de241f2b2aa0c3fc9d1f9fd288cdce77e",
+    "operation": "operations/f0cd23a7-9913-4e77-9843-d1462774cab9",
+    "assetId": "114724601521267"
+  },
+  "OverdriveChorus": {
+    "hash": "57fcf4347e1bb67f9d9ee5cd968a1f7182267649685bf42f14b791eb19b24611",
+    "operation": "operations/9816bf21-ad23-41a2-bbaa-775debd31b40",
+    "assetId": "77542053481095"
+  }
+}

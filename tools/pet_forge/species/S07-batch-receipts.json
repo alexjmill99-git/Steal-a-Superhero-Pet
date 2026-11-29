@@ -1,0 +1,38 @@
+{
+  "Rig": {
+    "hash": "4180ac5a2b096cb2bf688ab510568f9ccb571bc313f79745fe5829f21291393d",
+    "file": "D:\\Roblox\\SuperheroPets\\pet-forge\\S07\\tripo\\textured-1129\\tripo-rig\\Switchstep-game-rig.glb",
+    "operation": "operations/4cfca7e8-95d0-472b-8a9b-c56a00a77017",
+    "at": "2026-11-29T21:38:49.991Z",
+    "assetId": "83209247243403"
+  },
+  "Color": {
+    "hash": "7a75430a4d274b69ec88324fb4a0acb715c4813f7ddcdfc5a961367064143528",
+    "file": "D:/Roblox/SuperheroPets/pet-forge/S07/tripo/textured-1129/stud-finish/Switchstep-BaseColor.png",
+    "operation": "operations/578edef1-7a4a-4fe5-b0af-2b765e824864",
+    "at": "2026-11-29T21:39:03.983Z",
+    "assetId": "116855399299486"
+  },
+  "Normal": {
+    "hash": "05432caea3fcee6d8260f1749192dfd854d2a449baf78acc5e2e6af1707f76c7",
+    "file": "D:/Roblox/SuperheroPets/pet-forge/S07/tripo/textured-1129/stud-finish/Switchstep-Normal.png",
+    "operation": "operations/8ac6fb69-cd38-4a88-a886-3646ee16f35c",
+    "at": "2026-11-29T21:39:07.710Z",
+    "assetId": "115676239929119"
+  },
+  "Roughness": {
+    "hash": "c7d41cd8fee900650145579c45e5b8dfba55e6605931b19f8acb254e157c806c",
+    "file": "D:/Roblox/SuperheroPets/pet-forge/S07/tripo/textured-1129/stud-finish/Switchstep-Roughness.png",
+    "operation": "operations/271d2f88-9e72-4b80-91b5-ea1c4de71899",
+    "at": "2026-11-29T21:39:09.705Z",
+    "assetId": "122755163612982"
+  },
+  "RigStuds": {
+    "hash": "12c871480087f4c3c7ad7d0153874e727d75331b48893590cf668362bc2cad85",
+    "file": "D:/Roblox/SuperheroPets/pet-forge/S07/cloud/Switchstep-game-rig-studs.glb",
+    "note": "game rig glb rescaled x10.12 to studs so the skinned bind pose matches the stud-space bones",
+    "operation": "operations/f3aace02-5c8b-4d54-8685-911424227550",
+    "at": "2026-11-29T22:20:39.715Z",
+    "assetId": "98307640413434"
+  }
+}

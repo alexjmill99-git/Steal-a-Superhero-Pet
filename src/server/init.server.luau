@@ -5,6 +5,13 @@ local bootstrap = require(shared:WaitForChild("Bootstrap"))
 local managers = script:WaitForChild("managers")
 
 local orderedManagers = {
+	require(managers:WaitForChild("BaseColorManager")),
+	-- Before PetRoleManager so receipts can be emitted from the first commit.
+	require(managers:WaitForChild("FeedbackReceipts")),
+	require(managers:WaitForChild("PetRoleManager")),
+	require(managers:WaitForChild("PetCombatManager")),
+	-- Robux prompts, receipts and gifts; after PetRoleManager, whose grants it calls.
+	require(managers:WaitForChild("CommerceManager")),
 	-- Keep RuntimeManager last so readiness includes every manager's Start.
 	require(managers:WaitForChild("RuntimeManager")),
 }

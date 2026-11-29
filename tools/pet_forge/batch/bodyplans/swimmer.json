@@ -1,0 +1,496 @@
+{
+ "topology": "swimmer",
+ "tripo_topology": "aquatic",
+ "status": "draft-measured (rules measured on S27 Deepcall's Tripo aquatic rig 29 Nov: sides ok True, rest error 0.0, all extremes p99 <= 1.28 and <= 0.59% edges past 50%, 0 flipped tris; pending coordinator review and owner close-out)",
+ "reference_rigs": [
+  "D:/Roblox/SuperheroPets/pet-forge/S27/tripo/textured-1129/tripo-rig/Deepcall-tripo-rigged.fbx"
+ ],
+ "frame": "Model pivot on the floor under the body, +Y up, rig faces -Z.",
+ "sides": {
+  "L": "-X",
+  "R": "+X",
+  "note": "New templates use L = -X, the creature's anatomical left."
+ },
+ "bones": {
+  "Body": {
+   "parent": ""
+  },
+  "Head": {
+   "parent": "Body"
+  },
+  "PectoralL": {
+   "parent": "Body",
+   "side": "L"
+  },
+  "PectoralR": {
+   "parent": "Body",
+   "side": "R"
+  },
+  "TailBase": {
+   "parent": "Body"
+  },
+  "TailStock": {
+   "parent": "TailBase"
+  },
+  "Fluke": {
+   "parent": "TailStock"
+  },
+  "FlukeL": {
+   "parent": "Fluke",
+   "side": "L",
+   "optional": true
+  },
+  "FlukeR": {
+   "parent": "Fluke",
+   "side": "R",
+   "optional": true
+  },
+  "Sail": {
+   "parent": "Body",
+   "optional": true,
+   "note": "Dorsal sail for yaw swimmers (L02); no Tripo bone, add as a settings region bone with its reason."
+  }
+ },
+ "tripo_map": {
+  "note": "Measured on S27's Tripo aquatic rig (29 Nov, 16 bones, Blender front +X). Tripo names lie: 'Spine_0' (pivot z +0.12, rear body) is the parent of BOTH the tail chain (bone_2 tail stock -> bone_3 peduncle -> two 2-bone fluke lobes) and the head chain (Head_0 mid body -> Head_1 -> Head_2 head/forebody -> bone_11 snout). Both pectorals hang off Head_2; on S27 the -X pectoral is a 3-bone chain and the +X one a single bone, so the template maps each whole pectoral to one rigid Pectoral{S} (whale flippers are stiff; sides stay symmetric). Body re-enters below TailBase (rule 2) because Tripo nests the head chain under the rear spine. Settings rig.body_bone 'tripo::Head_0' pivots Body at mid-body instead of Tripo's rear hub. Map by position only.",
+  "rules": [
+   {
+    "bone": "TailBase",
+    "within": "Body",
+    "where": {
+     "z": [
+      0.05,
+      0.22
+     ],
+     "absx": [
+      0,
+      0.05
+     ],
+     "y": [
+      0.35,
+      0.85
+     ]
+    }
+   },
+   {
+    "bone": "Body",
+    "within": "TailBase",
+    "where": {
+     "z": [
+      -0.12,
+      0.05
+     ],
+     "absx": [
+      0,
+      0.05
+     ]
+    }
+   },
+   {
+    "bone": "TailStock",
+    "within": "TailBase",
+    "where": {
+     "z": [
+      0.2,
+      0.36
+     ],
+     "absx": [
+      0,
+      0.05
+     ]
+    }
+   },
+   {
+    "bone": "Fluke",
+    "within": "TailStock",
+    "where": {
+     "z": [
+      0.34,
+      0.5
+     ],
+     "absx": [
+      0,
+      0.05
+     ]
+    }
+   },
+   {
+    "bone": "Fluke{S}",
+    "within": "Fluke",
+    "where": {
+     "z": [
+      0.34,
+      0.5
+     ],
+     "absx": [
+      0.03,
+      0.5
+     ]
+    }
+   },
+   {
+    "bone": "Head",
+    "within": "Body",
+    "where": {
+     "z": [
+      -0.5,
+      -0.1
+     ],
+     "absx": [
+      0,
+      0.05
+     ],
+     "y": [
+      0.3,
+      1.0
+     ]
+    }
+   },
+   {
+    "bone": "Pectoral{S}",
+    "within": "Head",
+    "where": {
+     "absx": [
+      0.1,
+      0.5
+     ],
+     "y": [
+      0.0,
+      0.65
+     ],
+     "z": [
+      -0.4,
+      0.1
+     ]
+    }
+   }
+  ],
+  "pectoral_bleed": {
+   "issue": "Tripo aquatic spreads pectoral weight far past the flippers: on S27 the single-bone +X pectoral weighted 325 head-top/midline vertices and both pectorals weighted the cheeks up to 65% height, so moving a flipper folded the head (9-39 flipped tris).",
+   "fix": "free weight post-processing before convert_rig: D:/Roblox/SuperheroPets/pet-forge/S27/tripo/confine_pectoral_weights.py multiplies every pectoral bone's weight by smoothstep(lateral, 0.15, 0.22) * (1 - smoothstep(up, 0.47, 0.57)) and gives the rest to the head bone; flipper joints sit at lateral 0.21, 40% height. Point settings rig.tripo_rigged at its GLB. Check a new swimmer's pectoral spread with a weight probe before reusing the numbers.",
+   "rejected": "Mirroring the clean side's weights copied that side's own cheek/snout bleed across and doubled the folds."
+  }
+ },
+ "regions": [],
+ "regions_note": "Template-level region bones: none. Species add them in settings rig.regions only when needed (owner decision 29 Nov), each with a reason: e.g. S27 Jaw (every cast is a call from the mouth), L02 Sail.",
+ "sockets": {
+  "CastOrigin": {
+   "parent": "Head",
+   "at": "extreme",
+   "bone": "Head",
+   "axis": "-z",
+   "note": "Default: the snout front."
+  },
+  "PortraitAim": {
+   "parent": "Head",
+   "at": "centroid",
+   "bone": "Head"
+  },
+  "Label": {
+   "parent": "Body",
+   "at": "above_top",
+   "clearance_studs": 0.6
+  },
+  "GroundFX": {
+   "parent": "Body",
+   "at": "floor_centre",
+   "note": "Water ribbon and floor-summon origin under the body."
+  },
+  "Blowhole": {
+   "parent": "Head",
+   "at": "extreme",
+   "bone": "Head",
+   "axis": "+y",
+   "optional": true,
+   "note": "Top of the head; tilts with the head nod."
+  },
+  "FlukeTip": {
+   "parent": "Fluke",
+   "at": "extreme",
+   "bone": "Fluke",
+   "axis": "+z",
+   "optional": true,
+   "note": "Trailing edge at the notch: fluke slaps and breach landings."
+  },
+  "FlipperTipL": {
+   "parent": "PectoralL",
+   "at": "extreme",
+   "bone": "PectoralL",
+   "axis": "-y",
+   "optional": true
+  },
+  "FlipperTipR": {
+   "parent": "PectoralR",
+   "at": "extreme",
+   "bone": "PectoralR",
+   "axis": "-y",
+   "optional": true
+  }
+ },
+ "pose": {
+  "controller": "src/shared/Pets/BodyPlanPose.luau",
+  "kind": "swimmer",
+  "drives": [
+   "Body",
+   "Head",
+   "PectoralL",
+   "PectoralR",
+   "TailBase",
+   "TailStock",
+   "Fluke",
+   "FlukeL",
+   "FlukeR"
+  ],
+  "swim": "Floats (hover). A travelling wave runs TailBase -> TailStock -> Fluke on the species tail_axis (pitch: whales, fluke beats up and down; yaw: fish, optional Sail counter-sways). The body heaves against the stroke, the head nods with it and the pectorals scull a quarter beat ahead. Turns bank the body, lead with the head, counter with the tail and open the outside flipper.",
+  "defaults": {
+   "cycle_idle_s": 2.6,
+   "cycle_travel_s": 1.15,
+   "breath": 0.03,
+   "breath_period_s": 3.4,
+   "hover": true,
+   "swim": {
+    "tail_axis": "pitch",
+    "chain": [
+     "TailBase",
+     "TailStock",
+     "Fluke"
+    ],
+    "tail_amp_deg": [
+     5,
+     11,
+     20
+    ],
+    "tail_lag": 0.75,
+    "idle_scale": 0.35,
+    "heave": 0.08,
+    "body_pitch_deg": 3,
+    "head_nod_deg": 3,
+    "pec_roll_deg": 4,
+    "pec_roll_amp_deg": 9,
+    "pec_sweep_deg": 6,
+    "pec_sweep_amp_deg": 6,
+    "pec_lead": 1.57,
+    "travel_pitch_deg": -4
+   },
+   "turn_lean_deg": 14,
+   "turn_head_lead_deg": 10,
+   "turn_tail_counter_deg": 8,
+   "turn_flipper_bank_deg": 12,
+   "springs": {
+    "TailBase": 14,
+    "TailStock": 12,
+    "Fluke": 10,
+    "Fluke{S}": 10,
+    "Pectoral{S}": 16,
+    "Head": 18
+   }
+  }
+ },
+ "extremes": [
+  {
+   "name": "stroke up",
+   "pose": {
+    "TailBase": [
+     -6,
+     0,
+     0
+    ],
+    "TailStock": [
+     -14,
+     0,
+     0
+    ],
+    "Fluke": [
+     -26,
+     0,
+     0
+    ],
+    "Body": [
+     4,
+     0,
+     0
+    ],
+    "Head": [
+     4,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "stroke down",
+   "pose": {
+    "TailBase": [
+     6,
+     0,
+     0
+    ],
+    "TailStock": [
+     14,
+     0,
+     0
+    ],
+    "Fluke": [
+     26,
+     0,
+     0
+    ],
+    "Body": [
+     -4,
+     0,
+     0
+    ],
+    "Head": [
+     -4,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "scull and bank",
+   "pose": {
+    "PectoralL": [
+     0,
+     14,
+     -26
+    ],
+    "PectoralR": [
+     0,
+     -4,
+     -6
+    ],
+    "Body": [
+     0,
+     0,
+     -16
+    ],
+    "Head": [
+     0,
+     12,
+     0
+    ],
+    "TailBase": [
+     0,
+     -10,
+     0
+    ],
+    "TailStock": [
+     0,
+     -6,
+     0
+    ]
+   }
+  },
+  {
+   "name": "flippers tucked (recovery)",
+   "pose": {
+    "Pectoral{S}": [
+     0,
+     26,
+     -12
+    ],
+    "Head": [
+     -14,
+     0,
+     0
+    ],
+    "TailBase": [
+     8,
+     0,
+     0
+    ],
+    "TailStock": [
+     10,
+     0,
+     0
+    ],
+    "Fluke": [
+     12,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "fluke slap (Tide call finisher)",
+   "pose": {
+    "TailBase": [
+     -16,
+     0,
+     0
+    ],
+    "TailStock": [
+     -30,
+     0,
+     0
+    ],
+    "Fluke": [
+     -40,
+     0,
+     0
+    ],
+    "Head": [
+     12,
+     0,
+     0
+    ],
+    "Body": [
+     -10,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "fluke twist",
+   "pose": {
+    "FlukeL": [
+     -20,
+     0,
+     0
+    ],
+    "FlukeR": [
+     20,
+     0,
+     0
+    ],
+    "Fluke": [
+     0,
+     0,
+     18
+    ]
+   }
+  },
+  {
+   "name": "call (jaw open)",
+   "optional_bones": [
+    "Jaw"
+   ],
+   "pose": {
+    "Jaw": [
+     -22,
+     0,
+     0
+    ],
+    "Head": [
+     8,
+     0,
+     0
+    ]
+   }
+  }
+ ],
+ "measured": {
+  "pilot": "S27",
+  "rig_task": "01a228e6-5674-7a8d-aa29-66f97db9d376",
+  "convert": {
+   "sides_ok": true,
+   "rest_error_studs": 0.0,
+   "surface_drift_studs": 0.0,
+   "unweighted": 0,
+   "bones_plus_sockets": 18
+  },
+  "deform": "tools: deform_check.py on Deepcall-game-rig.glb (+X, 4.2 studs/unit); report D:/Roblox/SuperheroPets/pet-forge/S27/tripo/textured-1129/tripo-rig/deform.json; casts D:/Roblox/SuperheroPets/pet-forge/S27/motion/deform-casts.json"
+ }
+}

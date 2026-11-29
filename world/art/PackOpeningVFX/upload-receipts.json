@@ -1,0 +1,47 @@
+{
+  "FoilTension": {
+    "hash": "ca299b05e56566cfd2c193198d2a9411e1cd1f6b43d58009444a163620216423",
+    "operation": "operations/0f370a52-a6c3-46e1-bb08-3ae8b8a1bc65",
+    "assetId": "118061842667079"
+  },
+  "FoilFlash": {
+    "hash": "68acd7d9b97dcb5a6430988b3fefdf274cb695f89311b76e83e2bf8960f5b95c",
+    "operation": "operations/c6688af1-b92c-4bc9-a009-c29d2ad9b591",
+    "assetId": "105717132532362"
+  },
+  "FoilFlecks": {
+    "hash": "2246bc2d73084d9dac08a682192c5d6a3f6633c74657c41183c57dcd500bddc2",
+    "operation": "operations/0708e470-996c-4c3a-a429-6b858a66d15a",
+    "assetId": "82832566961444"
+  },
+  "CommonLight": {
+    "hash": "f3e68c20dd30fdc286848bf3a9330dd298f02311f6b5ba6aaee01e9a40f30025",
+    "operation": "operations/744d3a43-8a7a-4056-bf65-5f5d798eff2e",
+    "assetId": "137911585455707"
+  },
+  "CommonSparks": {
+    "hash": "1b910edb29035154f1349a24aeee1e4c9d10ed018406381546110b51683ad8ad",
+    "operation": "operations/f5e02674-4336-4bea-ae83-4257e3ef4fac",
+    "assetId": "122226427448789"
+  },
+  "RareLight": {
+    "hash": "f7e16d4859a495a96ea14182d1f4b382f32a1bf66cc843a20d75563e60eaebb6",
+    "operation": "operations/62d681fb-b346-4145-83f4-8f7bc6be8454",
+    "assetId": "74338208143351"
+  },
+  "RareSparks": {
+    "hash": "ccbc6f88dea1666abfc1bc3ddcc82c2218e0d46718a4b37bba83b6e2d74f3344",
+    "operation": "operations/052e0e44-af7d-4894-934c-3e7378c94a57",
+    "assetId": "115261717343361"
+  },
+  "LegendaryLight": {
+    "hash": "93da1e99d9dd668a04f7cf297503326441d681d94323b6a09a9e8a5cf8ac432c",
+    "operation": "operations/4c512714-7970-4b2e-a78c-1ce57692ceb1",
+    "assetId": "130420817749574"
+  },
+  "LegendarySparks": {
+    "hash": "97253f1aa29d0e3684b8e99e3ca6d66ba043d7ff033ae638dd0dfebc92d7a608",
+    "operation": "operations/b5bbe84f-4861-408f-9b2a-00c84ccb4b1c",
+    "assetId": "123740162430275"
+  }
+}

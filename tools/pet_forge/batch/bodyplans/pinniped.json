@@ -1,0 +1,578 @@
+{
+ "topology": "pinniped",
+ "tripo_topology": "quadruped",
+ "fallback_tripo_topology": "aquatic (one rig retry with a coordinator-reviewed rig-retry.md; owner budget decision 29 Nov)",
+ "status": "measured on S17 Breakwater's Tripo quadruped rig 29 Nov (coordinator-approved); owner close-out pending",
+ "reference_rigs": [
+  "D:/Roblox/SuperheroPets/pet-forge/S17/tripo/textured-1/tripo-rig/Breakwater-tripo-rigged.fbx"
+ ],
+ "frame": "Model pivot on the floor under the body, +Y up, rig faces -Z.",
+ "sides": {
+  "L": "-X",
+  "R": "+X",
+  "note": "New templates use L = -X, the creature's anatomical left."
+ },
+ "bones": {
+  "Body": {
+   "parent": ""
+  },
+  "Neck": {
+   "parent": "Body"
+  },
+  "Head": {
+   "parent": "Neck"
+  },
+  "Jaw": {
+   "parent": "Head",
+   "optional": true
+  },
+  "FrontL": {
+   "parent": "Body",
+   "side": "L"
+  },
+  "FrontLowerL": {
+   "parent": "FrontL",
+   "side": "L"
+  },
+  "FrontFlipperL": {
+   "parent": "FrontLowerL",
+   "side": "L"
+  },
+  "HindL": {
+   "parent": "Body",
+   "side": "L"
+  },
+  "HindLowerL": {
+   "parent": "HindL",
+   "side": "L"
+  },
+  "HindFlipperL": {
+   "parent": "HindLowerL",
+   "side": "L"
+  },
+  "FrontR": {
+   "parent": "Body",
+   "side": "R"
+  },
+  "FrontLowerR": {
+   "parent": "FrontR",
+   "side": "R"
+  },
+  "FrontFlipperR": {
+   "parent": "FrontLowerR",
+   "side": "R"
+  },
+  "HindR": {
+   "parent": "Body",
+   "side": "R"
+  },
+  "HindLowerR": {
+   "parent": "HindR",
+   "side": "R"
+  },
+  "HindFlipperR": {
+   "parent": "HindLowerR",
+   "side": "R"
+  },
+  "TailBase": {
+   "parent": "Body",
+   "optional": true
+  }
+ },
+ "tripo_map": {
+  "note": "Tripo names are generic and its Left/Right labels are not trusted; rules match by position in game-frame fractions (x [-0.5,0.5], y [0,1] from the floor, z [-0.5,0.5], front -0.5). Measured on S17 Breakwater's Tripo quadruped rig (29 Nov): the spine runs Root -> chest hub -> neck (bone_3) -> head (Head_0, 1568 verts) -> lower jaw (Head_1, 150 verts at the chin) -> two 3-bone tusk chains; a second bone at the neck joint (bone_21) weights the front of the chest and must stay on Body (its subtree tops out at y 0.80, the neck's at 0.90). Each flipper is a 4-bone chain (shoulder or hip, elbow or knee, wrist or ankle, flipper blade). The tail is one bone. Five skin bones fan from the root for the flanks, belly, back and rump; they stay on Body. Rules apply in order and nest with 'within', so Neck -> Head -> Jaw is found down the chain; a pinniped without a neck chain needs a Neck region bone (settings) before Head can parent to it.",
+  "rules": [
+   {
+    "bone": "Front{S}",
+    "within": "Body",
+    "where": {
+     "z": [
+      -0.5,
+      0.0
+     ],
+     "leaf_min_y": [
+      -1,
+      0.15
+     ],
+     "y": [
+      0,
+      0.75
+     ],
+     "absx": [
+      0.1,
+      0.5
+     ]
+    },
+    "segments": [
+     [
+      "Front{S}",
+      0.25
+     ],
+     [
+      "FrontLower{S}",
+      0.5
+     ],
+     [
+      "FrontFlipper{S}",
+      1.0
+     ]
+    ],
+    "branch_inherit": "sibling"
+   },
+   {
+    "bone": "Hind{S}",
+    "within": "Body",
+    "where": {
+     "z": [
+      0.0,
+      0.5
+     ],
+     "leaf_min_y": [
+      -1,
+      0.15
+     ],
+     "y": [
+      0,
+      0.75
+     ],
+     "absx": [
+      0.1,
+      0.5
+     ]
+    },
+    "segments": [
+     [
+      "Hind{S}",
+      0.25
+     ],
+     [
+      "HindLower{S}",
+      0.75
+     ],
+     [
+      "HindFlipper{S}",
+      1.0
+     ]
+    ],
+    "branch_inherit": "sibling",
+    "note": "S17: the knee bone alone (1_Left_Limb_1) dominates no vertex (side check found no HindLowerL vertex above 0.5), so HindLower takes knee + ankle and HindFlipper is the blade alone, pivoting at its root."
+   },
+   {
+    "bone": "Neck",
+    "within": "Body",
+    "where": {
+     "z": [
+      -0.3,
+      -0.08
+     ],
+     "y": [
+      0.5,
+      0.8
+     ],
+     "absx": [
+      0,
+      0.06
+     ],
+     "leaf_max_y": [
+      0.84,
+      1.0
+     ]
+    },
+    "note": "S17 bone_3 at (0, 0.64, -0.15)."
+   },
+   {
+    "bone": "Head",
+    "within": "Neck",
+    "where": {
+     "z": [
+      -0.5,
+      -0.15
+     ],
+     "y": [
+      0.7,
+      1.0
+     ],
+     "absx": [
+      0,
+      0.06
+     ]
+    },
+    "note": "S17 Head_0 at (0, 0.81, -0.23)."
+   },
+   {
+    "bone": "Jaw",
+    "within": "Head",
+    "where": {
+     "z": [
+      -0.5,
+      -0.3
+     ],
+     "y": [
+      0.6,
+      0.78
+     ],
+     "absx": [
+      0,
+      0.04
+     ]
+    },
+    "note": "S17 Head_1 at (0, 0.68, -0.38): lower jaw and chin."
+   },
+   {
+    "bone": "Head",
+    "within": "Jaw",
+    "where": {
+     "z": [
+      -0.5,
+      -0.35
+     ],
+     "y": [
+      0.45,
+      0.78
+     ],
+     "absx": [
+      0.05,
+      0.2
+     ]
+    },
+    "note": "Tusk chains (S17 bone_7, Head_2 at x -0.08/+0.08) hang from Tripo's jaw bone but are fixed to the skull: back to Head, so the jaw opens without swinging the tusks."
+   },
+   {
+    "bone": "TailBase",
+    "within": "Body",
+    "where": {
+     "z": [
+      0.3,
+      0.5
+     ],
+     "y": [
+      0.05,
+      0.4
+     ],
+     "absx": [
+      0,
+      0.06
+     ]
+    },
+    "note": "S17 1_Right_Limb_0 at (0, 0.21, 0.36), one bone; its tail points below the floor."
+   }
+  ]
+ },
+ "regions": [],
+ "regions_note": "No template regions. Jaw comes from Tripo's jaw bone on the quadruped rig; a species without it adds a Jaw region in settings with a reason.",
+ "sockets": {
+  "CastOrigin": {
+   "parent": "Head",
+   "at": "extreme",
+   "bone": "Head",
+   "axis": "-z",
+   "note": "Default: front of the muzzle. Settings override, e.g. Springback's tail tip."
+  },
+  "PortraitAim": {
+   "parent": "Head",
+   "at": "centroid",
+   "bone": "Head"
+  },
+  "Label": {
+   "parent": "Body",
+   "at": "above_top",
+   "clearance_studs": 0.6
+  },
+  "GroundFX": {
+   "parent": "Body",
+   "at": "floor_centre"
+  },
+  "Chest": {
+   "parent": "Body",
+   "at": "frac",
+   "frac": [
+    0,
+    0.45,
+    -0.46
+   ],
+   "optional": true,
+   "note": "Front of the chest; settings override per species (S17 E bubble)."
+  },
+  "FlipperL": {
+   "parent": "FrontFlipperL",
+   "at": "extreme",
+   "bone": "FrontFlipperL",
+   "axis": "-y",
+   "optional": true,
+   "note": "Under the left foreflipper; prop grips (L09 FlipperL)."
+  },
+  "FlipperR": {
+   "parent": "FrontFlipperR",
+   "at": "extreme",
+   "bone": "FrontFlipperR",
+   "axis": "-y",
+   "optional": true,
+   "note": "Under the right foreflipper; prop grips (L09 FlipperR)."
+  }
+ },
+ "pose": {
+  "controller": "src/shared/Pets/BodyPlanPose.luau",
+  "kind": "pinniped",
+  "drives": [
+   "Body",
+   "Neck",
+   "Head",
+   "Jaw",
+   "FrontL",
+   "FrontLowerL",
+   "FrontFlipperL",
+   "HindL",
+   "HindLowerL",
+   "HindFlipperL",
+   "FrontR",
+   "FrontLowerR",
+   "FrontFlipperR",
+   "HindR",
+   "HindLowerR",
+   "HindFlipperR",
+   "TailBase"
+  ],
+  "gait": "Galumph: both foreflippers plant together and the chest lunges over them while the hind flippers lift; then the hind pair plants and pushes while the chest rises and the foreflippers reach. A pitch wave runs from Neck through Body; the head counter-pitches to stay level.",
+  "defaults": {
+   "cycle_idle_s": 0.8,
+   "cycle_travel_s": 0.7,
+   "front_swing_deg": 22,
+   "front_lower_flex_deg": -24,
+   "front_flipper_flex_deg": -18,
+   "hind_swing_deg": 14,
+   "hind_lower_flex_deg": 18,
+   "hind_flipper_flex_deg": -14,
+   "body_wave_deg": 6,
+   "neck_counter_deg": 5,
+   "bob_travel": 0.08,
+   "breath": 0.03,
+   "breath_period_s": 2.8,
+   "turn_lean_deg": 5,
+   "turn_head_lead_deg": 14,
+   "springs": {
+    "Front{S}": 22,
+    "FrontLower{S}": 20,
+    "FrontFlipper{S}": 18,
+    "Hind{S}": 20,
+    "HindLower{S}": 18,
+    "HindFlipper{S}": 16,
+    "Neck": 14,
+    "Head": 18,
+    "Jaw": 24
+   }
+  }
+ },
+ "extremes": [
+  {
+   "name": "galumph lunge (chest down, fore reach)",
+   "pose": {
+    "Body": [
+     -8,
+     0,
+     0
+    ],
+    "Neck": [
+     6,
+     0,
+     0
+    ],
+    "Head": [
+     4,
+     0,
+     0
+    ],
+    "Front{S}": [
+     30,
+     0,
+     0
+    ],
+    "FrontLower{S}": [
+     -24,
+     0,
+     0
+    ],
+    "FrontFlipper{S}": [
+     -18,
+     0,
+     0
+    ],
+    "Hind{S}": [
+     -14,
+     0,
+     0
+    ],
+    "HindFlipper{S}": [
+     14,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "galumph push (chest up, hind push)",
+   "pose": {
+    "Body": [
+     6,
+     0,
+     0
+    ],
+    "Neck": [
+     -4,
+     0,
+     0
+    ],
+    "Front{S}": [
+     -22,
+     0,
+     0
+    ],
+    "FrontFlipper{S}": [
+     16,
+     0,
+     0
+    ],
+    "Hind{S}": [
+     18,
+     0,
+     0
+    ],
+    "HindLower{S}": [
+     18,
+     0,
+     0
+    ],
+    "HindFlipper{S}": [
+     -14,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "tusk brace lean (both tusk tips must clear the floor)",
+   "pose": {
+    "Body": [
+     -8,
+     0,
+     0
+    ],
+    "Neck": [
+     -22,
+     0,
+     0
+    ],
+    "Head": [
+     -16,
+     0,
+     0
+    ],
+    "Jaw": [
+     -14,
+     0,
+     0
+    ],
+    "FrontLower{S}": [
+     -16,
+     0,
+     0
+    ],
+    "FrontFlipper{S}": [
+     10,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "chest rise (bubble burst windup)",
+   "pose": {
+    "Body": [
+     8,
+     0,
+     0
+    ],
+    "Neck": [
+     20,
+     0,
+     0
+    ],
+    "Head": [
+     14,
+     0,
+     0
+    ],
+    "Jaw": [
+     -18,
+     0,
+     0
+    ],
+    "Front{S}": [
+     -18,
+     0,
+     0
+    ],
+    "FrontLower{S}": [
+     10,
+     0,
+     0
+    ],
+    "Hind{S}": [
+     10,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "flipper clap (fore spread)",
+   "pose": {
+    "Front{S}": [
+     0,
+     -30,
+     -28
+    ],
+    "FrontLower{S}": [
+     0,
+     0,
+     -20
+    ],
+    "FrontFlipper{S}": [
+     0,
+     0,
+     -18
+    ]
+   }
+  },
+  {
+   "name": "head turn",
+   "pose": {
+    "Neck": [
+     -8,
+     22,
+     0
+    ],
+    "Head": [
+     -10,
+     16,
+     0
+    ]
+   }
+  },
+  {
+   "name": "jaw open (bark)",
+   "pose": {
+    "Jaw": [
+     -28,
+     0,
+     0
+    ]
+   }
+  }
+ ],
+ "measured": {
+  "on": "S17 Breakwater Tripo quadruped rig (pending)",
+  "pilot": "S17 Breakwater"
+ },
+ "extremes_note": "Angles [pitch, yaw, roll] in degrees as CFrame.Angles in the model-pivot frame (rig faces -Z): positive pitch lifts the nose and swings a hanging limb forward. Jaw opens with negative pitch.",
+ "bone_budget": "S17 uses 26/26 (17 bones + 9 sockets: CastOrigin, PortraitAim, Label, GroundFX, Chest, FlipperL, FlipperR, TuskTipL, TuskTipR). No room for more sockets or region bones on a pet that maps every optional bone; drop an optional socket first."
+}

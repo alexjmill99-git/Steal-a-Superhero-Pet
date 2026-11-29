@@ -1,0 +1,143 @@
+{
+  "id": "S04",
+  "name": "Zipjack",
+  "ledger": "Tripo paid calls for the quadruped_jointed template pilot (claude-pilot-quadruped_jointed-1129)",
+  "budget": {
+    "cap": 150,
+    "mesh": 100,
+    "texture": 10,
+    "rig": 20,
+    "rig_retry": 20,
+    "rule": "owner decision 29 Nov; rig retry only with a coordinator-reviewed rig-retry.md; no second mesh or texture"
+  },
+  "spent": 130,
+  "tripo": [
+    {
+      "stage": "S2 mesh",
+      "intent": "multiview_to_model",
+      "idempotency_key": "S04-qj-pilot-1129-mesh-1",
+      "logged_before_submit": "2026-11-29T19:45Z",
+      "settings": {
+        "family": "smart_mesh",
+        "model_version": "Nexus-v2.0-20260801",
+        "quad": true,
+        "face_limit": 5000,
+        "texture": false
+      },
+      "kit": "D:/Roblox/SuperheroPets/pet-forge/S04/kit/views (attempt 3, agent_pick)",
+      "slots": [
+        {
+          "slot": "front",
+          "file": "front.png",
+          "muzzle": "toward the viewer",
+          "sha256": "e0a8fe339694fa60625707684cdbad97a723fb2397915b471199b5b8a497c731"
+        },
+        {
+          "slot": "left",
+          "file": "right.png",
+          "muzzle": "points left (verified visually)",
+          "sha256": "617b30574806f494d8211570d255c339e04e181ab2d628e85928305930a4e9d1"
+        },
+        {
+          "slot": "back",
+          "file": "back.png",
+          "muzzle": "away from the viewer",
+          "sha256": "1f2720b69a01a312c6cfeab4813ace9a013d06dda37fcea3ec130df4342495d4"
+        },
+        {
+          "slot": "right",
+          "file": "left.png",
+          "muzzle": "points right (verified visually)",
+          "sha256": "506b80ed78917a5837fd08b7c20750fde72140349d0ec2e6be4b013932287ecf"
+        }
+      ],
+      "active_tasks_before_submit": 0,
+      "quote": 100,
+      "task_id": "01a228d6-24d3-7978-879c-29f2a81edcb4",
+      "charge": 100,
+      "submitted": "2026-11-29T19:44:12Z",
+      "upload_object_keys_note": "left slot = grant 01a228d5-9373 (right.png 265618 B); right slot = grant 01a228d5-92f5 (left.png 264627 B)",
+      "status": "success",
+      "finished": "2026-11-29T19:45:01Z",
+      "model_id": "01a228d6-e590-718e-8a09-15d354ec8239",
+      "charge_note": "reference P2 Quad price; MCP does not report the account charge",
+      "files": {
+        "fbx": "D:/Roblox/SuperheroPets/pet-forge/S04/tripo/mesh-1/Zipjack-P2-Quad-mesh.fbx",
+        "glb": "D:/Roblox/SuperheroPets/pet-forge/S04/tripo/mesh-1/Zipjack-P2-Quad-mesh.glb (Blender FBX->GLB for QA)"
+      },
+      "qa": {
+        "iou": {
+          "front": 0.851,
+          "left": 0.773,
+          "back": 0.885,
+          "right": 0.774
+        },
+        "aspect_error": {
+          "front": 0.143,
+          "left": 0.087,
+          "back": 0.065,
+          "right": 0.086
+        },
+        "hard_gate": "PASS: back IoU 0.885 >= 0.85; single face at the head, none at the rump (clay back view)",
+        "deviation": "Side IoU 0.77 and aspect errors come from ear sweep (mesh: both ears swept back; kit: one forward, one back) and a body ~9% longer than the kit's profile. Whole-shape, not a localized blemish, so no Chrome Retry Selection. Accepted under the pilot brief's reject rule; flagged for the owner close-out."
+      }
+    },
+    {
+      "stage": "S4 texture",
+      "intent": "texture_model",
+      "idempotency_key": "S04-qj-pilot-1129-texture-1",
+      "source_model_id": "01a228d6-e590-718e-8a09-15d354ec8239",
+      "settings": {
+        "texture_quality": "standard (2K)",
+        "delight": true,
+        "texture_alignment": "original_image"
+      },
+      "images_slots": {
+        "front": "front.png",
+        "left": "right.png (muzzle left)",
+        "back": "back.png",
+        "right": "left.png (muzzle right)"
+      },
+      "active_tasks_before_submit": 1,
+      "quote": 10,
+      "task_id": "01a228da-2769-7a8f-b1d4-166752a25520",
+      "charge": 10,
+      "submitted": "2026-11-29T19:48:35Z",
+      "status": "success",
+      "finished": "2026-11-29T19:49:12Z",
+      "model_id": "01a228da-b834-7e0a-b77f-a737ec7109a4",
+      "charge_note": "reference price; MCP does not report the account charge"
+    },
+    {
+      "stage": "S4 export",
+      "intent": "export_model fbx (no credit charge)",
+      "idempotency_key": "S04-qj-pilot-1129-export-fbx-1",
+      "task_id": "01a228db-4807-741b-a89b-43ad2d90ddc9",
+      "export_id": "01a228db-59f5-7070-959a-6abb0435823b",
+      "source_model_id": "01a228da-b834-7e0a-b77f-a737ec7109a4",
+      "quote": 0,
+      "charge": 0,
+      "files": "D:/Roblox/SuperheroPets/pet-forge/S04/tripo/textured-1129/fbx/"
+    },
+    {
+      "stage": "S4 rig",
+      "intent": "rig_model",
+      "idempotency_key": "S04-qj-pilot-1129-rig-1",
+      "source_model_id": "01a228da-b834-7e0a-b77f-a737ec7109a4",
+      "settings": {
+        "topology": "quadruped",
+        "spec": "tripo (default)"
+      },
+      "phase0": "coordinator confirmed done (bridge #1921)",
+      "quote": 20,
+      "task_id": "01a228dd-7d36-77c9-b46b-bd39528106ab",
+      "charge": 20,
+      "submitted": "2026-11-29T19:52:13Z",
+      "active_tasks_before_submit": 0,
+      "status": "success",
+      "finished": "2026-11-29T19:53:41Z",
+      "model_id": "01a228de-d1a2-75c3-93d3-bccc5b30e3b6",
+      "charge_note": "reference price; MCP does not report the account charge"
+    }
+  ]
+}

@@ -1,0 +1,685 @@
+{
+ "topology": "sprawler",
+ "tripo_topology": "quadruped",
+ "status": "measured on S07's Tripo quadruped rig (29 Nov); awaiting coordinator review and owner close-out",
+ "reference_rigs": [
+  "D:/Roblox/SuperheroPets/pet-forge/S07/tripo/textured-1129/tripo-rig/Switchstep-tripo-rigged.fbx"
+ ],
+ "frame": "Model pivot on the floor under the body, +Y up, rig faces -Z.",
+ "sides": {
+  "L": "-X",
+  "R": "+X",
+  "note": "New templates use L = -X, the creature's anatomical left."
+ },
+ "bones": {
+  "Body": {
+   "parent": ""
+  },
+  "Chest": {
+   "parent": "Body",
+   "note": "Shoulder girdle: Tripo's front spine bone (the one carrying the forelimbs). Splitting it from Body lets the trunk bend in a C for the lateral spine wave."
+  },
+  "Head": {
+   "parent": "Chest",
+   "optional": true,
+   "note": "Supplied by a settings region box over the head when Tripo's head bone also skins the chest (S07: Tripo Head_0 weights reach 0.42 of the length and its girdle bones weight the eye turrets). A species whose Tripo head bone is clean can add a Head rule in rig.extra_rules instead. PortraitAim needs Head, so a species with neither fails loudly."
+  },
+  "FrontL": {
+   "parent": "Chest",
+   "side": "L"
+  },
+  "FrontLowerL": {
+   "parent": "FrontL",
+   "side": "L"
+  },
+  "FrontPawL": {
+   "parent": "FrontLowerL",
+   "side": "L"
+  },
+  "FrontR": {
+   "parent": "Chest",
+   "side": "R"
+  },
+  "FrontLowerR": {
+   "parent": "FrontR",
+   "side": "R"
+  },
+  "FrontPawR": {
+   "parent": "FrontLowerR",
+   "side": "R"
+  },
+  "HindL": {
+   "parent": "Body",
+   "side": "L"
+  },
+  "HindLowerL": {
+   "parent": "HindL",
+   "side": "L"
+  },
+  "HindPawL": {
+   "parent": "HindLowerL",
+   "side": "L"
+  },
+  "HindR": {
+   "parent": "Body",
+   "side": "R"
+  },
+  "HindLowerR": {
+   "parent": "HindR",
+   "side": "R"
+  },
+  "HindPawR": {
+   "parent": "HindLowerR",
+   "side": "R"
+  },
+  "Tail1": {
+   "parent": "Body"
+  },
+  "Tail2": {
+   "parent": "Tail1"
+  },
+  "Tail3": {
+   "parent": "Tail2"
+  },
+  "Tail4": {
+   "parent": "Tail3",
+   "optional": true,
+   "note": "Optional: maps from a Tripo tail of 4+ bones; when Tripo builds 3 tail bones (S07) the species adds Tail4 as a region bone over the last quarter of the tail."
+  }
+ },
+ "tripo_map": {
+  "note": "Position rules in game-frame fractions of the mesh bounds, as quadruped_jointed: x in [-0.5,0.5], y in [0,1] from the floor, z in [-0.5,0.5] with the front at -0.5. Sprawler bounds are wide (splayed feet) and low, so shoulder and hip joints sit at small |x| and the tail can dip under 0.15 of the height: the Tail rule comes before Hind and is told apart by |x| near zero. Draft until measured on the S07 rig. Leaf toe tails can point past the mesh bounds sideways too (S07 bone_34 tail |x| 0.505), so limb leaf_absx upper bounds are 1. Tripo's head chain (S07 Head_0) is left to inherit Chest; the head is a region bone (see bones.Head).",
+  "rules": [
+   {
+    "bone": "Tail",
+    "within": "Body",
+    "where": {
+     "z": [
+      0.08,
+      0.5
+     ],
+     "absx": [
+      0,
+      0.1
+     ],
+     "leaf_min_y": [
+      0.15,
+      1
+     ]
+    },
+    "segments": [
+     [
+      "Tail1",
+      0.25
+     ],
+     [
+      "Tail2",
+      0.5
+     ],
+     [
+      "Tail3",
+      0.75
+     ],
+     [
+      "Tail4",
+      1.0
+     ]
+    ],
+    "note": "Raised tail: subtree stays above 0.15 of the height (S07: bone_20-22)."
+   },
+   {
+    "bone": "Tail",
+    "within": "Body",
+    "where": {
+     "z": [
+      0.08,
+      0.5
+     ],
+     "absx": [
+      0,
+      0.1
+     ],
+     "leaf_absx": [
+      0,
+      0.22
+     ],
+     "y": [
+      0.03,
+      1
+     ]
+    },
+    "segments": [
+     [
+      "Tail1",
+      0.25
+     ],
+     [
+      "Tail2",
+      0.5
+     ],
+     [
+      "Tail3",
+      0.75
+     ],
+     [
+      "Tail4",
+      1.0
+     ]
+    ],
+    "note": "Low tail that dips under 0.15: subtree stays near the midline, unlike a hind leg."
+   },
+   {
+    "bone": "Hind{S}",
+    "within": "Body",
+    "where": {
+     "z": [
+      -0.05,
+      0.45
+     ],
+     "leaf_min_y": [
+      -1,
+      0.15
+     ],
+     "y": [
+      0,
+      0.9
+     ],
+     "absx": [
+      0.02,
+      0.5
+     ],
+     "leaf_absx": [
+      0.15,
+      1
+     ]
+    },
+    "segments": [
+     [
+      "Hind{S}",
+      0.2
+     ],
+     [
+      "HindLower{S}",
+      0.4
+     ],
+     [
+      "HindPaw{S}",
+      1.0
+     ]
+    ],
+    "branch_inherit": "sibling",
+    "note": "S07 Tripo hind legs are 5-bone chains (hip-knee, knee-ankle, ankle-foot, two toe bones): cuts at 0.2/0.4 give thigh, shin, foot+toes."
+   },
+   {
+    "bone": "Chest",
+    "within": "Body",
+    "where": {
+     "z": [
+      -0.4,
+      0.1
+     ],
+     "absx": [
+      0,
+      0.04
+     ],
+     "y": [
+      0.3,
+      1
+     ],
+     "leaf_min_y": [
+      -1,
+      0.15
+     ],
+     "leaf_max_z": [
+      -0.5,
+      0.05
+     ]
+    },
+    "note": "Tripo's front spine bone (S07 Spine_1): its subtree carries the forelimbs to the floor but never reaches behind the hips, unlike Root and Spine_0, whose subtrees include the tail."
+   },
+   {
+    "bone": "Front{S}",
+    "where": {
+     "z": [
+      -0.5,
+      0.05
+     ],
+     "leaf_min_y": [
+      -1,
+      0.15
+     ],
+     "y": [
+      0,
+      0.9
+     ],
+     "absx": [
+      0.02,
+      0.5
+     ],
+     "leaf_absx": [
+      0.15,
+      1
+     ]
+    },
+    "segments": [
+     [
+      "Chest",
+      0.1
+     ],
+     [
+      "Front{S}",
+      0.3
+     ],
+     [
+      "FrontLower{S}",
+      0.45
+     ],
+     [
+      "FrontPaw{S}",
+      1.0
+     ]
+    ],
+    "branch_inherit": "sibling",
+    "note": "No 'within': Tripo's quadruped hangs each forelimb off its head chain. The first bone of the chain is the shoulder girdle inside the chest, so it folds into Chest; then humerus = Front, forearm = FrontLower, wrist and toes = FrontPaw. Cuts fit S07's 6-bone left path (t 0/.17/.33/.5...) and 5-bone right path (t 0/.2/.4/.6...)."
+   }
+  ]
+ },
+ "regions": [],
+ "regions_note": "Template-level region bones: none. Species add Head (and Tail4 when Tripo builds 3 tail bones) in settings rig.regions, each with a reason.",
+ "sockets": {
+  "CastOrigin": {
+   "parent": "FrontPawR",
+   "at": "extreme",
+   "bone": "FrontPawR",
+   "axis": "-z",
+   "note": "Default: just past the leading palm (S07 card). Settings may move it."
+  },
+  "PortraitAim": {
+   "parent": "Head",
+   "at": "centroid",
+   "bone": "Head"
+  },
+  "Label": {
+   "parent": "Body",
+   "at": "above_top",
+   "clearance_studs": 0.6
+  },
+  "GroundFX": {
+   "parent": "Body",
+   "at": "floor_centre"
+  },
+  "PalmL": {
+   "parent": "FrontPawL",
+   "at": "extreme",
+   "bone": "FrontPawL",
+   "axis": "-y",
+   "optional": true,
+   "note": "Palm contact under the left forefoot."
+  },
+  "TailTip": {
+   "parent": "Tail4",
+   "at": "extreme",
+   "bone": "Tail4",
+   "axis": "+z",
+   "optional": true
+  }
+ },
+ "pose": {
+  "controller": "src/shared/Pets/BodyPlanPose.luau",
+  "kind": "sprawler",
+  "drives": [
+   "Body",
+   "Chest",
+   "Head",
+   "FrontL",
+   "FrontLowerL",
+   "FrontPawL",
+   "FrontR",
+   "FrontLowerR",
+   "FrontPawR",
+   "HindL",
+   "HindLowerL",
+   "HindPawL",
+   "HindR",
+   "HindLowerR",
+   "HindPawR",
+   "Tail1",
+   "Tail2",
+   "Tail3",
+   "Tail4"
+  ],
+  "gait": "Sprawling diagonal trot (FrontL with HindR). Upper limbs swing fore and aft in the horizontal plane (yaw) and lift by roll; the lower segment tucks during the swing and the hand stays flat at the plant. The trunk bends in a C each half cycle: pelvis (Body) and shoulder girdle (Chest) yaw in opposition so the side whose forelimb reaches forward is convex. Head counter-yaws to hold the gaze. Tail1-Tail4 carry a travelling wave that lags the pelvis by tail_lag_rad per segment.",
+  "defaults": {
+   "cycle_idle_s": 1.6,
+   "cycle_travel_s": 0.62,
+   "front_swing_deg": 34,
+   "hind_swing_deg": 30,
+   "front_lift_deg": 22,
+   "hind_lift_deg": 18,
+   "front_lower_tuck_deg": 18,
+   "hind_lower_tuck_deg": 16,
+   "paw_level": 0.8,
+   "toe_off_deg": 14,
+   "pelvis_yaw_deg": 9,
+   "chest_yaw_deg": 11,
+   "head_hold": 0.7,
+   "trunk_roll_deg": 3,
+   "tail_yaw_deg": [
+    10,
+    14,
+    18,
+    22
+   ],
+   "tail_lag_rad": 0.7,
+   "tail_idle_yaw_deg": 6,
+   "bob_travel": 0.03,
+   "breath": 0.02,
+   "breath_period_s": 2.8,
+   "turn_lean_deg": 2,
+   "turn_head_lead_deg": 14,
+   "turn_chest_lead_deg": 10,
+   "turn_tail_counter_deg": 12,
+   "springs": {
+    "Body": 16,
+    "Chest": 18,
+    "Head": 20,
+    "Front{S}": 26,
+    "FrontLower{S}": 24,
+    "FrontPaw{S}": 22,
+    "Hind{S}": 26,
+    "HindLower{S}": 24,
+    "HindPaw{S}": 22,
+    "Tail1": 15,
+    "Tail2": 12,
+    "Tail3": 10,
+    "Tail4": 8
+   }
+  },
+  "conventions": "Angles [pitch, yaw, roll] in degrees, authored for L (R mirrors yaw and roll). Limbs stick out sideways: on an L limb yaw < 0 moves the foot forward and roll < 0 lifts it; a lower segment's roll > 0 tucks the foot inward and pitch > 0 swings the hand forward; a paw's pitch > 0 turns the palm forward. Head and Chest: pitch > 0 lifts the nose, yaw > 0 turns toward the creature's left."
+ },
+ "extremes": [
+  {
+   "name": "stride (FrontL forward, C bend)",
+   "pose": {
+    "Body": [
+     0,
+     9,
+     0
+    ],
+    "Chest": [
+     0,
+     -20,
+     0
+    ],
+    "Head": [
+     0,
+     8,
+     0
+    ],
+    "FrontL": [
+     0,
+     -34,
+     -22
+    ],
+    "FrontLowerL": [
+     0,
+     0,
+     18
+    ],
+    "FrontR": [
+     0,
+     34,
+     0
+    ],
+    "HindL": [
+     0,
+     30,
+     0
+    ],
+    "HindR": [
+     0,
+     -30,
+     -18
+    ],
+    "HindLowerR": [
+     0,
+     0,
+     16
+    ],
+    "Tail1": [
+     0,
+     10,
+     0
+    ],
+    "Tail2": [
+     0,
+     14,
+     0
+    ],
+    "Tail3": [
+     0,
+     18,
+     0
+    ],
+    "Tail4": [
+     0,
+     22,
+     0
+    ]
+   }
+  },
+  {
+   "name": "high lift (swing peak x1.3)",
+   "pose": {
+    "Front{S}": [
+     0,
+     -20,
+     -29
+    ],
+    "FrontLower{S}": [
+     0,
+     0,
+     24
+    ],
+    "Hind{S}": [
+     0,
+     -18,
+     -24
+    ],
+    "HindLower{S}": [
+     0,
+     0,
+     21
+    ]
+   }
+  },
+  {
+   "name": "palm raise (M1 windup: right palm toward camera)",
+   "pose": {
+    "FrontR": [
+     0,
+     -20,
+     -45
+    ],
+    "FrontLowerR": [
+     40,
+     0,
+     0
+    ],
+    "FrontPawR": [
+     45,
+     0,
+     0
+    ],
+    "Chest": [
+     6,
+     -8,
+     4
+    ],
+    "Head": [
+     -8,
+     -12,
+     0
+    ]
+   }
+  },
+  {
+   "name": "tail lash",
+   "pose": {
+    "Tail1": [
+     0,
+     -30,
+     0
+    ],
+    "Tail2": [
+     0,
+     -35,
+     0
+    ],
+    "Tail3": [
+     0,
+     -40,
+     0
+    ],
+    "Tail4": [
+     0,
+     -45,
+     0
+    ]
+   }
+  },
+  {
+   "name": "crouch (blink windup)",
+   "pose": {
+    "Front{S}": [
+     0,
+     0,
+     20
+    ],
+    "FrontLower{S}": [
+     0,
+     0,
+     -20
+    ],
+    "Hind{S}": [
+     0,
+     0,
+     20
+    ],
+    "HindLower{S}": [
+     0,
+     0,
+     -20
+    ],
+    "Head": [
+     10,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "head turn",
+   "pose": {
+    "Head": [
+     -15,
+     30,
+     0
+    ]
+   }
+  }
+ ],
+ "measured": {
+  "on": "S07 Switchstep Tripo quadruped rig (rig task 01a228ee-32b4-7b0d-b8a1-d5e5a98aeb64, model 01a228ee-9834-7c06-9488-83b687347cd9), 29 Nov 2026",
+  "pilot": "S07 Switchstep (claude-pilot-sprawler-1129)",
+  "convert": {
+   "sides_ok": true,
+   "rest_error_studs": 3.0159950256347654e-07,
+   "unweighted": 0,
+   "size_studs": [
+    5.885,
+    3.355,
+    10.115
+   ],
+   "mirror_pairs": [
+    {
+     "pair": "Front",
+     "dx": 0.073,
+     "dy": 0.0,
+     "dz": -0.0
+    },
+    {
+     "pair": "FrontLower",
+     "dx": 0.073,
+     "dy": -0.0,
+     "dz": -0.0
+    },
+    {
+     "pair": "FrontPaw",
+     "dx": 0.034,
+     "dy": -0.0,
+     "dz": -0.0
+    },
+    {
+     "pair": "Hind",
+     "dx": 0.073,
+     "dy": 0.0,
+     "dz": 0.0
+    },
+    {
+     "pair": "HindLower",
+     "dx": 0.034,
+     "dy": -0.0,
+     "dz": 0.0
+    },
+    {
+     "pair": "HindPaw",
+     "dx": -0.044,
+     "dy": -0.0,
+     "dz": 0.0
+    }
+   ]
+  },
+  "deform": {
+   "stride (FrontL forward, C bend)": {
+    "p99": 1.369,
+    "edges_beyond_50pct": 0.55,
+    "flipped": 3
+   },
+   "high lift (swing peak x1.3)": {
+    "p99": 1.21,
+    "edges_beyond_50pct": 0.086,
+    "flipped": 7
+   },
+   "palm raise (M1 windup: right palm toward camera)": {
+    "p99": 1.359,
+    "edges_beyond_50pct": 0.286,
+    "flipped": 4
+   },
+   "tail lash": {
+    "p99": 1.138,
+    "edges_beyond_50pct": 0.095,
+    "flipped": 22
+   },
+   "crouch (blink windup)": {
+    "p99": 1.119,
+    "edges_beyond_50pct": 0.023,
+    "flipped": 0
+   },
+   "head turn": {
+    "p99": 1.613,
+    "edges_beyond_50pct": 1.882,
+    "flipped": 0
+   }
+  },
+  "gate": "p99 <= 1.7 and edges beyond +-50% <= 2% at every extreme: pass",
+  "tripo_skeleton_findings": [
+   "Hind legs: 5-bone chains under Spine_0 (hip, knee, ankle, two toe bones plus two toe branches).",
+   "Forelimbs hang off Tripo's head chain (Head_0 -> Head_1/Head_2 -> limb on the left, Head_0 -> bone_36 -> limb on the right); the first bone is the shoulder girdle inside the chest.",
+   "Tripo's head bone Head_0 skins the chest to 0.42 of the length; the girdle bones skin the eye turrets; Root skins 46 snout vertices. Head is therefore a species region box (bones.Head note).",
+   "Tail: only three bones (bone_20-22); Tail4 is a species region bone.",
+   "Region boxes must extend past the mesh bounds on their outer faces: the feather fades weight at every box face, and a face at the snout (z = -0.5) left the snout tip on Chest/Body (head turn p99 2.19 -> 1.61 after the fix)."
+  ]
+ },
+ "sockets_note": "26-node limit (bones plus sockets): 19 bones + 6 sockets. PalmR is the same point as CastOrigin; hind pad anchors for a Q corner use the HindPaw bone positions directly."
+}

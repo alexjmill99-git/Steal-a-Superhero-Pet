@@ -1,0 +1,868 @@
+{
+ "id": "S55",
+ "name": "Lodestar",
+ "extends": "tools/pet_forge/species/S55.json",
+ "template_pilot": {
+  "template": "primate",
+  "worker": "claude-pilot-primate-1129",
+  "brief": "reference-analysis/build/production/template-pilot-handoff.md",
+  "budget_credits": 150
+ },
+ "topology": "biped",
+ "bodyplan": "bodyplans/primate.json",
+ "work": "D:/Roblox/SuperheroPets/pet-forge/S55/tripo/textured-1129",
+ "game": {
+  "fit_axis": "y",
+  "studs_per_unit": 8.0,
+  "fit_studs": 8.0,
+  "fit_note": "Provisional: Sovereign tier-4 heavy, so it should loom over the 5.51-stud R15 avatar like Prismhorn (9.07). designs.json card 2.9 x 3.2 x 3.1 scaled ~2.5x. Confirm in the S6 lineup still beside the avatar.",
+  "palette": {
+   "iron": "5e6168",
+   "iron_dark": "3c3f45",
+   "charcoal": "26272b",
+   "face": "c9ccd1",
+   "bronze": "b07a3a",
+   "eye": "e3a23a",
+   "mouth": "c8506a"
+  }
+ },
+ "studs": {
+  "basecolor": "D:/Roblox/SuperheroPets/pet-forge/S55/tripo/textured-1129/fbx/Lodestar-basecolor.jpg",
+  "surface": "D:/Roblox/SuperheroPets/pet-forge/S55/tripo/textured-1129/surface-for-bake-yfront.npz",
+  "surface_note": "read_surface.py output rotated 90 deg about Blender Z, (x,y,z) -> (y,-x,z), because this Tripo FBX faces +X and bake_studs expects the muzzle along Y; the original is surface-for-bake.npz. Relief is computed from 3D positions, so the rotation only re-labels the region axes.",
+  "out": "D:/Roblox/SuperheroPets/pet-forge/S55/tripo/textured-1129/stud-finish",
+  "fit_axis_blender": 2,
+  "fit_studs": 8.0,
+  "front": "low_y",
+  "colour": [
+   [
+    "r",
+    ">",
+    66
+   ],
+   [
+    "r",
+    "<",
+    140
+   ],
+   [
+    "b",
+    ">",
+    82
+   ],
+   [
+    "b",
+    ">",
+    "r",
+    0.95
+   ]
+  ],
+  "colour_note": "iron-gray (blue-violet) fur courses only: not the pale face/chest (r > 140), the charcoal fists and feet (b <= 82) or the bronze star (b < r)",
+  "smooth": [
+   {
+    "up": [
+     -0.01,
+     0.12
+    ]
+   },
+   {
+    "front": [
+     0,
+     0.2
+    ],
+    "up": [
+     0.45,
+     0.86
+    ],
+    "absx": [
+     0,
+     0.24
+    ]
+   }
+  ],
+  "smooth_note": "fists and feet below 12% of height, and the face plate/muzzle/brow, stay smooth"
+ },
+ "rig": {
+  "blender_front": "+X",
+  "rig_name": "LodestarRig",
+  "local_content": "SuperheroPetTemplatePilots",
+  "sockets": {
+   "CastOrigin": {
+    "parent": "HandR",
+    "at": "extreme",
+    "bone": "HandR",
+    "axis": "-z",
+    "note": "Card rig note: emit from the braced fist's knuckle plane. Striking fist (jab push, Pole swap field)."
+   },
+   "KnuckleL": {
+    "parent": "HandL",
+    "at": "frac",
+    "frac": [
+     -0.355,
+     0.0,
+     -0.245
+    ],
+    "note": "Knuckle plane under the centre of the left fist (measured fist x -0.48..-0.23, z -0.40..-0.09): planted anchoring knuckle that pins iron dust (M1), left magnetic anchor (E), red pole (R). frac, not extreme, because a flat fist base made the -y extreme land off-centre and asymmetric (L x -3.31 vs R 2.10 studs)."
+   },
+   "KnuckleR": {
+    "parent": "HandR",
+    "at": "frac",
+    "frac": [
+     0.355,
+     0.0,
+     -0.245
+    ],
+    "note": "Mirror of KnuckleL: right magnetic anchor (E), blue pole (R)."
+   },
+   "GroundFX": {
+    "parent": "Root",
+    "at": "floor_centre",
+    "note": "Under the body for knuckle slams, Iron fall and the Q crater"
+   },
+   "PortraitAim": {
+    "parent": "Head",
+    "at": "centroid",
+    "bone": "Head",
+    "note": "Card and collection portrait aim"
+   },
+   "Label": {
+    "parent": "Root",
+    "at": "above_top",
+    "clearance_studs": 0.6,
+    "note": "Clears the crest"
+   },
+   "ChestStar": {
+    "parent": "Chest",
+    "at": "frac",
+    "frac": [
+     0.0,
+     0.46,
+     -0.27
+    ],
+    "note": "Face of the bronze chest star (measured from the texture: x -0.02, y 0.47, z -0.25..-0.27): Q chest beat and the bronze field (level 3). Renamed from Chest (a socket may not share a bone's name); frac because the -z extreme of Chest weights landed on the right shoulder fur."
+   }
+  },
+  "region_bones": {},
+  "region_bones_note": "Hand{S}: required (card wrist, knuckle sockets, Tripo wrist weights unusable). Jaw: expression rule and Q roar.",
+  "source_fbx": "D:/Roblox/SuperheroPets/pet-forge/S55/tripo/textured-1129/fbx/Lodestar-K7-P2-Quad-textured-1129.fbx",
+  "tripo_rigged": "D:/Roblox/SuperheroPets/pet-forge/S55/tripo/textured-1129/tripo-rig/Lodestar-tripo-rigged.fbx",
+  "studs_per_unit": 8.0,
+  "maps": {
+   "Color": "D:/Roblox/SuperheroPets/pet-forge/S55/tripo/textured-1129/stud-finish/Lodestar-BaseColor.png",
+   "Normal": "D:/Roblox/SuperheroPets/pet-forge/S55/tripo/textured-1129/stud-finish/Lodestar-Normal.png",
+   "Roughness": "D:/Roblox/SuperheroPets/pet-forge/S55/tripo/textured-1129/stud-finish/Lodestar-Roughness.png"
+  },
+  "regions": [
+   {
+    "bone": "Hand{S}",
+    "parent": "Forearm{S}",
+    "mirror": true,
+    "box": {
+     "x": [
+      -0.5,
+      -0.2
+     ],
+     "y": [
+      -0.01,
+      0.105
+     ],
+     "z": [
+      -0.45,
+      -0.05
+     ]
+    },
+    "pivot": [
+     -0.36,
+     0.11,
+     -0.22
+    ],
+    "feather": 0.015,
+    "take_from": [
+     "Forearm{S}"
+    ],
+    "reason": "Species card rig: separate shoulder, elbow and wrist, and emit from the braced fist's knuckle plane; the knuckle-walk rolls the fist off its knuckles. Tripo's biped wrist did not separate the fist (L hand bone 44 vertices with the fist on the forearm; R hand bone 515 including forearm fur; L wrist joint outside the mesh at x -0.47), so the fist below the wrist is boxed and pivots at the measured wrist (fist top y 0.12, centre x 0.36, z -0.22).",
+    "tuning": "Box top at the knuckle block (y 0.105; the fist narrows into the forearm between 0.10 and 0.12), feather 0.015. Measured HandL 30 deg alone: p99 1.161 / 0.66% (top 0.12, feather 0.02: 1.309 / 0.84%; feather 0.04: 1.593; feather 0.06: 1.383; feather 0: p99 1.0 but single edges stretch 6.9x, a visible strip)."
+   },
+   {
+    "bone": "Jaw",
+    "parent": "Head",
+    "box": {
+     "x": [
+      -0.14,
+      0.14
+     ],
+     "y": [
+      0.515,
+      0.59
+     ],
+     "z": [
+      -0.5,
+      -0.33
+     ]
+    },
+    "pivot": [
+     0,
+     0.62,
+     -0.33
+    ],
+    "feather": 0.015,
+    "take_from": [
+     "Head"
+    ],
+    "reason": "Expression rule (AGENTS.md) and the card face: Lodestar roars with its lower jaw open (card art, kit face), and the Q Load bearing chest beat needs the jaw to open. Box under the measured mouth interior (pink y 0.58-0.63 at z -0.42); hinge behind the mouth."
+   }
+  ]
+ },
+ "motion": {
+  "kind": "primate",
+  "lead_joint": "Chest",
+  "note": "S5 on the real Tripo biped rig (29 Nov). Gait, idle, turns and Recovery are the rebuild's. The five cast performances are DRAFTS from roster-3 (pet-ability-overhaul) so every current slot has a distinct physical performance before review; the ability overhaul owns casts (#1456) and may replace them. Two-arm lifts are limited to ~55 deg at the shoulder (deform gate); overhead reach comes from Chest pitch and a Body rear-up.",
+  "springs": {
+   "Body": 15,
+   "Chest": 15,
+   "Head": 18,
+   "Arm{S}": 24,
+   "Forearm{S}": 24,
+   "Hand{S}": 30,
+   "Leg{S}": 26,
+   "Shin{S}": 26,
+   "Foot{S}": 30
+  },
+  "cycle": {
+   "idle_s": 0.9,
+   "travel_s": 0.7
+  },
+  "breath": {
+   "amp": 0.025,
+   "period_s": 2.6
+  },
+  "bob": {
+   "travel": 0.07
+  },
+  "gait": {
+   "fore_lag": 1.35,
+   "travel_pitch_deg": -6,
+   "pelvis_yaw_deg": 5,
+   "pelvis_roll_deg": 4,
+   "shoulder_roll_deg": 6,
+   "shoulder_yaw_deg": 5,
+   "idle_shift_s": 5.2,
+   "idle_roll_deg": 2.5,
+   "idle_arm_lean_deg": 2,
+   "chest_breath_deg": 1.5,
+   "head_nod_deg": 2,
+   "head_level": 0.7,
+   "arm_swing_deg": 18,
+   "arm_out_deg": -7,
+   "elbow_flex_deg": 16,
+   "hand_curl_deg": -28,
+   "knuckle_roll_deg": 18,
+   "leg_swing_deg": 20,
+   "knee_flex_deg": -30,
+   "foot_flex_deg": 18,
+   "toe_off_deg": -14
+  },
+  "secondary": [
+   {
+    "bone": "Head",
+    "angles": [
+     3,
+     0,
+     0
+    ],
+    "source": "listen"
+   },
+   {
+    "bone": "Chest",
+    "angles": [
+     1.5,
+     0,
+     0
+    ],
+    "source": "listen"
+   }
+  ],
+  "turn": {
+   "style": "head_first",
+   "full_rate": 3,
+   "lean_deg": 5,
+   "head_lead_deg": 12,
+   "chest_lead_deg": 8
+  },
+  "idle_accent": {
+   "name": "scan and huff",
+   "period_s": 7.5,
+   "delay_s": 3.5,
+   "duration_s": 1.4,
+   "pose": {
+    "Head": [
+     4,
+     24,
+     0
+    ],
+    "Chest": [
+     3,
+     8,
+     0
+    ],
+    "Jaw": [
+     -10,
+     0,
+     0
+    ],
+    "ArmL": [
+     6,
+     0,
+     0
+    ]
+   }
+  },
+  "recovery": {
+   "body_drop": 0.28,
+   "breath_amp": 0.03,
+   "breath_period_s": 2.8,
+   "pose": {
+    "Chest": [
+     -12,
+     0,
+     0
+    ],
+    "Head": [
+     -16,
+     0,
+     0
+    ],
+    "Arm{S}": [
+     10,
+     0,
+     -4
+    ],
+    "Forearm{S}": [
+     14,
+     0,
+     0
+    ],
+    "Hand{S}": [
+     -10,
+     0,
+     0
+    ],
+    "Leg{S}": [
+     8,
+     0,
+     0
+    ],
+    "Shin{S}": [
+     -12,
+     0,
+     0
+    ],
+    "Jaw": [
+     -6,
+     0,
+     0
+    ]
+   }
+  },
+  "casts": {
+   "S55LodestarJab": {
+    "slot": 1,
+    "lead": "HandR",
+    "socket": "CastOrigin",
+    "draft": true,
+    "timing": {
+     "clock": "server",
+     "beats": 3,
+     "note": "three ground punches; the left knuckle stays planted (pins the iron dust) until the right fist clears the chest star, then the right fist pushes its broad face forward"
+    },
+    "windup": {
+     "Chest": [
+      0,
+      -12,
+      0
+     ],
+     "ArmR": [
+      -22,
+      0,
+      0
+     ],
+     "ForearmR": [
+      40,
+      0,
+      0
+     ],
+     "HandR": [
+      -20,
+      0,
+      0
+     ],
+     "ArmL": [
+      -4,
+      0,
+      0
+     ],
+     "Head": [
+      -4,
+      -6,
+      0
+     ]
+    },
+    "follow": {
+     "Chest": [
+      0,
+      14,
+      0
+     ],
+     "ArmR": [
+      60,
+      0,
+      0
+     ],
+     "ForearmR": [
+      -10,
+      0,
+      0
+     ],
+     "HandR": [
+      15,
+      0,
+      0
+     ],
+     "ArmL": [
+      -6,
+      0,
+      0
+     ],
+     "Head": [
+      4,
+      6,
+      0
+     ]
+    },
+    "body": {
+     "windup": [
+      0,
+      -0.1,
+      0.1
+     ],
+     "follow": [
+      0,
+      -0.05,
+      -0.25
+     ]
+    }
+   },
+   "S55AnchorPress": {
+    "slot": 2,
+    "lead": "Chest",
+    "socket": "KnuckleL",
+    "draft": true,
+    "timing": {
+     "clock": "server",
+     "note": "both fists lift as magnetic anchors, then drive forward and down together, squeezing the plate down the lane"
+    },
+    "windup": {
+     "Chest": [
+      12,
+      0,
+      0
+     ],
+     "Arm{S}": [
+      40,
+      0,
+      -10
+     ],
+     "Forearm{S}": [
+      30,
+      0,
+      0
+     ],
+     "Hand{S}": [
+      -10,
+      0,
+      0
+     ],
+     "Head": [
+      6,
+      0,
+      0
+     ]
+    },
+    "follow": {
+     "Chest": [
+      -12,
+      0,
+      0
+     ],
+     "Arm{S}": [
+      30,
+      0,
+      6
+     ],
+     "Forearm{S}": [
+      0,
+      0,
+      0
+     ],
+     "Hand{S}": [
+      10,
+      0,
+      0
+     ],
+     "Head": [
+      -6,
+      0,
+      0
+     ]
+    },
+    "body": {
+     "windup": [
+      0,
+      0.1,
+      0.15
+     ],
+     "follow": [
+      0,
+      -0.12,
+      -0.3
+     ]
+    }
+   },
+   "S55IronFall": {
+    "slot": 3,
+    "lead": "HandR",
+    "socket": "CastOrigin",
+    "draft": true,
+    "timing": {
+     "clock": "server",
+     "note": "points one fist straight up at the girder assembling overhead and looks up, then flings the arm down to let the mass drop"
+    },
+    "windup": {
+     "Chest": [
+      10,
+      0,
+      0
+     ],
+     "ArmR": [
+      95,
+      0,
+      0
+     ],
+     "ForearmR": [
+      0,
+      0,
+      0
+     ],
+     "HandR": [
+      10,
+      0,
+      0
+     ],
+     "Head": [
+      20,
+      0,
+      0
+     ],
+     "ArmL": [
+      -6,
+      0,
+      0
+     ]
+    },
+    "follow": {
+     "Chest": [
+      -8,
+      0,
+      0
+     ],
+     "ArmR": [
+      20,
+      0,
+      0
+     ],
+     "HandR": [
+      -25,
+      0,
+      0
+     ],
+     "Head": [
+      -8,
+      0,
+      0
+     ]
+    },
+    "body": {
+     "windup": [
+      0,
+      0.08,
+      0.05
+     ],
+     "follow": [
+      0,
+      -0.15,
+      0
+     ]
+    }
+   },
+   "S55PoleSwap": {
+    "slot": 4,
+    "lead": "Chest",
+    "socket": "KnuckleR",
+    "draft": true,
+    "timing": {
+     "clock": "server",
+     "level": 3,
+     "note": "arms fling wide (red pole left, blue pole right), then sweep inward and cross so the field reverses down the corridor"
+    },
+    "windup": {
+     "Chest": [
+      8,
+      0,
+      0
+     ],
+     "Arm{S}": [
+      30,
+      0,
+      -35
+     ],
+     "Forearm{S}": [
+      20,
+      0,
+      0
+     ],
+     "Hand{S}": [
+      0,
+      0,
+      0
+     ],
+     "Head": [
+      6,
+      0,
+      0
+     ]
+    },
+    "follow": {
+     "Chest": [
+      -6,
+      0,
+      0
+     ],
+     "Arm{S}": [
+      35,
+      0,
+      10
+     ],
+     "Forearm{S}": [
+      35,
+      0,
+      0
+     ],
+     "Hand{S}": [
+      -10,
+      0,
+      0
+     ],
+     "Head": [
+      -4,
+      0,
+      0
+     ]
+    },
+    "body": {
+     "windup": [
+      0,
+      0.05,
+      0.08
+     ],
+     "follow": [
+      0,
+      -0.08,
+      -0.12
+     ]
+    }
+   },
+   "S55LoadBearing": {
+    "slot": 5,
+    "lead": "Chest",
+    "socket": "ChestStar",
+    "draft": true,
+    "timing": {
+     "clock": "server",
+     "level": 5,
+     "note": "rears up and roars, both elbows flexed so the forearms stand up and the fists hold the lattice above the head (shoulders 35, elbows 90, chest back 18: p99 1.645 / 1.87%), then brings both fists down and the ball follows"
+    },
+    "windup": {
+     "Chest": [
+      18,
+      0,
+      0
+     ],
+     "Arm{S}": [
+      35,
+      0,
+      -12
+     ],
+     "Forearm{S}": [
+      90,
+      0,
+      0
+     ],
+     "Head": [
+      10,
+      0,
+      0
+     ],
+     "Jaw": [
+      -22,
+      0,
+      0
+     ]
+    },
+    "follow": {
+     "Chest": [
+      -15,
+      0,
+      0
+     ],
+     "Arm{S}": [
+      10,
+      0,
+      -4
+     ],
+     "Forearm{S}": [
+      0,
+      0,
+      0
+     ],
+     "Hand{S}": [
+      -15,
+      0,
+      0
+     ],
+     "Head": [
+      -6,
+      0,
+      0
+     ],
+     "Jaw": [
+      -8,
+      0,
+      0
+     ]
+    },
+    "body": {
+     "windup": [
+      0,
+      0.25,
+      0.15
+     ],
+     "follow": [
+      0,
+      -0.3,
+      -0.1
+     ]
+    }
+   }
+  },
+  "limits": {
+   "date": "2026-11-29",
+   "rig": "S55 Tripo biped, convert_rig sides ok True, rest 2.4e-7",
+   "two_arm_shoulder_deg": "<= ~55 together (55: 1.64/1.53%; 60: 1.77/1.95%; 90: 2.06/2.93%)",
+   "one_arm_shoulder_deg": "~100 (100: 1.50/1.15% with chest 10, head 20)",
+   "overhead_hold": "both elbows flexed to stand the forearms up: shoulders 50 + elbows 60-120 FAILS (2.19-3.29%); shoulders 35-40 + elbows 90-95 + chest back 18 passes (1.58/1.85%), with head 10 + jaw -22 at shoulders 35 (1.645/1.87%)",
+   "chest_beat": "one fist to ChestStar passes (ArmR 30-45, roll 12-25, ForearmR 100-120: worst 1.50/1.76%), alternating sides",
+   "elbow_one_side": "100 deg alone 1.05/0.59%",
+   "wrist": "Hand region 30 deg alone 1.16/0.66%; keep curl/roll within ~30"
+  }
+ },
+ "casts": [
+  "S55LodestarJab",
+  "S55AnchorPress",
+  "S55IronFall",
+  "S55PoleSwap",
+  "S55LoadBearing"
+ ],
+ "casts_source": "reference-analysis/build/production/pet-ability-overhaul/roster-3-energy-and-blasts.md (S55 Lodestar: M1 Lodestar jab, E Anchor press, F Iron fall, R Pole swap, Q Load bearing)",
+ "kit": {
+  "source_note": "Template pilot 29 Nov. Image 1 is the S55 holo card front cropped to the gorilla. Images 2-3 are PetReference3 gameplay frames of the broad-faced ape in the pen (2:06 and 2:11; the pet-reference-3 study names 2:04-2:14 for this creature): they show a studded-toy ape with a projecting pale face plate over a deep brow and stepped fur courses over long weight-bearing arms. Construction only; identity, colours and face come from image 1.",
+  "pack_render": "D:/Roblox/SuperheroPets/pet-forge/S55/kit/pack-render.png",
+  "pack_render_source": {
+   "file": "D:/Roblox/SuperheroPets/holo-cards/fronts/S55.png",
+   "crop_xyxy": [
+    95,
+    215,
+    670,
+    815
+   ]
+  },
+  "construction": [
+   {
+    "path": "D:/Roblox/SuperheroPets/pet-forge/S55/kit/02-silverback-face.jpg",
+    "borrow": "the depth between the heavy brow shelf, the deep-set eyes and the projecting muzzle, built as separate stacked face plates",
+    "timestamp": "PetReference3 2:06"
+   },
+   {
+    "path": "D:/Roblox/SuperheroPets/pet-forge/S55/kit/03-silverback-front.jpg",
+    "borrow": "the way stepped fur courses wrap the broad shoulders and long arms, and how a toy ape plants its weight on its knuckles with daylight between each arm and the body",
+    "timestamp": "PetReference3 2:11"
+   }
+  ],
+  "identity": "Lodestar, an iron-gray gorilla that anchors heavy magnetic masses with its knuckles",
+  "identity_borrow": "the iron-gray coat with darker fur tips, the pale gray face and chest, the amber eyes, the open roaring mouth with two canines, the spiky fur crest on the crown and the charcoal hands and feet",
+  "form": "Stand Lodestar in a braced knuckle stance, not walking: broad inverted-triangle shoulders set high, the torso leaning forward about forty degrees, short powerful hindquarters, and the head carried low and forward between the shoulders. Attach one long arm at each shoulder and one short leg at each hip, and plant all four on the ground in separate quadrants, the two fists ahead of the two feet. Each arm drops from the shoulder through a visible elbow and a visible wrist to a big charcoal fist resting on its knuckles, the forearm about one and a half times as deep as the upper arm. Each leg bends through a visible knee to a flat charcoal foot. Splay the arms slightly outward so there is clear daylight between each arm and the chest, between each arm and the leg behind it, and between the left and right legs in the front and back views. Keep the pose symmetric left to right. No tail.",
+  "construction_text": "Build the coat from broad overlapping iron-gray fur courses that step down the shoulders, upper arms, forearms, back and thighs, each lower edge lifted slightly so a thin darker seam shows beneath it, with darker charcoal-gray tips on the shoulder and crown courses. Keep a clear, smooth pale gray chest panel framed by the coat, and set a solid bronze five-point star into its centre as a raised inset plate with a visible thickness. Make each charcoal fist a chunky block with four knuckle ridges on its leading face and a flat knuckle plane where it meets the ground. Make each foot a flat charcoal pad with a separate big toe. Raise a crest of short spiky fur courses along the top of the head.",
+  "expression": "Give Lodestar the card's fierce, confident expression. Build the face as a lighter pale gray plane set into the darker head. Hang a heavy angled brow shelf over deep-set amber eyes, each with a visible upper lid edge, so the eyes sit in shadowed sockets. Below them, project a broad muzzle with flared nostrils well ahead of the eyes, and open the mouth to show a pink interior, two upper canines and a lower jaw that reads as its own part. Set small rounded ears on the sides of the head. In profile, the brow shelf, the eye socket, the muzzle, the lower jaw and the crest should break the contour. Keep the expression legible in single-color clay.",
+  "lead": "face",
+  "baseline": "ground baseline",
+  "lowest": "fists and feet",
+  "landmarks": [
+   "the crest",
+   "the brow shelf",
+   "the shoulder tops",
+   "the elbows",
+   "the fists",
+   "the chest star"
+  ],
+  "margins": [
+   "the crest",
+   "the fists",
+   "the heels",
+   "the shoulders"
+  ],
+  "detail": "Show the thickness of the brow shelf, the edges of the lifted fur courses, the knuckle ridges and the raised bronze star.",
+  "anatomy_checks": [
+   "two long arms ending in charcoal knuckle fists and two short legs ending in flat feet, no tail",
+   "visible shoulder, elbow and wrist on each arm",
+   "daylight between each arm and the body in front and back views",
+   "bronze five-point star inset on a pale chest panel",
+   "face only at the head end, nothing face-like at the rump"
+  ],
+  "size_studs": [
+   2.9,
+   3.2,
+   3.1
+  ],
+  "size_note": "designs.json card size (width x height x length) for the knuckle stance.",
+  "symmetric": true,
+  "expected_large_components": {},
+  "generator": "Codex CLI image_generation (owner ChatGPT allowance) via generate_sheets.py"
+ },
+ "placement": {
+  "roster": "S55 Lodestar (new LodestarRig)",
+  "pack": "Sovereign collection",
+  "drop": "per world-one-pet-drops.md and the Sovereign pack",
+  "shop": "per pack",
+  "card_portrait": "existing S55 holo card art (4:5 and 2:3 via shared card renderer)",
+  "note": "No native model exists; the Tripo body is the first S55 body."
+ },
+ "mesh_checks": {
+  "limb_count": "PASS: 4 floor contacts at a 0.04-fraction cell (2 fists front |x| 0.22-0.5, 2 feet rear |x| 0.06-0.3), mirrored; rig has 2 arm chains to fists and 2 leg chains to feet, no tail. D:/Roblox/SuperheroPets/pet-forge/S55/tripo/textured-1129/limb-count.json"
+ },
+ "casts_note": "Keys are the PetController action ids from ExtendedRosterCombatMoves (S55LodestarJab ...); un-prefixed keys never match, so no cast pose plays (found in S6 Play 29 Nov).",
+ "gate": {
+  "static_bones": [
+   "Root"
+  ],
+  "static_bones_reason": "Root is the template's synthetic floor pivot (bodyplans/primate.json, as in avian.json); it carries Label and GroundFX and is never driven."
+ }
+}

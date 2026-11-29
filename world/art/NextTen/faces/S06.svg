@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="512" height="512">
+  <title>Tuning Fork Fennec face</title>
+  <polygon points="63,414 126,312 222,285 315,324 415,436 385,521 306,577 193,566 103,493" fill="#59373A"/>
+  <polygon points="937,414 874,312 778,285 685,324 585,436 615,521 694,577 807,566 897,493" fill="#59373A"/>
+  <polygon points="102,416 152,345 225,325 302,357 376,441 350,492 287,541 204,527 140,483" fill="#FFF0DA"/>
+  <polygon points="898,416 848,345 775,325 698,357 624,441 650,492 713,541 796,527 860,483" fill="#FFF0DA"/>
+  <polygon points="179,356 239,340 296,370 314,413 297,492 258,540 196,515 164,460" fill="#70A8CD"/>
+  <polygon points="821,356 761,340 704,370 686,413 703,492 742,540 804,515 836,460" fill="#70A8CD"/>
+  <rect x="224" y="366" width="61" height="156" rx="25" fill="#2A2735"/>
+  <rect x="715" y="366" width="61" height="156" rx="25" fill="#2A2735"/>
+  <rect x="222" y="373" width="42" height="41" rx="10" fill="#FFFAE7"/>
+  <rect x="736" y="373" width="42" height="41" rx="10" fill="#FFFAE7"/>
+  <rect x="260" y="482" width="18" height="20" fill="#C8F4EC"/>
+  <rect x="722" y="482" width="18" height="20" fill="#C8F4EC"/>
+  <polygon points="88,279 183,216 262,221 363,287 281,269 192,264" fill="#8B574D"/>
+  <polygon points="912,279 817,216 738,221 637,287 719,269 808,264" fill="#8B574D"/>
+  <polygon points="124,573 210,585 298,636 172,631" fill="#CD806E"/>
+  <polygon points="876,573 790,585 702,636 828,631" fill="#CD806E"/>
+  <rect x="102" y="642" width="56" height="28" fill="#F7D8B5"/>
+  <rect x="842" y="642" width="56" height="28" fill="#F7D8B5"/>
+  <polygon points="480,182 523,182 548,215 504,263 455,215" fill="#F6D9B3"/>
+</svg>

@@ -1,0 +1,559 @@
+{
+ "topology": "insect",
+ "tripo_topology": "hexapod",
+ "status": "draft",
+ "status_note": "Rules MEASURED 29 Nov on the S18 Glassbolt Tripo hexapod rig (task 01a228ef-5ecb-7375-a8cc-f3f62067a3b4, skeleton D:/Roblox/SuperheroPets/pet-forge/S18/tripo/textured-1129/tripo-rig/skeleton.json). Status moves to 'measured' only after convert_rig sides/rest, deform_check and Play pass and the coordinator reviews it.",
+ "pilot": "S18 Glassbolt",
+ "reference_rigs": [
+  "D:/Roblox/SuperheroPets/pet-forge/S18/tripo/textured-1129/tripo-rig/Glassbolt-tripo-rigged-hexapod-1129.fbx"
+ ],
+ "frame": "Model pivot on the floor (Root), +Y up, rig faces -Z.",
+ "sides": {
+  "L": "-X",
+  "R": "+X",
+  "note": "New templates use L = -X, the creature's anatomical left (handoff step 6). Measured values are added from the S18 rig."
+ },
+ "bones": {
+  "Root": {
+   "parent": "",
+   "synthetic": true,
+   "note": "Floor pivot; sockets Label and GroundFX hang here."
+  },
+  "Body": {
+   "parent": "Root",
+   "note": "Thorax. All six legs root here."
+  },
+  "Head": {
+   "parent": "Body",
+   "note": "Separate head: mantis attention and expression read through head tilt (AGENTS.md expression rule). Antennae stay rigid on Head."
+  },
+  "Abdomen": {
+   "parent": "Body",
+   "optional": true,
+   "note": "Tripo's hexapod rig has NO abdomen chain (measured on S18): the species supplies Abdomen as a settings region bone over the abdomen box, with its reason. Folded wing covers ride it."
+  },
+  "AbdomenTip": {
+   "parent": "Abdomen",
+   "optional": true,
+   "note": "Not used on S18 (owner rule: region bones only when needed). A later long-bodied insect may add it as a second region."
+  },
+  "ArmL": {
+   "parent": "Body",
+   "note": "Front leg pair, shoulder to elbow. On S18 this is the raptorial forearm (card: separate shoulder, elbow and scythe-tip bones).",
+   "side": "L"
+  },
+  "ArmR": {
+   "parent": "Body",
+   "side": "R"
+  },
+  "ForearmL": {
+   "parent": "ArmL",
+   "note": "Elbow to wrist.",
+   "side": "L"
+  },
+  "ForearmR": {
+   "parent": "ArmR",
+   "side": "R"
+  },
+  "BladeL": {
+   "parent": "ForearmL",
+   "note": "Wrist to tip. On S18 the amber-rimmed glass scythe; on walking front legs, the foot.",
+   "side": "L"
+  },
+  "BladeR": {
+   "parent": "ForearmR",
+   "side": "R"
+  },
+  "MidL": {
+   "parent": "Body",
+   "note": "Middle leg, root to knee.",
+   "side": "L"
+  },
+  "MidR": {
+   "parent": "Body",
+   "side": "R"
+  },
+  "MidLowerL": {
+   "parent": "MidL",
+   "note": "Middle leg, knee to foot.",
+   "side": "L"
+  },
+  "MidLowerR": {
+   "parent": "MidR",
+   "side": "R"
+  },
+  "HindL": {
+   "parent": "Body",
+   "note": "Rear leg, root to knee.",
+   "side": "L"
+  },
+  "HindR": {
+   "parent": "Body",
+   "side": "R"
+  },
+  "HindLowerL": {
+   "parent": "HindL",
+   "note": "Optional so a species can supply it as a region when Tripo omits the rear lower leg (S18's right rear leg came out as a 2-bone stub; settings supplies HindLowerR as a region with the left knee's mirrored pivot).",
+   "side": "L",
+   "optional": true
+  },
+  "HindLowerR": {
+   "parent": "HindR",
+   "side": "R",
+   "optional": true
+  },
+  "WingL": {
+   "parent": "Body",
+   "optional": true,
+   "note": "Forewing for species that spread wings (L16 hovers with 4). S18's folded wing covers stay rigid on Abdomen, so S18 omits it.",
+   "side": "L"
+  },
+  "WingR": {
+   "parent": "Body",
+   "optional": true,
+   "side": "R"
+  },
+  "HindWingL": {
+   "parent": "Body",
+   "optional": true,
+   "note": "Second wing pair (L16).",
+   "side": "L"
+  },
+  "HindWingR": {
+   "parent": "Body",
+   "optional": true,
+   "side": "R"
+  }
+ },
+ "bone_budget": "convert_rig.py limit 26 counts bones plus sockets. S18 (raptorial, no wings): Root, Body, Head, Abdomen, AbdomenTip + Arm/Forearm/Blade x2 + Mid/MidLower x2 + Hind/HindLower x2 = 17 bones, + 6 sockets (CastOrigin, BladeTipL, BladeTipR, GroundFX, PortraitAim, Label) = 23. A four-winged hoverer (L16) without blade sockets: 17 + 4 wing bones = 21, + 4 sockets = 25; drop AbdomenTip (24) if it adds a region bone. No socket may share a bone's name (convert_rig.py asserts), so the head attach point is the Head bone itself.",
+ "tripo_map": {
+  "note": "MEASURED on S18's Tripo hexapod rig (game fractions; x in [-0.5,0.5] of width, y [0,1] floor up, z [-0.5,0.5] front at -0.5). Tripo layout: Root (floor) -> Spine_0 (thorax/abdomen junction, y 0.28) -> Spine_1 -> Spine_2 -> Head_0 (neck y 0.55) -> Head_1 (head) with a face bone and two 4-bone antenna chains. The front leg pair hangs from Spine_1 (y 0.49): 4-bone chains whose 3rd joint (the raptorial elbow) branches into an upper and a lower blade part. The middle and rear leg pairs hang from Root at y 0.26: up to 4 bones each (S18's right rear leg came out with only 2, and its outer bone carried 678 abdomen vertices; the Abdomen region takes them back). Tripo's 0_Left_* chains sit at game -X, which is the creature's left (L = -X), but labels are ignored: rules match by position. Raptorial vs walking: the front pair's subtree never reaches the floor (leaf_min_y 0.34) while walking legs reach below it (leaf_min_y < 0). Middle vs rear: the rearmost subtree joint (leaf_max_z) is forward of z -0.05 for the middle pair (S18 -0.12) and behind 0.0 for the rear pair (+0.16). Antennae and the face bone inherit Head.",
+  "rules": [
+   {
+    "bone": "Arm{S}",
+    "within": "Body",
+    "where": {
+     "absx": [
+      0.04,
+      0.5
+     ],
+     "y": [
+      0.38,
+      0.75
+     ],
+     "z": [
+      -0.5,
+      0.05
+     ],
+     "leaf_min_y": [
+      0.2,
+      1.0
+     ]
+    },
+    "segments": [
+     [
+      "Arm{S}",
+      0.2
+     ],
+     [
+      "Forearm{S}",
+      0.4
+     ],
+     [
+      "Blade{S}",
+      1.0
+     ]
+    ],
+    "segments_note": "S18 path coxa, femur, elbow, blade, blade tip (5): Arm = coxa, Forearm = green femur, Blade = elbow and every bone after it; the lower blade branch inherits Blade."
+   },
+   {
+    "bone": "Mid{S}",
+    "within": "Body",
+    "where": {
+     "absx": [
+      0.04,
+      0.5
+     ],
+     "y": [
+      0.0,
+      0.45
+     ],
+     "leaf_min_y": [
+      -1,
+      0.12
+     ],
+     "leaf_max_z": [
+      -0.5,
+      -0.05
+     ]
+    },
+    "segments": [
+     [
+      "Mid{S}",
+      0.45
+     ],
+     [
+      "MidLower{S}",
+      1.0
+     ]
+    ]
+   },
+   {
+    "bone": "Hind{S}",
+    "within": "Body",
+    "where": {
+     "absx": [
+      0.04,
+      0.5
+     ],
+     "y": [
+      0.0,
+      0.45
+     ],
+     "leaf_min_y": [
+      -1,
+      0.12
+     ],
+     "leaf_max_z": [
+      0.0,
+      0.5
+     ]
+    },
+    "segments": [
+     [
+      "Hind{S}",
+      0.45
+     ],
+     [
+      "HindLower{S}",
+      1.0
+     ]
+    ]
+   },
+   {
+    "bone": "Head",
+    "within": "Body",
+    "where": {
+     "absx": [
+      0,
+      0.06
+     ],
+     "y": [
+      0.52,
+      1.0
+     ],
+     "z": [
+      -0.5,
+      0.0
+     ],
+     "leaf_min_y": [
+      0.5,
+      1.0
+     ]
+    }
+   }
+  ]
+ },
+ "sockets": {
+  "CastOrigin": {
+   "parent": "BladeL",
+   "at": "extreme",
+   "bone": "BladeL",
+   "axis": "+y",
+   "note": "Default at the left blade; species override (S18: leading inner wrist)."
+  },
+  "BladeTipL": {
+   "parent": "BladeL",
+   "at": "extreme",
+   "bone": "BladeL",
+   "axis": "+y",
+   "optional": true
+  },
+  "BladeTipR": {
+   "parent": "BladeR",
+   "at": "extreme",
+   "bone": "BladeR",
+   "axis": "+y",
+   "optional": true
+  },
+  "PortraitAim": {
+   "parent": "Head",
+   "at": "centroid",
+   "bone": "Head"
+  },
+  "Label": {
+   "parent": "Root",
+   "at": "above_top",
+   "clearance_studs": 0.6
+  },
+  "GroundFX": {
+   "parent": "Root",
+   "at": "floor_centre"
+  }
+ },
+ "pose": {
+  "controller": "src/shared/Pets/BodyPlanPose.luau",
+  "kind": "hexapod",
+  "drives": [
+   "Body",
+   "Head",
+   "Abdomen",
+   "ArmL",
+   "ArmR",
+   "ForearmL",
+   "ForearmR",
+   "BladeL",
+   "BladeR",
+   "MidL",
+   "MidR",
+   "MidLowerL",
+   "MidLowerR",
+   "HindL",
+   "HindR",
+   "HindLowerL",
+   "HindLowerR"
+  ],
+  "profile_block": "tripod: raptorial (default true), duty 0.5, leg_swing_deg 22, leg_lift_deg 18, lower_counter 0.6, swing_scale {Arm,Mid,Hind}, turn_step 0.7, turn_stride 0.35, bob, stride_roll_deg 3, travel_pitch_deg -4, rock_period_s 2.8, rock_roll_deg 5, rock_shift 0.06, rock_head_yaw_deg 4, head_level 0.8, abdomen_pump_deg 3, abdomen_bob_deg 4, abdomen_counter_deg 8, arm_ride_deg 3, arm_twitch_deg 4, twitch_period_s 3.7, wings {buzz_hz, beat_deg, open_deg, pair_lag, hover} optional. Function: D:/Roblox/SuperheroPets/pet-forge/S18/motion/hexapod.luau. Yaw/roll signs are derived for the pivot basis and must be confirmed with deform_check and Play on the real rig.",
+  "gait": "Alternating tripod. Tripod A = ArmL, MidR, HindL; tripod B = ArmR, MidL, HindR, half a cycle apart. Each leg swings about local Y (protraction/retraction, sign +1 for L) and lifts by pitching its upper segment while the lower segment counter-folds. When raptorial = true the Arm pair leaves the gait and holds its raised fold, so the walking tripods become MidR+HindL and MidL+HindR (a mantis walks on four legs with the forearms folded).",
+  "defaults": {
+   "raptorial": true,
+   "cycle_idle_s": 2.6,
+   "cycle_travel_s": 0.5,
+   "leg_swing_deg": 22,
+   "leg_lift_deg": 18,
+   "lower_counter": 0.6,
+   "bob_travel": 0.03,
+   "body_sway_deg": 4,
+   "abdomen_lag_deg": 5,
+   "arm_hold_deg": [
+    0,
+    0,
+    0
+   ],
+   "arm_twitch_deg": 4,
+   "head_tilt_deg": 14,
+   "turn_lean_deg": 5,
+   "turn_head_lead_deg": 18,
+   "hover": false
+  }
+ },
+ "extremes": [
+  {
+   "name": "tripod A stride",
+   "pose": {
+    "MidR": [
+     0,
+     -22,
+     0
+    ],
+    "HindL": [
+     0,
+     22,
+     0
+    ],
+    "MidL": [
+     -18,
+     22,
+     0
+    ],
+    "MidLowerL": [
+     11,
+     0,
+     0
+    ],
+    "HindR": [
+     -18,
+     -22,
+     0
+    ],
+    "HindLowerR": [
+     11,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "tripod B stride",
+   "pose": {
+    "MidL": [
+     0,
+     -22,
+     0
+    ],
+    "HindR": [
+     0,
+     22,
+     0
+    ],
+    "MidR": [
+     -18,
+     22,
+     0
+    ],
+    "MidLowerR": [
+     11,
+     0,
+     0
+    ],
+    "HindL": [
+     -18,
+     -22,
+     0
+    ],
+    "HindLowerL": [
+     11,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "blades open (strike wind-up)",
+   "pose": {
+    "Arm{S}": [
+     -40,
+     0,
+     15
+    ],
+    "Forearm{S}": [
+     -35,
+     0,
+     0
+    ],
+    "Blade{S}": [
+     -30,
+     0,
+     0
+    ],
+    "Head": [
+     10,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "blades snap (strike follow-through)",
+   "pose": {
+    "Arm{S}": [
+     35,
+     20,
+     0
+    ],
+    "Forearm{S}": [
+     40,
+     0,
+     0
+    ],
+    "Blade{S}": [
+     45,
+     0,
+     0
+    ],
+    "Body": [
+     -10,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "head tilt (attention)",
+   "pose": {
+    "Head": [
+     0,
+     25,
+     20
+    ]
+   }
+  },
+  {
+   "name": "crouch (recovery)",
+   "pose": {
+    "Body": [
+     8,
+     0,
+     0
+    ],
+    "Mid{S}": [
+     15,
+     0,
+     0
+    ],
+    "MidLower{S}": [
+     -20,
+     0,
+     0
+    ],
+    "Hind{S}": [
+     15,
+     0,
+     0
+    ],
+    "HindLower{S}": [
+     -20,
+     0,
+     0
+    ],
+    "Abdomen": [
+     -8,
+     0,
+     0
+    ],
+    "Arm{S}": [
+     20,
+     0,
+     0
+    ],
+    "Forearm{S}": [
+     25,
+     0,
+     0
+    ]
+   }
+  }
+ ],
+ "body_bone_note": "Body pivots at Tripo Spine_0 (settings rig.body_bone), the thorax/abdomen junction where the walking legs attach; Tripo's Root sits on the floor.",
+ "regions_note": "Tripo hexapod has no abdomen bone, so insects supply Abdomen as a settings region (rig.regions). S18 needed three boxes for the one Abdomen bone to take back Tripo's rear-leg bleed (main box x +-0.17, y 0.1-0.62, z 0.02-0.5 from Body and Hind; side box x +-0.2, z >= 0.06 from Hind only; front box x +-0.1, z -0.08..0.06 from Hind only), which needs convert_rig.py to accept repeated region boxes for one bone. A missing rear lower leg (S18's right) is supplied as a HindLower region with the mirrored knee pivot.",
+ "measured_on": {
+  "pilot": "S18 Glassbolt",
+  "sides_ok": true,
+  "rest_error_studs": 5.7e-15,
+  "bones_plus_sockets": 24,
+  "deform_gate": "p99 <= 1.7 and <= 2% of edges beyond +-50%",
+  "deform_extremes": {
+   "tripod A stride": [
+    1.116,
+    0.297
+   ],
+   "tripod B stride": [
+    1.104,
+    0.263
+   ],
+   "blades open": [
+    1.255,
+    0.359
+   ],
+   "blades snap": [
+    1.22,
+    0.191
+   ],
+   "head tilt": [
+    1.13,
+    0.096
+   ],
+   "crouch": [
+    1.191,
+    0.407
+   ]
+  },
+  "deform_casts_worst": {
+   "DoubleBevel follow": [
+    1.302,
+    0.541
+   ]
+  },
+  "hotspot": "a few edges on the Abdomen/HindR seam at the right hip (max stretch up to ~18x on single edges); watch in Play"
+ }
+}

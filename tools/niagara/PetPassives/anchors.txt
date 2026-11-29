@@ -1,0 +1,77 @@
+F01 Head/Head@pair ; Fore*/Wrist Coil@out
+L01 Body/Dorsal Power Fin@top ; Fin*/Leading Spar@out
+L02 Body/Sail Ray@back ; Tail/Forked Tail Tip@pair
+L03 Wing*/Leading Spar@mid ; Wing*/Leading Spar@out
+S01 TailTip/Spring cap@top ; TailTip/Spring cap@back
+S02 Ear*/Receiver fold@top ; Wrist*/Wingtip@out
+S03 Head/Split horn prong@pair ; Head/Split horn prong@pair
+S04 Hock*/Long slate heel guard@out ; Hock*/Rear sole@back
+S05 TailFan*/Vapor lobe cap@top ; TailFan*/Jade outlet tips@back
+S06 TuningEar*/Copper hinge pin@out ; TuningEar*/Tall copper tine tip@top
+S07 ForepadL/Teal transfer print@top,HindpadR/Teal transfer print@top ; Forepad*/Chalk-edged climbing pad@out,Hindpad*/Chalk-edged climbing pad@out
+S08 ShoulderShell*/Recoil rivet@out ; Foreplate*/Rivet on impact pad@out
+S09 Fore*/Dark shank@out ; Brush3/Brush tier 6@back
+S10 QuillBank*/Gold bevel tip@top,QuillBankCore/Gold bevel tip@top ; QuillBank*/Gold bevel tip@back
+S11 Cheek*/Convex lens plate@out ; Cheek*/Cheek lens rim@back
+S12 Body/Outer shell scute@pair ; Body/Keel runner@back
+S13 Head/Chisel blade@pair ; Foot*/Gripping toe@out
+S14 Tail/Raised Tail Vane@pair ; Tail/Raised Tail Vane@back
+S15 Crest/Open Crest Wire@top ; Crest/Open Crest Wire@back
+S16 Emitter*/Gill Blade@out ; Body/Dorsal Power Fin@back
+S17 Horn*/Horn Root@mid ; Fin*/Leading Spar@back
+S18 Fore*/Scythe Edge@out ; Fore*/Scythe Edge@back
+S19 Head/Brow Step@pair ; Wing*/Stepped Flight Panel@out
+S20 Horn*/Horn Root@mid ; Body/Species Panel rainMane@back
+S21 Fore*/Braced Foreplate@out ; Fore*/Paw@out
+S22 Hind*/Leg Hinge@out ; Hind*/Leg Hinge@back
+S23 Emitter*/Gill Blade@out ; Emitter*/Gill Blade@back
+S24 Wing*/Stepped Flight Panel@top ; Wing*/Leading Spar@out
+S25 Body/Dorsal Power Fin@back,Hind*/Leg Hinge@out ; Rear*/Leg Tip@out
+S26 Hind*/Paw@top ; Hind*/Paw@back
+S27 Tail/Tail Taper@back ; Tail/Tail Taper@back
+S28 Body/Dorsal Cap@pair ; Tendril5/Curl@back,Tendril6/Curl@back,Tendril7/Curl@back,Tendril8/Curl@back
+S29 Head/Head@pair ; Hind*/Lower Limb@back
+S30 Wing*/Leading Spar@mid ; Wing*/Stepped Flight Panel@out
+S31 Body/Dorsal Power Fin@top ; Body/Dorsal Power Fin@back
+S32 Fore*/Braced Foreplate@out ; Fore*/Braced Foreplate@back
+S33 Body/Stepped Carapace Band@top ; Body/Stepped Carapace Band@back
+S34 Horn*/Horn Root@top ; Horn*/Horn Tip@out
+S35 Horn*/Ridge Dial@out ; Horn*/Ridge Dial@back
+S36 Leg*/Heel@out ; Leg*/Heel@back
+S37 Body/Species Panel spade@pair ; Body/Species Panel spade@back
+S38 Body/Neck Step@front ; Wing*/Stepped Flight Panel@out
+S39 Wing*/Leading Spar@mid ; Wing*/Stepped Flight Panel@out
+S40 Body/Stepped Shoulder@top ; Tail/Raised Tail Vane@back
+S41 FaceJaw/Muzzle Plane@pair ; Fin*/Leading Spar@out
+S42 Tail/Tail Root@top ; Tail/Forked Tail Tip@pair
+S43 Body/Species Panel eclipse@pair ; Tail/Tail Taper@back
+S44 Body/Neck Step@front ; Tail/Tail Taper@back
+S45 Body/Torso Core@top ; Tail/Tail Taper@back
+S46 Emitter*/Gill Blade@out ; Emitter*/Gill Blade@back
+S47 Body/Species Panel sunHump@top ; Body/Species Panel sunHump@pair
+S48 Tail/Raised Tail Vane@top ; Tail/Raised Tail Vane@back
+S49 FaceJaw/Muzzle Plane@pair ; FaceJaw/Muzzle Plane@pair
+S50 Horn*/Resonance Bell@out ; Horn*/Antler Fork@back
+S51 Head/Hood Edge@pair ; Tail/Tail Taper@back
+S52 FaceJaw/Tusk Orbit Band@top ; Tail/Forked Tail Tip@pair
+S53 Head/Head@pair ; Tendril1/Curl@back,Tendril2/Curl@back,Tendril3/Curl@back,Tendril4/Curl@back
+S54 Wing*/Stepped Flight Panel@out ; Wing*/Stepped Flight Panel@out
+S55 Fore*/Paw@out,Body/Stepped Shoulder@front ; Fore*/Paw@back
+S56 Body/Species Panel rosettes@pair ; Hind*/Paw@back
+S57 Fore*/Braced Foreplate@out ; Hind*/Paw@back
+S58 Crest/Crest Lobe@top ; Wing*/Stepped Flight Panel@out
+L04 Emitter*/Gill Blade@out ; Hind*/Toe@back
+L05 Crest/Crest Lobe@front ; Wing*/Leading Spar@out
+L06 Horn*/Horn Tip@out ; Hind*/Paw@back
+L07 Ear*/Outer Ear@back ; Hind*/Paw@back
+L08 Crest/Crest Lobe@back ; Tail/Forked Tail Tip@pair
+L09 Body/Species Panel glacierPlate@front ; Fin*/Stepped Flight Panel@out
+L10 Fore*/Paw@top ; Hind*/Paw@back
+L11 Crest/Open Crest Wire@pair ; Wing*/Leading Spar@mid
+L12 Head/Head@top ; Tail/Forked Tail Tip@back
+L13 Wing*/Leading Spar@mid ; Wing*/Stepped Flight Panel@out
+L14 Body/Stepped Carapace Band@top ; Body/Stepped Carapace Band@back
+L15 Ear*/Outer Ear@top ; Fore*/Lower Limb@out
+L16 Wing*/Leading Spar@mid ; Wing*/Flight Membrane@out
+L17 Head/Banded Hood Plate@pair ; Hind*/Paw@back
+L18 Wing*/Leading Spar@mid ; Wing*/Stepped Flight Panel@back

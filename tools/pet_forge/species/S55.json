@@ -1,0 +1,40 @@
+{
+  "id": "S55",
+  "name": "Lodestar",
+  "template": "primate",
+  "settings": "tools/pet_forge/batch/settings/S55.json",
+  "views": "D:/Roblox/SuperheroPets/pet-forge/S55/kit/attempts/2/views",
+  "tripo_task": "01a228d9-8d8f-75cc-a54d-4764f2bc10a4",
+  "front_axis": null,
+  "symmetric": true,
+  "fit_axis": "y",
+  "fit_studs": 8.0,
+  "color_source": "tripo_base_color",
+  "palette": {
+    "iron": "5e6168",
+    "iron_dark": "3c3f45",
+    "charcoal": "26272b",
+    "face": "c9ccd1",
+    "bronze": "b07a3a",
+    "eye": "e3a23a",
+    "mouth": "c8506a"
+  },
+  "design_reference": "D:/Roblox/SuperheroPets/holo-cards/fronts/S55.png (holo card front); reference-analysis/build/pet-atlas/designs.json (Lodestar)",
+  "status": "integrated (29 Nov 2026): owner batch approval; ReplicatedStorage.LodestarRig saved in place 80629123213061 v217 and verified in a fresh main-place Play (equips, every limb bone drives). Publish waits for the owner.",
+  "review_package": "D:/Roblox/SuperheroPets/pet-forge/S55/review-package.md",
+  "cloud": {
+    "place": 80629123213061,
+    "version": 217,
+    "rig": "ReplicatedStorage.LodestarRig",
+    "checkout_file": "world/art/Pilots/LodestarRig.rbxmx",
+    "model_asset": "113255578400486",
+    "mesh_id": "109012893207966",
+    "maps": {
+      "Color": "96566275172930",
+      "Normal": "116482327464878",
+      "Roughness": "113003946330641"
+    },
+    "bridge_request": 550,
+    "note": "Version note failed Roblox text moderation; the save is reconciled. The first Rig upload (108819756157150) kept Blender +X front and imported sideways, so the GLB was re-exported -Y front (L05 precedent) and re-uploaded."
+  }
+}

@@ -1,0 +1,2666 @@
+{
+  "L02": {
+    "travelSockets": [
+      "Tail/Forked Tail Tip/PassiveTrail1",
+      "Tail/Forked Tail Tip/PassiveTrail2"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.4,
+      "stop": true,
+      "fixed": true,
+      "reach": 4.283999919891357
+    },
+    "idleSockets": [
+      "Body/Sail Ray/PassiveAura1"
+    ],
+    "torso": 6.119999885559082,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.8,
+      "stop": true,
+      "fixed": true,
+      "reach": 8.567999839782715
+    }
+  },
+  "L03": {
+    "travelSockets": [
+      "WingL/Leading Spar/PassiveTrail1",
+      "WingR/Leading Spar/PassiveTrail2"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.4,
+      "stop": true,
+      "fixed": true,
+      "reach": 3.1107998371124266
+    },
+    "idleSockets": [
+      "WingL/Leading Spar/PassiveAura1",
+      "WingR/Leading Spar/PassiveAura2"
+    ],
+    "torso": 4.443999767303467,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.8,
+      "stop": true,
+      "fixed": true,
+      "reach": 6.221599674224853
+    }
+  },
+  "S01": {
+    "travelSockets": [
+      "TailTip/Spring cap/PassiveTrail1"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.075,
+      "stop": true,
+      "fixed": true,
+      "reach": 0.22822499871253965
+    },
+    "idleSockets": [
+      "TailTip/Spring cap/PassiveAura1"
+    ],
+    "torso": 3.0429999828338623,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.15,
+      "stop": true,
+      "fixed": true,
+      "reach": 0.4564499974250793
+    }
+  },
+  "L01": {
+    "travelSockets": [
+      "FinL/Leading Spar/PassiveTrail1",
+      "FinR/Leading Spar/PassiveTrail2"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.4,
+      "stop": true,
+      "fixed": true,
+      "reach": 4.032000160217285
+    },
+    "idleSockets": [
+      "Body/Dorsal Power Fin/PassiveAura1"
+    ],
+    "torso": 5.760000228881836,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.8,
+      "stop": true,
+      "fixed": true,
+      "reach": 8.06400032043457
+    }
+  },
+  "S03": {
+    "travelSockets": [
+      "Head/Split horn prong/PassiveTrail1",
+      "Head/Split horn prong/PassiveTrail2"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.075,
+      "stop": true,
+      "fixed": true,
+      "reach": 0.41467498540878295
+    },
+    "idleSockets": [
+      "Head/Split horn prong/PassiveAura1",
+      "Head/Split horn prong/PassiveAura2"
+    ],
+    "torso": 5.5289998054504395,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.15,
+      "stop": true,
+      "fixed": true,
+      "reach": 0.8293499708175659
+    }
+  },
+  "S02": {
+    "travelSockets": [
+      "WristL/Wingtip/PassiveTrail1",
+      "WristR/Wingtip/PassiveTrail2"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.075,
+      "stop": true,
+      "fixed": true,
+      "reach": 0.09587999582290649
+    },
+    "idleSockets": [
+      "EarL/Receiver fold/PassiveAura1",
+      "EarR/Receiver fold/PassiveAura2"
+    ],
+    "torso": 1.27839994430542,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.15,
+      "stop": true,
+      "fixed": true,
+      "reach": 0.19175999164581298
+    }
+  },
+  "F01": {
+    "travelSockets": [
+      "ForeL/Wrist Coil/PassiveTrail1",
+      "ForeR/Wrist Coil/PassiveTrail2"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.4,
+      "stop": true,
+      "fixed": true,
+      "reach": 2.982000160217285
+    },
+    "idleSockets": [
+      "Head/Head/PassiveAura1",
+      "Head/Head/PassiveAura2"
+    ],
+    "torso": 4.260000228881836,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.8,
+      "stop": true,
+      "fixed": true,
+      "reach": 5.96400032043457
+    }
+  },
+  "S05": {
+    "travelSockets": [
+      "TailFanL/Jade outlet tips/PassiveTrail1",
+      "TailFanR/Jade outlet tips/PassiveTrail2"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.1,
+      "stop": true,
+      "fixed": true,
+      "reach": 0.4724999964237213
+    },
+    "idleSockets": [
+      "TailFanL/Vapor lobe cap/PassiveAura1",
+      "TailFanR/Vapor lobe cap/PassiveAura2"
+    ],
+    "torso": 3.7799999713897705,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.2,
+      "stop": true,
+      "fixed": true,
+      "reach": 0.9449999928474426
+    }
+  },
+  "S04": {
+    "travelSockets": [
+      "HockL/Rear sole/PassiveTrail1",
+      "HockR/Rear sole/PassiveTrail2"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.075,
+      "stop": true,
+      "fixed": true,
+      "reach": 0.19649999141693114
+    },
+    "idleSockets": [
+      "HockL/Long slate heel guard/PassiveAura1",
+      "HockR/Long slate heel guard/PassiveAura2"
+    ],
+    "torso": 2.619999885559082,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.15,
+      "stop": true,
+      "fixed": true,
+      "reach": 0.3929999828338623
+    }
+  },
+  "S07": {
+    "travelSockets": [
+      "ForepadL/Chalk-edged climbing pad/PassiveTrail1",
+      "ForepadR/Chalk-edged climbing pad/PassiveTrail2",
+      "HindpadL/Chalk-edged climbing pad/PassiveTrail3",
+      "HindpadR/Chalk-edged climbing pad/PassiveTrail4"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.1,
+      "stop": true,
+      "fixed": true,
+      "reach": 0.5262500047683716
+    },
+    "idleSockets": [
+      "ForepadL/Teal transfer print/PassiveAura1",
+      "HindpadR/Teal transfer print/PassiveAura2"
+    ],
+    "torso": 4.210000038146973,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.2,
+      "stop": true,
+      "fixed": true,
+      "reach": 1.0525000095367432
+    }
+  },
+  "S06": {
+    "travelSockets": [
+      "TuningEarL/Tall copper tine tip/PassiveTrail1",
+      "TuningEarR/Tall copper tine tip/PassiveTrail2"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.1,
+      "stop": true,
+      "fixed": true,
+      "reach": 0.36250001192092896
+    },
+    "idleSockets": [
+      "TuningEarL/Copper hinge pin/PassiveAura1",
+      "TuningEarR/Copper hinge pin/PassiveAura2"
+    ],
+    "torso": 2.9000000953674316,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.2,
+      "stop": true,
+      "fixed": true,
+      "reach": 0.7250000238418579
+    }
+  },
+  "S10": {
+    "travelSockets": [
+      "QuillBankL/Gold bevel tip/PassiveTrail1",
+      "QuillBankR/Gold bevel tip/PassiveTrail2"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.14,
+      "stop": true,
+      "fixed": true,
+      "reach": 0.7599999904632568
+    },
+    "idleSockets": [
+      "QuillBankL/Gold bevel tip/PassiveAura1",
+      "QuillBankR/Gold bevel tip/PassiveAura2",
+      "QuillBankCore/Gold bevel tip/PassiveAura3"
+    ],
+    "torso": 3.799999952316284,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.28,
+      "stop": true,
+      "fixed": true,
+      "reach": 1.5199999809265137
+    }
+  },
+  "S09": {
+    "travelSockets": [
+      "Brush3/Brush tier 6/PassiveTrail1"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.14,
+      "stop": true,
+      "fixed": true,
+      "reach": 0.6679999828338623
+    },
+    "idleSockets": [
+      "ForeL/Dark shank/PassiveAura1",
+      "ForeR/Dark shank/PassiveAura2"
+    ],
+    "torso": 3.3399999141693115,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.28,
+      "stop": true,
+      "fixed": true,
+      "reach": 1.3359999656677246
+    }
+  },
+  "S08": {
+    "travelSockets": [
+      "ForeplateL/Rivet on impact pad/PassiveTrail1",
+      "ForeplateR/Rivet on impact pad/PassiveTrail2"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.1,
+      "stop": true,
+      "fixed": true,
+      "reach": 0.4312500059604645
+    },
+    "idleSockets": [
+      "ShoulderShellL/Recoil rivet/PassiveAura1",
+      "ShoulderShellR/Recoil rivet/PassiveAura2"
+    ],
+    "torso": 3.450000047683716,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.2,
+      "stop": true,
+      "fixed": true,
+      "reach": 0.862500011920929
+    }
+  },
+  "S12": {
+    "travelSockets": [
+      "Body/Keel runner/PassiveTrail1"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.14,
+      "stop": true,
+      "fixed": true,
+      "reach": 1.0859999656677246
+    },
+    "idleSockets": [
+      "Body/Outer shell scute/PassiveAura1",
+      "Body/Outer shell scute/PassiveAura2"
+    ],
+    "torso": 5.429999828338623,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.28,
+      "stop": true,
+      "fixed": true,
+      "reach": 2.171999931335449
+    }
+  },
+  "S13": {
+    "travelSockets": [
+      "FootL/Gripping toe/PassiveTrail1",
+      "FootR/Gripping toe/PassiveTrail2"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.17,
+      "stop": true,
+      "fixed": true,
+      "reach": 0.6160000026226045
+    },
+    "idleSockets": [
+      "Head/Chisel blade/PassiveAura1",
+      "Head/Chisel blade/PassiveAura2"
+    ],
+    "torso": 2.240000009536743,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.34,
+      "stop": true,
+      "fixed": true,
+      "reach": 1.232000005245209
+    }
+  },
+  "S14": {
+    "travelSockets": [
+      "Tail/Raised Tail Vane/PassiveTrail1"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.17,
+      "stop": true,
+      "fixed": true,
+      "reach": 1.4520000576972962
+    },
+    "idleSockets": [
+      "Tail/Raised Tail Vane/PassiveAura1",
+      "Tail/Raised Tail Vane/PassiveAura2"
+    ],
+    "torso": 5.28000020980835,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.34,
+      "stop": true,
+      "fixed": true,
+      "reach": 2.9040001153945925
+    }
+  },
+  "S11": {
+    "travelSockets": [
+      "CheekL/Cheek lens rim/PassiveTrail1",
+      "CheekR/Cheek lens rim/PassiveTrail2"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.14,
+      "stop": true,
+      "fixed": true,
+      "reach": 0.7460000038146973
+    },
+    "idleSockets": [
+      "CheekL/Convex lens plate/PassiveAura1",
+      "CheekR/Convex lens plate/PassiveAura2"
+    ],
+    "torso": 3.7300000190734863,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.28,
+      "stop": true,
+      "fixed": true,
+      "reach": 1.4920000076293947
+    }
+  },
+  "S17": {
+    "travelSockets": [
+      "FinL/Leading Spar/PassiveTrail1",
+      "FinR/Leading Spar/PassiveTrail2"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.2,
+      "stop": true,
+      "fixed": true,
+      "reach": 1.690499973297119
+    },
+    "idleSockets": [
+      "HornL/Horn Root/PassiveAura1",
+      "HornR/Horn Root/PassiveAura2"
+    ],
+    "torso": 4.829999923706055,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.4,
+      "stop": true,
+      "fixed": true,
+      "reach": 3.380999946594238
+    }
+  },
+  "S16": {
+    "travelSockets": [
+      "Body/Dorsal Power Fin/PassiveTrail1"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.17,
+      "stop": true,
+      "fixed": true,
+      "reach": 1.3695000052452089
+    },
+    "idleSockets": [
+      "EmitterL/Gill Blade/PassiveAura1",
+      "EmitterR/Gill Blade/PassiveAura2"
+    ],
+    "torso": 4.980000019073486,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.34,
+      "stop": true,
+      "fixed": true,
+      "reach": 2.7390000104904177
+    }
+  },
+  "S15": {
+    "travelSockets": [
+      "Crest/Open Crest Wire/PassiveTrail1"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.17,
+      "stop": true,
+      "fixed": true,
+      "reach": 0.6699000298976898
+    },
+    "idleSockets": [
+      "Crest/Open Crest Wire/PassiveAura1"
+    ],
+    "torso": 2.436000108718872,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.34,
+      "stop": true,
+      "fixed": true,
+      "reach": 1.3398000597953796
+    }
+  },
+  "S21": {
+    "travelSockets": [
+      "ForeL/Paw/PassiveTrail1",
+      "ForeR/Paw/PassiveTrail2"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.24,
+      "stop": true,
+      "fixed": true,
+      "reach": 1.8360000729560852
+    },
+    "idleSockets": [
+      "ForeL/Braced Foreplate/PassiveAura1",
+      "ForeR/Braced Foreplate/PassiveAura2"
+    ],
+    "torso": 4.320000171661377,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.48,
+      "stop": true,
+      "fixed": true,
+      "reach": 3.6720001459121705
+    }
+  },
+  "S20": {
+    "travelSockets": [
+      "Body/Species Panel rainMane/PassiveTrail1"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.2,
+      "stop": true,
+      "fixed": true,
+      "reach": 1.5120000600814818
+    },
+    "idleSockets": [
+      "HornL/Horn Root/PassiveAura1",
+      "HornR/Horn Root/PassiveAura2"
+    ],
+    "torso": 4.320000171661377,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.4,
+      "stop": true,
+      "fixed": true,
+      "reach": 3.0240001201629636
+    }
+  },
+  "S18": {
+    "travelSockets": [
+      "ForeL/Scythe Edge/PassiveTrail1",
+      "ForeR/Scythe Edge/PassiveTrail2"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.2,
+      "stop": true,
+      "fixed": true,
+      "reach": 1.3020000100135802
+    },
+    "idleSockets": [
+      "ForeL/Scythe Edge/PassiveAura1",
+      "ForeR/Scythe Edge/PassiveAura2"
+    ],
+    "torso": 3.7200000286102295,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.4,
+      "stop": true,
+      "fixed": true,
+      "reach": 2.6040000200271605
+    }
+  },
+  "S19": {
+    "travelSockets": [
+      "WingL/Stepped Flight Panel/PassiveTrail1",
+      "WingR/Stepped Flight Panel/PassiveTrail2"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.2,
+      "stop": true,
+      "fixed": true,
+      "reach": 0.8623999953269958
+    },
+    "idleSockets": [
+      "Head/Brow Step/PassiveAura1",
+      "Head/Brow Step/PassiveAura2"
+    ],
+    "torso": 2.4639999866485596,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.4,
+      "stop": true,
+      "fixed": true,
+      "reach": 1.7247999906539917
+    }
+  },
+  "S24": {
+    "travelSockets": [
+      "WingL/Leading Spar/PassiveTrail1",
+      "WingR/Leading Spar/PassiveTrail2"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.2,
+      "stop": true,
+      "fixed": true,
+      "reach": 1.170400035381317
+    },
+    "idleSockets": [
+      "WingL/Stepped Flight Panel/PassiveAura1",
+      "WingR/Stepped Flight Panel/PassiveAura2"
+    ],
+    "torso": 3.3440001010894775,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.4,
+      "stop": true,
+      "fixed": true,
+      "reach": 2.340800070762634
+    }
+  },
+  "S23": {
+    "travelSockets": [
+      "EmitterL/Gill Blade/PassiveTrail1",
+      "EmitterR/Gill Blade/PassiveTrail2"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.24,
+      "stop": true,
+      "fixed": true,
+      "reach": 2.065500056743622
+    },
+    "idleSockets": [
+      "EmitterL/Gill Blade/PassiveAura1",
+      "EmitterR/Gill Blade/PassiveAura2"
+    ],
+    "torso": 4.860000133514404,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.48,
+      "stop": true,
+      "fixed": true,
+      "reach": 4.131000113487244
+    }
+  },
+  "S22": {
+    "travelSockets": [
+      "HindL/Leg Hinge/PassiveTrail1",
+      "HindR/Leg Hinge/PassiveTrail2"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.24,
+      "stop": true,
+      "fixed": true,
+      "reach": 1.8360000729560852
+    },
+    "idleSockets": [
+      "HindL/Leg Hinge/PassiveAura1",
+      "HindR/Leg Hinge/PassiveAura2"
+    ],
+    "torso": 4.320000171661377,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.48,
+      "stop": true,
+      "fixed": true,
+      "reach": 3.6720001459121705
+    }
+  },
+  "S28": {
+    "travelSockets": [
+      "Tendril5/Curl/PassiveTrail1",
+      "Tendril6/Curl/PassiveTrail2",
+      "Tendril7/Curl/PassiveTrail3",
+      "Tendril8/Curl/PassiveTrail4"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.31,
+      "stop": true,
+      "fixed": true,
+      "reach": 2.516249895095825
+    },
+    "idleSockets": [
+      "Body/Dorsal Cap/PassiveAura1",
+      "Body/Dorsal Cap/PassiveAura2"
+    ],
+    "torso": 4.574999809265137,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.62,
+      "stop": true,
+      "fixed": true,
+      "reach": 5.03249979019165
+    }
+  },
+  "S26": {
+    "travelSockets": [
+      "HindL/Paw/PassiveTrail1",
+      "HindR/Paw/PassiveTrail2"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.24,
+      "stop": true,
+      "fixed": true,
+      "reach": 1.8105000972747802
+    },
+    "idleSockets": [
+      "HindL/Paw/PassiveAura1",
+      "HindR/Paw/PassiveAura2"
+    ],
+    "torso": 4.260000228881836,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.48,
+      "stop": true,
+      "fixed": true,
+      "reach": 3.6210001945495605
+    }
+  },
+  "S25": {
+    "travelSockets": [
+      "RearL/Leg Tip/PassiveTrail1",
+      "RearR/Leg Tip/PassiveTrail2"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.275,
+      "stop": true,
+      "fixed": true,
+      "reach": 2.0399999618530273
+    },
+    "idleSockets": [
+      "Body/Dorsal Power Fin/PassiveAura1",
+      "HindL/Leg Hinge/PassiveAura2",
+      "HindR/Leg Hinge/PassiveAura3"
+    ],
+    "torso": 4.079999923706055,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.55,
+      "stop": true,
+      "fixed": true,
+      "reach": 4.079999923706055
+    }
+  },
+  "S31": {
+    "travelSockets": [
+      "Body/Dorsal Power Fin/PassiveTrail1"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.35,
+      "stop": true,
+      "fixed": true,
+      "reach": 2.6625001430511475
+    },
+    "idleSockets": [
+      "Body/Dorsal Power Fin/PassiveAura1"
+    ],
+    "torso": 4.260000228881836,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.7,
+      "stop": true,
+      "fixed": true,
+      "reach": 5.325000286102295
+    }
+  },
+  "S30": {
+    "travelSockets": [
+      "WingL/Stepped Flight Panel/PassiveTrail1",
+      "WingR/Stepped Flight Panel/PassiveTrail2"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.31,
+      "stop": true,
+      "fixed": true,
+      "reach": 2.2989999055862427
+    },
+    "idleSockets": [
+      "WingL/Leading Spar/PassiveAura1",
+      "WingR/Leading Spar/PassiveAura2"
+    ],
+    "torso": 4.179999828338623,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.62,
+      "stop": true,
+      "fixed": true,
+      "reach": 4.597999811172485
+    }
+  },
+  "S29": {
+    "travelSockets": [
+      "HindL/Lower Limb/PassiveTrail1",
+      "HindR/Lower Limb/PassiveTrail2"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.31,
+      "stop": true,
+      "fixed": true,
+      "reach": 2.475
+    },
+    "idleSockets": [
+      "Head/Head/PassiveAura1",
+      "Head/Head/PassiveAura2"
+    ],
+    "torso": 4.5,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.62,
+      "stop": true,
+      "fixed": true,
+      "reach": 4.95
+    }
+  },
+  "S27": {
+    "travelSockets": [
+      "Tail/Tail Taper/PassiveTrail1"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.31,
+      "stop": true,
+      "fixed": true,
+      "reach": 3.2010000944137578
+    },
+    "idleSockets": [
+      "Tail/Tail Taper/PassiveAura1"
+    ],
+    "torso": 5.820000171661377,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.62,
+      "stop": true,
+      "fixed": true,
+      "reach": 6.4020001888275155
+    }
+  },
+  "S35": {
+    "travelSockets": [
+      "HornL/Ridge Dial/PassiveTrail1",
+      "HornR/Ridge Dial/PassiveTrail2"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.275,
+      "stop": true,
+      "fixed": true,
+      "reach": 2.190000057220459
+    },
+    "idleSockets": [
+      "HornL/Ridge Dial/PassiveAura1",
+      "HornR/Ridge Dial/PassiveAura2"
+    ],
+    "torso": 4.380000114440918,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.55,
+      "stop": true,
+      "fixed": true,
+      "reach": 4.380000114440918
+    }
+  },
+  "S34": {
+    "travelSockets": [
+      "HornL/Horn Tip/PassiveTrail1",
+      "HornR/Horn Tip/PassiveTrail2"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.31,
+      "stop": true,
+      "fixed": true,
+      "reach": 2.3760000944137576
+    },
+    "idleSockets": [
+      "HornL/Horn Root/PassiveAura1",
+      "HornR/Horn Root/PassiveAura2"
+    ],
+    "torso": 4.320000171661377,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.62,
+      "stop": true,
+      "fixed": true,
+      "reach": 4.752000188827515
+    }
+  },
+  "S32": {
+    "travelSockets": [
+      "ForeL/Braced Foreplate/PassiveTrail1",
+      "ForeR/Braced Foreplate/PassiveTrail2"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.275,
+      "stop": true,
+      "fixed": true,
+      "reach": 2.1600000858306885
+    },
+    "idleSockets": [
+      "ForeL/Braced Foreplate/PassiveAura1",
+      "ForeR/Braced Foreplate/PassiveAura2"
+    ],
+    "torso": 4.320000171661377,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.55,
+      "stop": true,
+      "fixed": true,
+      "reach": 4.320000171661377
+    }
+  },
+  "S33": {
+    "travelSockets": [
+      "Body/Stepped Carapace Band/PassiveTrail1"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.31,
+      "stop": true,
+      "fixed": true,
+      "reach": 2.61800012588501
+    },
+    "idleSockets": [
+      "Body/Stepped Carapace Band/PassiveAura1"
+    ],
+    "torso": 4.760000228881836,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.62,
+      "stop": true,
+      "fixed": true,
+      "reach": 5.23600025177002
+    }
+  },
+  "S38": {
+    "travelSockets": [
+      "WingL/Stepped Flight Panel/PassiveTrail1",
+      "WingR/Stepped Flight Panel/PassiveTrail2"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.31,
+      "stop": true,
+      "fixed": true,
+      "reach": 1.4552999496459962
+    },
+    "idleSockets": [
+      "Body/Neck Step/PassiveAura1"
+    ],
+    "torso": 2.6459999084472656,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.62,
+      "stop": true,
+      "fixed": true,
+      "reach": 2.9105998992919924
+    }
+  },
+  "S37": {
+    "travelSockets": [
+      "Body/Species Panel spade/PassiveTrail1"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.4,
+      "stop": true,
+      "fixed": true,
+      "reach": 3.0660000801086422
+    },
+    "idleSockets": [
+      "Body/Species Panel spade/PassiveAura1",
+      "Body/Species Panel spade/PassiveAura2"
+    ],
+    "torso": 4.380000114440918,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.8,
+      "stop": true,
+      "fixed": true,
+      "reach": 6.1320001602172844
+    }
+  },
+  "S36": {
+    "travelSockets": [
+      "LegL/Heel/PassiveTrail1",
+      "LegR/Heel/PassiveTrail2"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.275,
+      "stop": true,
+      "fixed": true,
+      "reach": 1.7009999752044678
+    },
+    "idleSockets": [
+      "LegL/Heel/PassiveAura1",
+      "LegR/Heel/PassiveAura2"
+    ],
+    "torso": 3.4019999504089355,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.55,
+      "stop": true,
+      "fixed": true,
+      "reach": 3.4019999504089355
+    }
+  },
+  "S39": {
+    "travelSockets": [
+      "WingL/Stepped Flight Panel/PassiveTrail1",
+      "WingR/Stepped Flight Panel/PassiveTrail2"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.275,
+      "stop": true,
+      "fixed": true,
+      "reach": 1.4279999732971191
+    },
+    "idleSockets": [
+      "WingL/Leading Spar/PassiveAura1",
+      "WingR/Leading Spar/PassiveAura2"
+    ],
+    "torso": 2.8559999465942383,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.55,
+      "stop": true,
+      "fixed": true,
+      "reach": 2.8559999465942383
+    }
+  },
+  "S45": {
+    "travelSockets": [
+      "Tail/Tail Taper/PassiveTrail1"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.31,
+      "stop": true,
+      "fixed": true,
+      "reach": 3.5463999748229984
+    },
+    "idleSockets": [
+      "Body/Torso Core/PassiveAura1"
+    ],
+    "torso": 6.447999954223633,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.62,
+      "stop": true,
+      "fixed": true,
+      "reach": 7.092799949645997
+    }
+  },
+  "S44": {
+    "travelSockets": [
+      "Tail/Tail Taper/PassiveTrail1"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.31,
+      "stop": true,
+      "fixed": true,
+      "reach": 1.6631999611854555
+    },
+    "idleSockets": [
+      "Body/Neck Step/PassiveAura1"
+    ],
+    "torso": 3.0239999294281006,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.62,
+      "stop": true,
+      "fixed": true,
+      "reach": 3.326399922370911
+    }
+  },
+  "S42": {
+    "travelSockets": [
+      "Tail/Forked Tail Tip/PassiveTrail1",
+      "Tail/Forked Tail Tip/PassiveTrail2"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.275,
+      "stop": true,
+      "fixed": true,
+      "reach": 1.9800000190734863
+    },
+    "idleSockets": [
+      "Tail/Tail Root/PassiveAura1"
+    ],
+    "torso": 3.9600000381469727,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.55,
+      "stop": true,
+      "fixed": true,
+      "reach": 3.9600000381469727
+    }
+  },
+  "S43": {
+    "travelSockets": [
+      "Tail/Tail Taper/PassiveTrail1"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.31,
+      "stop": true,
+      "fixed": true,
+      "reach": 2.6069998741149902
+    },
+    "idleSockets": [
+      "Body/Species Panel eclipse/PassiveAura1",
+      "Body/Species Panel eclipse/PassiveAura2"
+    ],
+    "torso": 4.739999771118164,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.62,
+      "stop": true,
+      "fixed": true,
+      "reach": 5.2139997482299805
+    }
+  },
+  "S40": {
+    "travelSockets": [
+      "Tail/Raised Tail Vane/PassiveTrail1"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.275,
+      "stop": true,
+      "fixed": true,
+      "reach": 2.4000000953674316
+    },
+    "idleSockets": [
+      "Body/Stepped Shoulder/PassiveAura1"
+    ],
+    "torso": 4.800000190734863,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.55,
+      "stop": true,
+      "fixed": true,
+      "reach": 4.800000190734863
+    }
+  },
+  "S41": {
+    "travelSockets": [
+      "FinL/Leading Spar/PassiveTrail1",
+      "FinR/Leading Spar/PassiveTrail2"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.35,
+      "stop": true,
+      "fixed": true,
+      "reach": 3.2249999046325684
+    },
+    "idleSockets": [
+      "FaceJaw/Muzzle Plane/PassiveAura1",
+      "FaceJaw/Muzzle Plane/PassiveAura2"
+    ],
+    "torso": 5.159999847412109,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.7,
+      "stop": true,
+      "fixed": true,
+      "reach": 6.449999809265137
+    }
+  },
+  "S48": {
+    "travelSockets": [
+      "Tail/Raised Tail Vane/PassiveTrail1"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.35,
+      "stop": true,
+      "fixed": true,
+      "reach": 3.075000047683716
+    },
+    "idleSockets": [
+      "Tail/Raised Tail Vane/PassiveAura1"
+    ],
+    "torso": 4.920000076293945,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.7,
+      "stop": true,
+      "fixed": true,
+      "reach": 6.150000095367432
+    }
+  },
+  "S46": {
+    "travelSockets": [
+      "EmitterL/Gill Blade/PassiveTrail1",
+      "EmitterR/Gill Blade/PassiveTrail2"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.31,
+      "stop": true,
+      "fixed": true,
+      "reach": 2.6730000734329225
+    },
+    "idleSockets": [
+      "EmitterL/Gill Blade/PassiveAura1",
+      "EmitterR/Gill Blade/PassiveAura2"
+    ],
+    "torso": 4.860000133514404,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.62,
+      "stop": true,
+      "fixed": true,
+      "reach": 5.346000146865845
+    }
+  },
+  "S47": {
+    "travelSockets": [
+      "Body/Species Panel sunHump/PassiveTrail1",
+      "Body/Species Panel sunHump/PassiveTrail2"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.275,
+      "stop": true,
+      "fixed": true,
+      "reach": 2.430000066757202
+    },
+    "idleSockets": [
+      "Body/Species Panel sunHump/PassiveAura1"
+    ],
+    "torso": 4.860000133514404,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.55,
+      "stop": true,
+      "fixed": true,
+      "reach": 4.860000133514404
+    }
+  },
+  "S49": {
+    "travelSockets": [
+      "FaceJaw/Muzzle Plane/PassiveTrail1",
+      "FaceJaw/Muzzle Plane/PassiveTrail2"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.35,
+      "stop": true,
+      "fixed": true,
+      "reach": 2.9750001430511475
+    },
+    "idleSockets": [
+      "FaceJaw/Muzzle Plane/PassiveAura1",
+      "FaceJaw/Muzzle Plane/PassiveAura2"
+    ],
+    "torso": 4.760000228881836,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.7,
+      "stop": true,
+      "fixed": true,
+      "reach": 5.950000286102295
+    }
+  },
+  "S52": {
+    "travelSockets": [
+      "Tail/Forked Tail Tip/PassiveTrail1",
+      "Tail/Forked Tail Tip/PassiveTrail2"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.31,
+      "stop": true,
+      "fixed": true,
+      "reach": 3.3000000000000003
+    },
+    "idleSockets": [
+      "FaceJaw/Tusk Orbit Band/PassiveAura1"
+    ],
+    "torso": 6,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.62,
+      "stop": true,
+      "fixed": true,
+      "reach": 6.6000000000000005
+    }
+  },
+  "S51": {
+    "travelSockets": [
+      "Tail/Tail Taper/PassiveTrail1"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.4,
+      "stop": true,
+      "fixed": true,
+      "reach": 3.317999839782715
+    },
+    "idleSockets": [
+      "Head/Hood Edge/PassiveAura1",
+      "Head/Hood Edge/PassiveAura2"
+    ],
+    "torso": 4.739999771118164,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.8,
+      "stop": true,
+      "fixed": true,
+      "reach": 6.63599967956543
+    }
+  },
+  "S50": {
+    "travelSockets": [
+      "HornL/Antler Fork/PassiveTrail1",
+      "HornR/Antler Fork/PassiveTrail2"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.35,
+      "stop": true,
+      "fixed": true,
+      "reach": 2.8125
+    },
+    "idleSockets": [
+      "HornL/Resonance Bell/PassiveAura1",
+      "HornR/Resonance Bell/PassiveAura2"
+    ],
+    "torso": 4.5,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.7,
+      "stop": true,
+      "fixed": true,
+      "reach": 5.625
+    }
+  },
+  "S57": {
+    "travelSockets": [
+      "HindL/Paw/PassiveTrail1",
+      "HindR/Paw/PassiveTrail2"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.4,
+      "stop": true,
+      "fixed": true,
+      "reach": 3.4440000534057615
+    },
+    "idleSockets": [
+      "ForeL/Braced Foreplate/PassiveAura1",
+      "ForeR/Braced Foreplate/PassiveAura2"
+    ],
+    "torso": 4.920000076293945,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.8,
+      "stop": true,
+      "fixed": true,
+      "reach": 6.888000106811523
+    }
+  },
+  "S56": {
+    "travelSockets": [
+      "HindL/Paw/PassiveTrail1",
+      "HindR/Paw/PassiveTrail2"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.35,
+      "stop": true,
+      "fixed": true,
+      "reach": 3.112500011920929
+    },
+    "idleSockets": [
+      "Body/Species Panel rosettes/PassiveAura1",
+      "Body/Species Panel rosettes/PassiveAura2"
+    ],
+    "torso": 4.980000019073486,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.7,
+      "stop": true,
+      "fixed": true,
+      "reach": 6.225000023841858
+    }
+  },
+  "S55": {
+    "travelSockets": [
+      "ForeL/Paw/PassiveTrail1",
+      "ForeR/Paw/PassiveTrail2"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.35,
+      "stop": true,
+      "fixed": true,
+      "reach": 2.7000001072883606
+    },
+    "idleSockets": [
+      "ForeL/Paw/PassiveAura1",
+      "ForeR/Paw/PassiveAura2",
+      "Body/Stepped Shoulder/PassiveAura3"
+    ],
+    "torso": 4.320000171661377,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.7,
+      "stop": true,
+      "fixed": true,
+      "reach": 5.400000214576721
+    }
+  },
+  "S54": {
+    "travelSockets": [
+      "WingL/Stepped Flight Panel/PassiveTrail1",
+      "WingR/Stepped Flight Panel/PassiveTrail2"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.4,
+      "stop": true,
+      "fixed": true,
+      "reach": 3.2032001495361326
+    },
+    "idleSockets": [
+      "WingL/Stepped Flight Panel/PassiveAura1",
+      "WingR/Stepped Flight Panel/PassiveAura2"
+    ],
+    "torso": 4.576000213623047,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.8,
+      "stop": true,
+      "fixed": true,
+      "reach": 6.406400299072265
+    }
+  },
+  "S53": {
+    "travelSockets": [
+      "Tendril1/Curl/PassiveTrail1",
+      "Tendril2/Curl/PassiveTrail2",
+      "Tendril3/Curl/PassiveTrail3",
+      "Tendril4/Curl/PassiveTrail4"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.31,
+      "stop": true,
+      "fixed": true,
+      "reach": 2.1119999527931217
+    },
+    "idleSockets": [
+      "Head/Head/PassiveAura1",
+      "Head/Head/PassiveAura2"
+    ],
+    "torso": 3.8399999141693115,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.62,
+      "stop": true,
+      "fixed": true,
+      "reach": 4.223999905586243
+    }
+  },
+  "L04": {
+    "travelSockets": [
+      "HindL/Toe/PassiveTrail1",
+      "HindR/Toe/PassiveTrail2"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.2,
+      "stop": true,
+      "fixed": true,
+      "reach": 1.3664000153541564
+    },
+    "idleSockets": [
+      "EmitterL/Gill Blade/PassiveAura1",
+      "EmitterR/Gill Blade/PassiveAura2"
+    ],
+    "torso": 3.9040000438690186,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.4,
+      "stop": true,
+      "fixed": true,
+      "reach": 2.732800030708313
+    }
+  },
+  "S58": {
+    "travelSockets": [
+      "WingL/Stepped Flight Panel/PassiveTrail1",
+      "WingR/Stepped Flight Panel/PassiveTrail2"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.4,
+      "stop": true,
+      "fixed": true,
+      "reach": 2.987600088119507
+    },
+    "idleSockets": [
+      "Crest/Crest Lobe/PassiveAura1"
+    ],
+    "torso": 4.26800012588501,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.8,
+      "stop": true,
+      "fixed": true,
+      "reach": 5.975200176239014
+    }
+  },
+  "L11": {
+    "travelSockets": [
+      "WingL/Leading Spar/PassiveTrail1",
+      "WingR/Leading Spar/PassiveTrail2"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.275,
+      "stop": true,
+      "fixed": true,
+      "reach": 1.5399999618530273
+    },
+    "idleSockets": [
+      "Crest/Open Crest Wire/PassiveAura1",
+      "Crest/Open Crest Wire/PassiveAura2"
+    ],
+    "torso": 3.0799999237060547,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.55,
+      "stop": true,
+      "fixed": true,
+      "reach": 3.0799999237060547
+    }
+  },
+  "L08": {
+    "travelSockets": [
+      "Tail/Forked Tail Tip/PassiveTrail1",
+      "Tail/Forked Tail Tip/PassiveTrail2"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.4,
+      "stop": true,
+      "fixed": true,
+      "reach": 1.9991999626159667
+    },
+    "idleSockets": [
+      "Crest/Crest Lobe/PassiveAura1"
+    ],
+    "torso": 2.8559999465942383,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.8,
+      "stop": true,
+      "fixed": true,
+      "reach": 3.9983999252319333
+    }
+  },
+  "L09": {
+    "travelSockets": [
+      "FinL/Stepped Flight Panel/PassiveTrail1",
+      "FinR/Stepped Flight Panel/PassiveTrail2"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.2,
+      "stop": true,
+      "fixed": true,
+      "reach": 1.6379999399185179
+    },
+    "idleSockets": [
+      "Body/Species Panel glacierPlate/PassiveAura1"
+    ],
+    "torso": 4.679999828338623,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.4,
+      "stop": true,
+      "fixed": true,
+      "reach": 3.2759998798370358
+    }
+  },
+  "L06": {
+    "travelSockets": [
+      "HindL/Paw/PassiveTrail1",
+      "HindR/Paw/PassiveTrail2"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.275,
+      "stop": true,
+      "fixed": true,
+      "reach": 2.3399999141693115
+    },
+    "idleSockets": [
+      "HornL/Horn Tip/PassiveAura1",
+      "HornR/Horn Tip/PassiveAura2"
+    ],
+    "torso": 4.679999828338623,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.55,
+      "stop": true,
+      "fixed": true,
+      "reach": 4.679999828338623
+    }
+  },
+  "L07": {
+    "travelSockets": [
+      "HindL/Paw/PassiveTrail1",
+      "HindR/Paw/PassiveTrail2"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.31,
+      "stop": true,
+      "fixed": true,
+      "reach": 1.9799999475479129
+    },
+    "idleSockets": [
+      "EarL/Outer Ear/PassiveAura1",
+      "EarR/Outer Ear/PassiveAura2"
+    ],
+    "torso": 3.5999999046325684,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.62,
+      "stop": true,
+      "fixed": true,
+      "reach": 3.9599998950958257
+    }
+  },
+  "L10": {
+    "travelSockets": [
+      "HindL/Paw/PassiveTrail1",
+      "HindR/Paw/PassiveTrail2"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.24,
+      "stop": true,
+      "fixed": true,
+      "reach": 1.4279999554157257
+    },
+    "idleSockets": [
+      "ForeL/Paw/PassiveAura1",
+      "ForeR/Paw/PassiveAura2"
+    ],
+    "torso": 3.359999895095825,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.48,
+      "stop": true,
+      "fixed": true,
+      "reach": 2.8559999108314513
+    }
+  },
+  "L05": {
+    "travelSockets": [
+      "WingL/Leading Spar/PassiveTrail1",
+      "WingR/Leading Spar/PassiveTrail2"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.24,
+      "stop": true,
+      "fixed": true,
+      "reach": 1.8512999773025511
+    },
+    "idleSockets": [
+      "Crest/Crest Lobe/PassiveAura1"
+    ],
+    "torso": 4.355999946594238,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.48,
+      "stop": true,
+      "fixed": true,
+      "reach": 3.7025999546051023
+    }
+  },
+  "L13": {
+    "travelSockets": [
+      "WingL/Stepped Flight Panel/PassiveTrail1",
+      "WingR/Stepped Flight Panel/PassiveTrail2"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.35,
+      "stop": true,
+      "fixed": true,
+      "reach": 2.7500000596046448
+    },
+    "idleSockets": [
+      "WingL/Leading Spar/PassiveAura1",
+      "WingR/Leading Spar/PassiveAura2"
+    ],
+    "torso": 4.400000095367432,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.7,
+      "stop": true,
+      "fixed": true,
+      "reach": 5.5000001192092896
+    }
+  },
+  "L12": {
+    "travelSockets": [
+      "Tail/Forked Tail Tip/PassiveTrail1"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.31,
+      "stop": true,
+      "fixed": true,
+      "reach": 3.332999968528748
+    },
+    "idleSockets": [
+      "Head/Head/PassiveAura1"
+    ],
+    "torso": 6.059999942779541,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.62,
+      "stop": true,
+      "fixed": true,
+      "reach": 6.665999937057496
+    }
+  },
+  "L18": {
+    "travelSockets": [
+      "WingL/Stepped Flight Panel/PassiveTrail1",
+      "WingR/Stepped Flight Panel/PassiveTrail2"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.31,
+      "stop": true,
+      "fixed": true,
+      "reach": 2.1295999884605408
+    },
+    "idleSockets": [
+      "WingL/Leading Spar/PassiveAura1",
+      "WingR/Leading Spar/PassiveAura2"
+    ],
+    "torso": 3.871999979019165,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.62,
+      "stop": true,
+      "fixed": true,
+      "reach": 4.2591999769210815
+    }
+  },
+  "L15": {
+    "travelSockets": [
+      "ForeL/Lower Limb/PassiveTrail1",
+      "ForeR/Lower Limb/PassiveTrail2"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.2,
+      "stop": true,
+      "fixed": true,
+      "reach": 1.6169999599456786
+    },
+    "idleSockets": [
+      "EarL/Outer Ear/PassiveAura1",
+      "EarR/Outer Ear/PassiveAura2"
+    ],
+    "torso": 4.619999885559082,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.4,
+      "stop": true,
+      "fixed": true,
+      "reach": 3.233999919891357
+    }
+  },
+  "L14": {
+    "travelSockets": [
+      "Body/Stepped Carapace Band/PassiveTrail1"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.17,
+      "stop": true,
+      "fixed": true,
+      "reach": 1.2869999527931215
+    },
+    "idleSockets": [
+      "Body/Stepped Carapace Band/PassiveAura1"
+    ],
+    "torso": 4.679999828338623,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.34,
+      "stop": true,
+      "fixed": true,
+      "reach": 2.573999905586243
+    }
+  },
+  "L17": {
+    "travelSockets": [
+      "HindL/Paw/PassiveTrail1",
+      "HindR/Paw/PassiveTrail2"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.275,
+      "stop": true,
+      "fixed": true,
+      "reach": 2.549999952316284
+    },
+    "idleSockets": [
+      "Head/Banded Hood Plate/PassiveAura1",
+      "Head/Banded Hood Plate/PassiveAura2"
+    ],
+    "torso": 5.099999904632568,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.55,
+      "stop": true,
+      "fixed": true,
+      "reach": 5.099999904632568
+    }
+  },
+  "L16": {
+    "travelSockets": [
+      "WingL/Flight Membrane/PassiveTrail1",
+      "WingR/Flight Membrane/PassiveTrail2"
+    ],
+    "reduced": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.24,
+      "stop": true,
+      "fixed": true,
+      "reach": 2.1165000081062315
+    },
+    "idleSockets": [
+      "WingL/Leading Spar/PassiveAura1",
+      "WingR/Leading Spar/PassiveAura2"
+    ],
+    "torso": 4.980000019073486,
+    "full": {
+      "despawn": true,
+      "idle": true,
+      "teleport": true,
+      "travel": true,
+      "turn": true,
+      "pen": true,
+      "life": 0.48,
+      "stop": true,
+      "fixed": true,
+      "reach": 4.233000016212463
+    }
+  }
+}

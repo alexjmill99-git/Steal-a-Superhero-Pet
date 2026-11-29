@@ -1,0 +1,214 @@
+{
+  "id": "S18",
+  "name": "Glassbolt",
+  "ledger": "Tripo paid calls for the insect template pilot (claude-pilot-insect-1129)",
+  "budget": {
+    "cap": 150,
+    "mesh": 100,
+    "texture": 10,
+    "rig": 20,
+    "rig_retry": 20,
+    "rule": "owner decision 29 Nov; rig retry only with a coordinator-reviewed rig-retry.md; no second mesh or texture"
+  },
+  "spent": 130,
+  "tripo": [
+    {
+      "stage": "S2 mesh",
+      "tool": "tripo_multiview_to_model",
+      "task_id": "01a228d5-a9ab-7497-9834-b1f1eedead97",
+      "idempotency_key": "S18-insect-pilot-1129-mesh-1",
+      "submitted": "2026-11-29T19:43:40Z",
+      "quote_credits": 100,
+      "charge_credits": null,
+      "charge_note": "MCP reports no charge; owner-approved P2 Quad price 100 used until the balance is read",
+      "slots": "front=front.png, left=right.png (head left), back=back.png, right=left.png (head right)",
+      "settings": {
+        "family": "smart_mesh",
+        "model_version": "Nexus-v2.0-20260801",
+        "quad": true,
+        "face_limit": 5000,
+        "texture": false
+      },
+      "status": "success",
+      "finish": "2026-11-29T19:44:01Z",
+      "model_id": "01a228d5-f860-7881-be03-b0953293b749",
+      "output": "D:/Roblox/SuperheroPets/pet-forge/S18/tripo/mesh-1/S18-mesh-1.fbx (quad FBX from model_url; 5232 verts, 5612 faces), converted to S18-mesh-1.glb for QA",
+      "qa": {
+        "tool": "silhouette_qa.py",
+        "iou": {
+          "front": 0.8622,
+          "left": 0.7202,
+          "back": 0.7649,
+          "right": 0.7451
+        },
+        "aspect_error_max": 0.0215,
+        "gate": "FAIL (back < 0.85)",
+        "face_at_rump": false,
+        "diagnostic": "best-alignment back IoU 0.770 (shape, not registration); 71% of back shortfall is the abdomen underside + inner leg pair; profiles red=blue (distributed thin-limb offset)"
+      }
+    },
+    {
+      "stage": "S4 texture",
+      "tool": "tripo_texture_model",
+      "task_id": "01a228ea-5737-7860-adfc-35b4f935663c",
+      "idempotency_key": "S18-insect-pilot-1129-texture-1",
+      "submitted": "2026-11-29T20:06:16Z",
+      "source_model_id": "01a228d5-f860-7881-be03-b0953293b749",
+      "quote_credits": 10,
+      "charge_credits": null,
+      "settings": {
+        "texture_quality": "standard",
+        "delight": true,
+        "texture_alignment": "original_image",
+        "images": "slot swap as mesh"
+      },
+      "status": "success",
+      "finish": "2026-11-29T20:06:57Z",
+      "model_id": "01a228ea-f85f-7532-8c06-19ceaf6bde3a"
+    },
+    {
+      "stage": "S4 FBX export",
+      "tool": "tripo_export_model",
+      "task_id": "01a228ec-9536-70ce-b00b-846c8501c587",
+      "idempotency_key": "S18-insect-pilot-1129-texfbx-1",
+      "source_model_id": "01a228ea-f85f-7532-8c06-19ceaf6bde3a",
+      "settings": {
+        "format": "fbx",
+        "texture_packaging": "embedded",
+        "export_orientation": "-y",
+        "fbx_preset": "blender",
+        "texture_size": 2048
+      },
+      "quote_credits": 0,
+      "note": "export, no generation credits"
+    },
+    {
+      "stage": "S4 rig",
+      "tool": "tripo_rig_model",
+      "task_id": "01a228ef-5ecb-7375-a8cc-f3f62067a3b4",
+      "idempotency_key": "S18-insect-pilot-1129-rig-1",
+      "submitted": "2026-11-29T20:11:45Z",
+      "source_model_id": "01a228ea-f85f-7532-8c06-19ceaf6bde3a",
+      "topology": "hexapod",
+      "spec": "tripo",
+      "quote_credits": 20,
+      "charge_credits": null,
+      "status": "success",
+      "finish": "2026-11-29T20:12:08Z",
+      "model_id": "01a228ef-b6fa-75a6-80e0-52766671cd4a"
+    },
+    {
+      "stage": "S4 rigged FBX export",
+      "tool": "tripo_export_model",
+      "task_id": "01a228ef-e250-7d01-b666-598171ba2ef8",
+      "idempotency_key": "S18-insect-pilot-1129-rigfbx-1",
+      "source_model_id": "01a228ef-b6fa-75a6-80e0-52766671cd4a",
+      "settings": {
+        "format": "fbx",
+        "texture_packaging": "embedded",
+        "export_orientation": "-y",
+        "fbx_preset": "blender",
+        "texture_size": 2048
+      },
+      "quote_credits": 0
+    }
+  ],
+  "pre_generation_log": [
+    {
+      "intent": "S2 mesh",
+      "idempotency_key": "S18-insect-pilot-1129-mesh-1",
+      "logged": "2026-11-29",
+      "views": "D:/Roblox/SuperheroPets/pet-forge/S18/kit/attempts/1/views",
+      "slots": {
+        "front": "front.png (faces viewer) 72f68f71...",
+        "left": "right.png (head points LEFT) 27d7b989...",
+        "back": "back.png (faces away) 1cb3ac29...",
+        "right": "left.png (head points RIGHT) 66a91e42..."
+      },
+      "settings": {
+        "family": "smart_mesh",
+        "model_version": "Nexus-v2.0-20260801",
+        "quad": true,
+        "face_limit": 5000,
+        "texture": false
+      },
+      "quote_credits": 100
+    },
+    {
+      "intent": "S4 texture",
+      "idempotency_key": "S18-insect-pilot-1129-texture-1",
+      "logged": "2026-11-29",
+      "source_model_id": "01a228d5-f860-7881-be03-b0953293b749",
+      "images": "same uploaded kit views as the mesh: front=front.png, left=right.png (head LEFT), back=back.png, right=left.png (head RIGHT)",
+      "settings": {
+        "texture_quality": "standard (2K)",
+        "delight": true,
+        "texture_alignment": "original_image"
+      },
+      "quote_credits": 10
+    },
+    {
+      "intent": "S4 rig",
+      "idempotency_key": "S18-insect-pilot-1129-rig-1",
+      "logged": "2026-11-29",
+      "source_model_id": "01a228ea-f85f-7532-8c06-19ceaf6bde3a (textured)",
+      "topology": "hexapod",
+      "spec": "tripo (default)",
+      "quote_credits": 20,
+      "phase0": "coordinator confirmed done (#1921)"
+    }
+  ],
+  "free_retry": {
+    "attempted": "2026-11-29",
+    "result": "not possible: the MCP-generated model does not appear in Tripo Studio web Assets or 3D Workspace, so Edit Mesh -> Retry Selection cannot be opened on it. No upload or other Chrome action taken.",
+    "balance_seen": 22875,
+    "balance_after": 22875
+  },
+  "status": "INTEGRATED into place 80629123213061 v225 (request 566); 130/150 credits",
+  "owner_ruling": {
+    "date": "2026-11-29",
+    "relayed_by": "claude-template-pilots-coord-1129",
+    "quote": "I reviewed this one and it's a pass.",
+    "subject": "S2 mesh 01a228d5-f860-7881-be03-b0953293b749 (task 01a228d5-a9ab-7497-9834-b1f1eedead97)",
+    "gate_numbers": {
+      "back_iou": 0.7649,
+      "front": 0.8622,
+      "left": 0.7202,
+      "right": 0.7451,
+      "threshold": 0.85
+    },
+    "effect": "FAIL cleared by the owner; continue to texture (10), studs, rig (20) within the 150 cap"
+  },
+  "spent_breakdown": {
+    "mesh": 100,
+    "texture": 10,
+    "rig": 20,
+    "rig_retry": 0
+  },
+  "limb_count_check": {
+    "ref": "#1978",
+    "date": "2026-11-29",
+    "result": "PASS: 6 legs = 2 raptorial + 4 walking, matching the card",
+    "walking": "cross-section 3% above the floor: 4 separate feet, mirrored pairs at (\u00b10.25, -0.30) front and (\u00b10.256, +0.125) rear (Blender units, head at -Y); same 4 at 10%",
+    "raptorial": "Tripo hexapod skeleton: exactly 2 front chains on Spine_1, each ending in the elbow/blade branch; 2 amber-rimmed glass blades in all six textured renders",
+    "antennae": "2 (cross-section at 88% height)",
+    "order_note": "run after texturing (texture already done when #1978 arrived); same mesh, so the result applies to the S2 mesh",
+    "file": "D:/Roblox/SuperheroPets/pet-forge/S18/tripo/textured-1129/limb-count.json"
+  },
+  "cloud": {
+    "place_id": "80629123213061",
+    "saved_version": 225,
+    "integration_request": 566,
+    "rig": "ReplicatedStorage.GlassboltRig",
+    "rig_model_asset": "73467354609972",
+    "mesh_asset": "rbxassetid://111930861944278",
+    "stud_surface": {
+      "color": "119247287071112",
+      "normal": "129871179787473",
+      "roughness": "120030342067239"
+    },
+    "catalog_row": "PetPassiveCatalog S18 aura/trail Fore* -> Blade*/Scythe Edge",
+    "verified": "fresh main-place Play 29 Nov: equips with GlassboltSkin and stud finish, idle animates, blade aura sockets bind",
+    "checkout": "world/art/Pilots/GlassboltRig.rbxmx (from the v225 dump) + code.project.json mapping + catalog row; rojo build passes"
+  }
+}

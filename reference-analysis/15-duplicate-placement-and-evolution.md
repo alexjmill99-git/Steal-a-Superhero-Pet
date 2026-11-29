@@ -1,6 +1,6 @@
 # Duplicate placement, evolution and the empty fighting slot
 
-[BaseGameReference2.mp4](../BaseGameReference2.mp4) is the 3:12.03 follow-up recorded specifically to test duplicates. This chapter uses its own clock. The separately supplied [Passes image](evidence/passes-listing.png) is a storefront source. The earlier 32.67-second yellow-bench recording is [GameReference2.mp4](../GameReference2.mp4).
+[BaseGameReference2.mp4](../BaseGameReference2.mp4) is the 3:12.03 follow-up recorded specifically to test duplicates. Unprefixed times use its clock (C). **Fresh** timestamps use [GameReferenceFresh.mp4](../GameReferenceFresh.mp4). The separately supplied [Passes image](evidence/passes-listing.png) is a storefront source. The earlier 32.67-second yellow-bench recording is [GameReference2.mp4](../GameReference2.mp4).
 
 **A species has one assigned role, one displayed level and one owned count.** Moving Slugger changes where its entire stack works. Ordinary fusion increases the level and reduces that count by four. The paid +1 level in the recording increases the level while preserving the count. A pet model in our pen represents the assigned species once, regardless of how many duplicate cards the player owns.
 
@@ -26,9 +26,20 @@ The player has a real empty combat slot at home. The clip does not show a damagi
 | Slugger, paid +1 LV, 01:36–01:44 | Level 2 ×2, $8/s, ×1.25 | Level 3 ×2, $10/s, ×1.5 | The native Common–Rare product costs 29 Robux. The base rises from +$13/s to +$15/s while Kicker remains equipped. |
 | Slugger, insufficient copies, 01:48 | Level 3 ×2, button 2/5 | The game reports that five copies are required | Level, count and production persist. |
 
-The action requires **five total copies**. Six become two, and seven become three, with one inventory row at the new level. The counter on the button caps at 5/5 even when the owned count is larger. Both free examples are individual Fuse actions. The Merge All button becomes unavailable after both stacks fall below five. A successful multi-stack batch is still unobserved. The paid path demonstrates that a level can advance without consuming any duplicates. [Before and after frames](evidence/evolve-copy-counts.jpg)
+The action requires **five total copies**. Six become two, and seven become three, with one inventory row at the new level. The counter on the button caps at 5/5 even when the owned count is larger. Both free examples in C are individual Fuse actions. The Merge All button becomes unavailable after both stacks fall below five. The paid path demonstrates that a level can advance without consuming any duplicates. [Before and after frames](evidence/evolve-copy-counts.jpg)
 
-For the two Common species tested, cash matches rounding the base rate times **1 + 0.5 × evolution rank** to the nearest whole unit, halves up. The shown lightning value matches the rank-zero value times **1 + 0.25 × rank**. Rank zero is displayed Level 1. The footage verifies the individual values through Slugger Level 3 and Kicker Level 2, while the formulas for other species and higher levels are fits. The lightning number's exact effect on damage was not measured in this session. [Progression rules](build/01-progression-and-collection.md)
+### Bulk evolution and new draws on the fresh account
+
+| Fresh time | Before and action | After |
+| --- | --- | --- |
+| 16:27–16:29 | Mecha is equipped. Brawler is selected for preview at 3/5. Press Merge All. | **“Merged 1 card!”** appears, the button goes gray, Brawler stays 3/5 and displayed base income rises from +$915/s to +$921/s. An eligible species elsewhere in the collection can evolve while the player inspects an ineligible one. |
+| 28:42–28:53 | Magnetron has Level 1 ×6, $240/s and ×3. Press Merge All once. | Toast **“Merged 4 cards!”**. Magnetron now shows Level 2 ×2 with $360/s and ×3.75. Sun King remains equipped at Level 1 ×2. The toast reports the batch total. Only part of the grid is visible. |
+| 29:45–29:53 | The Level 2 Magnetron stack has two copies. One Elite wrapper reveals two more Magnetrons. | **Both reveal faces already show Level 2, $360/s and ×3.75.** The grid and fuse meter become **Level 2 ×4, Fuse 4/5**. A later duplicate increments the same promoted stack. Duplicate draws within one pack both count. |
+| 40:53–40:55 | In a later batch, Mecha starts at Level 1 ×5. Press Merge All. | Mecha shows Level 2 ×1. Earthshaker is also visible at Level 2 ×2 afterward. Sun King retains the equipped check. The base total changes from +$103K/s to +$109K/s. |
+
+For pets, store the species’ evolution level, owned count and assignment together. On a pack draw, increment the count and render the card at the current evolution level. On an ordinary promotion, increment the level and reduce the count by four. Refresh the income of a placed species and the move bar of an equipped one. These examples establish bulk use across an inventory. They leave open whether a single press repeatedly promotes *one* very large stack through multiple levels. [Recorded bulk results and duplicate reveals](17c-fresh-late.md) [Single-result merge and base income](17b-fresh-middle.md)
+
+For the two Common species tested, cash matches rounding the base rate times **1 + 0.5 × evolution rank** to the nearest whole unit, halves up. The shown lightning value matches the rank-zero value times **1 + 0.25 × rank**. Rank zero is displayed Level 1. Fresh adds a Legendary check: Magnetron's first promotion changes $240/s to $360/s and ×3 to ×3.75. The observed values support the fit through Slugger Level 3 and Kicker/Magnetron Level 2. Later levels and the lightning value's exact contribution to damage remain unmeasured. [Progression rules](build/01-progression-and-collection.md)
 
 ## The move bar after evolving
 
@@ -55,4 +66,4 @@ The separate **Passes** screen lists 2x Luck at 49, 2x Damage at 189, 2x Boss Lo
 
 ## Next recording for the remaining combat question
 
-For the reference's fifth move, show an already Level 5 card if available. Equip it, display or hover the fifth slot to expose its name and key, use it once against an ordinary enemy, and reopen its details to show the level and next available upgrade. This can be recorded during normal play. Neither fusion nor placement needs to be demonstrated again.
+For the reference's fifth move, show an already Level 5 card if available. Equip it, display or hover the fifth slot to expose its name and key, use it once against an ordinary enemy, and reopen its details to show the level and next available upgrade. This can be recorded during normal play. The fresh run settles ordinary bulk fusion and post-evolution duplicate draws.

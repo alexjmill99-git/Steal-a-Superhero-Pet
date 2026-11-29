@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="512" height="512">
+  <title>Slipstream Hare face</title>
+  <polygon points="66,450 86,270 171,187 285,224 402,365 407,495 355,621 238,673 122,611" fill="#352C34"/>
+  <polygon points="934,450 914,270 829,187 715,224 598,365 593,495 645,621 762,673 878,611" fill="#352C34"/>
+  <polygon points="102,443 118,307 195,230 271,258 367,377 371,482 326,583 229,623 145,575" fill="#FFF2CF"/>
+  <polygon points="898,443 882,307 805,230 729,258 633,377 629,482 674,583 771,623 855,575" fill="#FFF2CF"/>
+  <polygon points="172,378 221,285 272,279 332,372 333,502 278,592 215,588 177,526" fill="#58BDAA"/>
+  <polygon points="828,378 779,285 728,279 668,372 667,502 722,592 785,588 823,526" fill="#58BDAA"/>
+  <polygon points="228,364 274,326 306,382 307,486 268,550 221,494" fill="#2A3341"/>
+  <polygon points="772,364 726,326 694,382 693,486 732,550 779,494" fill="#2A3341"/>
+  <rect x="233" y="357" width="43" height="68" rx="14" fill="#FFF3DB"/>
+  <rect x="724" y="357" width="43" height="68" rx="14" fill="#FFF3DB"/>
+  <rect x="269" y="484" width="22" height="28" fill="#AFEFDD"/>
+  <rect x="709" y="484" width="22" height="28" fill="#AFEFDD"/>
+  <polygon points="86,238 135,164 219,120 305,156 331,204 239,182 158,188" fill="#875543"/>
+  <polygon points="914,238 865,164 781,120 695,156 669,204 761,182 842,188" fill="#875543"/>
+  <rect x="116" y="677" width="118" height="41" rx="16" fill="#D9927C"/>
+  <rect x="766" y="677" width="118" height="41" rx="16" fill="#D9927C"/>
+  <rect x="141" y="725" width="60" height="20" fill="#BF765F"/>
+  <rect x="799" y="725" width="60" height="20" fill="#BF765F"/>
+</svg>

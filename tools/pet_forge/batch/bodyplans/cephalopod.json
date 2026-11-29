@@ -1,0 +1,593 @@
+{
+ "topology": "cephalopod",
+ "tripo_topology": "octopod",
+ "tripo_topology_fallback": "others",
+ "status": "measured on S28 Inkwake body v2 (Blender route), 29 Nov; approved by the coordinator on the v9 measurement, re-measured on v2",
+ "reference_rigs": [],
+ "frame": "Model pivot on the floor under the arm crown, +Y up, rig faces -Z.",
+ "sides": {
+  "L": "-X",
+  "R": "+X",
+  "note": "New templates use L = -X, the creature's anatomical left. The arms are numbered front (1) to rear (4) on each side."
+ },
+ "bones": {
+  "Root": {
+   "parent": "",
+   "synthetic": true,
+   "note": "Floor pivot; the Label and GroundFX sockets hang here."
+  },
+  "Body": {
+   "parent": "Root",
+   "note": "Arm crown, head and mantle as one rigid mass. Mantle motion comes from Body pitch and roll. A separate Mantle region bone is added only when a cast needs the hood to move on its own (owner rule 29 Nov)."
+  },
+  "Arm1L": {
+   "parent": "Body",
+   "side": "L",
+   "note": "Front pair, inner half of the arm (root to the ground contact)."
+  },
+  "ArmTip1L": {
+   "parent": "Arm1L",
+   "side": "L",
+   "note": "Front pair, outer half (contact to the curled tip)."
+  },
+  "Arm2L": {
+   "parent": "Body",
+   "side": "L"
+  },
+  "ArmTip2L": {
+   "parent": "Arm2L",
+   "side": "L"
+  },
+  "Arm3L": {
+   "parent": "Body",
+   "side": "L"
+  },
+  "ArmTip3L": {
+   "parent": "Arm3L",
+   "side": "L"
+  },
+  "Arm4L": {
+   "parent": "Body",
+   "side": "L",
+   "note": "Rear pair."
+  },
+  "ArmTip4L": {
+   "parent": "Arm4L",
+   "side": "L"
+  },
+  "Arm1R": {
+   "parent": "Body",
+   "side": "R"
+  },
+  "ArmTip1R": {
+   "parent": "Arm1R",
+   "side": "R"
+  },
+  "Arm2R": {
+   "parent": "Body",
+   "side": "R"
+  },
+  "ArmTip2R": {
+   "parent": "Arm2R",
+   "side": "R"
+  },
+  "Arm3R": {
+   "parent": "Body",
+   "side": "R"
+  },
+  "ArmTip3R": {
+   "parent": "Arm3R",
+   "side": "R"
+  },
+  "Arm4R": {
+   "parent": "Body",
+   "side": "R"
+  },
+  "ArmTip4R": {
+   "parent": "Arm4R",
+   "side": "R"
+  }
+ },
+ "bone_budget": "18 template bones (Root, Body, 16 arm bones) plus 4 default sockets = 22 of the 26 per mesh (sockets count). That leaves 4 for species region bones and sockets. S28 adds Siphon and CastOrigin and moves PortraitAim, for 24. Three segments per arm would need 34 and does not fit.",
+ "tripo_map": {
+  "note": "Arms map by each source bone's weighted centroid (weight_rules): azimuth caz about radial_centre (0 front, 90 side, 180 back), side by sign(cx), and the centroid's distance from the centre line (cabsx) separates the inner Arm segment (< 0.21) from the outer ArmTip (> 0.21). Measured on S28 body v2, whose source rig is a two-bone-per-arm proxy (root at the crown junction, tip at a blended ring at 45% of horizontal reach, weights by construction): Arm roots caz 38/68/127/153 cabsx .12/.17/.17/.10, tips caz 43/59/127/152 cabsx .32/.37/.43/.25. A Tripo octopod rig would need segments_geometric instead; on S28 its default root band (10-25th percentile of distance) sat mid-arm because suckers and tips hold most vertices, so check root pivots before trusting a geometric split. Mantle, head, eyes and face stay on Body; Siphon is a species region bone.",
+  "radial_centre": [
+   0,
+   0.251,
+   -0.057
+  ],
+  "rules": [],
+  "weight_rules": [
+   {
+    "bone": "Arm1{S}",
+    "where": {
+     "cabsx": [
+      0.05,
+      0.21
+     ],
+     "caz": [
+      25,
+      50
+     ]
+    }
+   },
+   {
+    "bone": "ArmTip1{S}",
+    "where": {
+     "cabsx": [
+      0.21,
+      0.5
+     ],
+     "caz": [
+      25,
+      50
+     ]
+    }
+   },
+   {
+    "bone": "Arm2{S}",
+    "where": {
+     "cabsx": [
+      0.05,
+      0.21
+     ],
+     "caz": [
+      50,
+      90
+     ]
+    }
+   },
+   {
+    "bone": "ArmTip2{S}",
+    "where": {
+     "cabsx": [
+      0.21,
+      0.5
+     ],
+     "caz": [
+      50,
+      90
+     ]
+    }
+   },
+   {
+    "bone": "Arm3{S}",
+    "where": {
+     "cabsx": [
+      0.05,
+      0.21
+     ],
+     "caz": [
+      100,
+      140
+     ]
+    }
+   },
+   {
+    "bone": "ArmTip3{S}",
+    "where": {
+     "cabsx": [
+      0.21,
+      0.5
+     ],
+     "caz": [
+      100,
+      140
+     ]
+    }
+   },
+   {
+    "bone": "Arm4{S}",
+    "where": {
+     "cabsx": [
+      0.05,
+      0.21
+     ],
+     "caz": [
+      140,
+      178
+     ]
+    }
+   },
+   {
+    "bone": "ArmTip4{S}",
+    "where": {
+     "cabsx": [
+      0.21,
+      0.5
+     ],
+     "caz": [
+      140,
+      178
+     ]
+    }
+   }
+  ],
+  "measured_S28": "29 Nov, S28 body v2 (owner-approved Blender build) proxy rig: weighted-centroid azimuth about the crown Arm1 42.4 (cy .56, the high hooked arm), Arm2 59.9 (cy .37), Arm3 127.2 (cy .12), Arm4 152.1 (cy .09); L/R identical. Superseded v9 values: 40.8/56.0/134.6/151.0."
+ },
+ "regions": [],
+ "regions_note": "Template-level region bones: none. Species add them in settings rig.regions only when needed (owner decision 29 Nov), each with a reason. Typical cases: Siphon (S28's card asks for a separately aimable siphon), and Mantle if a cast lifts or squeezes the hood apart from the crown.",
+ "sockets": {
+  "CastOrigin": {
+   "parent": "Body",
+   "at": "extreme",
+   "bone": "Body",
+   "axis": "-z",
+   "note": "Default: front of the face. S28 moves it onto its Siphon region bone."
+  },
+  "PortraitAim": {
+   "parent": "Body",
+   "at": "frac",
+   "frac": [
+    0,
+    0.55,
+    -0.35
+   ],
+   "note": "Eye line; adjust per species from the rig."
+  },
+  "Label": {
+   "parent": "Root",
+   "at": "above_top",
+   "clearance_studs": 0.6
+  },
+  "GroundFX": {
+   "parent": "Root",
+   "at": "floor_centre"
+  }
+ },
+ "pose": {
+  "controller": "src/shared/Pets/BodyPlanPose.luau",
+  "kind": "cephalopod",
+  "drives": [
+   "Body",
+   "Arm1L",
+   "ArmTip1L",
+   "Arm2L",
+   "ArmTip2L",
+   "Arm3L",
+   "ArmTip3L",
+   "Arm4L",
+   "ArmTip4L",
+   "Arm1R",
+   "ArmTip1R",
+   "Arm2R",
+   "ArmTip2R",
+   "Arm3R",
+   "ArmTip3R",
+   "Arm4R",
+   "ArmTip4R"
+  ],
+  "axes": "Bones are model-aligned (convert_rig writes positions only), so an arm's lift axis depends on its direction. Each arm's rest azimuth, measured from the rig, is in motion.arms. Lift turns the arm about (dir x up), sweep turns it about Y (positive = back, R mirrored), and tip curl turns ArmTip about its own lift axis.",
+  "gait": "Jet and glide (v185 benchmark): in the first jet_frac of each travel cycle every arm sweeps back and lifts together while Body surges and pitches nose-down; in the rest of the cycle the arms stream back, ease open and the tips curl after them (tip lag through softer springs). Idle: a 3 s hood breath (Body pitch and rise) with each arm exploring at its own phase offset. Turn: inside arms gather (lift and sweep in), outside arms reach (lower and sweep out), Body leans into the turn and the rear pairs trail.",
+  "defaults_note": "Same nesting as a settings motion block, read by the draft function D:/Roblox/SuperheroPets/pet-forge/S28/cephalopod-motion-draft.luau. Since bone names carry the arm index before the side, spring keys like 'Arm{S}' do not expand; list Arm1{S}..Arm4{S} instead, or rely on BodyPlanPose's 'Arm' prefix (24) and set ArmTip per index.",
+  "defaults": {
+   "cycle": {
+    "idle_s": 3.0,
+    "travel_s": 1.1
+   },
+   "breath": {
+    "amp": 0.04,
+    "period_s": 3.0
+   },
+   "mantle": {
+    "breath_pitch_deg": 3
+   },
+   "arms": [
+    {
+     "azimuth_deg": 39.8
+    },
+    {
+     "azimuth_deg": 63.5
+    },
+    {
+     "azimuth_deg": 131.7
+    },
+    {
+     "azimuth_deg": 160.2
+    }
+   ],
+   "explore": {
+    "period_s": 3.0,
+    "lift_deg": 7,
+    "sweep_deg": 6,
+    "tip_deg": 12
+   },
+   "jet": {
+    "frac": 0.3,
+    "sweep_deg": 28,
+    "lift_deg": 14,
+    "tip_deg": -18,
+    "surge": 0.18,
+    "pitch_deg": -10,
+    "trail_deg": 10,
+    "glide_tip_deg": 16
+   },
+   "turn": {
+    "full_rate": 3,
+    "lean_deg": 8,
+    "gather_deg": 16,
+    "reach_deg": 12
+   },
+   "springs": {
+    "Body": 16,
+    "Arm1{S}": 20,
+    "Arm2{S}": 20,
+    "Arm3{S}": 20,
+    "Arm4{S}": 20,
+    "ArmTip1{S}": 11,
+    "ArmTip2{S}": 11,
+    "ArmTip3{S}": 11,
+    "ArmTip4{S}": 11
+   }
+  }
+ },
+ "extremes": [
+  {
+   "name": "gather (recovery tuck)",
+   "pose": {
+    "Arm1{S}": [
+     26.3,
+     -5.1,
+     -21.6
+    ],
+    "ArmTip1{S}": [
+     29.8,
+     -6.6,
+     -24.5
+    ],
+    "Arm2{S}": [
+     14.9,
+     -4.1,
+     -31.0
+    ],
+    "ArmTip2{S}": [
+     16.8,
+     -5.4,
+     -35.3
+    ],
+    "Arm3{S}": [
+     -22.5,
+     5.2,
+     -25.5
+    ],
+    "ArmTip3{S}": [
+     -25.5,
+     6.7,
+     -28.9
+    ],
+    "Arm4{S}": [
+     -32.7,
+     3.3,
+     -11.2
+    ],
+    "ArmTip4{S}": [
+     -37.3,
+     4.3,
+     -12.6
+    ]
+   }
+  },
+  {
+   "name": "spread (Undertint erupt)",
+   "pose": {
+    "Arm1{S}": [
+     -11.5,
+     -1.0,
+     9.5
+    ],
+    "ArmTip1{S}": [
+     -22.6,
+     -3.8,
+     18.7
+    ],
+    "Arm2{S}": [
+     -6.6,
+     -0.8,
+     13.4
+    ],
+    "ArmTip2{S}": [
+     -12.9,
+     -3.1,
+     26.6
+    ],
+    "Arm3{S}": [
+     9.9,
+     1.0,
+     11.2
+    ],
+    "ArmTip3{S}": [
+     19.5,
+     3.8,
+     22.0
+    ],
+    "Arm4{S}": [
+     14.1,
+     0.6,
+     5.0
+    ],
+    "ArmTip4{S}": [
+     28.1,
+     2.4,
+     9.8
+    ]
+   }
+  },
+  {
+   "name": "jet (swept back, lifted)",
+   "pose": {
+    "Arm1{S}": [
+     12.0,
+     26.6,
+     -14.5
+    ],
+    "ArmTip1{S}": [
+     -13.7,
+     -1.4,
+     11.4
+    ],
+    "Arm2{S}": [
+     7.0,
+     27.1,
+     -15.8
+    ],
+    "ArmTip2{S}": [
+     -7.9,
+     -1.1,
+     16.1
+    ],
+    "Arm3{S}": [
+     -10.5,
+     28.4,
+     -5.5
+    ],
+    "ArmTip3{S}": [
+     11.9,
+     1.4,
+     13.4
+    ],
+    "Arm4{S}": [
+     -14.9,
+     27.7,
+     2.2
+    ],
+    "ArmTip4{S}": [
+     16.9,
+     0.9,
+     6.0
+    ],
+    "Body": [
+     -10,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "turn left (inside gather, outside reach)",
+   "pose": {
+    "Arm1L": [
+     12.4,
+     -8.9,
+     -8.5
+    ],
+    "Arm2L": [
+     7.2,
+     -8.8,
+     -13.3
+    ],
+    "Arm3L": [
+     -10.6,
+     -6.8,
+     -13.4
+    ],
+    "Arm4L": [
+     -15.1,
+     -7.0,
+     -7.4
+    ],
+    "ArmTip1L": [
+     7.7,
+     -0.4,
+     -6.4
+    ],
+    "ArmTip2L": [
+     4.5,
+     -0.3,
+     -8.9
+    ],
+    "ArmTip3L": [
+     -6.6,
+     0.4,
+     -7.5
+    ],
+    "ArmTip4L": [
+     -9.4,
+     0.3,
+     -3.4
+    ],
+    "Arm1R": [
+     -9.3,
+     6.5,
+     -6.7
+    ],
+    "Arm2R": [
+     -5.4,
+     6.5,
+     -10.2
+    ],
+    "Arm3R": [
+     8.0,
+     5.3,
+     -9.8
+    ],
+    "Arm4R": [
+     11.3,
+     5.5,
+     -5.2
+    ],
+    "Body": [
+     0,
+     0,
+     -8
+    ]
+   }
+  },
+  {
+   "name": "siphon aim (forward-out, down)",
+   "pose": {
+    "Siphon": [
+     -20,
+     30,
+     0
+    ]
+   }
+  },
+  {
+   "name": "explore max (idle, alternating)",
+   "pose": {
+    "Arm1L": [
+     5.4,
+     5.8,
+     -5.0
+    ],
+    "Arm2L": [
+     -3.1,
+     -6.2,
+     5.9
+    ],
+    "Arm3L": [
+     -4.7,
+     -5.8,
+     -5.7
+    ],
+    "Arm4L": [
+     6.6,
+     6.1,
+     1.7
+    ],
+    "ArmTip1L": [
+     9.2,
+     -0.6,
+     -7.6
+    ],
+    "ArmTip2L": [
+     -5.3,
+     -0.5,
+     10.7
+    ],
+    "ArmTip3L": [
+     -7.9,
+     0.6,
+     -8.9
+    ],
+    "ArmTip4L": [
+     11.3,
+     0.4,
+     4.0
+    ]
+   }
+  }
+ ],
+ "tripo_topology_fallback_note": "From S53 (29 Nov, relayed by the coordinator): the Tripo others FBX faces Blender +X (use blender_front +X). Its 29-bone tree has a Root hub with about 9 asymmetric radial spokes at rim height and a centre chain that owns both sides' inner limbs. Head and tail positions are a radial guess, so map by weight_rules (weighted centroid), never by bone name or position. Dump: S53-others-skeleton.json in S53's notes folder. Used only if octopod fails and a rig retry is approved.",
+ "extremes_note": "Euler angles (game frame, CFrame.Angles X*Y*Z, L-authored) derived from per-arm axis-angle: lift about (arm dir x up), sweep about Y (+ back), tip curl about the same lift axis. Arm directions measured from S28 joints (root to tip, horizontal). The R side of the turn pose is written explicitly (yaw/roll pre-mirrored)."
+}

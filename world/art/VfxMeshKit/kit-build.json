@@ -1,0 +1,2670 @@
+{
+ "CrescentThin": {
+  "kind": "energy",
+  "family": "crescent",
+  "archetypes": "WAVE, SPIN, RUSH (M1 slashes, finisher arcs, thrown sickle arcs)",
+  "notes": "Slash crescent in the XZ plane bulging to -Z; pivot is the curvature centre (swing root). Rotate 90 deg about Z for a vertical arc.",
+  "scale": "width = chord across the tips (X)",
+  "symmetric": false,
+  "uv": false,
+  "flat": false,
+  "triangles": 672,
+  "outlineTriangles": 672,
+  "components": 1,
+  "nativeSize": [
+   1.0,
+   0.01915,
+   0.43152
+  ],
+  "exportSize": [
+   8.0,
+   0.1532,
+   3.4521
+  ],
+  "pivot": [
+   0.0,
+   0.0,
+   0.34973
+  ],
+  "anchors": {
+   "root": [
+    0.0,
+    0.0,
+    0.34973
+   ],
+   "front": [
+    0.0,
+    0.0,
+    -0.21605
+   ],
+   "back": [
+    0.0,
+    0.0,
+    -0.1384
+   ],
+   "tipR": [
+    0.5,
+    0.0,
+    0.21576
+   ],
+   "tipL": [
+    -0.5,
+    0.0,
+    0.21576
+   ]
+  },
+  "outlineFraction": 0.01,
+  "outlineNativeSize": [
+   1.02737,
+   0.03945,
+   0.47047
+  ],
+  "outlineOffset": [
+   0.0,
+   0.0,
+   -0.00051
+  ]
+ },
+ "CrescentThick": {
+  "kind": "energy",
+  "family": "crescent",
+  "archetypes": "WAVE (F/E wave fronts, Slugger-E style), SPIN",
+  "notes": "Broad moon crescent with a sharp leading edge; pivot at the curvature centre.",
+  "scale": "width = chord across the tips (X)",
+  "symmetric": false,
+  "uv": false,
+  "flat": false,
+  "triangles": 840,
+  "outlineTriangles": 840,
+  "components": 1,
+  "nativeSize": [
+   1.0,
+   0.07017,
+   0.4358
+  ],
+  "exportSize": [
+   8.0,
+   0.5613,
+   3.4864
+  ],
+  "pivot": [
+   -0.0,
+   0.0,
+   0.48237
+  ],
+  "anchors": {
+   "root": [
+    -0.0,
+    0.0,
+    0.48237
+   ],
+   "front": [
+    -0.0,
+    0.0,
+    -0.21819
+   ],
+   "back": [
+    -0.0,
+    0.0,
+    0.01841
+   ],
+   "tipR": [
+    0.4974,
+    0.0,
+    0.2179
+   ],
+   "tipL": [
+    -0.4974,
+    0.0,
+    0.2179
+   ]
+  },
+  "outlineFraction": 0.016,
+  "outlineNativeSize": [
+   1.03975,
+   0.10248,
+   0.48949
+  ],
+  "outlineOffset": [
+   0.0,
+   0.0,
+   0.00062
+  ]
+ },
+ "CrescentNested": {
+  "kind": "energy",
+  "family": "crescent",
+  "archetypes": "WAVE, NOVA (nested crescents 3-4 avatars across, stacked arcs)",
+  "notes": "Three concentric crescents sharing one root, separated by clear gaps wider than each ridge.",
+  "scale": "width = outer chord (X)",
+  "symmetric": false,
+  "uv": false,
+  "flat": false,
+  "triangles": 2016,
+  "outlineTriangles": 2016,
+  "components": 3,
+  "nativeSize": [
+   1.0,
+   0.02234,
+   0.42528
+  ],
+  "exportSize": [
+   8.0,
+   0.1787,
+   3.4022
+  ],
+  "pivot": [
+   0.0,
+   0.0,
+   0.36208
+  ],
+  "anchors": {
+   "root": [
+    0.0,
+    0.0,
+    0.36208
+   ],
+   "front": [
+    0.0,
+    0.0,
+    -0.21289
+   ],
+   "back": [
+    0.0,
+    0.0,
+    -0.14372
+   ],
+   "tipR": [
+    0.5,
+    0.0,
+    0.1801
+   ],
+   "tipL": [
+    -0.5,
+    0.0,
+    0.1801
+   ]
+  },
+  "outlineFraction": 0.01,
+  "outlineNativeSize": [
+   1.01643,
+   0.04286,
+   0.46171
+  ],
+  "outlineOffset": [
+   0.0,
+   0.0,
+   -0.00177
+  ]
+ },
+ "WaveFront": {
+  "kind": "energy",
+  "family": "wave",
+  "archetypes": "WAVE, WALL, DIVE (crescent wave fronts and walls of air, starlight, water)",
+  "notes": "Curved standing front on the ground whose crest leans and curls toward -Z. Pivot = curvature centre on the floor. UV: u along the front, v up the face.",
+  "scale": "height = Y; width = chord (X)",
+  "symmetric": false,
+  "uv": true,
+  "flat": false,
+  "triangles": 1608,
+  "outlineTriangles": 1608,
+  "components": 1,
+  "nativeSize": [
+   1.0,
+   0.29049,
+   0.33558
+  ],
+  "exportSize": [
+   8.0,
+   2.3239,
+   2.6846
+  ],
+  "pivot": [
+   0.0,
+   -0.14524,
+   0.43589
+  ],
+  "anchors": {
+   "root": [
+    0.0,
+    -0.14524,
+    0.43589
+   ],
+   "front": [
+    0.0,
+    -0.14524,
+    -0.04656
+   ],
+   "crest": [
+    0.0,
+    0.15388,
+    -0.16718
+   ]
+  },
+  "outlineFraction": 0.014,
+  "outlineNativeSize": [
+   1.00737,
+   0.34166,
+   0.37239
+  ],
+  "outlineOffset": [
+   0.0,
+   0.00137,
+   0.00325
+  ]
+ },
+ "WaveCurl": {
+  "kind": "energy",
+  "family": "wave",
+  "archetypes": "WALL, WAVE (breaking wave walls, fog/ash/dune banks, slab surf)",
+  "notes": "Breaking wave wall along X that curls over toward -Z. Pivot at the floor under its back. UV: u along X, v up and over the curl.",
+  "scale": "width = X, height = Y",
+  "symmetric": false,
+  "uv": true,
+  "flat": false,
+  "triangles": 2496,
+  "outlineTriangles": 2496,
+  "components": 1,
+  "nativeSize": [
+   1.0,
+   0.4617,
+   0.47711
+  ],
+  "exportSize": [
+   8.0,
+   3.6936,
+   3.8168
+  ],
+  "pivot": [
+   0.0,
+   -0.21048,
+   -0.01205
+  ],
+  "anchors": {
+   "base": [
+    0.0,
+    -0.21048,
+    -0.01205
+   ],
+   "lip": [
+    0.0,
+    0.0384,
+    -0.2012
+   ]
+  },
+  "outlineFraction": 0.014,
+  "outlineNativeSize": [
+   1.03669,
+   0.50326,
+   0.51727
+  ],
+  "outlineOffset": [
+   -0.0,
+   -0.00675,
+   0.00602
+  ]
+ },
+ "BladeSickle": {
+  "kind": "energy",
+  "family": "blade",
+  "archetypes": "RETURN, SPIN, WAVE (sickles, scythe arcs, thrown blades)",
+  "notes": "Sickle blade in the XZ plane; pivot at the bounding-box centre so a thrown blade spins about Y on the spot. anchors.root is the heel.",
+  "scale": "width = X",
+  "symmetric": false,
+  "uv": false,
+  "flat": false,
+  "triangles": 624,
+  "outlineTriangles": 624,
+  "components": 1,
+  "nativeSize": [
+   1.0,
+   0.04571,
+   0.77886
+  ],
+  "exportSize": [
+   8.0,
+   0.3657,
+   6.2309
+  ],
+  "pivot": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "anchors": {
+   "root": [
+    -0.42682,
+    0.0,
+    0.21607
+   ],
+   "tip": [
+    0.35516,
+    0.0,
+    0.38943
+   ]
+  },
+  "outlineFraction": 0.012,
+  "outlineNativeSize": [
+   1.03708,
+   0.09287,
+   0.81768
+  ],
+  "outlineOffset": [
+   -0.0016,
+   0.0,
+   -0.00023
+  ]
+ },
+ "ClawCut3": {
+  "kind": "energy",
+  "family": "blade",
+  "archetypes": "WAVE, BLINK, RUSH (three-claw slash marks, claw trenches when laid flat)",
+  "notes": "Three parallel diagonal claw cuts in the XY plane facing -Z.",
+  "scale": "height = Y",
+  "symmetric": false,
+  "uv": false,
+  "flat": false,
+  "triangles": 792,
+  "outlineTriangles": 792,
+  "components": 3,
+  "nativeSize": [
+   0.76711,
+   1.0,
+   0.02595
+  ],
+  "exportSize": [
+   6.1369,
+   8.0,
+   0.2076
+  ],
+  "pivot": [
+   -0.00166,
+   0.0,
+   -0.0
+  ],
+  "anchors": {
+   "centre": [
+    -0.00166,
+    0.0,
+    -0.0
+   ]
+  },
+  "outlineFraction": 0.01,
+  "outlineNativeSize": [
+   0.79098,
+   1.03758,
+   0.04697
+  ],
+  "outlineOffset": [
+   0.00255,
+   -0.00091,
+   0.0
+  ]
+ },
+ "CutX": {
+  "kind": "energy",
+  "family": "blade",
+  "archetypes": "WAVE finisher, MARK, BLINK (X cuts, crossing slashes)",
+  "notes": "Two crossing slashes in the XY plane facing -Z.",
+  "scale": "width = X",
+  "symmetric": false,
+  "uv": false,
+  "flat": false,
+  "triangles": 528,
+  "outlineTriangles": 528,
+  "components": 2,
+  "nativeSize": [
+   1.0,
+   1.0,
+   0.03968
+  ],
+  "exportSize": [
+   8.0,
+   8.0,
+   0.3175
+  ],
+  "pivot": [
+   0.0,
+   0.0,
+   0.006
+  ],
+  "anchors": {
+   "centre": [
+    0.0,
+    0.0,
+    0.006
+   ]
+  },
+  "outlineFraction": 0.01,
+  "outlineNativeSize": [
+   1.02818,
+   1.03065,
+   0.06049
+  ],
+  "outlineOffset": [
+   -0.00124,
+   0.0,
+   -0.0
+  ]
+ },
+ "CutLine": {
+  "kind": "energy",
+  "family": "blade",
+  "archetypes": "RUSH, BLINK, CHAIN (hair-thin cut lines, lane cuts, strike lines)",
+  "notes": "Needle-thin tapered line along X. Scale X for length and Y/Z together for weight.",
+  "scale": "length = X",
+  "symmetric": false,
+  "uv": false,
+  "flat": false,
+  "triangles": 144,
+  "outlineTriangles": 144,
+  "components": 1,
+  "nativeSize": [
+   1.0,
+   0.03392,
+   0.02396
+  ],
+  "exportSize": [
+   8.0,
+   0.2713,
+   0.1917
+  ],
+  "pivot": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "anchors": {
+   "start": [
+    -0.5,
+    0.0,
+    0.0
+   ],
+   "finish": [
+    0.5,
+    0.0,
+    0.0
+   ]
+  },
+  "outlineFraction": 0.004,
+  "outlineNativeSize": [
+   1.016,
+   0.04778,
+   0.03377
+  ],
+  "outlineOffset": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "ConeShock": {
+  "kind": "energy",
+  "family": "cone",
+  "archetypes": "DIVE, RUSH, CHARGE, NOVA (sonic boom and shock cones trailing a dash)",
+  "notes": "Hollow Mach cone, apex at the pivot, opening along +Y, ribbed with a scalloped lip so spinning reads. Point +Y backward along the travel line.",
+  "scale": "length = Y, mouth diameter = X/Z",
+  "symmetric": "Y",
+  "uv": false,
+  "flat": false,
+  "triangles": 1984,
+  "outlineTriangles": 1984,
+  "components": 1,
+  "nativeSize": [
+   1.0,
+   0.90298,
+   1.0
+  ],
+  "exportSize": [
+   8.0,
+   7.2238,
+   8.0
+  ],
+  "pivot": [
+   0.0,
+   -0.45149,
+   0.0
+  ],
+  "anchors": {
+   "apex": [
+    0.0,
+    -0.45149,
+    0.0
+   ],
+   "mouth": [
+    0.0,
+    0.45149,
+    0.0
+   ]
+  },
+  "outlineFraction": 0.012,
+  "outlineNativeSize": [
+   1.00142,
+   0.93556,
+   1.00142
+  ],
+  "outlineOffset": [
+   0.0,
+   -0.00171,
+   0.0
+  ]
+ },
+ "ConeRings": {
+  "kind": "energy",
+  "family": "cone",
+  "archetypes": "WAVE, BEAM, CHARGE (sonic cone of stacked rings, psi ring beams)",
+  "notes": "Five separated rings growing along +Y; apex (pivot) sits below the first ring.",
+  "scale": "length = Y",
+  "symmetric": "Y",
+  "uv": false,
+  "flat": false,
+  "triangles": 2560,
+  "outlineTriangles": 2560,
+  "components": 5,
+  "nativeSize": [
+   1.0,
+   0.8002,
+   1.0
+  ],
+  "exportSize": [
+   8.0,
+   6.4016,
+   8.0
+  ],
+  "pivot": [
+   0.0,
+   -0.54091,
+   0.0
+  ],
+  "anchors": {
+   "apex": [
+    0.0,
+    -0.54091,
+    0.0
+   ],
+   "mouth": [
+    0.0,
+    0.39719,
+    0.0
+   ]
+  },
+  "outlineFraction": 0.008,
+  "outlineNativeSize": [
+   1.02009,
+   0.81666,
+   1.02009
+  ],
+  "outlineOffset": [
+   0.0,
+   -1e-05,
+   0.0
+  ]
+ },
+ "ConeSpeed": {
+  "kind": "energy",
+  "family": "cone",
+  "archetypes": "BEAM, NOVA, WAVE (speed cones, breath and frost cones, wide light cones)",
+  "notes": "Twisted fluted cone with a jagged mouth; spinning about Y reads as streaks pouring forward.",
+  "scale": "length = Y",
+  "symmetric": "Y",
+  "uv": false,
+  "flat": false,
+  "triangles": 2880,
+  "outlineTriangles": 2880,
+  "components": 1,
+  "nativeSize": [
+   0.7661,
+   1.0,
+   0.7661
+  ],
+  "exportSize": [
+   6.1288,
+   8.0,
+   6.1288
+  ],
+  "pivot": [
+   0.0,
+   -0.5,
+   0.0
+  ],
+  "anchors": {
+   "apex": [
+    0.0,
+    -0.5,
+    0.0
+   ],
+   "mouth": [
+    0.0,
+    0.50318,
+    0.0
+   ]
+  },
+  "outlineFraction": 0.01,
+  "outlineNativeSize": [
+   0.79751,
+   1.03325,
+   0.79751
+  ],
+  "outlineOffset": [
+   -0.0,
+   -0.00338,
+   0.0
+  ]
+ },
+ "BeamCylinder": {
+  "kind": "energy",
+  "family": "beam",
+  "archetypes": "BEAM, PILLAR, CHAIN (beam cores and shells; stack a thin hot core inside a wider shell)",
+  "notes": "Capped beam along +Y from the pivot. Six twisted flutes make spin read as flow. UV: u around, v = 0..1 along the length.",
+  "scale": "length = Y, width = X/Z",
+  "symmetric": "Y",
+  "uv": true,
+  "flat": false,
+  "triangles": 1104,
+  "outlineTriangles": 1104,
+  "components": 1,
+  "nativeSize": [
+   0.12825,
+   1.0,
+   0.1284
+  ],
+  "exportSize": [
+   1.026,
+   8.0,
+   1.0272
+  ],
+  "pivot": [
+   0.0,
+   -0.5,
+   0.0
+  ],
+  "anchors": {
+   "start": [
+    0.0,
+    -0.5,
+    0.0
+   ],
+   "finish": [
+    0.0,
+    0.5,
+    0.0
+   ]
+  },
+  "outlineFraction": 0.006,
+  "outlineNativeSize": [
+   0.14047,
+   1.01206,
+   0.1406
+  ],
+  "outlineOffset": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "RingTorus": {
+  "kind": "energy",
+  "family": "ring",
+  "archetypes": "BEAM tunnels, RUSH piercing rings, ORBIT, NOVA, portal rings",
+  "notes": "Torus about Y. Line several up along a beam for a tunnel of rings.",
+  "scale": "diameter = X/Z",
+  "symmetric": "Y",
+  "uv": true,
+  "flat": false,
+  "triangles": 1152,
+  "outlineTriangles": 1152,
+  "components": 1,
+  "nativeSize": [
+   1.0,
+   0.104,
+   1.0
+  ],
+  "exportSize": [
+   8.0,
+   0.832,
+   8.0
+  ],
+  "pivot": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "anchors": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "outlineFraction": 0.01,
+  "outlineNativeSize": [
+   1.02113,
+   0.12449,
+   1.02113
+  ],
+  "outlineOffset": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "FunnelTornado": {
+  "kind": "energy",
+  "family": "funnel",
+  "archetypes": "ROAMER, SPIN, VORTEX (tornado funnels, waterspouts, dust devils, cyclone walls)",
+  "notes": "Open hollow funnel, tip at the pivot, five spiral ridges so a spin about Y reads as climbing wind. UV: u around, v up the outer wall.",
+  "scale": "height = Y, top diameter = X/Z",
+  "symmetric": "Y",
+  "uv": true,
+  "flat": false,
+  "triangles": 2736,
+  "outlineTriangles": 2736,
+  "components": 1,
+  "nativeSize": [
+   0.99237,
+   0.92103,
+   1.0
+  ],
+  "exportSize": [
+   7.939,
+   7.3683,
+   8.0
+  ],
+  "pivot": [
+   -0.00146,
+   -0.46052,
+   0.02883
+  ],
+  "anchors": {
+   "base": [
+    -0.00146,
+    -0.46052,
+    0.02883
+   ],
+   "top": [
+    -0.00146,
+    0.46135,
+    0.02883
+   ]
+  },
+  "outlineFraction": 0.01,
+  "outlineNativeSize": [
+   1.0294,
+   0.94409,
+   1.03752
+  ],
+  "outlineOffset": [
+   0.00014,
+   0.00033,
+   0.00119
+  ]
+ },
+ "FunnelBands": {
+  "kind": "energy",
+  "family": "funnel",
+  "archetypes": "ROAMER, VORTEX, SPIN (open spiral bands; nest over FunnelTornado and counter-rotate)",
+  "notes": "Three spiral ribbons on a funnel 6% wider than FunnelTornado at the same scale, so the two nest without touching.",
+  "scale": "same Size as FunnelTornado",
+  "symmetric": "Y",
+  "uv": false,
+  "flat": false,
+  "triangles": 1488,
+  "outlineTriangles": 1488,
+  "components": 3,
+  "nativeSize": [
+   1.0,
+   0.96584,
+   0.99687
+  ],
+  "exportSize": [
+   8.0,
+   7.7267,
+   7.9749
+  ],
+  "pivot": [
+   -0.03788,
+   -0.53447,
+   -0.00435
+  ],
+  "anchors": {
+   "base": [
+    -0.03788,
+    -0.53447,
+    -0.00435
+   ],
+   "top": [
+    -0.03788,
+    0.49648,
+    -0.00435
+   ]
+  },
+  "outlineFraction": 0.008,
+  "outlineNativeSize": [
+   1.02965,
+   0.98326,
+   1.02288
+  ],
+  "outlineOffset": [
+   -0.0011,
+   -0.0037,
+   0.00277
+  ]
+ },
+ "HelixRibbon": {
+  "kind": "energy",
+  "family": "helix",
+  "archetypes": "PILLAR, BEAM, WAVE, RETURN (double helix columns and coiled beams)",
+  "notes": "Two ribbons, 2.5 turns up +Y. Spin about Y reads as the helix climbing. UV: u across the ribbon, v along it.",
+  "scale": "height = Y",
+  "symmetric": "Y",
+  "uv": true,
+  "flat": false,
+  "triangles": 1760,
+  "outlineTriangles": 1760,
+  "components": 2,
+  "nativeSize": [
+   0.45788,
+   1.0,
+   0.45809
+  ],
+  "exportSize": [
+   3.663,
+   8.0,
+   3.6647
+  ],
+  "pivot": [
+   0.0,
+   -0.49371,
+   0.0
+  ],
+  "anchors": {
+   "base": [
+    0.0,
+    -0.49371,
+    0.0
+   ],
+   "top": [
+    0.0,
+    0.49371,
+    0.0
+   ]
+  },
+  "outlineFraction": 0.008,
+  "outlineNativeSize": [
+   0.48105,
+   1.01634,
+   0.48101
+  ],
+  "outlineOffset": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "HelixCoil": {
+  "kind": "energy",
+  "family": "helix",
+  "archetypes": "ERUPT, CHARGE, LEAP (spring columns, coiled charge, stretched springs)",
+  "notes": "Five-turn spring tube up +Y. Scale Y alone to stretch or compress it.",
+  "scale": "height = Y",
+  "symmetric": "Y",
+  "uv": true,
+  "flat": false,
+  "triangles": 2080,
+  "outlineTriangles": 2080,
+  "components": 1,
+  "nativeSize": [
+   0.65852,
+   1.0,
+   0.65977
+  ],
+  "exportSize": [
+   5.2681,
+   8.0,
+   5.2782
+  ],
+  "pivot": [
+   -0.00045,
+   -0.52391,
+   -9e-05
+  ],
+  "anchors": {
+   "base": [
+    -0.00045,
+    -0.52391,
+    -9e-05
+   ],
+   "top": [
+    -0.00045,
+    0.52403,
+    -9e-05
+   ]
+  },
+  "outlineFraction": 0.008,
+  "outlineNativeSize": [
+   0.67584,
+   1.03183,
+   0.6772
+  ],
+  "outlineOffset": [
+   4e-05,
+   -6e-05,
+   0.0
+  ]
+ },
+ "DomeHex": {
+  "kind": "energy",
+  "family": "dome",
+  "archetypes": "DOMAIN, NOVA, CAGE (hex shield domes, force domes, Guard constructs)",
+  "notes": "Hemisphere of separate hex panels with clear seams (so Neon still reads facets) on a base ring. Panels have an inner face, so it shows from inside a DOMAIN too.",
+  "scale": "diameter = X/Z (height = half)",
+  "symmetric": "Y",
+  "uv": false,
+  "flat": true,
+  "triangles": 1600,
+  "outlineTriangles": 1600,
+  "components": 53,
+  "nativeSize": [
+   1.0,
+   0.47773,
+   1.0
+  ],
+  "exportSize": [
+   8.0,
+   3.8218,
+   8.0
+  ],
+  "pivot": [
+   0.0,
+   -0.23886,
+   0.0
+  ],
+  "anchors": {
+   "centre": [
+    0.0,
+    -0.23886,
+    0.0
+   ],
+   "top": [
+    0.0,
+    0.2419,
+    0.0
+   ]
+  },
+  "outlineFraction": 0.01,
+  "outlineNativeSize": [
+   1.01996,
+   0.51503,
+   1.01996
+  ],
+  "outlineOffset": [
+   0.0,
+   -0.00011,
+   0.0
+  ]
+ },
+ "DomeSmooth": {
+  "kind": "energy",
+  "family": "dome",
+  "archetypes": "DOMAIN, TIME, NOVA (smooth domes, time bubbles, snow and gravity domes)",
+  "notes": "Thin double-walled hemisphere with twelve shallow meridian grooves and a base lip; visible from inside and outside. UV: u around, v from rim over the top.",
+  "scale": "diameter = X/Z",
+  "symmetric": "Y",
+  "uv": true,
+  "flat": false,
+  "triangles": 2688,
+  "outlineTriangles": 2688,
+  "components": 2,
+  "nativeSize": [
+   1.0,
+   0.4717,
+   1.0
+  ],
+  "exportSize": [
+   8.0,
+   3.7736,
+   8.0
+  ],
+  "pivot": [
+   0.0,
+   -0.23585,
+   0.0
+  ],
+  "anchors": {
+   "centre": [
+    0.0,
+    -0.23585,
+    0.0
+   ],
+   "top": [
+    0.0,
+    0.23585,
+    0.0
+   ]
+  },
+  "outlineFraction": 0.01,
+  "outlineNativeSize": [
+   1.01616,
+   0.50034,
+   1.01616
+  ],
+  "outlineOffset": [
+   0.0,
+   -0.0043,
+   0.0
+  ]
+ },
+ "DomeScallop": {
+  "kind": "energy",
+  "family": "dome",
+  "archetypes": "DOMAIN, NOVA, ERUPT (scalloped fog domes, mushroom caps, cloud tiers)",
+  "notes": "Solid eight-lobed, three-tier cloud dome. Put it on a PillarColumn for a mushroom cloud.",
+  "scale": "diameter = X/Z",
+  "symmetric": "Y",
+  "uv": false,
+  "flat": false,
+  "triangles": 1120,
+  "outlineTriangles": 1120,
+  "components": 1,
+  "nativeSize": [
+   1.0,
+   0.50766,
+   1.0
+  ],
+  "exportSize": [
+   8.0,
+   4.0613,
+   8.0
+  ],
+  "pivot": [
+   0.0,
+   -0.25383,
+   0.0
+  ],
+  "anchors": {
+   "centre": [
+    0.0,
+    -0.25383,
+    0.0
+   ],
+   "top": [
+    0.0,
+    0.25383,
+    0.0
+   ]
+  },
+  "outlineFraction": 0.012,
+  "outlineNativeSize": [
+   1.02585,
+   0.54368,
+   1.02585
+  ],
+  "outlineOffset": [
+   0.0,
+   -0.00573,
+   0.0
+  ]
+ },
+ "SphereShell": {
+  "kind": "energy",
+  "family": "sphere",
+  "archetypes": "CHARGE, NOVA, METEOR, ORBIT (orbs, bubbles, plasma shells; nest at 1.0/1.12/1.25)",
+  "notes": "Smooth thin-walled sphere, visible from inside. Stack three at scale steps of 12% and counter-rotate.",
+  "scale": "diameter",
+  "symmetric": "Y",
+  "uv": true,
+  "flat": false,
+  "triangles": 2048,
+  "outlineTriangles": 2048,
+  "components": 1,
+  "nativeSize": [
+   1.0,
+   0.99905,
+   1.0
+  ],
+  "exportSize": [
+   8.0,
+   7.9924,
+   8.0
+  ],
+  "pivot": [
+   0.0,
+   -0.00095,
+   0.0
+  ],
+  "anchors": {
+   "centre": [
+    0.0,
+    -0.00095,
+    0.0
+   ]
+  },
+  "outlineFraction": 0.01,
+  "outlineNativeSize": [
+   1.02017,
+   1.02902,
+   1.02017
+  ],
+  "outlineOffset": [
+   0.0,
+   -0.00494,
+   0.0
+  ]
+ },
+ "SphereHex": {
+  "kind": "energy",
+  "family": "sphere",
+  "archetypes": "CAGE, CHARGE, NOVA (force bubbles, shield spheres, faceted orbs, Freeze shells)",
+  "notes": "Full sphere of separated hex panels with inner faces.",
+  "scale": "diameter",
+  "symmetric": "Y",
+  "uv": false,
+  "flat": true,
+  "triangles": 2160,
+  "outlineTriangles": 2160,
+  "components": 92,
+  "nativeSize": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "exportSize": [
+   8.0,
+   8.0,
+   8.0
+  ],
+  "pivot": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "anchors": {
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "outlineFraction": 0.01,
+  "outlineNativeSize": [
+   1.03708,
+   1.03708,
+   1.03708
+  ],
+  "outlineOffset": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "ShockDisc": {
+  "kind": "energy",
+  "family": "disc",
+  "archetypes": "NOVA, STAMP, LEAP, METEOR (ground shockwave rings with a raised crest)",
+  "notes": "Shockwave band on the floor (inner radius 58% of outer) with a toothed crest at the rim, so it reads as a ring even in flat Neon. Pivot at floor centre. Scale X/Z to expand, keep Y modest.",
+  "scale": "diameter = X/Z",
+  "symmetric": "Y",
+  "uv": false,
+  "flat": false,
+  "triangles": 896,
+  "outlineTriangles": 896,
+  "components": 1,
+  "nativeSize": [
+   1.0,
+   0.065,
+   1.0
+  ],
+  "exportSize": [
+   8.0,
+   0.52,
+   8.0
+  ],
+  "pivot": [
+   0.0,
+   -0.0325,
+   0.0
+  ],
+  "anchors": {
+   "centre": [
+    0.0,
+    -0.0325,
+    0.0
+   ]
+  },
+  "outlineFraction": 0.006,
+  "outlineNativeSize": [
+   1.01201,
+   0.08478,
+   1.01201
+  ],
+  "outlineOffset": [
+   0.0,
+   -0.00211,
+   0.0
+  ]
+ },
+ "RingWall": {
+  "kind": "energy",
+  "family": "ring",
+  "archetypes": "NOVA, CAGE, COLOSSUS (upright ring walls of sound, fire, light; eyewalls)",
+  "notes": "Upright band with sixteen flame-tongue crests so a spin about Y reads. UV: u around, v up.",
+  "scale": "diameter = X/Z, height = Y",
+  "symmetric": "Y",
+  "uv": true,
+  "flat": false,
+  "triangles": 768,
+  "outlineTriangles": 768,
+  "components": 1,
+  "nativeSize": [
+   1.0,
+   0.38314,
+   1.0
+  ],
+  "exportSize": [
+   8.0,
+   3.0651,
+   8.0
+  ],
+  "pivot": [
+   0.0,
+   -0.19157,
+   0.0
+  ],
+  "anchors": {
+   "centre": [
+    0.0,
+    -0.19157,
+    0.0
+   ]
+  },
+  "outlineFraction": 0.008,
+  "outlineNativeSize": [
+   1.03158,
+   0.38777,
+   1.03158
+  ],
+  "outlineOffset": [
+   0.0,
+   -0.00048,
+   0.0
+  ]
+ },
+ "DiscRipple": {
+  "kind": "energy",
+  "family": "disc",
+  "archetypes": "NOVA, CHARGE, STAMP (concentric ripples on the floor; stand it upright as a gong shock plate)",
+  "notes": "Four separated concentric ripple bands (gaps read in flat Neon). Rotate 90 deg about X for an upright gong or shield-slam ripple.",
+  "scale": "diameter = X/Z",
+  "symmetric": "Y",
+  "uv": false,
+  "flat": false,
+  "triangles": 2240,
+  "outlineTriangles": 2240,
+  "components": 4,
+  "nativeSize": [
+   1.0,
+   0.03,
+   1.0
+  ],
+  "exportSize": [
+   8.0,
+   0.24,
+   8.0
+  ],
+  "pivot": [
+   0.0,
+   -0.015,
+   0.0
+  ],
+  "anchors": {
+   "centre": [
+    0.0,
+    -0.015,
+    0.0
+   ]
+  },
+  "outlineFraction": 0.006,
+  "outlineNativeSize": [
+   1.003,
+   0.04898,
+   1.003
+  ],
+  "outlineOffset": [
+   0.0,
+   -0.00244,
+   0.0
+  ]
+ },
+ "SpiralDisc": {
+  "kind": "energy",
+  "family": "disc",
+  "archetypes": "VORTEX, DOMAIN (vortex and whirlpool discs, spiral pull fields)",
+  "notes": "Five tapered spiral arms around a hub, flat on the floor; spin about Y pulls inward or outward.",
+  "scale": "diameter = X/Z",
+  "symmetric": "Y",
+  "uv": false,
+  "flat": false,
+  "triangles": 2484,
+  "outlineTriangles": 2484,
+  "components": 6,
+  "nativeSize": [
+   0.98314,
+   0.04433,
+   1.0
+  ],
+  "exportSize": [
+   7.8651,
+   0.3547,
+   8.0
+  ],
+  "pivot": [
+   -0.02345,
+   -0.01063,
+   -0.00961
+  ],
+  "anchors": {
+   "centre": [
+    -0.02345,
+    -0.01063,
+    -0.00961
+   ]
+  },
+  "outlineFraction": 0.008,
+  "outlineNativeSize": [
+   1.01327,
+   0.06568,
+   1.02239
+  ],
+  "outlineOffset": [
+   0.00092,
+   -0.00267,
+   -0.00479
+  ]
+ },
+ "SigilRing": {
+  "kind": "energy",
+  "family": "glyph",
+  "archetypes": "MARK, DOMAIN, PILLAR, SKY (spell circles, sigils under pillars, Mark glyph rings)",
+  "notes": "Flat spell circle: three rings, twelve ticks and a hexagram. Spin about Y. Stand it upright for a floating glyph.",
+  "scale": "diameter = X/Z",
+  "symmetric": "Y",
+  "uv": false,
+  "flat": true,
+  "triangles": 2328,
+  "outlineTriangles": 2328,
+  "components": 21,
+  "nativeSize": [
+   1.0,
+   0.015,
+   1.0
+  ],
+  "exportSize": [
+   8.0,
+   0.12,
+   8.0
+  ],
+  "pivot": [
+   0.0,
+   -0.0075,
+   0.0
+  ],
+  "anchors": {
+   "centre": [
+    0.0,
+    -0.0075,
+    0.0
+   ]
+  },
+  "outlineFraction": 0.006,
+  "outlineNativeSize": [
+   1.00919,
+   0.03639,
+   1.00919
+  ],
+  "outlineOffset": [
+   0.0,
+   -0.0005,
+   0.0
+  ]
+ },
+ "PillarColumn": {
+  "kind": "energy",
+  "family": "pillar",
+  "archetypes": "PILLAR, ERUPT, METEOR impact columns, TOTEM (light, fire, ash and stillness columns)",
+  "notes": "Erupting column: twisted fluted body that bursts open at the top into a hollow crown of twelve tongues; spin reads as rising. UV: u around, v up.",
+  "scale": "height = Y, diameter = X/Z",
+  "symmetric": "Y",
+  "uv": true,
+  "flat": false,
+  "triangles": 2808,
+  "outlineTriangles": 2808,
+  "components": 1,
+  "nativeSize": [
+   0.48226,
+   1.0,
+   0.48226
+  ],
+  "exportSize": [
+   3.8581,
+   8.0,
+   3.8581
+  ],
+  "pivot": [
+   0.0,
+   -0.5,
+   0.0
+  ],
+  "anchors": {
+   "base": [
+    0.0,
+    -0.5,
+    0.0
+   ],
+   "top": [
+    0.0,
+    0.5022,
+    0.0
+   ]
+  },
+  "outlineFraction": 0.008,
+  "outlineNativeSize": [
+   0.50484,
+   1.02647,
+   0.50484
+  ],
+  "outlineOffset": [
+   0.0,
+   -0.00252,
+   0.0
+  ]
+ },
+ "SpikeCluster": {
+  "kind": "energy",
+  "family": "spike",
+  "archetypes": "FISSURE, ERUPT, CAGE (fissure spikes, crystal growths, ice spires, thorn rows)",
+  "notes": "Seven hexagonal crystal spikes from one base, the tallest in the middle. Base sits just below the floor.",
+  "scale": "height = Y",
+  "symmetric": false,
+  "uv": false,
+  "flat": true,
+  "triangles": 252,
+  "outlineTriangles": 252,
+  "components": 7,
+  "nativeSize": [
+   0.82439,
+   1.0,
+   0.61883
+  ],
+  "exportSize": [
+   6.5951,
+   8.0,
+   4.9507
+  ],
+  "pivot": [
+   -0.0091,
+   -0.43765,
+   -0.00379
+  ],
+  "anchors": {
+   "base": [
+    -0.0091,
+    -0.43765,
+    -0.00379
+   ],
+   "top": [
+    -0.0091,
+    0.5,
+    -0.00379
+   ]
+  },
+  "outlineFraction": 0.01,
+  "outlineNativeSize": [
+   0.8442,
+   1.03302,
+   0.6416
+  ],
+  "outlineOffset": [
+   0.00034,
+   0.00349,
+   4e-05
+  ]
+ },
+ "SpikeSingle": {
+  "kind": "energy",
+  "family": "spike",
+  "archetypes": "FISSURE, ERUPT, BARRAGE, CAGE bars (single spires, quills, needles, spear sprouts)",
+  "notes": "One tall hexagonal spike, base at the pivot.",
+  "scale": "height = Y",
+  "symmetric": false,
+  "uv": false,
+  "flat": true,
+  "triangles": 36,
+  "outlineTriangles": 36,
+  "components": 1,
+  "nativeSize": [
+   0.14128,
+   1.0,
+   0.16314
+  ],
+  "exportSize": [
+   1.1302,
+   8.0,
+   1.3051
+  ],
+  "pivot": [
+   0.0,
+   -0.48039,
+   0.0
+  ],
+  "anchors": {
+   "base": [
+    0.0,
+    -0.48039,
+    0.0
+   ],
+   "tip": [
+    0.0,
+    0.5,
+    0.0
+   ]
+  },
+  "outlineFraction": 0.008,
+  "outlineNativeSize": [
+   0.1634,
+   1.024,
+   0.18868
+  ],
+  "outlineOffset": [
+   0.0,
+   0.004,
+   0.0
+  ]
+ },
+ "BoltStrip": {
+  "kind": "energy",
+  "family": "bolt",
+  "archetypes": "PILLAR, CHAIN, SKY, ERUPT (lightning strikes and arcs)",
+  "notes": "Zigzag bolt from the sky (+Y) to the strike point at the pivot, in the XY plane.",
+  "scale": "height = Y",
+  "symmetric": false,
+  "uv": false,
+  "flat": true,
+  "triangles": 184,
+  "outlineTriangles": 184,
+  "components": 1,
+  "nativeSize": [
+   0.25635,
+   1.0,
+   0.03
+  ],
+  "exportSize": [
+   2.0508,
+   8.0,
+   0.24
+  ],
+  "pivot": [
+   -0.0145,
+   -0.5,
+   0.0
+  ],
+  "anchors": {
+   "strike": [
+    -0.0145,
+    -0.5,
+    0.0
+   ],
+   "top": [
+    -0.0145,
+    0.5,
+    0.0
+   ]
+  },
+  "outlineFraction": 0.008,
+  "outlineNativeSize": [
+   0.28814,
+   1.02611,
+   0.05205
+  ],
+  "outlineOffset": [
+   -7e-05,
+   -0.00126,
+   0.0
+  ]
+ },
+ "BoltFork": {
+  "kind": "energy",
+  "family": "bolt",
+  "archetypes": "CHAIN, PILLAR, SKY, ERUPT (forked lightning, branching arcs)",
+  "notes": "Main bolt with three thinner branches, XY plane.",
+  "scale": "height = Y",
+  "symmetric": false,
+  "uv": false,
+  "flat": true,
+  "triangles": 400,
+  "outlineTriangles": 400,
+  "components": 4,
+  "nativeSize": [
+   0.60959,
+   1.0,
+   0.03
+  ],
+  "exportSize": [
+   4.8767,
+   8.0,
+   0.24
+  ],
+  "pivot": [
+   0.0048,
+   -0.5,
+   0.0
+  ],
+  "anchors": {
+   "strike": [
+    -0.0152,
+    -0.5,
+    0.0
+   ],
+   "top": [
+    0.0048,
+    0.5,
+    0.0
+   ]
+  },
+  "outlineFraction": 0.008,
+  "outlineNativeSize": [
+   0.634,
+   1.02611,
+   0.05104
+  ],
+  "outlineOffset": [
+   -0.00089,
+   -0.00126,
+   0.0
+  ]
+ },
+ "WindLines": {
+  "kind": "energy",
+  "family": "wind",
+  "archetypes": "aura flare, SPIN, NOVA, WALL (rising and wrapping wind lines around a caster or target)",
+  "notes": "Seven tapered strands curling around +Y at rising heights; spin about Y for swirling wind.",
+  "scale": "height = Y, diameter = X/Z",
+  "symmetric": false,
+  "uv": false,
+  "flat": false,
+  "triangles": 2352,
+  "outlineTriangles": 2352,
+  "components": 7,
+  "nativeSize": [
+   0.82085,
+   1.0,
+   0.91637
+  ],
+  "exportSize": [
+   6.5668,
+   8.0,
+   7.331
+  ],
+  "pivot": [
+   0.00426,
+   -0.55225,
+   -0.03279
+  ],
+  "anchors": {
+   "base": [
+    0.00426,
+    -0.55225,
+    -0.03279
+   ]
+  },
+  "outlineFraction": 0.006,
+  "outlineNativeSize": [
+   0.83411,
+   1.01364,
+   0.92899
+  ],
+  "outlineOffset": [
+   0.00018,
+   -0.0001,
+   5e-05
+  ]
+ },
+ "StreakSheaf": {
+  "kind": "energy",
+  "family": "wind",
+  "archetypes": "RUSH, BARRAGE, DIVE (parallel speed streaks, afterimage wakes, Push skids)",
+  "notes": "Nine needle streaks along Z with sharp heads at -Z and long fading tails toward +Z.",
+  "scale": "length = Z",
+  "symmetric": false,
+  "uv": false,
+  "flat": false,
+  "triangles": 864,
+  "outlineTriangles": 864,
+  "components": 9,
+  "nativeSize": [
+   0.34,
+   0.1811,
+   1.0
+  ],
+  "exportSize": [
+   2.72,
+   1.4488,
+   8.0
+  ],
+  "pivot": [
+   0.01059,
+   0.02574,
+   -0.04044
+  ],
+  "anchors": {
+   "front": [
+    0.01059,
+    0.02574,
+    -0.51461
+   ]
+  },
+  "outlineFraction": 0.004,
+  "outlineNativeSize": [
+   0.35132,
+   0.19242,
+   1.016
+  ],
+  "outlineOffset": [
+   0.0,
+   -0.0,
+   -0.0
+  ]
+ },
+ "StarBurst": {
+  "kind": "energy",
+  "family": "burst",
+  "archetypes": "contact accent for any slot, BARRAGE, TIME (comic impact stars, starbursts)",
+  "notes": "Ten-point comic impact star in the XY plane, domed toward -Z.",
+  "scale": "diameter",
+  "symmetric": false,
+  "uv": false,
+  "flat": true,
+  "triangles": 80,
+  "outlineTriangles": 80,
+  "components": 1,
+  "nativeSize": [
+   1.0,
+   0.93489,
+   0.12488
+  ],
+  "exportSize": [
+   8.0,
+   7.4791,
+   0.9991
+  ],
+  "pivot": [
+   -0.00326,
+   -0.00495,
+   0.00568
+  ],
+  "anchors": {
+   "centre": [
+    -0.00326,
+    -0.00495,
+    0.00568
+   ]
+  },
+  "outlineFraction": 0.01,
+  "outlineNativeSize": [
+   1.01127,
+   0.94858,
+   0.1455
+  ],
+  "outlineOffset": [
+   8e-05,
+   -7e-05,
+   -0.00012
+  ]
+ },
+ "CrackPlane": {
+  "kind": "energy",
+  "family": "crack",
+  "archetypes": "FISSURE, MARK, ERUPT, TIME (cracks hanging in the air, glowing crack webs, broken-glass cracks)",
+  "notes": "Branching crack web in the XY plane facing -Z. Lay it flat (rotate -90 deg about X) for a glowing floor web.",
+  "scale": "diameter = X/Y",
+  "symmetric": false,
+  "uv": false,
+  "flat": true,
+  "triangles": 1296,
+  "outlineTriangles": 1296,
+  "components": 18,
+  "nativeSize": [
+   1.0,
+   0.96902,
+   0.01508
+  ],
+  "exportSize": [
+   8.0,
+   7.7522,
+   0.1206
+  ],
+  "pivot": [
+   0.05524,
+   0.10631,
+   0.0
+  ],
+  "anchors": {
+   "centre": [
+    0.05524,
+    0.10631,
+    0.0
+   ]
+  },
+  "outlineFraction": 0.006,
+  "outlineNativeSize": [
+   1.02369,
+   0.9864,
+   0.03904
+  ],
+  "outlineOffset": [
+   0.00014,
+   -0.00328,
+   0.0
+  ]
+ },
+ "ShardCluster": {
+  "kind": "energy",
+  "family": "shard",
+  "archetypes": "NOVA, BLINK, CAGE shatter, Freeze break (shard bursts frozen mid-explosion)",
+  "notes": "Eleven angular shards radiating from the centre, points outward.",
+  "scale": "diameter",
+  "symmetric": false,
+  "uv": false,
+  "flat": true,
+  "triangles": 160,
+  "outlineTriangles": 160,
+  "components": 11,
+  "nativeSize": [
+   1.0,
+   0.53013,
+   0.87467
+  ],
+  "exportSize": [
+   8.0,
+   4.241,
+   6.9974
+  ],
+  "pivot": [
+   0.02621,
+   -0.05607,
+   -0.05404
+  ],
+  "anchors": {
+   "centre": [
+    0.02621,
+    -0.05607,
+    -0.05404
+   ]
+  },
+  "outlineFraction": 0.008,
+  "outlineNativeSize": [
+   1.03103,
+   0.547,
+   0.90419
+  ],
+  "outlineOffset": [
+   0.00028,
+   0.00075,
+   0.00114
+  ]
+ },
+ "Shard": {
+  "kind": "energy",
+  "family": "shard",
+  "archetypes": "BARRAGE, RAIN, BLINK, METEOR debris (single flying shards, glass or crystal fragments)",
+  "notes": "One irregular pointed shard along +Y with a broken back end.",
+  "scale": "length = Y",
+  "symmetric": false,
+  "uv": false,
+  "flat": true,
+  "triangles": 12,
+  "outlineTriangles": 12,
+  "components": 1,
+  "nativeSize": [
+   0.13849,
+   1.0,
+   0.16238
+  ],
+  "exportSize": [
+   1.1079,
+   8.0,
+   1.2991
+  ],
+  "pivot": [
+   -0.01576,
+   0.0,
+   0.02733
+  ],
+  "anchors": {
+   "centre": [
+    -0.01576,
+    0.0,
+    0.02733
+   ],
+   "tip": [
+    -0.01576,
+    0.5,
+    0.02733
+   ]
+  },
+  "outlineFraction": 0.01,
+  "outlineNativeSize": [
+   0.17399,
+   1.03,
+   0.19377
+  ],
+  "outlineOffset": [
+   0.00193,
+   0.005,
+   -0.00423
+  ]
+ },
+ "GlassPane": {
+  "kind": "energy",
+  "family": "pane",
+  "archetypes": "WALL, CAGE, TIME, BLINK (mirror panes, force panes, hard-light walls, lens walls)",
+  "notes": "Upright pane in the XY plane with a raised frame; pivot at its bottom edge. Glass material in the centre reads as a mirror.",
+  "scale": "height = Y, width = X",
+  "symmetric": false,
+  "uv": false,
+  "flat": true,
+  "triangles": 220,
+  "outlineTriangles": 220,
+  "components": 5,
+  "nativeSize": [
+   0.8,
+   1.0,
+   0.052
+  ],
+  "exportSize": [
+   6.4,
+   8.0,
+   0.416
+  ],
+  "pivot": [
+   0.0,
+   -0.5,
+   0.0
+  ],
+  "anchors": {
+   "base": [
+    0.0,
+    -0.5,
+    0.0
+   ],
+   "hingeL": [
+    -0.4,
+    -0.5,
+    0.0
+   ],
+   "hingeR": [
+    0.4,
+    -0.5,
+    0.0
+   ],
+   "top": [
+    0.0,
+    0.5,
+    0.0
+   ]
+  },
+  "outlineFraction": 0.008,
+  "outlineNativeSize": [
+   0.82337,
+   1.02335,
+   0.07446
+  ],
+  "outlineOffset": [
+   0.0,
+   -0.0,
+   0.0
+  ]
+ },
+ "FistGiant": {
+  "kind": "energy",
+  "family": "limb",
+  "archetypes": "STAMP, RUSH, METEOR, COLOSSUS (giant spectral or stone fists, punching hands)",
+  "notes": "Blocky clenched fist, knuckles toward -Z; pivot at the wrist end (+Z). See FistGiantBrick for the studded build.",
+  "scale": "length = Z",
+  "symmetric": false,
+  "uv": false,
+  "flat": true,
+  "triangles": 484,
+  "outlineTriangles": 484,
+  "components": 11,
+  "nativeSize": [
+   0.80336,
+   0.48547,
+   1.0
+  ],
+  "exportSize": [
+   6.4269,
+   3.8838,
+   8.0
+  ],
+  "pivot": [
+   0.06952,
+   0.0,
+   0.5
+  ],
+  "anchors": {
+   "wrist": [
+    0.06952,
+    0.0,
+    0.5
+   ],
+   "knuckles": [
+    0.06952,
+    0.08943,
+    -0.48372
+   ],
+   "centre": [
+    0.06952,
+    0.0,
+    -0.11323
+   ]
+  },
+  "outlineFraction": 0.012,
+  "outlineNativeSize": [
+   0.83346,
+   0.51777,
+   1.03048
+  ],
+  "outlineOffset": [
+   0.0005,
+   0.0,
+   0.00014
+  ]
+ },
+ "FeatherBlade": {
+  "kind": "energy",
+  "family": "feather",
+  "archetypes": "WAVE, SPIN, DIVE, COLOSSUS wings (feather-shaped flames, wing sweeps, feather curtains)",
+  "notes": "Flat feather vane facing -Z, rising from its root at the pivot along +Y and bending to +X, with barb notches on the +X edge. Fan several for a wing.",
+  "scale": "length = Y",
+  "symmetric": false,
+  "uv": true,
+  "flat": false,
+  "triangles": 1556,
+  "outlineTriangles": 1556,
+  "components": 1,
+  "nativeSize": [
+   0.34164,
+   1.0,
+   0.10201
+  ],
+  "exportSize": [
+   2.7331,
+   8.0,
+   0.816
+  ],
+  "pivot": [
+   -0.05466,
+   -0.48771,
+   0.0166
+  ],
+  "anchors": {
+   "root": [
+    -0.05466,
+    -0.48771,
+    0.0166
+   ],
+   "tip": [
+    0.04362,
+    0.49509,
+    0.0166
+   ]
+  },
+  "outlineFraction": 0.01,
+  "outlineNativeSize": [
+   0.36188,
+   1.02302,
+   0.12472
+  ],
+  "outlineOffset": [
+   -0.00208,
+   -0.00086,
+   0.00133
+  ]
+ },
+ "Tentacle": {
+  "kind": "energy",
+  "family": "tentacle",
+  "archetypes": "ERUPT, STAMP, COLOSSUS, VORTEX (tentacles, vines, hydra necks, ink arms)",
+  "notes": "S-curved ringed tentacle from its base at the pivot up +Y, tip curling to +X.",
+  "scale": "length = Y",
+  "symmetric": false,
+  "uv": true,
+  "flat": false,
+  "triangles": 980,
+  "outlineTriangles": 980,
+  "components": 1,
+  "nativeSize": [
+   0.25269,
+   1.0,
+   0.20251
+  ],
+  "exportSize": [
+   2.0215,
+   8.0,
+   1.6201
+  ],
+  "pivot": [
+   -0.05119,
+   -0.45745,
+   0.01532
+  ],
+  "anchors": {
+   "base": [
+    -0.05119,
+    -0.45745,
+    0.01532
+   ],
+   "tip": [
+    -0.02259,
+    0.5,
+    0.01532
+   ]
+  },
+  "outlineFraction": 0.01,
+  "outlineNativeSize": [
+   0.27765,
+   1.03821,
+   0.22389
+  ],
+  "outlineOffset": [
+   -0.00227,
+   0.00053,
+   0.00011
+  ]
+ },
+ "BrickStudSlab": {
+  "kind": "brick",
+  "family": "brick",
+  "archetypes": "STAMP, METEOR, FISSURE, WALL (thrown and lifted floor slabs, flipped tiles)",
+  "notes": "4 x 4 stud floor slab, studs up. Pivot at the slab centre.",
+  "scale": "width = X",
+  "symmetric": false,
+  "uv": false,
+  "flat": true,
+  "triangles": 812,
+  "outlineTriangles": 812,
+  "components": 17,
+  "nativeSize": [
+   1.0,
+   0.2,
+   1.0
+  ],
+  "exportSize": [
+   8.0,
+   1.6,
+   8.0
+  ],
+  "pivot": [
+   0.0,
+   -0.025,
+   0.0
+  ],
+  "anchors": {
+   "centre": [
+    0.0,
+    -0.025,
+    0.0
+   ]
+  },
+  "outlineFraction": 0.008,
+  "outlineNativeSize": [
+   1.02464,
+   0.22261,
+   1.02464
+  ],
+  "outlineOffset": [
+   0.0,
+   -0.00214,
+   0.0
+  ]
+ },
+ "Brick2x4": {
+  "kind": "brick",
+  "family": "brick",
+  "archetypes": "debris, constructs, BARRAGE, CAGE (bricks, arches, walls built in seconds)",
+  "notes": "Classic 2 x 4 brick, studs up.",
+  "scale": "length = Z",
+  "symmetric": false,
+  "uv": false,
+  "flat": true,
+  "triangles": 428,
+  "outlineTriangles": 428,
+  "components": 9,
+  "nativeSize": [
+   0.5,
+   0.35,
+   1.0
+  ],
+  "exportSize": [
+   4.0,
+   2.8,
+   8.0
+  ],
+  "pivot": [
+   0.0,
+   -0.025,
+   0.0
+  ],
+  "anchors": {
+   "centre": [
+    0.0,
+    -0.025,
+    0.0
+   ]
+  },
+  "outlineFraction": 0.008,
+  "outlineNativeSize": [
+   0.52625,
+   0.37251,
+   1.02595
+  ],
+  "outlineOffset": [
+   0.0,
+   -0.00209,
+   0.0
+  ]
+ },
+ "BrickPlate": {
+  "kind": "brick",
+  "family": "brick",
+  "archetypes": "debris, armour plates, NOVA plate rings",
+  "notes": "2 x 2 plate, one third of a brick tall, studs up.",
+  "scale": "width = X",
+  "symmetric": false,
+  "uv": false,
+  "flat": true,
+  "triangles": 236,
+  "outlineTriangles": 236,
+  "components": 5,
+  "nativeSize": [
+   1.0,
+   0.3,
+   1.0
+  ],
+  "exportSize": [
+   8.0,
+   2.4,
+   8.0
+  ],
+  "pivot": [
+   0.0,
+   -0.05,
+   0.0
+  ],
+  "anchors": {
+   "centre": [
+    0.0,
+    -0.05,
+    0.0
+   ]
+  },
+  "outlineFraction": 0.008,
+  "outlineNativeSize": [
+   1.02454,
+   0.32248,
+   1.02454
+  ],
+  "outlineOffset": [
+   0.0,
+   -0.00208,
+   0.0
+  ]
+ },
+ "BrickChunk": {
+  "kind": "brick",
+  "family": "brick",
+  "archetypes": "debris (14-30 pieces per Heavy/Ultimate), METEOR rubble, crater fill",
+  "notes": "Broken brick chunk: a base block with two tilted slabs sheared on top, studs on the up faces.",
+  "scale": "width = X",
+  "symmetric": false,
+  "uv": false,
+  "flat": true,
+  "triangles": 276,
+  "outlineTriangles": 276,
+  "components": 6,
+  "nativeSize": [
+   1.0,
+   0.62667,
+   0.65587
+  ],
+  "exportSize": [
+   8.0,
+   5.0134,
+   5.247
+  ],
+  "pivot": [
+   -0.0081,
+   -0.11657,
+   0.0
+  ],
+  "anchors": {
+   "centre": [
+    -0.0081,
+    -0.11657,
+    0.0
+   ]
+  },
+  "outlineFraction": 0.008,
+  "outlineNativeSize": [
+   1.02447,
+   0.65211,
+   0.68143
+  ],
+  "outlineOffset": [
+   -0.00041,
+   -0.00036,
+   0.0
+  ]
+ },
+ "StudCluster": {
+  "kind": "brick",
+  "family": "brick",
+  "archetypes": "debris sprinkles, Launch brick follow-ups, stud craters",
+  "notes": "Six loose studs tumbling at different tilts.",
+  "scale": "width = X",
+  "symmetric": false,
+  "uv": false,
+  "flat": true,
+  "triangles": 432,
+  "outlineTriangles": 432,
+  "components": 6,
+  "nativeSize": [
+   0.90589,
+   0.61093,
+   1.0
+  ],
+  "exportSize": [
+   7.2471,
+   4.8875,
+   8.0
+  ],
+  "pivot": [
+   0.03049,
+   -0.02664,
+   0.03304
+  ],
+  "anchors": {
+   "centre": [
+    0.03049,
+    -0.02664,
+    0.03304
+   ]
+  },
+  "outlineFraction": 0.008,
+  "outlineNativeSize": [
+   0.9258,
+   0.63482,
+   1.03055
+  ],
+  "outlineOffset": [
+   -0.0,
+   -0.00269,
+   -8e-05
+  ]
+ },
+ "BrickWall": {
+  "kind": "brick",
+  "family": "brick",
+  "archetypes": "WALL, CAGE, TOTEM, Guard constructs (battlements, toppling walls, fortress sections)",
+  "notes": "Battlement wall segment: three staggered brick courses and three studded merlons. Pivot at the floor centre.",
+  "scale": "width = X, height = Y",
+  "symmetric": false,
+  "uv": false,
+  "flat": true,
+  "triangles": 956,
+  "outlineTriangles": 956,
+  "components": 21,
+  "nativeSize": [
+   1.0,
+   0.67288,
+   0.16949
+  ],
+  "exportSize": [
+   8.0,
+   5.3831,
+   1.3559
+  ],
+  "pivot": [
+   0.0,
+   -0.34153,
+   0.0
+  ],
+  "anchors": {
+   "base": [
+    0.0,
+    -0.34153,
+    0.0
+   ],
+   "top": [
+    0.0,
+    0.30254,
+    0.0
+   ]
+  },
+  "outlineFraction": 0.008,
+  "outlineNativeSize": [
+   1.02506,
+   0.69489,
+   0.19511
+  ],
+  "outlineOffset": [
+   0.0,
+   -0.00185,
+   0.0
+  ]
+ },
+ "CraterRim": {
+  "kind": "brick",
+  "family": "brick",
+  "archetypes": "METEOR, LEAP, STAMP, Ultimate debris (the raised crater rim)",
+  "notes": "Ring of fourteen broken studded slabs leaning outward around a crater. Pivot at floor centre.",
+  "scale": "diameter = X/Z",
+  "symmetric": false,
+  "uv": false,
+  "flat": true,
+  "triangles": 2008,
+  "outlineTriangles": 2008,
+  "components": 43,
+  "nativeSize": [
+   1.0,
+   0.22951,
+   0.96825
+  ],
+  "exportSize": [
+   8.0,
+   1.8361,
+   7.746
+  ],
+  "pivot": [
+   -0.01209,
+   -0.08373,
+   -0.00484
+  ],
+  "anchors": {
+   "centre": [
+    -0.01209,
+    -0.08373,
+    -0.00484
+   ]
+  },
+  "outlineFraction": 0.008,
+  "outlineNativeSize": [
+   1.02127,
+   0.25137,
+   0.98986
+  ],
+  "outlineOffset": [
+   -0.00027,
+   -0.00102,
+   -0.00022
+  ]
+ },
+ "HexColumns": {
+  "kind": "brick",
+  "family": "brick",
+  "archetypes": "FISSURE, PILLAR, STAMP (basalt organ rows, stone fists of columns, mountain strata)",
+  "notes": "Seven basalt hex columns of mixed height, one stud on each top. Pivot at the floor centre.",
+  "scale": "height = Y",
+  "symmetric": false,
+  "uv": false,
+  "flat": true,
+  "triangles": 504,
+  "outlineTriangles": 504,
+  "components": 14,
+  "nativeSize": [
+   0.79796,
+   1.0,
+   0.83481
+  ],
+  "exportSize": [
+   6.3837,
+   8.0,
+   6.6785
+  ],
+  "pivot": [
+   0.0,
+   -0.5,
+   -0.0
+  ],
+  "anchors": {
+   "base": [
+    0.0,
+    -0.5,
+    -0.0
+   ],
+   "top": [
+    0.0,
+    0.4375,
+    -0.0
+   ]
+  },
+  "outlineFraction": 0.008,
+  "outlineNativeSize": [
+   0.82971,
+   1.01716,
+   0.86238
+  ],
+  "outlineOffset": [
+   -5e-05,
+   0.00058,
+   1e-05
+  ]
+ },
+ "ChevronSlabs": {
+  "kind": "brick",
+  "family": "brick",
+  "archetypes": "FISSURE, WAVE, STAMP (chevron slabs, ridges thrown up along a lane)",
+  "notes": "Five ruptured floor slabs in a chevron pointing to -Z, studs on their old top faces.",
+  "scale": "width = X",
+  "symmetric": false,
+  "uv": false,
+  "flat": true,
+  "triangles": 1180,
+  "outlineTriangles": 1180,
+  "components": 25,
+  "nativeSize": [
+   1.0,
+   0.31683,
+   0.6028
+  ],
+  "exportSize": [
+   8.0,
+   2.5346,
+   4.8224
+  ],
+  "pivot": [
+   0.0,
+   -0.12697,
+   0.08028
+  ],
+  "anchors": {
+   "base": [
+    0.0,
+    -0.12697,
+    0.08028
+   ],
+   "tip": [
+    0.0,
+    -0.12697,
+    -0.25895
+   ]
+  },
+  "outlineFraction": 0.008,
+  "outlineNativeSize": [
+   1.01945,
+   0.33761,
+   0.62041
+  ],
+  "outlineOffset": [
+   0.0,
+   0.0,
+   0.0004
+  ]
+ },
+ "FistGiantBrick": {
+  "kind": "brick",
+  "family": "brick",
+  "archetypes": "STAMP, RUSH, COLOSSUS (summoned stone or brick fists)",
+  "notes": "Studded build of FistGiant (identical size and pivot) for stone and brick fists.",
+  "scale": "length = Z",
+  "symmetric": false,
+  "uv": false,
+  "flat": true,
+  "triangles": 1012,
+  "outlineTriangles": 1012,
+  "components": 22,
+  "nativeSize": [
+   0.80336,
+   0.51358,
+   1.0
+  ],
+  "exportSize": [
+   6.4269,
+   4.1086,
+   8.0
+  ],
+  "pivot": [
+   0.06952,
+   -0.01405,
+   0.5
+  ],
+  "anchors": {
+   "wrist": [
+    0.06952,
+    -0.01405,
+    0.5
+   ],
+   "knuckles": [
+    0.06952,
+    0.07538,
+    -0.48372
+   ],
+   "centre": [
+    0.06952,
+    -0.01405,
+    -0.11323
+   ]
+  },
+  "outlineFraction": 0.012,
+  "outlineNativeSize": [
+   0.83346,
+   0.54365,
+   1.03048
+  ],
+  "outlineOffset": [
+   0.0005,
+   -0.00111,
+   0.00014
+  ]
+ }
+}

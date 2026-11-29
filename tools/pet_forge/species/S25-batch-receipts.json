@@ -1,0 +1,46 @@
+{
+  "Color": {
+    "hash": "7fa42d03a4a0368b3537f71fb3d172144fd988648f3aa6218a6487715c6ccdbc",
+    "file": "D:/Roblox/SuperheroPets/pet-forge/S25/tripo/k7-textured-1129/stud-finish/Stormnet-BaseColor.png",
+    "operation": "operations/583832d3-5bfd-416a-a5ee-2b1e47e20e23",
+    "at": "2026-11-29T21:38:23.557Z",
+    "assetId": "81351939689334"
+  },
+  "Normal": {
+    "hash": "55299b77763736ce7d3f1189ff5931098ee02e4214b2c0942fadecc4835c01de",
+    "file": "D:/Roblox/SuperheroPets/pet-forge/S25/tripo/k7-textured-1129/stud-finish/Stormnet-Normal.png",
+    "operation": "operations/7955f58f-d243-4a7c-8879-50ebd07977c7",
+    "at": "2026-11-29T21:38:28.729Z",
+    "assetId": "123865926096096"
+  },
+  "Roughness": {
+    "hash": "3c070d3e6d8a97abcf1f0596433d746e9cd586306dda2f80b4c06d15643caa97",
+    "file": "D:/Roblox/SuperheroPets/pet-forge/S25/tripo/k7-textured-1129/stud-finish/Stormnet-Roughness.png",
+    "operation": "operations/37b67415-9545-4417-9c1f-e5cae75eca97",
+    "at": "2026-11-29T21:38:30.760Z",
+    "assetId": "83603833111798"
+  },
+  "RigSourceFrameSuperseded": {
+    "hash": "023ce53f3e55b448e640cac8f485c4e4de3242d96615f9bb434b9e6e8d94a8e7",
+    "file": "D:\\Roblox\\SuperheroPets\\pet-forge\\S25\\tripo\\k7-textured-1129\\tripo-rig\\Stormnet-game-rig.glb",
+    "operation": "operations/746f31a1-c1aa-41e6-ab8c-b027d03cf973",
+    "at": "2026-11-29T21:38:08.591Z",
+    "assetId": "84799756737754",
+    "superseded": "source-frame deform-check GLB (Tripo units, front +X); replaced by the game-frame GLB D:/Roblox/SuperheroPets/claude-pilot-arachnid-s8-1129/cloud/Stormnet-game-rig.glb (+90 deg about Blender Z, x6.4, bone roll 0)"
+  },
+  "Rig": {
+    "hash": "759425f62df4e0be187f088ad13c379bdb85a9647c3b2ee955485c8e03dfd263",
+    "file": "D:\\Roblox\\SuperheroPets\\claude-pilot-arachnid-s8-1129\\cloud\\Stormnet-game-rig.glb",
+    "operation": "operations/ee458260-f57e-47e2-b4fc-61c3fa4b7974",
+    "at": "2026-11-29T21:58:21.571Z",
+    "assetId": "71329392915144"
+  },
+  "CloudRig": {
+    "hash": "722f65cd79c0074cdc683785883b853582afa1077dc78d60143042a358fa8faa",
+    "file": "D:/Roblox/SuperheroPets/claude-pilot-arachnid-s8-1129/cloud/StormnetRig.rbxm",
+    "operation": "operations/1f4db0bb-1c14-4651-9c5e-38ddf85c5779",
+    "at": "2026-11-29T22:00:32.852Z",
+    "note": "finished StormnetRig (reviewed bones, sockets, BlockArt; game-frame mesh 137692370007572 from Rig 71329392915144; SurfaceAppearance ApprovedStudFinish)",
+    "assetId": "115872142768635"
+  }
+}

@@ -1,0 +1,398 @@
+{
+ "BeamCylinder": {
+  "sha256": "10900519fa3397b4eb76e0eee734f4e9d86db52c66a32f722f95751a69de5a66",
+  "operation": "operations/c3ac4902-56ff-4990-b212-8d33f57defd2",
+  "at": "2026-11-29T03:07:49.343Z",
+  "creatorGroupId": "4515569",
+  "modelId": "92268943128548"
+ },
+ "BladeSickle": {
+  "sha256": "90bc2cc64753559552328583b8a5fb1c1b466058ce7e057f30db371553584e15",
+  "operation": "operations/8c1a9e47-1f8e-4616-b41b-700b9c193eed",
+  "at": "2026-11-29T03:07:20.832Z",
+  "creatorGroupId": "4515569",
+  "modelId": "126066258633298"
+ },
+ "BoltFork": {
+  "sha256": "a5ae7cfdf458adc18f15dead8029a193efc2f31c560692dc0165953de07be286",
+  "operation": "operations/641118b5-40ef-4aa4-a750-0981e69294f6",
+  "at": "2026-11-29T03:07:50.023Z",
+  "creatorGroupId": "4515569",
+  "modelId": "87035886814079"
+ },
+ "BoltStrip": {
+  "sha256": "16fe953c35e6245347f32e42110d0ee83739c1f71756aafb590f4f95c8a627a1",
+  "operation": "operations/ed154eb6-d126-47f1-bdd2-84f79f0c1388",
+  "at": "2026-11-29T03:07:50.711Z",
+  "creatorGroupId": "4515569",
+  "modelId": "81235801107500"
+ },
+ "Brick2x4": {
+  "sha256": "7ed60c1d164335e05ae3bf7d9f2f250d42c31f3bc0b2533d4095d1cc5a75ba06",
+  "operation": "operations/83e99adf-54dd-4549-8ca6-bce5bf859803",
+  "at": "2026-11-29T03:07:51.372Z",
+  "creatorGroupId": "4515569",
+  "modelId": "138126416429847"
+ },
+ "BrickChunk": {
+  "sha256": "281050ce7bbbddc9f135ec17d79a551a9aadfb2ec74258f8364bfeb0b602a542",
+  "operation": "operations/7ef08426-2a95-4104-912c-8f9492847ae3",
+  "at": "2026-11-29T03:07:52.043Z",
+  "creatorGroupId": "4515569",
+  "modelId": "82206210342038"
+ },
+ "BrickPlate": {
+  "sha256": "eadc89880b26258f19671b952a0ce816601fb63a64a37c89762e51460bb7e091",
+  "operation": "operations/99138085-53bf-411e-a72b-5f310c774ab3",
+  "at": "2026-11-29T03:07:52.726Z",
+  "creatorGroupId": "4515569",
+  "modelId": "100590089215282"
+ },
+ "BrickStudSlab": {
+  "sha256": "350cb95c3035976984c25a109b6e91037ec08695955a6b1190931de59f55a4a0",
+  "operation": "operations/c06ed47a-e88d-438d-a4ac-9d153b010571",
+  "at": "2026-11-29T03:07:53.375Z",
+  "creatorGroupId": "4515569",
+  "modelId": "122532376784153"
+ },
+ "BrickWall": {
+  "sha256": "c41a766607339e0514a2557ee950df295177cbd0f4aca63012cce07f031fd16d",
+  "operation": "operations/2f4bbadf-824f-4a30-ac2e-1648c383f02a",
+  "at": "2026-11-29T03:07:54.045Z",
+  "creatorGroupId": "4515569",
+  "modelId": "114030911569613"
+ },
+ "ChevronSlabs": {
+  "sha256": "4b5c9dd076532b2635a37d01fa5e6a6f9b9bfed430fa84ed33d4a955f826c09b",
+  "operation": "operations/bc59bd3f-b37a-4eee-a3e9-70ba96104b7c",
+  "at": "2026-11-29T03:07:54.716Z",
+  "creatorGroupId": "4515569",
+  "modelId": "70427066071414"
+ },
+ "ClawCut3": {
+  "sha256": "0948a140b6c72ca208335750df773659a8d20e515510331bbf4d8f72474f0b16",
+  "operation": "operations/e47fb365-5549-432f-89b4-6bcc77e28342",
+  "at": "2026-11-29T03:07:55.410Z",
+  "creatorGroupId": "4515569",
+  "modelId": "132205649575463"
+ },
+ "ConeRings": {
+  "sha256": "05068c03e9abb403b4c8d1ee595132ecf9b8703302b58cee599dd934f88eb5f9",
+  "operation": "operations/2d52688b-3847-44ea-b692-6f5d6bd119a2",
+  "at": "2026-11-29T03:07:56.124Z",
+  "creatorGroupId": "4515569",
+  "modelId": "100012800263277"
+ },
+ "ConeShock": {
+  "sha256": "73a0c58c73fea0a51beb362b4892c0547516c43096dcaaa12ebaf3d03b1b1a10",
+  "operation": "operations/f36f378e-7f09-4ff6-8a10-3215bfdc5101",
+  "at": "2026-11-29T03:07:56.795Z",
+  "creatorGroupId": "4515569",
+  "modelId": "136741388233254"
+ },
+ "ConeSpeed": {
+  "sha256": "ffe33c8cd2dc6e236d6d3657d3bc6f5ee4324936d6a6c010c54c8501fd3e2c44",
+  "operation": "operations/6b105b1d-1f16-4e3b-bf28-f24d1e3dc9b3",
+  "at": "2026-11-29T03:07:57.457Z",
+  "creatorGroupId": "4515569",
+  "modelId": "91354587308570"
+ },
+ "CrackPlane": {
+  "sha256": "9e0597a2cd4abc3872b9cf73c3408e9211cee26ab152178f12d0f149cc4a8755",
+  "operation": "operations/2b40a887-b80a-4bfc-a448-cdd777c3324a",
+  "at": "2026-11-29T03:07:58.178Z",
+  "creatorGroupId": "4515569",
+  "modelId": "90414228287858"
+ },
+ "CraterRim": {
+  "sha256": "baaedbaecb9da246d87437653749428cdf9b09c9185c64f26c773fd087c57406",
+  "operation": "operations/07fed72e-ecb9-4b75-a060-b24474c92620",
+  "at": "2026-11-29T03:07:58.831Z",
+  "creatorGroupId": "4515569",
+  "modelId": "110610438856390"
+ },
+ "CrescentNested": {
+  "sha256": "71609f81638cb83dc0d25e1a7a0f41ce35d75c8e96bcc84b3354ac415f2f90fe",
+  "operation": "operations/8f2865cd-50ee-4843-89c9-2bf49dab3641",
+  "at": "2026-11-29T03:07:59.489Z",
+  "creatorGroupId": "4515569",
+  "modelId": "80602647407359"
+ },
+ "CrescentThick": {
+  "sha256": "f19af385866ca4811df26ce7755927402916d530756b2b99b8c76c9fff7e3e2b",
+  "operation": "operations/a2f232b1-a82a-46e7-b2b4-41a7574a92d8",
+  "at": "2026-11-29T03:08:00.164Z",
+  "creatorGroupId": "4515569",
+  "modelId": "77578336183551"
+ },
+ "CrescentThin": {
+  "sha256": "fe1fc640de550eca2a5c3262b8f937c317aec822c1ead3204854ca595fc667fc",
+  "operation": "operations/fab30689-9731-4a88-a72d-80e2126c21d6",
+  "at": "2026-11-29T03:07:20.175Z",
+  "creatorGroupId": "4515569",
+  "previous": {
+   "sha256": "f1d939c3df5b9a4d50a9df23e61147098d1d1ccc10582b4cf5199c568806fd01",
+   "modelId": "98190113453334",
+   "at": "2026-11-29T03:06:06.942Z"
+  },
+  "modelId": "122082766579666"
+ },
+ "CutLine": {
+  "sha256": "ce881066e4b34f4a699e3de7ebd6d877c166f1ed020913b516c8ad22a42b4444",
+  "operation": "operations/155b0db3-e5b8-43ca-929e-9c47a78b704d",
+  "at": "2026-11-29T03:08:01.028Z",
+  "creatorGroupId": "4515569",
+  "modelId": "103114609716347"
+ },
+ "CutX": {
+  "sha256": "76ac29afea9dbb108146113c28d60043baa8329bbdf302635cf34c0ac785c4ec",
+  "operation": "operations/57e38471-24fb-4c83-9ae1-a079d1babaed",
+  "at": "2026-11-29T03:08:01.698Z",
+  "creatorGroupId": "4515569",
+  "modelId": "137573743254791"
+ },
+ "DiscRipple": {
+  "sha256": "1bba86798b8b15f6882e6beaf856f6a734bb446b718c3769c681bf5bb3df400e",
+  "operation": "operations/5fd49f9f-2f7d-48f9-82ac-7fe3169d4344",
+  "at": "2026-11-29T03:23:53.818Z",
+  "creatorGroupId": "4515569",
+  "previous": {
+   "sha256": "013ae6a6e5e84f280751e2ab899e78a56712f1c78d0a140c9742ee6768e9c7fa",
+   "modelId": "130883146977218",
+   "at": "2026-11-29T03:08:02.436Z"
+  },
+  "modelId": "96374309892793"
+ },
+ "DomeHex": {
+  "sha256": "711feff93cfd2f9308dca3e4956ce46e70de2c0255046338b8c715648a8d1ea7",
+  "operation": "operations/6a613719-1af5-4c18-bd0f-b9d19ac51392",
+  "at": "2026-11-29T03:08:03.091Z",
+  "creatorGroupId": "4515569",
+  "modelId": "100888350670531"
+ },
+ "DomeScallop": {
+  "sha256": "fd682ec56d718a3ea69454f9544ac7939c400f99daa5e80de9279f3e88cb6184",
+  "operation": "operations/c329514e-19e9-4da7-aba3-ae5e977b7e38",
+  "at": "2026-11-29T03:08:03.786Z",
+  "creatorGroupId": "4515569",
+  "modelId": "102242315390423"
+ },
+ "DomeSmooth": {
+  "sha256": "6f53de8aa101378ac7963938fc22f00e7fd4b11c15ef010f3e97552811167824",
+  "operation": "operations/c3ae8e07-6027-4446-b7ce-c818098d3dab",
+  "at": "2026-11-29T03:08:04.505Z",
+  "creatorGroupId": "4515569",
+  "modelId": "82588394756216"
+ },
+ "FeatherBlade": {
+  "sha256": "9dacc3a7da53049106578d9730048c835669a982ed627115418931d30f145d61",
+  "operation": "operations/29810e91-aef3-4ac2-b3ea-5b6b96e48ca0",
+  "at": "2026-11-29T03:07:19.575Z",
+  "creatorGroupId": "4515569",
+  "previous": {
+   "sha256": "39f72f2c5933c6ae9e7cab6ca9467746df83fb127a30355124c5f00d952e433b",
+   "modelId": "72334208400782",
+   "at": "2026-11-29T03:06:06.290Z"
+  },
+  "modelId": "136947419975900"
+ },
+ "FistGiant": {
+  "sha256": "137bc4b72fa314aad7cce17c0ee0a99210f9f08400835f3029534d0758a8a793",
+  "operation": "operations/afaf77c4-de97-4d26-b1a9-7076bb0d6646",
+  "at": "2026-11-29T03:08:05.251Z",
+  "creatorGroupId": "4515569",
+  "modelId": "110250152483558"
+ },
+ "FistGiantBrick": {
+  "sha256": "91368afa58c0a841c902135834d2479c277181533a3f231eda1b60c16aad8862",
+  "operation": "operations/d40017ee-2287-4a77-80f4-82ff38298133",
+  "at": "2026-11-29T03:08:05.918Z",
+  "creatorGroupId": "4515569",
+  "modelId": "101899514086022"
+ },
+ "FunnelBands": {
+  "sha256": "5ce8036c5b9fa45cb26772854bc6903a3e5e04812d5d3f3492a0dd98d4340fcc",
+  "operation": "operations/e001262d-4b53-47da-876f-5e11b2d77b35",
+  "at": "2026-11-29T03:08:06.653Z",
+  "creatorGroupId": "4515569",
+  "modelId": "75560665857812"
+ },
+ "FunnelTornado": {
+  "sha256": "4807ff775bde3ba75b4cb2219f8ca25d169b4efac203dfa55fd0aa8567edd2ba",
+  "operation": "operations/e954da74-1d19-45b9-abab-015458728fbb",
+  "at": "2026-11-29T03:08:07.311Z",
+  "creatorGroupId": "4515569",
+  "modelId": "95788608649178"
+ },
+ "GlassPane": {
+  "sha256": "0361349bfec18876243b10ca37509315d781e894fb8d1326d2efd9eea1202a03",
+  "operation": "operations/acf0dde4-28dc-46df-be78-48d60a7d156d",
+  "at": "2026-11-29T03:08:07.968Z",
+  "creatorGroupId": "4515569",
+  "modelId": "97459540181754"
+ },
+ "HelixCoil": {
+  "sha256": "4dbf864fe5ebc8c20696207cd0688db4ef712665228cdba14de207c64a894e7a",
+  "operation": "operations/ce5e3a8f-257e-48da-b2cb-7684037fa1b8",
+  "at": "2026-11-29T03:08:08.637Z",
+  "creatorGroupId": "4515569",
+  "modelId": "133470456217824"
+ },
+ "HelixRibbon": {
+  "sha256": "aee2df382d5b550d28620b2016173adf6098bd94dbceaa8573ecc4573bb36ffd",
+  "operation": "operations/1a367062-c63a-4c55-a5e1-e355e260808a",
+  "at": "2026-11-29T03:08:09.333Z",
+  "creatorGroupId": "4515569",
+  "modelId": "113049111523250"
+ },
+ "HexColumns": {
+  "sha256": "873cfa73ccf643f3209b22d173c30cbb146104f94179179052bd07609d778627",
+  "operation": "operations/d925bc21-4888-417a-9616-0b73e73af54f",
+  "at": "2026-11-29T03:08:09.985Z",
+  "creatorGroupId": "4515569",
+  "modelId": "105959191831747"
+ },
+ "PillarColumn": {
+  "sha256": "9e5c9edc3d7543998ccb0db98909606e5cd87b53284c195a3271bb07a909ccb1",
+  "operation": "operations/22f1a5ab-229c-44cd-bf29-2ec026dd0ba4",
+  "at": "2026-11-29T03:23:54.471Z",
+  "creatorGroupId": "4515569",
+  "previous": {
+   "sha256": "f78240205c3d2f49554a491ae1fad4741d619038d89708260141d4ba6b613d3e",
+   "modelId": "138832515183051",
+   "at": "2026-11-29T03:08:10.682Z"
+  },
+  "modelId": "89773698879110"
+ },
+ "RingTorus": {
+  "sha256": "8c561344ba35dc9170cfe721ca075bc047b7e199ec938f32bcaec1df72b315aa",
+  "operation": "operations/db29a674-b211-4b6f-854b-37df19299139",
+  "at": "2026-11-29T03:08:11.363Z",
+  "creatorGroupId": "4515569",
+  "modelId": "91097145158049"
+ },
+ "RingWall": {
+  "sha256": "8ba5ef49b18711deef17654f384bde98f3e873d73b0bdfe31aee0a6243c158b2",
+  "operation": "operations/0c2f84e4-67f6-4cad-b948-4dbc848fc318",
+  "at": "2026-11-29T03:08:12.027Z",
+  "creatorGroupId": "4515569",
+  "modelId": "78735522532402"
+ },
+ "Shard": {
+  "sha256": "f29e95270970ac5b179c9070901a5918569b92cc68bf97eee79cbbd656221159",
+  "operation": "operations/64b6be3b-5c00-48ae-8107-efe0fc9ffa7e",
+  "at": "2026-11-29T03:08:12.690Z",
+  "creatorGroupId": "4515569",
+  "modelId": "120715566411079"
+ },
+ "ShardCluster": {
+  "sha256": "0325e0d9ed739b1a5e0d284382e03f487a87eea2851d11aacc5bbbed6ea2ba62",
+  "operation": "operations/322e4afc-d3a0-4dec-8477-8ca2e9dcba42",
+  "at": "2026-11-29T03:08:13.388Z",
+  "creatorGroupId": "4515569",
+  "modelId": "135123060475847"
+ },
+ "ShockDisc": {
+  "sha256": "0086d3a16dade76025cbc0cd6ab8093442cf8ff388fb98da1a0b64a2d27a41d6",
+  "operation": "operations/a6ba8eff-a79c-49ad-b68a-d3e14684e970",
+  "at": "2026-11-29T03:23:53.118Z",
+  "creatorGroupId": "4515569",
+  "previous": {
+   "sha256": "c107341ab802d884afe15ceb38a5beb288f2a0a2495452399cec27177f04aef3",
+   "modelId": "125150852946117",
+   "at": "2026-11-29T03:08:14.028Z"
+  },
+  "modelId": "101616669213382"
+ },
+ "SigilRing": {
+  "sha256": "6c44209b6d2a8cb159ec15e4885c8fd9cfb8f18b999d346d6ba5762ced1f75cb",
+  "operation": "operations/0e14e823-1d7a-4d63-9799-0c39f9e40617",
+  "at": "2026-11-29T03:08:14.686Z",
+  "creatorGroupId": "4515569",
+  "modelId": "127378555237964"
+ },
+ "SphereHex": {
+  "sha256": "b6cef1411e84e670d036cc9342991154cb2ef86495fc950f3568197aeb644af5",
+  "operation": "operations/efc8e9db-110c-43ce-9d0f-ee2deb89396c",
+  "at": "2026-11-29T03:08:15.354Z",
+  "creatorGroupId": "4515569",
+  "modelId": "135236215685970"
+ },
+ "SphereShell": {
+  "sha256": "fb3ffd911f9bdd4f1645580c0845606b59131a67b203061ecb9b2a8c6ccf30d6",
+  "operation": "operations/91f7620f-0e11-4fee-b38d-3874b3c090ef",
+  "at": "2026-11-29T03:08:16.000Z",
+  "creatorGroupId": "4515569",
+  "modelId": "137587125441551"
+ },
+ "SpikeCluster": {
+  "sha256": "09156d7df280c2489e7e87b8e46ea77465ecbc91578cbf5dd05dccecb82b2543",
+  "operation": "operations/dec38436-6384-47bf-a7bf-215fd81b183a",
+  "at": "2026-11-29T03:08:16.776Z",
+  "creatorGroupId": "4515569",
+  "modelId": "77398037433210"
+ },
+ "SpikeSingle": {
+  "sha256": "35db098c5d8dac1fd8b57e753e14f9673688235b755515a8ec812f564f6d3ae1",
+  "operation": "operations/2319e8c2-e5f4-4369-ae2e-319cd3539d3f",
+  "at": "2026-11-29T03:08:17.405Z",
+  "creatorGroupId": "4515569",
+  "modelId": "97298146037898"
+ },
+ "SpiralDisc": {
+  "sha256": "656a3a59b30f936a69c3c01c886eb344584d25f81dcb73516b980e750f449528",
+  "operation": "operations/bbdf0c31-71fe-4f7b-82bb-ebb83f1cd2c2",
+  "at": "2026-11-29T03:08:18.119Z",
+  "creatorGroupId": "4515569",
+  "modelId": "71752169980851"
+ },
+ "StarBurst": {
+  "sha256": "b111fe6502db2483615a613468d30ee54d3fe7f4f9ec2ce6f3a655da898db52d",
+  "operation": "operations/3fb177f8-09c4-48dc-be46-8c39d8768fe7",
+  "at": "2026-11-29T03:08:18.832Z",
+  "creatorGroupId": "4515569",
+  "modelId": "84299386586650"
+ },
+ "StreakSheaf": {
+  "sha256": "69150370eaa3578644bb1678de5f0248aeae1c81018531902c81412371c4c4dc",
+  "operation": "operations/1905e484-ddc6-41f2-b349-88f616d207a7",
+  "at": "2026-11-29T03:08:19.479Z",
+  "creatorGroupId": "4515569",
+  "modelId": "91639394785660"
+ },
+ "StudCluster": {
+  "sha256": "fafcd0b1dfd6359f8413f844ffe17f5122f08e962c9949157a7f6709e7d429f1",
+  "operation": "operations/c2563d34-9b10-4178-8826-5a6480253224",
+  "at": "2026-11-29T03:08:20.146Z",
+  "creatorGroupId": "4515569",
+  "modelId": "123015774567017"
+ },
+ "Tentacle": {
+  "sha256": "9c56eab22fdce1e477188ca589ab5b7548edfa2a9ea67237393cf343bd14b299",
+  "operation": "operations/f4f00193-681b-4a6c-b9e6-fe7196c9b9e0",
+  "at": "2026-11-29T03:08:20.808Z",
+  "creatorGroupId": "4515569",
+  "modelId": "124273308253774"
+ },
+ "WaveCurl": {
+  "sha256": "d40529a668656df56fd5b05420c91a3093984a09b60b4c71e4091d0dcfd9ab0e",
+  "operation": "operations/d673ef14-2a6d-4f17-8d53-ebddadee4cd0",
+  "at": "2026-11-29T03:08:21.458Z",
+  "creatorGroupId": "4515569",
+  "modelId": "107280451398320"
+ },
+ "WaveFront": {
+  "sha256": "8d10ff2476d8e70c853a9912bc0ab2ab21710da8f9d9ff7dd4ecfc34d108e289",
+  "operation": "operations/2c502e9c-36cd-4b9c-ad88-2977c32b01eb",
+  "at": "2026-11-29T03:08:22.234Z",
+  "creatorGroupId": "4515569",
+  "modelId": "137931014809673"
+ },
+ "WindLines": {
+  "sha256": "7b7290a425fb6e86a279df39974c8dd33ce182d01275c20c0ae71208f20c7e3d",
+  "operation": "operations/ac06cfd9-e0c0-4e42-bc47-f3e28e6cf16c",
+  "at": "2026-11-29T03:08:22.938Z",
+  "creatorGroupId": "4515569",
+  "modelId": "115194584445403"
+ }
+}

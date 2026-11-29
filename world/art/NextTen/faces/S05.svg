@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="512" height="512">
+  <title>Mistcloak Skunk face</title>
+  <polygon points="386,5 614,5 567,223 550,457 507,586 459,457 446,223" fill="#EEE5D6"/>
+  <polygon points="444,5 557,5 542,222 525,366 494,410 479,269" fill="#FFF1DA"/>
+  <polygon points="93,311 167,242 270,236 391,331 399,451 362,568 258,599 148,567 98,488" fill="#161720"/>
+  <polygon points="594,376 664,286 755,255 855,277 917,336 907,461 857,558 755,592 651,566" fill="#15161E"/>
+  <polygon points="117,338 182,282 268,285 369,354 374,442 342,533 249,566 167,538 125,475" fill="#ECE2DA"/>
+  <polygon points="618,383 674,324 755,304 842,320 889,360 883,453 842,529 751,564 671,535" fill="#ECE2DA"/>
+  <rect x="201" y="318" width="128" height="229" rx="53" fill="#C99AAE"/>
+  <rect x="696" y="331" width="130" height="218" rx="52" fill="#C99AAE"/>
+  <rect x="237" y="332" width="60" height="189" rx="28" fill="#342531"/>
+  <rect x="729" y="343" width="60" height="184" rx="28" fill="#342531"/>
+  <rect x="237" y="353" width="37" height="47" rx="12" fill="#FFF2E0"/>
+  <rect x="730" y="365" width="37" height="47" rx="12" fill="#FFF2E0"/>
+  <polygon points="98,322 173,238 282,243 361,295 291,298 194,273" fill="#6E6276"/>
+  <polygon points="622,321 684,240 788,206 870,224 913,280 839,259 752,267" fill="#6E6276"/>
+  <rect x="144" y="610" width="122" height="38" rx="16" fill="#A76280"/>
+  <rect x="750" y="599" width="122" height="38" rx="16" fill="#A76280"/>
+  <polygon points="328,684 423,721 507,733 598,713 663,665 653,720 575,766 475,781 379,752" fill="#866679"/>
+</svg>

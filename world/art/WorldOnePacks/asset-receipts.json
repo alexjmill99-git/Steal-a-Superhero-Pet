@@ -1,0 +1,42 @@
+{
+  "Wrappers1": {
+    "hash": "65c26860872e74a509bbe2a28446fa29b8fbab7656fed8c92b739986e97a6beb",
+    "operation": "operations/9ae26e34-f83b-435b-a5ec-0b9c6d77869f",
+    "assetId": "109379868521719"
+  },
+  "Wrappers2": {
+    "hash": "0024c72322459c0f63aab63b25e8ce953f3e07e36622815bfd6d4dcdc69cd6f9",
+    "operation": "operations/5b1aeed3-0209-4c78-9589-c481f2d4b248",
+    "assetId": "103218951907908"
+  },
+  "Wrappers3": {
+    "hash": "1d47a1c28156519ba5c989ebb6802d65f508f1440071b4ef682cda4547d081c2",
+    "operation": "operations/4235bbfa-8ce1-478a-a223-a600dde54edd",
+    "assetId": "137538533695602"
+  },
+  "Wrappers4": {
+    "hash": "861f6fe4765956010ec097a31dc6294357b9c9534f24e9903a145a9a00232a4f",
+    "operation": "operations/3b65d2a9-9e86-4128-8cf7-4eb197d813c4",
+    "assetId": "106803291437040"
+  },
+  "Silhouettes": {
+    "hash": "814419d64b4190e86d8bfba147af88d1c85962003747ac5b666fd21297cb3d22",
+    "operation": "operations/bfe2126d-6e17-4174-a57a-d2612142f882",
+    "assetId": "130211794688544"
+  },
+  "SealedMystery": {
+    "hash": "697b558b3010fc373add4b6f1f17f772c8e97ce6f7858e47823bb3835a0d67c5",
+    "operation": "operations/1f2688d5-fc89-4383-84b8-449f3e66e8a9",
+    "assetId": "133915262735307"
+  },
+  "DispatchSeal": {
+    "hash": "7fbcf26e95306e892313526ccc062be00cf95abe61ef26c96bbb99e897496b23",
+    "operation": "operations/159f1fcb-bdbb-4082-8fbd-fcf5162f1fed",
+    "assetId": "70590314223042"
+  },
+  "DispatchCurl": {
+    "hash": "7a9d1b8b663648e8081c70df78ee0d749016d403dc86499f7fbde051b98182e4",
+    "operation": "operations/84da63d6-f7a6-4d14-bd40-144811cd1831",
+    "assetId": "123427718751541"
+  }
+}

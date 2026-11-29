@@ -1,0 +1,726 @@
+{
+ "id": "S41",
+ "name": "Moonphase",
+ "extends": "tools/pet_forge/species/S41.json",
+ "template_pilot": {
+  "template": "ray",
+  "worker": "claude-pilot-ray-1129",
+  "brief": "reference-analysis/build/production/template-pilot-handoff.md",
+  "budget_credits": 150
+ },
+ "topology": "aquatic",
+ "bodyplan": "bodyplans/ray.json",
+ "work": "D:/Roblox/SuperheroPets/pet-forge/S41/tripo/s4-textured",
+ "game": {
+  "fit_axis": "x",
+  "studs_per_unit": 8.8263,
+  "fit_studs": 8.4,
+  "fit_note": "Fit the disc span (x) to 8.4 studs: 2.4x the 3.5-stud designs.json width, inside the 1.9-2.8x range of the shipped kit 7 pets (S01 1.88x, S04 2.17x, S02 2.64x, S03 2.84x). Moonphase is Tier 4 Heavy and reads through its wingspan beside the 5.51-stud R15 avatar. Recheck at S6 in the lineup still; carrier, sockets, shadow and label scale with it.",
+  "float_studs": 1.8,
+  "float_note": "designs.json rig: root floats 0.75 off the ground at card scale; 0.75 x 2.4 = 1.8 studs at game scale. Banks must not dip the fin tips through the floor.",
+  "palette": {
+   "midnight": "1f2a4d",
+   "pearl": "e8eef5",
+   "silver": "b9c3d1",
+   "shoulder_white": "f2f4f8",
+   "eye": "2fc6c9",
+   "mouth": "f08a9a"
+  },
+  "palette_note": "Colours come from Tripo's base colour; names only. The pale-teal water ribbon on the card is an effect, not model."
+ },
+ "studs": {
+  "basecolor": "D:/Roblox/SuperheroPets/pet-forge/S41/tripo/s4-textured/fbx/tripo_convert_01a228de-798e-75ea-8dcf-9d19fbf30cbc.fbm/tripo_rgb_01a228dd-c599-701b-8392-82a98f8397c1.jpg",
+  "surface": "D:/Roblox/SuperheroPets/pet-forge/S41/tripo/s4-textured/surface-for-bake-yfront.npz",
+  "surface_note": "read_surface.py output rotated about Z ((x,y)->(y,-x)) because this Tripo FBX has its length on Blender X (nose +X, tail -X) while bake_studs.py reads front from Y and absx from X. Positions only; mesh and UVs untouched.",
+  "out": "D:/Roblox/SuperheroPets/pet-forge/S41/tripo/s4-textured/stud-finish",
+  "fit_axis_blender": 0,
+  "fit_studs": 8.4,
+  "front": "low_y",
+  "colour": [
+   [
+    "b",
+    ">",
+    "r",
+    1.25
+   ],
+   [
+    "b",
+    "<",
+    130
+   ],
+   [
+    "r",
+    "<",
+    80
+   ],
+   [
+    "g",
+    ">",
+    35
+   ]
+  ],
+  "colour_note": "midnight-blue dorsal skin only, not the silver rim, pale chevrons, pearl underside, teal eyes or pink mouth",
+  "studded": [
+   {
+    "front": [
+     0.16,
+     0.72
+    ],
+    "absx": [
+     0.05,
+     0.5
+    ],
+    "up": [
+     0.2,
+     1.0
+    ]
+   }
+  ],
+  "studded_note": "dorsal disc panels between the ribs (PetReference3 1:51 membrane panels); head and face (front < 0.16), whip tail (front > 0.72), silver rim, lobes, pearl underside and pelvic fins stay smooth"
+ },
+ "rig": {
+  "blender_front": "+X",
+  "rig_name": "MoonphaseRig",
+  "local_content": "SuperheroPetTemplatePilots",
+  "sockets": {},
+  "region_bones_note": "No region bones: the Tripo aquatic rig already has 2-bone cephalic lobe chains, mapped to the template's optional LobeL/LobeR.",
+  "source_fbx": "D:/Roblox/SuperheroPets/pet-forge/S41/tripo/s4-textured/fbx/tripo_convert_01a228de-798e-75ea-8dcf-9d19fbf30cbc.fbx",
+  "tripo_rigged": "D:/Roblox/SuperheroPets/pet-forge/S41/tripo/s4-rig/Moonphase-tripo-rigged.fbx",
+  "tripo_rig_model_id": "01a228e2-ebf2-7a79-9b53-9e91399fbb7e",
+  "blender_front_note": "Tripo P2 FBX: Z up, nose +X, tail -X (tripo_skeleton.py with +X puts the snout at z -0.43 and the tail at z +0.5).",
+  "studs_per_unit": 8.8263,
+  "maps": {
+   "Color": "D:/Roblox/SuperheroPets/pet-forge/S41/tripo/s4-textured/stud-finish/Moonphase-BaseColor.png",
+   "Normal": "D:/Roblox/SuperheroPets/pet-forge/S41/tripo/s4-textured/stud-finish/Moonphase-Normal.png",
+   "Roughness": "D:/Roblox/SuperheroPets/pet-forge/S41/tripo/s4-textured/stud-finish/Moonphase-Roughness.png"
+  },
+  "sockets_note": "All sockets come from bodyplans/ray.json: CastOrigin (Head -z extreme, front of the lobe gap), PortraitAim, WingTipL/R (FinTip extremes), TailTip (Tail2 +z extreme), Label (above top), GroundFX (floor centre).",
+  "regions": [],
+  "bone_reasons": {
+   "LobeL/LobeR": "Expression rule (AGENTS.md): the manta shows attention by unrolling and flaring its two rolled cephalic lobes; card anatomy names them. Kept as separate bones so they move on their own; the cheek chains bone_9..12 stay rigid on Head.",
+   "FinTipL/FinTipR": "Card rig note 'both fins flex in two segments' plus a third tip segment so the travelling fin wave reads root->tip and the dipping tip can curl up in a bank (tip guard); WingTipL/R sockets ride it.",
+   "Tail1/Tail2": "Brief: 2-bone whip tail."
+  }
+ },
+ "motion": {
+  "kind": "ray",
+  "rig": "MoonphaseRig",
+  "lead_joint": "Fin{S}",
+  "lead_note": "Pectoral disc roots start every stroke, glide and cast; the wave runs out to FinOuter and FinTip.",
+  "cycle": {
+   "idle_s": 2.2,
+   "travel_s": 1.5
+  },
+  "breath": {
+   "amp": 0.03,
+   "period_s": 3.2
+  },
+  "bob": {
+   "idle": 0.12,
+   "travel": 0.16
+  },
+  "fin_wave": {
+   "root_amp_deg": 9,
+   "root_amp_travel_deg": 15,
+   "outer_amp_deg": 14,
+   "outer_amp_travel_deg": 22,
+   "tip_amp_deg": 10,
+   "tip_amp_travel_deg": 16,
+   "outer_lag": 0.85,
+   "tip_lag": 0.7,
+   "root_bias_deg": 3,
+   "outer_bias_deg": 4,
+   "tip_guard_deg": 14,
+   "sweep_amp_deg": 4,
+   "travel_pitch_deg": -6,
+   "pitch_amp_deg": 2.5,
+   "tail_amp_deg": 6,
+   "tail_lag": 1.6,
+   "tail_tip_lag": 0.7
+  },
+  "springs": {
+   "Fin{S}": 16,
+   "FinOuter{S}": 13,
+   "FinTip{S}": 10,
+   "Tail1": 12,
+   "Tail2": 9,
+   "Lobe{S}": 12,
+   "Body": 15,
+   "Head": 18
+  },
+  "hover": {
+   "studs": 1.45,
+   "note": "matches the reviewed float; card scale suggests 1.8 (0.75 x 2.4). hover.studs is the total float of the rig's floor pivot (coordinator generic hover hook)."
+  },
+  "secondary": [
+   {
+    "bone": "Lobe{S}",
+    "angles": [
+     6,
+     0,
+     0
+    ],
+    "source": "listen"
+   },
+   {
+    "bone": "Lobe{S}",
+    "angles": [
+     -10,
+     0,
+     0
+    ],
+    "source": "glide"
+   }
+  ],
+  "turn": {
+   "style": "bank",
+   "full_rate": 2.5,
+   "lean_deg": 14,
+   "head_lead_deg": 8,
+   "tail_counter_deg": 12,
+   "clearance_note": "14 deg bank drops the outer tip about 1.0 stud on a 4.2-stud half-span; the dipping FinOuter/FinTip curl up 14/7 deg (tip_guard) and the carrier floats 1.8 studs."
+  },
+  "idle_accent": {
+   "name": "lobes unroll",
+   "period_s": 7,
+   "delay_s": 3,
+   "duration_s": 1.0,
+   "pose": {
+    "Lobe{S}": [
+     26,
+     0,
+     0
+    ],
+    "Head": [
+     -6,
+     0,
+     0
+    ],
+    "FinTip{S}": [
+     0,
+     0,
+     -10
+    ]
+   }
+  },
+  "recovery": {
+   "body_drop": 0.0,
+   "breath_amp": 0.022,
+   "breath_period_s": 2.8,
+   "pose": {
+    "Fin{S}": [
+     0,
+     0,
+     8
+    ],
+    "FinOuter{S}": [
+     0,
+     0,
+     -10
+    ],
+    "FinTip{S}": [
+     0,
+     0,
+     -14
+    ],
+    "Tail1": [
+     -6,
+     0,
+     0
+    ],
+    "Lobe{S}": [
+     -8,
+     0,
+     0
+    ],
+    "Head": [
+     -6,
+     0,
+     0
+    ]
+   },
+   "note": "Disc settles and the fins droop from the root while the crescent tips curl up; lobes roll tight. body_drop 0 (was 0.16): with the hover hook a hover species rests at ground + 0 in Recovery, and the rig's floor pivot is the lowest mesh point (lobes and ventral fins), so any drop would sink them into the floor. Reviewed clip showed the rest pose floating at 1.45."
+  },
+  "casts": {
+   "S41LobePress": {
+    "slot": 1,
+    "lead": "Fin{S}",
+    "socket": "CastOrigin",
+    "note": "interim (claude-pilot-ray-1129, 29 Nov): authored for the template pilot; the ability overhaul replaces it when S41's kit migrates (Phase 4, claude-ability-coordinator-1128)",
+    "timing": {
+     "clock": "server",
+     "beats": 3,
+     "note": "three slow glides through the pack: draw back with fins high, power downstroke and lunge"
+    },
+    "windup": {
+     "Body": [
+      -14,
+      0,
+      0
+     ],
+     "Fin{S}": [
+      0,
+      10,
+      -22
+     ],
+     "FinOuter{S}": [
+      0,
+      6,
+      -18
+     ],
+     "FinTip{S}": [
+      0,
+      0,
+      -8
+     ],
+     "Tail1": [
+      8,
+      0,
+      0
+     ]
+    },
+    "follow": {
+     "Body": [
+      6,
+      0,
+      0
+     ],
+     "Fin{S}": [
+      0,
+      -6,
+      18
+     ],
+     "FinOuter{S}": [
+      0,
+      -4,
+      26
+     ],
+     "FinTip{S}": [
+      0,
+      0,
+      18
+     ],
+     "Tail1": [
+      -10,
+      0,
+      0
+     ],
+     "Tail2": [
+      -14,
+      0,
+      0
+     ]
+    },
+    "body": {
+     "windup": [
+      0,
+      0.1,
+      0.4
+     ],
+     "follow": [
+      0,
+      -0.1,
+      -1.2
+     ]
+    },
+    "name": "GhostGlide"
+   },
+   "S41MoontideBulwark": {
+    "slot": 2,
+    "lead": "Body",
+    "socket": "GroundFX",
+    "note": "interim (claude-pilot-ray-1129, 29 Nov): authored for the template pilot; the ability overhaul replaces it when S41's kit migrates (Phase 4, claude-ability-coordinator-1128)",
+    "timing": {
+     "clock": "server",
+     "note": "nose dives and sinks toward the floor, then erupts nose-up with fins thrown high"
+    },
+    "windup": {
+     "Body": [
+      -24,
+      0,
+      0
+     ],
+     "Fin{S}": [
+      0,
+      0,
+      18
+     ],
+     "FinOuter{S}": [
+      0,
+      0,
+      20
+     ],
+     "Lobe{S}": [
+      20,
+      0,
+      0
+     ]
+    },
+    "follow": {
+     "Body": [
+      16,
+      0,
+      0
+     ],
+     "Fin{S}": [
+      0,
+      0,
+      -30
+     ],
+     "FinOuter{S}": [
+      0,
+      0,
+      -24
+     ],
+     "FinTip{S}": [
+      0,
+      0,
+      -16
+     ],
+     "Lobe{S}": [
+      36,
+      0,
+      0
+     ]
+    },
+    "body": {
+     "windup": [
+      0,
+      -0.9,
+      0
+     ],
+     "follow": [
+      0,
+      0.6,
+      0
+     ]
+    },
+    "name": "SolidAgain"
+   },
+   "S41NeapPull": {
+    "slot": 3,
+    "lead": "Fin{S}",
+    "socket": "CastOrigin",
+    "note": "interim (claude-pilot-ray-1129, 29 Nov): authored for the template pilot; the ability overhaul replaces it when S41's kit migrates (Phase 4, claude-ability-coordinator-1128)",
+    "timing": {
+     "clock": "server",
+     "note": "rears the disc up like a sheet, fins swept forward, then pushes the wall down the lane with a backward sweep"
+    },
+    "windup": {
+     "Body": [
+      22,
+      0,
+      0
+     ],
+     "Fin{S}": [
+      0,
+      -12,
+      -10
+     ],
+     "FinOuter{S}": [
+      0,
+      -6,
+      -8
+     ],
+     "Lobe{S}": [
+      28,
+      0,
+      0
+     ]
+    },
+    "follow": {
+     "Body": [
+      -8,
+      0,
+      0
+     ],
+     "Fin{S}": [
+      0,
+      14,
+      10
+     ],
+     "FinOuter{S}": [
+      0,
+      8,
+      16
+     ],
+     "FinTip{S}": [
+      0,
+      0,
+      10
+     ],
+     "Head": [
+      6,
+      0,
+      0
+     ]
+    },
+    "body": {
+     "windup": [
+      0,
+      0.3,
+      0.3
+     ],
+     "follow": [
+      0,
+      0,
+      -0.6
+     ]
+    },
+    "name": "PhaseWall"
+   },
+   "S41TiltedTide": {
+    "slot": 4,
+    "lead": "FinL",
+    "socket": "WingTipL",
+    "note": "interim (claude-pilot-ray-1129, 29 Nov): authored for the template pilot; the ability overhaul replaces it when S41's kit migrates (Phase 4, claude-ability-coordinator-1128)",
+    "timing": {
+     "clock": "server",
+     "note": "one wing (L) rears high, then clutches down hard and drags; the giant ghost wingtip is cast geometry sized from WingTipL"
+    },
+    "windup": {
+     "FinL": [
+      0,
+      0,
+      -38
+     ],
+     "FinOuterL": [
+      0,
+      0,
+      -30
+     ],
+     "FinTipL": [
+      0,
+      0,
+      -20
+     ],
+     "Body": [
+      0,
+      0,
+      -12
+     ],
+     "Head": [
+      0,
+      -10,
+      0
+     ]
+    },
+    "follow": {
+     "FinL": [
+      0,
+      0,
+      26
+     ],
+     "FinOuterL": [
+      0,
+      0,
+      28
+     ],
+     "FinTipL": [
+      0,
+      0,
+      18
+     ],
+     "Body": [
+      6,
+      0,
+      10
+     ],
+     "Head": [
+      0,
+      10,
+      0
+     ],
+     "Tail1": [
+      0,
+      -14,
+      0
+     ]
+    },
+    "body": {
+     "windup": [
+      0,
+      0.25,
+      0
+     ],
+     "follow": [
+      0,
+      -0.2,
+      0.2
+     ]
+    },
+    "name": "ReachThrough"
+   },
+   "S41SpringTide": {
+    "slot": 5,
+    "lead": "Fin{S}",
+    "socket": "CastOrigin",
+    "note": "interim (claude-pilot-ray-1129, 29 Nov): authored for the template pilot; the ability overhaul replaces it when S41's kit migrates (Phase 4, claude-ability-coordinator-1128)",
+    "timing": {
+     "clock": "server",
+     "note": "streamlines with both wings folded high and lobes rolled, then surfaces in a full spread with tips flicked up"
+    },
+    "windup": {
+     "Body": [
+      -10,
+      0,
+      0
+     ],
+     "Fin{S}": [
+      0,
+      10,
+      -24
+     ],
+     "FinOuter{S}": [
+      0,
+      6,
+      -18
+     ],
+     "Lobe{S}": [
+      -10,
+      0,
+      0
+     ]
+    },
+    "follow": {
+     "Body": [
+      14,
+      0,
+      0
+     ],
+     "Fin{S}": [
+      0,
+      -8,
+      10
+     ],
+     "FinOuter{S}": [
+      0,
+      -6,
+      14
+     ],
+     "FinTip{S}": [
+      0,
+      0,
+      -24
+     ],
+     "Lobe{S}": [
+      34,
+      0,
+      0
+     ],
+     "Tail1": [
+      -12,
+      0,
+      0
+     ],
+     "Tail2": [
+      -18,
+      0,
+      0
+     ]
+    },
+    "body": {
+     "windup": [
+      0,
+      -0.4,
+      0
+     ],
+     "follow": [
+      0,
+      0.8,
+      0
+     ]
+    },
+    "name": "TheOtherSide"
+   }
+  }
+ },
+ "casts": [
+  "S41LobePress",
+  "S41MoontideBulwark",
+  "S41NeapPull",
+  "S41TiltedTide",
+  "S41SpringTide"
+ ],
+ "casts_source": "reference-analysis/build/production/pet-ability-overhaul/roster-2-mind-magic-and-reality.md (S41 Moonphase: M1 Ghost glide, E Solid again, F Phase wall, R Reach through, Q The other side); designs.json move ids S41LobePress, S41MoontideBulwark, S41NeapPull, S41TiltedTide, S41SpringTide",
+ "kit": {
+  "source_note": "Template pilot 29 Nov. Image 1 is the S41 holo card front cropped to the manta. Images 2-3 are owner-approved PetReference3 gameplay frames: 2:06 shows the blue Trench Mosasaur swimmer with flat paddle fins, edged panels and a ringed tapering tail; 1:51.5 shows a wide red membrane built from panels between raised dark edging and ribs, the construction the disc fins borrow.",
+  "pack_render": "D:/Roblox/SuperheroPets/pet-forge/S41/kit/pack-render.png",
+  "pack_render_source": {
+   "file": "D:/Roblox/SuperheroPets/holo-cards/fronts/S41.png",
+   "crop_xywh": [
+    78,
+    325,
+    610,
+    380
+   ]
+  },
+  "construction": [
+   {
+    "path": "D:/Roblox/SuperheroPets/pet-forge/S41/kit/ref/02-trench-swimmer-0206.png",
+    "borrow": "how a toy sea creature's flat paddle fins get a thick, bevelled edge and stepped panels, and how its long tail tapers in ringed segments",
+    "timestamp": "PetReference3 2:06"
+   },
+   {
+    "path": "D:/Roblox/SuperheroPets/pet-forge/S41/kit/ref/03-red-membrane-0151.png",
+    "borrow": "the way a broad membrane is built from overlapping panels between raised darker ribs and a raised rim along its outer edge",
+    "timestamp": "PetReference3 1:51.5"
+   }
+  ],
+  "identity": "Moonphase, a midnight-blue oceanic manta ray that can turn intangible",
+  "identity_borrow": "the midnight-blue back with the pale shoulder chevrons, the pearl-white underside, the silver edges on the two rolled nose lobes, the large teal eyes under angled brows and the open pink mouth",
+  "form": "Show Moonphase gliding level, not banking: a low diamond-shaped body at the centre, with two broad pectoral fins fused into one wide flat disc that sweeps out to crescent-shaped pointed tips. Keep the disc nearly flat, rising gently from the body to the tips so each tip sits a little higher than the back, with the tips swept slightly backward. The leading edges are one smooth unbroken curve from the head to each tip, and the trailing edges curve back in to the body, so the front and back views show both complete disc edges. At the front, two rolled cephalic lobes hang down and forward from either side of the wide mouth, separated by a clear gap. Behind the widest point the body narrows into a pair of small rounded pelvic fins at the tail base and one long, slim, tapering whip tail that trails straight back in line with the body, slightly lower than the disc, ending in a fine point. The tail is part of the length. No legs. Leave white daylight between the two nose lobes in the front view, and between the trailing edge of each fin and the tail in the back view.",
+  "construction_text": "Build the dorsal disc from broad overlapping midnight-blue panels that step outward from the spine toward the fin edge, separated by raised slightly darker ribs that radiate from the body like the ribs of a fan, each panel's outer edge lifted slightly so a thin darker seam shows beneath it. Wrap the whole leading edge of the disc and both crescent tips in a raised silver rim with a visible thickness. Keep the two pale shoulder chevrons as smooth raised plates on the back behind the head. Make the underside one smooth pearl-white plane with a thin silver edge, and the pelvic fins pearl. Build the whip tail from ringed midnight-blue segments that shrink toward the tip.",
+  "expression": "Give Moonphase the pack's bold, confident expression. Seat a large teal eye on each side of the head at the front corners of the body, just behind each nose lobe, under a thick angled brow ridge that overhangs it, each with a visible upper lid edge. Open the wide mouth between the two lobes to show a pink interior with depth. Roll each cephalic lobe as a thick curled scroll with a silver edge, so the lobes read as solid forms rather than flat flaps. In profile, the brow ridge, the eye, the rolled lobe and the mouth gape should break the contour. Keep the expression legible in single-color clay.",
+  "lead": "nose lobes",
+  "baseline": "lowest-point baseline",
+  "lowest": "lowest point of the body",
+  "landmarks": [
+   "the crescent fin tips",
+   "the eye",
+   "the nose lobes",
+   "the pelvic fins",
+   "the tail tip"
+  ],
+  "margins": [
+   "the crescent fin tips",
+   "the nose lobes",
+   "the tail tip"
+  ],
+  "detail": "Show the thickness of the silver leading-edge rim, the raised fin ribs, the lifted panel edges and the rolled lobes. Omit the water ribbon from image 1.",
+  "anatomy_checks": [
+   "one flat disc made of two fused pectoral fins with both complete crescent edges",
+   "two rolled cephalic lobes with a gap between them",
+   "two small pelvic fins at the tail base",
+   "one long whip tail, complete to its tip",
+   "both eyes visible, no legs"
+  ],
+  "size_studs": [
+   3.5,
+   1.5,
+   3.6
+  ],
+  "size_note": "designs.json card size (width x height x length); length includes the whip tail. Height carries the raised fin tips and the hanging lobes, not the thin disc.",
+  "symmetric": true,
+  "symmetry_reason": "bilateral manta; profiles should mirror",
+  "expected_large_components": {},
+  "generator": "Codex CLI image_generation (owner ChatGPT allowance) via generate_sheets.py"
+ },
+ "placement": {
+  "roster": "S41 Moonphase (new MoonphaseRig)",
+  "pack": "Celestial collection pack per designs.json",
+  "drop": "per world-one-pet-drops.md if listed",
+  "shop": "per pack",
+  "card_portrait": "existing S41 holo card art (4:5 and 2:3 via shared card renderer)",
+  "note": "No native model; the Tripo body is the first S41 body."
+ },
+ "tripo_topology": "aquatic",
+ "casts_display": {
+  "S41LobePress": "GhostGlide",
+  "S41MoontideBulwark": "SolidAgain",
+  "S41NeapPull": "PhaseWall",
+  "S41TiltedTide": "ReachThrough",
+  "S41SpringTide": "TheOtherSide"
+ },
+ "casts_note": "Keys are the runtime action ids (ExtendedRosterCombatMoves S41, which PetController passes as castName). Display names are the overhaul kit's (designs.json): Ghost glide, Solid again, Phase wall, Reach through, The other side."
+}

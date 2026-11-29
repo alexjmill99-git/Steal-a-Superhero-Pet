@@ -1,0 +1,166 @@
+{
+  "id": "S25",
+  "name": "Stormnet",
+  "budget_credits": 150,
+  "budget_rule": "Owner 29 Nov: 100 mesh, 10 texture, 20 rig, plus 20 only for one coordinator-reviewed rig retry. No second mesh or texture.",
+  "spent_credits": 130,
+  "calls": [
+    {
+      "stage": "S2 mesh",
+      "tool": "tripo_multiview_to_model",
+      "task_id": "01a228d8-7486-77ba-823b-d97eb2fe2181",
+      "idempotency_key": "S25-kit7-1129-mesh-1",
+      "submitted": "2026-11-29T19:46:43Z",
+      "quote_credits": 100,
+      "charge_credits": 100,
+      "charge_note": "pending; MCP does not report the charge, owner-approved P2 Quad price 100 used",
+      "slots": "front=front.png, left=right.png, back=back.png, right=left.png",
+      "kit": "attempts/8",
+      "status": "success",
+      "finished": "2026-11-29T19:47:08Z",
+      "model_id": "01a228d8-d31b-74e8-931a-36b7c8c3f5bf",
+      "download": "D:/Roblox/SuperheroPets/pet-forge/S25/tripo/S25-k7-p2-f5000.fbx (model_url delivered FBX; converted locally to .glb for QA)",
+      "silhouette_qa": {
+        "front": 0.959,
+        "left": 0.752,
+        "back": 0.889,
+        "right": 0.739,
+        "aspect_error_max": 0.03,
+        "rump_face": false,
+        "band_iou": {
+          "left": {
+            "upper": 0.862,
+            "lower": 0.608
+          },
+          "right": {
+            "upper": 0.838,
+            "lower": 0.608
+          },
+          "back": {
+            "upper": 0.969,
+            "lower": 0.806
+          },
+          "front": {
+            "upper": 0.987,
+            "lower": 0.929
+          }
+        },
+        "verdict": "Hard rejection rule passes (back 0.889 >= 0.85, no rump face). Profiles below the 0.85 calibration target, mostly in the leg band (leg stations offset along the body; thin legs magnify it) and a lower cephalothorax dome. Coordinator decision requested before texture spend."
+      },
+      "limb_check": {
+        "sheet": "matches card (kit manifest limb_check)",
+        "clay": "8 legs, 2 pedipalps, foot slice 8 clusters at 3/6/10% (tripo/qa/limb-check.json)",
+        "matches_card": true
+      }
+    },
+    {
+      "stage": "S4 texture",
+      "tool": "tripo_texture_model",
+      "task_id": "01a228dc-47c5-77fa-8683-b2dac8e1df5d",
+      "idempotency_key": "S25-kit7-1129-texture-1",
+      "source_model_id": "01a228d8-d31b-74e8-931a-36b7c8c3f5bf",
+      "settings": {
+        "texture_quality": "standard (2K)",
+        "delight": true,
+        "texture_alignment": "original_image"
+      },
+      "images_slots": {
+        "front": "front.png",
+        "left": "right.png (face left)",
+        "back": "back.png",
+        "right": "left.png (face right)"
+      },
+      "active_tasks_before_submit": 1,
+      "submitted": "2026-11-29T19:50:54Z",
+      "quote_credits": 10,
+      "charge_credits": 10,
+      "charge_note": "reference price; MCP does not report the account charge",
+      "status": "success",
+      "finished": "2026-11-29T19:51:39Z",
+      "model_id": "01a228dc-f7a7-785c-9fc2-b5f3b4986083",
+      "export": {
+        "task_id": "01a228dd-10f9-75be-b2a4-0e621bc6f6c7",
+        "idempotency_key": "S25-kit7-1129-texture-1-fbx",
+        "export_id": "01a228dd-2508-7978-98e7-7c9953f4da96",
+        "format": "fbx zip, blender preset, 2048",
+        "charge_note": "export, no generation credits"
+      },
+      "differences": "butter-gold abdomen blotches from the sheet mostly absent in the Tripo texture; gold net, chevron, joint bands, eyes and mouth present"
+    },
+    {
+      "stage": "S4 rig",
+      "tool": "tripo_rig_model",
+      "task_id": "01a228df-d67b-7c1c-a3d6-f3bd3860e89b",
+      "idempotency_key": "S25-kit7-1129-rig-octopod-1",
+      "source_model_id": "01a228dc-f7a7-785c-9fc2-b5f3b4986083",
+      "topology": "octopod",
+      "spec": "tripo",
+      "active_tasks_before_submit": 1,
+      "submitted": "2026-11-29T19:54:47Z",
+      "quote_credits": 20,
+      "charge_credits": 20,
+      "phase0_cleared": "coordinator message 29 Nov (bridge #1921)",
+      "status": "success",
+      "finished": "2026-11-29T19:55:39Z",
+      "model_id": "01a228e0-a0cb-744d-bcd5-8775517b26ee"
+    }
+  ],
+  "pre_generation_log": [
+    {
+      "intent": "S25-kit7-1129-mesh-1",
+      "stage": "S2 mesh",
+      "logged": "2026-11-29",
+      "kit": "kit/attempts/8 (agent_pick)",
+      "slot_mapping": [
+        {
+          "tripo_slot": "front",
+          "file": "front.png",
+          "face_points": "toward the viewer",
+          "sha256": "d880449a56fcc203d519b3d5de28d734404e28df0cf465114668541f789a4657",
+          "bytes": 224824
+        },
+        {
+          "tripo_slot": "left",
+          "file": "right.png",
+          "face_points": "left (checked visually)",
+          "sha256": "86187e55b1a28ba638280d8e865a262741215d029945558731768d32907f86af",
+          "bytes": 175238
+        },
+        {
+          "tripo_slot": "back",
+          "file": "back.png",
+          "face_points": "away from the viewer (spinnerets, no face)",
+          "sha256": "017292ba7a3caf287655f9513b386947dc29ba3b2b4e249872d02c158dd52c5a",
+          "bytes": 201967
+        },
+        {
+          "tripo_slot": "right",
+          "file": "left.png",
+          "face_points": "right (checked visually)",
+          "sha256": "0e2bb26169bf31803e0acd699aaa9d226ae67b4db08b26554564c0d39f3d92e0",
+          "bytes": 175501
+        }
+      ],
+      "settings": {
+        "family": "smart_mesh",
+        "model_version": "Nexus-v2.0-20260801",
+        "quad": true,
+        "face_limit": 5000,
+        "texture": false
+      },
+      "quote_credits": 100
+    }
+  ],
+  "deviations": [
+    {
+      "stage": "S2",
+      "what": "profile IoU below the 0.85 calibration target (left 0.752, right 0.739; body band 0.86/0.84, leg band 0.61) from leg placement along the body and a flatter cephalothorax dome",
+      "decision": "coordinator claude-template-pilots-coord-1129, 29 Nov: proceed as a recorded deviation; brief S2 rejection rule passes (back 0.889, no rump face); check in Play that the rearward leg placement reads as a spider at follower distance"
+    }
+  ],
+  "studs": {
+    "maps": "D:/Roblox/SuperheroPets/pet-forge/S25/tripo/k7-textured-1129/stud-finish",
+    "coverage_pct": 11.1,
+    "renders": "D:/Roblox/SuperheroPets/pet-forge/S25/renders/finish-*.png"
+  }
+}

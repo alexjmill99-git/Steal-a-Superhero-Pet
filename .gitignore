@@ -2,7 +2,10 @@
 /BaseGameReference.mp4
 /BaseGameReference2.mp4
 /GameReference2.mp4
+/GameReferenceFresh.mp4
 /PetReference.mp4
+/PetReference2.mp4
+/PetReference3.mp4
 
 # Generated places, packages and local development state
 /*.rbxl
@@ -20,3 +23,33 @@ __pycache__/
 .env
 .env.*
 !.env.example
+.ruff_cache/
+*.pyc
+
+# Local agent settings and bridge state
+.claude/settings.local.json
+
+# Showcase repository: heavy binaries, generated media and capture evidence stay
+# local. The README's "What is not in this repository" section lists them.
+/mesh/
+/storefront/**/*.png
+/storefront/**/*.jpg
+/tools/niagara/Content/
+/world/WorldReview.rbxmx
+/world/art/**/*.png
+/world/art/**/*.jpg
+/world/art/**/*.rbxlx
+/reference-analysis/**/*.jpg
+/reference-analysis/**/*.png
+/reference-analysis/**/*.mp4
+/reference-analysis/**/*.html
+/reference-analysis/**/*.pdf
+*.blend
+*.blend1
+*.fbx
+*.glb
+*.npz
+*.rbxm
+*.zip
+/storefront/**/*.html
+/tools/avatar_cast/build/

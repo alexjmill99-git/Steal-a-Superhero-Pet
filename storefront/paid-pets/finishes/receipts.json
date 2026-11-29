@@ -1,0 +1,17 @@
+{
+  "Marquee": {
+    "sha256": "5272d7bd3fefb0a105d2aa27f709b8b804474f1ffd3912a9f9ac5405ece11df1",
+    "operation": "operations/6d51b9d3-b655-453f-bd05-de4404c43de3",
+    "assetId": "92072018236615"
+  },
+  "Fan": {
+    "sha256": "c37d21bd367a3252b2e06e7b00fe15c80f27affac30aa28126505056db61412e",
+    "operation": "operations/236a6c9f-b577-4fd0-a7f9-4177798cc235",
+    "assetId": "87175933026065"
+  },
+  "Glints": {
+    "sha256": "d22dd371f0f7e135da0cd314353c4f02f9509554ad094e6bad0e3401e15423a6",
+    "operation": "operations/4072aacb-4b0f-4dcb-ba8f-8a8d8485bdf1",
+    "assetId": "114571701830457"
+  }
+}

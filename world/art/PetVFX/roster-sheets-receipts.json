@@ -1,0 +1,2962 @@
+{
+  "F01/F01CoilJab": {
+    "assetId": "100573120389385",
+    "sha256": "872cbc664a41e209787fc702864868af029f2d508f87882e09e0dd2238e6f6cc",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/F01/NS_F01CoilJab",
+    "operation": "operations/f89e1caa-8bdd-490f-852d-6e715ec4b882"
+  },
+  "F01/F01CyclonePress": {
+    "assetId": "100573120389385",
+    "sha256": "872cbc664a41e209787fc702864868af029f2d508f87882e09e0dd2238e6f6cc",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/F01/NS_F01CyclonePress",
+    "operation": "operations/f89e1caa-8bdd-490f-852d-6e715ec4b882"
+  },
+  "F01/F01DoubleEyewall": {
+    "assetId": "103672351593446",
+    "sha256": "89fbbc797d6415ef23a5bba9d9275105bb5e9da1c560ded0a42b2c453dd3ca8e",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/F01/NS_F01DoubleEyewall",
+    "operation": "operations/16d7888f-1c17-480f-a7ff-9187b98b9d5c"
+  },
+  "F01/F01EyePin": {
+    "assetId": "100573120389385",
+    "sha256": "872cbc664a41e209787fc702864868af029f2d508f87882e09e0dd2238e6f6cc",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/F01/NS_F01EyePin",
+    "operation": "operations/f89e1caa-8bdd-490f-852d-6e715ec4b882"
+  },
+  "F01/F01TorqueExchange": {
+    "assetId": "100573120389385",
+    "sha256": "872cbc664a41e209787fc702864868af029f2d508f87882e09e0dd2238e6f6cc",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/F01/NS_F01TorqueExchange",
+    "operation": "operations/f89e1caa-8bdd-490f-852d-6e715ec4b882"
+  },
+  "L01/L01BankReversal": {
+    "assetId": "104648001307511",
+    "sha256": "2e11ac352af95184cf3edf63deb4a5722f54b35b0f8c167bddfedb3c72851ea7",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L01/NS_L01BankReversal",
+    "operation": "operations/348134c3-e863-4cdb-aaca-2a3ff99e8a0a"
+  },
+  "L01/L01GildedTempest": {
+    "assetId": "104648001307511",
+    "sha256": "2e11ac352af95184cf3edf63deb4a5722f54b35b0f8c167bddfedb3c72851ea7",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L01/NS_L01GildedTempest",
+    "operation": "operations/348134c3-e863-4cdb-aaca-2a3ff99e8a0a"
+  },
+  "L01/L01SpineRelay": {
+    "assetId": "104648001307511",
+    "sha256": "2e11ac352af95184cf3edf63deb4a5722f54b35b0f8c167bddfedb3c72851ea7",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L01/NS_L01SpineRelay",
+    "operation": "operations/348134c3-e863-4cdb-aaca-2a3ff99e8a0a"
+  },
+  "L01/L01SpineZap": {
+    "assetId": "104648001307511",
+    "sha256": "2e11ac352af95184cf3edf63deb4a5722f54b35b0f8c167bddfedb3c72851ea7",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L01/NS_L01SpineZap",
+    "operation": "operations/348134c3-e863-4cdb-aaca-2a3ff99e8a0a"
+  },
+  "L01/L01StormInversion": {
+    "assetId": "107754437394763",
+    "sha256": "511535dc8b912d6094815c40c42a66eca16cb1ccf3bce85a98fca6716e625472",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L01/NS_L01StormInversion",
+    "operation": "operations/c59bdeb3-b54e-42e8-9029-f65d5d04211b"
+  },
+  "L02/L02BillSweep": {
+    "assetId": "128046029969894",
+    "sha256": "b49641d5633efe00922e203dacf1046d7222ecaac1136f7fb4ceecce39c5accd",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L02/NS_L02BillSweep",
+    "operation": "operations/a87fcabc-ccff-44db-bb6d-52b4c7f6cd9c"
+  },
+  "L02/L02BreakingReach": {
+    "assetId": "121816794043497",
+    "sha256": "b241307a7fa83f0208adfdbd167cad0e968eab6e1fea1417a710cc097885f53b",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L02/NS_L02BreakingReach",
+    "operation": "operations/4d5f1df4-14ca-48c6-9b55-71b69c5bb035"
+  },
+  "L02/L02FullSail": {
+    "assetId": "128046029969894",
+    "sha256": "b49641d5633efe00922e203dacf1046d7222ecaac1136f7fb4ceecce39c5accd",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L02/NS_L02FullSail",
+    "operation": "operations/a87fcabc-ccff-44db-bb6d-52b4c7f6cd9c"
+  },
+  "L02/L02ReefTack": {
+    "assetId": "128046029969894",
+    "sha256": "b49641d5633efe00922e203dacf1046d7222ecaac1136f7fb4ceecce39c5accd",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L02/NS_L02ReefTack",
+    "operation": "operations/a87fcabc-ccff-44db-bb6d-52b4c7f6cd9c"
+  },
+  "L02/L02SquallSpindle": {
+    "assetId": "128046029969894",
+    "sha256": "b49641d5633efe00922e203dacf1046d7222ecaac1136f7fb4ceecce39c5accd",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L02/NS_L02SquallSpindle",
+    "operation": "operations/a87fcabc-ccff-44db-bb6d-52b4c7f6cd9c"
+  },
+  "L03/L03DeadCalm": {
+    "assetId": "110809265400174",
+    "sha256": "d21878a163cd21e20e8835617f6dcabcb656bb7e2739ffedc70d03659b847ab3",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L03/NS_L03DeadCalm",
+    "operation": "operations/93249905-18e7-4930-98eb-f9b76032302d"
+  },
+  "L03/L03HoverHush": {
+    "assetId": "130846319919213",
+    "sha256": "6b5da246b74cafd493d3b323e1fbae1b7f2afd2324e9b1ffdaf66514ab3b241e",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L03/NS_L03HoverHush",
+    "operation": "operations/fb8f08a7-abb7-4510-981d-cecaa7633bfb"
+  },
+  "L03/L03QuietSquall": {
+    "assetId": "130846319919213",
+    "sha256": "6b5da246b74cafd493d3b323e1fbae1b7f2afd2324e9b1ffdaf66514ab3b241e",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L03/NS_L03QuietSquall",
+    "operation": "operations/fb8f08a7-abb7-4510-981d-cecaa7633bfb"
+  },
+  "L03/L03Stillfeather": {
+    "assetId": "130846319919213",
+    "sha256": "6b5da246b74cafd493d3b323e1fbae1b7f2afd2324e9b1ffdaf66514ab3b241e",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L03/NS_L03Stillfeather",
+    "operation": "operations/fb8f08a7-abb7-4510-981d-cecaa7633bfb"
+  },
+  "L03/L03ThermalTheft": {
+    "assetId": "130846319919213",
+    "sha256": "6b5da246b74cafd493d3b323e1fbae1b7f2afd2324e9b1ffdaf66514ab3b241e",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L03/NS_L03ThermalTheft",
+    "operation": "operations/fb8f08a7-abb7-4510-981d-cecaa7633bfb"
+  },
+  "L04/L04AshLift": {
+    "assetId": "94533508724857",
+    "sha256": "a9f1f4e02c7f76f1393fbae26838714b457b77e57f8f25b25e1db11ed412f536",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L04/NS_L04AshLift",
+    "operation": "operations/e1c8e3db-8d87-427c-aa06-ca5cdce044bd"
+  },
+  "L04/L04AshPouch": {
+    "assetId": "94533508724857",
+    "sha256": "a9f1f4e02c7f76f1393fbae26838714b457b77e57f8f25b25e1db11ed412f536",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L04/NS_L04AshPouch",
+    "operation": "operations/e1c8e3db-8d87-427c-aa06-ca5cdce044bd"
+  },
+  "L04/L04BellowsBank": {
+    "assetId": "94533508724857",
+    "sha256": "a9f1f4e02c7f76f1393fbae26838714b457b77e57f8f25b25e1db11ed412f536",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L04/NS_L04BellowsBank",
+    "operation": "operations/e1c8e3db-8d87-427c-aa06-ca5cdce044bd"
+  },
+  "L04/L04CalderaFoam": {
+    "assetId": "101039984286699",
+    "sha256": "a80ea53f46ea98c27ca070acb36551f3b661562a7cd06fc5aa0d9bfcdbf5bd17",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L04/NS_L04CalderaFoam",
+    "operation": "operations/2b9a6fee-6fa5-4843-8763-2d6042c716ce"
+  },
+  "L04/L04CinderRaft": {
+    "assetId": "94533508724857",
+    "sha256": "a9f1f4e02c7f76f1393fbae26838714b457b77e57f8f25b25e1db11ed412f536",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L04/NS_L04CinderRaft",
+    "operation": "operations/e1c8e3db-8d87-427c-aa06-ca5cdce044bd"
+  },
+  "L05/L05BelfryReturn": {
+    "assetId": "126865300648770",
+    "sha256": "c99cf0d7988c715b2656c7f6b247f4884cbe2283b05daad8fe9ec1b7145bff94",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L05/NS_L05BelfryReturn",
+    "operation": "operations/da0bb4cc-5f3a-470b-915e-a659da1f1071"
+  },
+  "L05/L05ClapperPulse": {
+    "assetId": "126865300648770",
+    "sha256": "c99cf0d7988c715b2656c7f6b247f4884cbe2283b05daad8fe9ec1b7145bff94",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L05/NS_L05ClapperPulse",
+    "operation": "operations/da0bb4cc-5f3a-470b-915e-a659da1f1071"
+  },
+  "L05/L05DuskToll": {
+    "assetId": "126865300648770",
+    "sha256": "c99cf0d7988c715b2656c7f6b247f4884cbe2283b05daad8fe9ec1b7145bff94",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L05/NS_L05DuskToll",
+    "operation": "operations/da0bb4cc-5f3a-470b-915e-a659da1f1071"
+  },
+  "L05/L05MutedBronze": {
+    "assetId": "126865300648770",
+    "sha256": "c99cf0d7988c715b2656c7f6b247f4884cbe2283b05daad8fe9ec1b7145bff94",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L05/NS_L05MutedBronze",
+    "operation": "operations/da0bb4cc-5f3a-470b-915e-a659da1f1071"
+  },
+  "L05/L05NightCarillon": {
+    "assetId": "125191637504683",
+    "sha256": "28d5389ba38e45b6986110ba590320fd536e6c661867ad20f0e80a95d3be207c",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L05/NS_L05NightCarillon",
+    "operation": "operations/6864d781-6dc4-4c51-b5d2-2c586ede1a01"
+  },
+  "L06/L06GiltRam": {
+    "assetId": "117015031429276",
+    "sha256": "51271b59d2301e2f6f80da83b2b80a972bc1fbb66e6a4674d24d3ba31479d735",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L06/NS_L06GiltRam",
+    "operation": "operations/8c1f2994-c8a8-4002-a4f0-2bcfbc03ad73"
+  },
+  "L06/L06LastButtress": {
+    "assetId": "88168962010552",
+    "sha256": "f2fabb8d90844f4b45a3c2c8e60b112ed96af3e2824afdfbbf4f9ad636400206",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L06/NS_L06LastButtress",
+    "operation": "operations/d12878ce-b775-4994-b83f-2919e074f235"
+  },
+  "L06/L06LoadTransfer": {
+    "assetId": "117015031429276",
+    "sha256": "51271b59d2301e2f6f80da83b2b80a972bc1fbb66e6a4674d24d3ba31479d735",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L06/NS_L06LoadTransfer",
+    "operation": "operations/8c1f2994-c8a8-4002-a4f0-2bcfbc03ad73"
+  },
+  "L06/L06ShoulderCheck": {
+    "assetId": "117015031429276",
+    "sha256": "51271b59d2301e2f6f80da83b2b80a972bc1fbb66e6a4674d24d3ba31479d735",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L06/NS_L06ShoulderCheck",
+    "operation": "operations/8c1f2994-c8a8-4002-a4f0-2bcfbc03ad73"
+  },
+  "L06/L06TuskKnock": {
+    "assetId": "117015031429276",
+    "sha256": "51271b59d2301e2f6f80da83b2b80a972bc1fbb66e6a4674d24d3ba31479d735",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L06/NS_L06TuskKnock",
+    "operation": "operations/8c1f2994-c8a8-4002-a4f0-2bcfbc03ad73"
+  },
+  "L07/L07GoldenField": {
+    "assetId": "112198148490670",
+    "sha256": "740bddb7942afc343e1ff9f3d8d2a6af79b0eba01cc676fe0aff20b1709a22f2",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L07/NS_L07GoldenField",
+    "operation": "operations/07cdd568-026e-445d-995e-ee08963db709"
+  },
+  "L07/L07HarvestKick": {
+    "assetId": "91418021819087",
+    "sha256": "dfdc09d7b58ae1fbcf30e0bb566588e358cd557e3ec4c948a0266c7add6458d3",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L07/NS_L07HarvestKick",
+    "operation": "operations/d35c2fc6-3b21-43c7-bea7-f3b41598ea1c"
+  },
+  "L07/L07LodgedCrop": {
+    "assetId": "91418021819087",
+    "sha256": "dfdc09d7b58ae1fbcf30e0bb566588e358cd557e3ec4c948a0266c7add6458d3",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L07/NS_L07LodgedCrop",
+    "operation": "operations/d35c2fc6-3b21-43c7-bea7-f3b41598ea1c"
+  },
+  "L07/L07SecondHarvest": {
+    "assetId": "91418021819087",
+    "sha256": "dfdc09d7b58ae1fbcf30e0bb566588e358cd557e3ec4c948a0266c7add6458d3",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L07/NS_L07SecondHarvest",
+    "operation": "operations/d35c2fc6-3b21-43c7-bea7-f3b41598ea1c"
+  },
+  "L07/L07ThreshingTurn": {
+    "assetId": "91418021819087",
+    "sha256": "dfdc09d7b58ae1fbcf30e0bb566588e358cd557e3ec4c948a0266c7add6458d3",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L07/NS_L07ThreshingTurn",
+    "operation": "operations/d35c2fc6-3b21-43c7-bea7-f3b41598ea1c"
+  },
+  "L08/L08CombSpark": {
+    "assetId": "133907402278920",
+    "sha256": "feff64b9c86b42dfc09611df271dfcdabe7d96aa602144a248b16f137465ed80",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L08/NS_L08CombSpark",
+    "operation": "operations/ba431485-8c3d-421a-970b-7708879c0af5"
+  },
+  "L08/L08DawnPeal": {
+    "assetId": "133907402278920",
+    "sha256": "feff64b9c86b42dfc09611df271dfcdabe7d96aa602144a248b16f137465ed80",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L08/NS_L08DawnPeal",
+    "operation": "operations/ba431485-8c3d-421a-970b-7708879c0af5"
+  },
+  "L08/L08DayLine": {
+    "assetId": "133907402278920",
+    "sha256": "feff64b9c86b42dfc09611df271dfcdabe7d96aa602144a248b16f137465ed80",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L08/NS_L08DayLine",
+    "operation": "operations/ba431485-8c3d-421a-970b-7708879c0af5"
+  },
+  "L08/L08FirstLight": {
+    "assetId": "133907402278920",
+    "sha256": "feff64b9c86b42dfc09611df271dfcdabe7d96aa602144a248b16f137465ed80",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L08/NS_L08FirstLight",
+    "operation": "operations/ba431485-8c3d-421a-970b-7708879c0af5"
+  },
+  "L08/L08HighMorning": {
+    "assetId": "102628409878891",
+    "sha256": "f7d1830d0948b288c1c36625f95b05e3b4a40616cccb1797933de4a96ab17303",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L08/NS_L08HighMorning",
+    "operation": "operations/9b6f5636-7533-4744-b9f2-74214c5f24cd"
+  },
+  "L09/L09ChestBrace": {
+    "assetId": "132386502861695",
+    "sha256": "c594a50cbe7e23775a40ced22fae70180892268a72e624fe5af58c8fd005422a",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L09/NS_L09ChestBrace",
+    "operation": "operations/26a050d2-438e-4839-9e41-ca32b132d9d6"
+  },
+  "L09/L09FloePlate": {
+    "assetId": "132386502861695",
+    "sha256": "c594a50cbe7e23775a40ced22fae70180892268a72e624fe5af58c8fd005422a",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L09/NS_L09FloePlate",
+    "operation": "operations/26a050d2-438e-4839-9e41-ca32b132d9d6"
+  },
+  "L09/L09IceRaftRoll": {
+    "assetId": "132386502861695",
+    "sha256": "c594a50cbe7e23775a40ced22fae70180892268a72e624fe5af58c8fd005422a",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L09/NS_L09IceRaftRoll",
+    "operation": "operations/26a050d2-438e-4839-9e41-ca32b132d9d6"
+  },
+  "L09/L09PackIceSwell": {
+    "assetId": "115760221583067",
+    "sha256": "e679e5dc150b7f6f36873564f7098fcc73260c15c34a51a4989083549642a517",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L09/NS_L09PackIceSwell",
+    "operation": "operations/69fd285e-99f1-40de-a71d-4acadd1db2b0"
+  },
+  "L09/L09Underfloater": {
+    "assetId": "132386502861695",
+    "sha256": "c594a50cbe7e23775a40ced22fae70180892268a72e624fe5af58c8fd005422a",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L09/NS_L09Underfloater",
+    "operation": "operations/26a050d2-438e-4839-9e41-ca32b132d9d6"
+  },
+  "L10/L10AvalancheMolt": {
+    "assetId": "96564443055536",
+    "sha256": "b07e0cb25dd47913ba95dccc54bee9f062aa1d9941851b6b13844aa66760f331",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L10/NS_L10AvalancheMolt",
+    "operation": "operations/6e93fe47-5e29-487d-8f4e-f04fe92e7db5"
+  },
+  "L10/L10SecondCoat": {
+    "assetId": "71467003294725",
+    "sha256": "dbc3ce62baab2db83f0211c63753f90a2bad5c9f0350229579bc564e515833f1",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L10/NS_L10SecondCoat",
+    "operation": "operations/98d17f7f-f8fb-4042-8712-34228a196d14"
+  },
+  "L10/L10ShingleFall": {
+    "assetId": "71467003294725",
+    "sha256": "dbc3ce62baab2db83f0211c63753f90a2bad5c9f0350229579bc564e515833f1",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L10/NS_L10ShingleFall",
+    "operation": "operations/98d17f7f-f8fb-4042-8712-34228a196d14"
+  },
+  "L10/L10SlabRelease": {
+    "assetId": "71467003294725",
+    "sha256": "dbc3ce62baab2db83f0211c63753f90a2bad5c9f0350229579bc564e515833f1",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L10/NS_L10SlabRelease",
+    "operation": "operations/98d17f7f-f8fb-4042-8712-34228a196d14"
+  },
+  "L10/L10SleetPad": {
+    "assetId": "71467003294725",
+    "sha256": "dbc3ce62baab2db83f0211c63753f90a2bad5c9f0350229579bc564e515833f1",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L10/NS_L10SleetPad",
+    "operation": "operations/98d17f7f-f8fb-4042-8712-34228a196d14"
+  },
+  "L11/L11FrequencyHop": {
+    "assetId": "115126598651752",
+    "sha256": "e99a7872101e881829549eb18edc00cc843bbfd57bc835617140581d0ad7b9ab",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L11/NS_L11FrequencyHop",
+    "operation": "operations/a30320aa-2ab6-4afb-940b-7dd0cc031046"
+  },
+  "L11/L11IcewireRail": {
+    "assetId": "115126598651752",
+    "sha256": "e99a7872101e881829549eb18edc00cc843bbfd57bc835617140581d0ad7b9ab",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L11/NS_L11IcewireRail",
+    "operation": "operations/a30320aa-2ab6-4afb-940b-7dd0cc031046"
+  },
+  "L11/L11LoopZap": {
+    "assetId": "115126598651752",
+    "sha256": "e99a7872101e881829549eb18edc00cc843bbfd57bc835617140581d0ad7b9ab",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L11/NS_L11LoopZap",
+    "operation": "operations/a30320aa-2ab6-4afb-940b-7dd0cc031046"
+  },
+  "L11/L11OpenChannel": {
+    "assetId": "115126598651752",
+    "sha256": "e99a7872101e881829549eb18edc00cc843bbfd57bc835617140581d0ad7b9ab",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L11/NS_L11OpenChannel",
+    "operation": "operations/a30320aa-2ab6-4afb-940b-7dd0cc031046"
+  },
+  "L11/L11Wideband": {
+    "assetId": "86927826681422",
+    "sha256": "0244cc14f7179fcf78d223ed4b2f8ad30694d251b37389bb9c7090311403d424",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L11/NS_L11Wideband",
+    "operation": "operations/2a77ef88-ad21-4369-b6a0-7d7b9dd6f41e"
+  },
+  "L12/L12DeepReturn": {
+    "assetId": "109202989231904",
+    "sha256": "7272baf02ecc5e882564e8928b017b659502a818c2693390a163276e154e8c3b",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L12/NS_L12DeepReturn",
+    "operation": "operations/116eff2e-0c4d-4f5b-bc51-e23721eba198"
+  },
+  "L12/L12FocalShift": {
+    "assetId": "102592530513058",
+    "sha256": "3f409a3444563029ced0075bb2cb6dab2b97b253c191a0e84a011698876bde1f",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L12/NS_L12FocalShift",
+    "operation": "operations/b78e4509-88f2-4b29-b399-73f9a0d88542"
+  },
+  "L12/L12IcebergSounding": {
+    "assetId": "102592530513058",
+    "sha256": "3f409a3444563029ced0075bb2cb6dab2b97b253c191a0e84a011698876bde1f",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L12/NS_L12IcebergSounding",
+    "operation": "operations/b78e4509-88f2-4b29-b399-73f9a0d88542"
+  },
+  "L12/L12MelonNote": {
+    "assetId": "102592530513058",
+    "sha256": "3f409a3444563029ced0075bb2cb6dab2b97b253c191a0e84a011698876bde1f",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L12/NS_L12MelonNote",
+    "operation": "operations/b78e4509-88f2-4b29-b399-73f9a0d88542"
+  },
+  "L12/L12SubsurfaceBounce": {
+    "assetId": "102592530513058",
+    "sha256": "3f409a3444563029ced0075bb2cb6dab2b97b253c191a0e84a011698876bde1f",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L12/NS_L12SubsurfaceBounce",
+    "operation": "operations/b78e4509-88f2-4b29-b399-73f9a0d88542"
+  },
+  "L13/L13FullOcclusion": {
+    "assetId": "92498198890565",
+    "sha256": "f5fc7b29104505e24814c211897f726715f4d20bdc7b193c7145cc4202a88107",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L13/NS_L13FullOcclusion",
+    "operation": "operations/332993d5-8756-4f2e-9eb0-f174f5e89193"
+  },
+  "L13/L13GlassGaze": {
+    "assetId": "118488700250739",
+    "sha256": "a2d2fc88dacec39740130f694be0d10fff0f28538f45ff47ef4a716a0767865e",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L13/NS_L13GlassGaze",
+    "operation": "operations/a116230c-9e10-4b03-ba6e-b4d07ad858b9"
+  },
+  "L13/L13PolarAperture": {
+    "assetId": "118488700250739",
+    "sha256": "a2d2fc88dacec39740130f694be0d10fff0f28538f45ff47ef4a716a0767865e",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L13/NS_L13PolarAperture",
+    "operation": "operations/a116230c-9e10-4b03-ba6e-b4d07ad858b9"
+  },
+  "L13/L13ShutterSweep": {
+    "assetId": "118488700250739",
+    "sha256": "a2d2fc88dacec39740130f694be0d10fff0f28538f45ff47ef4a716a0767865e",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L13/NS_L13ShutterSweep",
+    "operation": "operations/a116230c-9e10-4b03-ba6e-b4d07ad858b9"
+  },
+  "L13/L13WinterglassFall": {
+    "assetId": "118488700250739",
+    "sha256": "a2d2fc88dacec39740130f694be0d10fff0f28538f45ff47ef4a716a0767865e",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L13/NS_L13WinterglassFall",
+    "operation": "operations/a116230c-9e10-4b03-ba6e-b4d07ad858b9"
+  },
+  "L14/L14Concertina": {
+    "assetId": "123332521269885",
+    "sha256": "e9193a971389a151407c962632af84273711304771a4424c87c35e3e7b77c884",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L14/NS_L14Concertina",
+    "operation": "operations/556ad52c-e20f-4ac2-bc4d-09cadd03a78f"
+  },
+  "L14/L14FoilBump": {
+    "assetId": "123332521269885",
+    "sha256": "e9193a971389a151407c962632af84273711304771a4424c87c35e3e7b77c884",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L14/NS_L14FoilBump",
+    "operation": "operations/556ad52c-e20f-4ac2-bc4d-09cadd03a78f"
+  },
+  "L14/L14ReverseCrease": {
+    "assetId": "123332521269885",
+    "sha256": "e9193a971389a151407c962632af84273711304771a4424c87c35e3e7b77c884",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L14/NS_L14ReverseCrease",
+    "operation": "operations/556ad52c-e20f-4ac2-bc4d-09cadd03a78f"
+  },
+  "L14/L14SunfoldPress": {
+    "assetId": "123332521269885",
+    "sha256": "e9193a971389a151407c962632af84273711304771a4424c87c35e3e7b77c884",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L14/NS_L14SunfoldPress",
+    "operation": "operations/556ad52c-e20f-4ac2-bc4d-09cadd03a78f"
+  },
+  "L14/L14UncreasedSun": {
+    "assetId": "72975866699501",
+    "sha256": "7ef61d7de77d0d9ac7db9f8d5ac3409c10e0a709b2e79ffdc895bdc109397717",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L14/NS_L14UncreasedSun",
+    "operation": "operations/8a21f253-25f5-4496-aca6-5ec0616a00da"
+  },
+  "L15/L15AirTread": {
+    "assetId": "84027183464211",
+    "sha256": "f625b0d7c94dd440f2b28a405df587e4bd9ec86c6c3414538183e758a04f5e48",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L15/NS_L15AirTread",
+    "operation": "operations/914df594-0ecb-4c07-a82e-277533ba8a4a"
+  },
+  "L15/L15AnkleCut": {
+    "assetId": "84027183464211",
+    "sha256": "f625b0d7c94dd440f2b28a405df587e4bd9ec86c6c3414538183e758a04f5e48",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L15/NS_L15AnkleCut",
+    "operation": "operations/914df594-0ecb-4c07-a82e-277533ba8a4a"
+  },
+  "L15/L15RibbonSwitch": {
+    "assetId": "84027183464211",
+    "sha256": "f625b0d7c94dd440f2b28a405df587e4bd9ec86c6c3414538183e758a04f5e48",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L15/NS_L15RibbonSwitch",
+    "operation": "operations/914df594-0ecb-4c07-a82e-277533ba8a4a"
+  },
+  "L15/L15SunCircuit": {
+    "assetId": "118644265080532",
+    "sha256": "84f94c639ef2a73f04882edde047314d5c92351c1ddd9a84521505bd3cf6b340",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L15/NS_L15SunCircuit",
+    "operation": "operations/5a3e615a-b934-4401-851e-52b1e23f803c"
+  },
+  "L15/L15TasselGale": {
+    "assetId": "84027183464211",
+    "sha256": "f625b0d7c94dd440f2b28a405df587e4bd9ec86c6c3414538183e758a04f5e48",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L15/NS_L15TasselGale",
+    "operation": "operations/914df594-0ecb-4c07-a82e-277533ba8a4a"
+  },
+  "L16/L16BeatOffset": {
+    "assetId": "79745088271475",
+    "sha256": "eb113f246d7c1384aa025c3a44192218075dfc047b10268db8a11e962cd641f0",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L16/NS_L16BeatOffset",
+    "operation": "operations/bafb3cd1-d02f-4fc7-a7da-ec109f768c57"
+  },
+  "L16/L16FourWingRelay": {
+    "assetId": "79745088271475",
+    "sha256": "eb113f246d7c1384aa025c3a44192218075dfc047b10268db8a11e962cd641f0",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L16/NS_L16FourWingRelay",
+    "operation": "operations/bafb3cd1-d02f-4fc7-a7da-ec109f768c57"
+  },
+  "L16/L16HoverFringe": {
+    "assetId": "79745088271475",
+    "sha256": "eb113f246d7c1384aa025c3a44192218075dfc047b10268db8a11e962cd641f0",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L16/NS_L16HoverFringe",
+    "operation": "operations/bafb3cd1-d02f-4fc7-a7da-ec109f768c57"
+  },
+  "L16/L16SunfoilExposure": {
+    "assetId": "89763259168780",
+    "sha256": "cecbdc349f669b4cb2098a930458853b6f38be4fd5ee1ac2e3081ee059c582a3",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L16/NS_L16SunfoilExposure",
+    "operation": "operations/28afba20-1834-4817-9fb8-e507febf6f1b"
+  },
+  "L16/L16WingSpark": {
+    "assetId": "79745088271475",
+    "sha256": "eb113f246d7c1384aa025c3a44192218075dfc047b10268db8a11e962cd641f0",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L16/NS_L16WingSpark",
+    "operation": "operations/bafb3cd1-d02f-4fc7-a7da-ec109f768c57"
+  },
+  "L17/L17CitadelFold": {
+    "assetId": "118189488558215",
+    "sha256": "c4be96c6a502085c4a5cf17aa716543c0c391ead37a61e4658c3573539e59c4b",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L17/NS_L17CitadelFold",
+    "operation": "operations/e2b68072-8962-4ddc-9476-d7787c179f45"
+  },
+  "L17/L17GateSwing": {
+    "assetId": "74359605046572",
+    "sha256": "22fff8e96cc4a8383012cf5e23bbe318a07f795f4460ad10f1905b24a19a04e8",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L17/NS_L17GateSwing",
+    "operation": "operations/2902b3bf-9aa9-474d-8b1b-d92a2a36f28a"
+  },
+  "L17/L17HornBrace": {
+    "assetId": "74359605046572",
+    "sha256": "22fff8e96cc4a8383012cf5e23bbe318a07f795f4460ad10f1905b24a19a04e8",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L17/NS_L17HornBrace",
+    "operation": "operations/2902b3bf-9aa9-474d-8b1b-d92a2a36f28a"
+  },
+  "L17/L17RampartRoll": {
+    "assetId": "74359605046572",
+    "sha256": "22fff8e96cc4a8383012cf5e23bbe318a07f795f4460ad10f1905b24a19a04e8",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L17/NS_L17RampartRoll",
+    "operation": "operations/2902b3bf-9aa9-474d-8b1b-d92a2a36f28a"
+  },
+  "L17/L17SunfoilBulwark": {
+    "assetId": "74359605046572",
+    "sha256": "22fff8e96cc4a8383012cf5e23bbe318a07f795f4460ad10f1905b24a19a04e8",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L17/NS_L17SunfoilBulwark",
+    "operation": "operations/2902b3bf-9aa9-474d-8b1b-d92a2a36f28a"
+  },
+  "L18/L18ChoirVault": {
+    "assetId": "80058418752026",
+    "sha256": "54c88d7c5bc8ebc053f4d3ae869bbacbdecfee7f630d81adf0214e730c3b192e",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L18/NS_L18ChoirVault",
+    "operation": "operations/fd17a8f3-5d04-4c8d-9a2e-93d164cc4691"
+  },
+  "L18/L18FoilChorus": {
+    "assetId": "112372155530059",
+    "sha256": "a8672f4505abde7700a67343b3fbcf3e1ba1fbddbfa92a28c8f648f495a94e1f",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L18/NS_L18FoilChorus",
+    "operation": "operations/ecd250b3-fac5-42ca-93ff-a16e6bd94031"
+  },
+  "L18/L18ResonantRoof": {
+    "assetId": "112372155530059",
+    "sha256": "a8672f4505abde7700a67343b3fbcf3e1ba1fbddbfa92a28c8f648f495a94e1f",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L18/NS_L18ResonantRoof",
+    "operation": "operations/ecd250b3-fac5-42ca-93ff-a16e6bd94031"
+  },
+  "L18/L18SoundTrellis": {
+    "assetId": "112372155530059",
+    "sha256": "a8672f4505abde7700a67343b3fbcf3e1ba1fbddbfa92a28c8f648f495a94e1f",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L18/NS_L18SoundTrellis",
+    "operation": "operations/ecd250b3-fac5-42ca-93ff-a16e6bd94031"
+  },
+  "L18/L18TymbalNote": {
+    "assetId": "112372155530059",
+    "sha256": "a8672f4505abde7700a67343b3fbcf3e1ba1fbddbfa92a28c8f648f495a94e1f",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/L18/NS_L18TymbalNote",
+    "operation": "operations/ecd250b3-fac5-42ca-93ff-a16e6bd94031"
+  },
+  "S04/LastLap": {
+    "assetId": "108000673278773",
+    "sha256": "65fda1a04e8e9e05de016d39d4ccadb58ea955bd9a16c90065afd615d33ece33",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S04/NS_LastLap",
+    "operation": "operations/7ea4f93c-9865-4620-8f67-63dde4e9e9bf"
+  },
+  "S04/Overtake": {
+    "assetId": "115656757833585",
+    "sha256": "3884498bc330016b36a45fed3467a6239ce31185114ca70c8f44264d98cbc38f",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S04/NS_Overtake",
+    "operation": "operations/20e92692-8def-40a4-8cb9-bfc5201c8cef"
+  },
+  "S04/SlipstreamDash": {
+    "assetId": "136994194412531",
+    "sha256": "9e2e49f7dabd99d0fae73523028371d03c5d2b8e728650a2800ebeedc7cde56c",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S04/NS_SlipstreamDash",
+    "operation": "operations/c2ac9a90-bd72-40c8-a81a-97898ad8356d"
+  },
+  "S04/Turnstile": {
+    "assetId": "87886700236965",
+    "sha256": "fa7bdce467148fe4c4d58c2cf08d963767b02ebcc6a3481877575dfae356ff2b",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S04/NS_Turnstile",
+    "operation": "operations/9ae3293e-ca1f-4a84-a5cc-96aa2a35e6ce"
+  },
+  "S04/WindKick": {
+    "assetId": "93528860195473",
+    "sha256": "9ca03365a99ae50e6b30540ade7c62209479814b854ee9ad84c02e6cbc9b6c85",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S04/NS_WindKick",
+    "operation": "operations/8a8b9b60-ffec-4016-9bcb-feb433e22616"
+  },
+  "S05/ClosedWeather": {
+    "assetId": "114277395841625",
+    "sha256": "eafca4efa4184d2efc1fd6bf4d972778a35a3ed64014cadcf6a7d6c9a1b752ab",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S05/NS_ClosedWeather",
+    "operation": "operations/47ce8fde-af26-41db-b0a4-d47856ce9b9c"
+  },
+  "S05/CondensationTrap": {
+    "assetId": "78919569111173",
+    "sha256": "8368849f1eda51a70506f15bc1102dfe040e3f7365d944fc9ad2fc4d359d5f87",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S05/NS_CondensationTrap",
+    "operation": "operations/9cc6779b-28b8-4745-9d12-1cb39b39fbad"
+  },
+  "S05/MistDart": {
+    "assetId": "103368875206291",
+    "sha256": "1a20fa8c806751c80373c209d04262d4d4980afe96df47153bc79ebe880526e1",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S05/NS_MistDart",
+    "operation": "operations/1df6a4f1-eed8-4852-aead-b9f70443284a"
+  },
+  "S05/TailwindInversion": {
+    "assetId": "139070597018638",
+    "sha256": "5055a2a185ac76cd207a87439048126904011190f16c38a19e4157d6c148ef8e",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S05/NS_TailwindInversion",
+    "operation": "operations/f26f6600-6f12-4b1f-b434-ea2765cdcd84"
+  },
+  "S05/VaporCloak": {
+    "assetId": "73928492780034",
+    "sha256": "a0bb7cba1fab4cf52baca4257e1f96153a570b96fa2d9ad55156a486a873b526",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S05/NS_VaporCloak",
+    "operation": "operations/2234604f-8346-491c-bf5b-ceb42460af22"
+  },
+  "S06/Countertone": {
+    "assetId": "116377865038793",
+    "sha256": "ce175da3445138667373b7196ad3eb8263e1292e732e262afbb134b2bd129186",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S06/NS_Countertone",
+    "operation": "operations/bf0ae4bc-3a09-4140-93e7-e593b3346ac2"
+  },
+  "S06/ForkFlick": {
+    "assetId": "114828660790051",
+    "sha256": "a02b02fd40d220fbbebf203cb359b42da627967a161e15203cf22cc6ef19f5bc",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S06/NS_ForkFlick",
+    "operation": "operations/c3c75fb4-0877-454d-9868-ac0810e0434c"
+  },
+  "S06/SilentInterval": {
+    "assetId": "107013481454167",
+    "sha256": "e5b74e5df50ee6df7fd3d6e3d0d7021086aa8ad60160484566a8a65eb2ab91a9",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S06/NS_SilentInterval",
+    "operation": "operations/f55fd7cf-3530-4d11-b02e-a5fb6f6b65c5"
+  },
+  "S06/StandingChoir": {
+    "assetId": "105586117373875",
+    "sha256": "b80623705ba1ce52bcced58289accadd8e14875b8c3129713cd00a1fe29591c4",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S06/NS_StandingChoir",
+    "operation": "operations/bdb066f3-4b31-42e2-a2d9-3bc59f9f4df5"
+  },
+  "S06/TremoloBurst": {
+    "assetId": "70767451594711",
+    "sha256": "18b31e9b94144ead0acc534f32d7c503138f9434cf76b5c3067380e88e5fdcc0",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S06/NS_TremoloBurst",
+    "operation": "operations/4c24b448-8055-4987-b03f-df7f986840f5"
+  },
+  "S07/FourCornerTransit": {
+    "assetId": "79369781203341",
+    "sha256": "7ac3214f3b22ee6cb7c98102fbb354aeba0cca8285d1439abe60f90328ec1d3c",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S07/NS_FourCornerTransit",
+    "operation": "operations/89e63b80-2ffe-49fb-8b2e-f87051478c5f"
+  },
+  "S07/PadSweep": {
+    "assetId": "125721222026984",
+    "sha256": "d18af9ca1150b2e266579d36ae8830ec850dfce8debbb2dab455d87c787ce489",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S07/NS_PadSweep",
+    "operation": "operations/e0457523-3b3a-4dc5-90a4-7ece6c4103ea"
+  },
+  "S07/SwapPrint": {
+    "assetId": "94516930291321",
+    "sha256": "a42c928a8907d543f19ea330bfe015591374ffe967d98224aea01bf62c2d7356",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S07/NS_SwapPrint",
+    "operation": "operations/d3dc1da8-1664-4e15-b306-486963a771ff"
+  },
+  "S07/SwitchbackSpool": {
+    "assetId": "131370218505617",
+    "sha256": "a47a59bf128888f21a74c55a795eaf0db9e5ae44cca16d40920870523ad33cf2",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S07/NS_SwitchbackSpool",
+    "operation": "operations/40547559-6436-44d5-b8b7-f1173010523d"
+  },
+  "S07/UpsideStep": {
+    "assetId": "90498963588587",
+    "sha256": "664f0dc0a0dc09ea93fb80714976ff49e0c3ab87d3a11e18362afd768ebd065a",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S07/NS_UpsideStep",
+    "operation": "operations/44d1cf85-9b56-4bf3-b32e-2a504717d9d3"
+  },
+  "S08/CatchAndSet": {
+    "assetId": "126542216821932",
+    "sha256": "d0cdbdaba283dbeaecdf82c14f4d1d7fd221b9bc2740f04154b58deb53ce68bc",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S08/NS_CatchAndSet",
+    "operation": "operations/5e4d1c56-a688-4b80-a5ea-5abc311c9158"
+  },
+  "S08/PileDriverWave": {
+    "assetId": "137799830501313",
+    "sha256": "6c1ae86977b7b7be815cc28c91e7464747bbeaff258a5645a6409f240940fa77",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S08/NS_PileDriverWave",
+    "operation": "operations/8e8e0495-976a-4ad6-8eca-497a9d3d6769"
+  },
+  "S08/PressureVessel": {
+    "assetId": "77731523807590",
+    "sha256": "e98827400aea7bf5ede264915cb12f048b7c1fc5cf4614e6c9001c9bbfd50e4b",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S08/NS_PressureVessel",
+    "operation": "operations/a161eef0-42a7-4d91-bc75-cbf867f0a919"
+  },
+  "S08/ReversePeen": {
+    "assetId": "97268911097625",
+    "sha256": "7849413ad73a94b759f98d61868280e807e0bc159512c31279220f0107ea511e",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S08/NS_ReversePeen",
+    "operation": "operations/024ac182-1e52-45e7-972e-be4a363bbda9"
+  },
+  "S08/RivetJab": {
+    "assetId": "105714651917945",
+    "sha256": "31762a8a851669c34d4788fea62a8b8116dd557a415d047a76c33faa29404931",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S08/NS_RivetJab",
+    "operation": "operations/d1e2aaee-c51a-4a70-b145-885718dcdb01"
+  },
+  "S09/ColdSink": {
+    "assetId": "122492110136510",
+    "sha256": "3c4c1c15cb6eb0b890989e7717f4d55b2b3b4f08e8a1dbb802c06f0390406992",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S09/NS_ColdSink",
+    "operation": "operations/8e9db1a6-4aa1-4e5e-aa91-dde9149289db"
+  },
+  "S09/FrostFang": {
+    "assetId": "81846889156823",
+    "sha256": "ae30d280879fd39da2b48c65a4176da04841bbbd6868c6030ee4470bd9b6206b",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S09/NS_FrostFang",
+    "operation": "operations/ab85f69a-18f9-4f5e-bd60-c98e6d0f178a"
+  },
+  "S09/GlacierVeil": {
+    "assetId": "128267314148841",
+    "sha256": "84aaab7fedbf01bf836eced4c0bff4b2e9be733f3a99c4f7626241a31c691c69",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S09/NS_GlacierVeil",
+    "operation": "operations/7556f88f-d5ad-462c-85f5-6380da80e7a8"
+  },
+  "S09/HeatEclipse": {
+    "assetId": "131510451015062",
+    "sha256": "cd897149ad95805c5c8812ebc5b6039c22694e9b5fbffe0fecc4eb1ab7c90bec",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S09/NS_HeatEclipse",
+    "operation": "operations/c7a68558-86bb-426d-8e8e-e45b96a5c94b"
+  },
+  "S09/WhiteBreath": {
+    "assetId": "131483169457379",
+    "sha256": "9f76f787805c3483c44ece7df4d90b9b94abd4ee77f9c7f9c20e3e3ff1355257",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S09/NS_WhiteBreath",
+    "operation": "operations/f0f9144a-005e-405b-8fad-ccf3b0b86a97"
+  },
+  "S10/ArcVolley": {
+    "assetId": "97181238973313",
+    "sha256": "04c31c3866df3160e70212d338c8dd7f677b2de87df635b4093f6e6e1542d1ec",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S10/NS_ArcVolley",
+    "operation": "operations/70e69f31-0595-43d3-a77b-29837ff1b3d2"
+  },
+  "S10/FaradayFan": {
+    "assetId": "134840533686023",
+    "sha256": "a6cd049d4e763ea19fa80532fedbe2a40eb4964857f38cdb5b827407c4daa035",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S10/NS_FaradayFan",
+    "operation": "operations/476b3db3-f4fa-4a94-a4ca-6e7e2345fcb9"
+  },
+  "S10/InductionBed": {
+    "assetId": "123911752609597",
+    "sha256": "630c233f0121d55d2a9cab26aaa76e1b98ca5b6d9f55cc1e54b4655e6f393620",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S10/NS_InductionBed",
+    "operation": "operations/15c68265-d713-4be7-9185-b37cb3cb9f6f"
+  },
+  "S10/OpposedPoles": {
+    "assetId": "138427989648396",
+    "sha256": "5c35751a34e90829e2462455d458e9e762dd211e7358c3a60ee53dceb9e4061d",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S10/NS_OpposedPoles",
+    "operation": "operations/0644f45c-07f1-492c-ad2a-2adec4271b46"
+  },
+  "S10/StaticQuill": {
+    "assetId": "133909016684974",
+    "sha256": "536e1803a80c5873847d88feeb1ba5b259b975601e705c3cb06514d7ee49bf29",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S10/NS_StaticQuill",
+    "operation": "operations/5111cba0-2701-4862-8f0a-2471b82f122c"
+  },
+  "S11/CheekPop": {
+    "assetId": "131642740743037",
+    "sha256": "8116f7e86b77b2dab4fb2fc558aa7e5cd1fc5a0ae03f2ff2e2fb4f3f95c62aec",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S11/NS_CheekPop",
+    "operation": "operations/e382f08c-bdcd-423c-9891-051a75a00c43"
+  },
+  "S11/DoubleExposure": {
+    "assetId": "82691395387778",
+    "sha256": "3f2df0726d7a0855b718ff754fe7066c11f11ee1291a157ab4b6c1a16cefd93f",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S11/NS_DoubleExposure",
+    "operation": "operations/4c400555-c2ac-486e-b6ac-57b1eac8df52"
+  },
+  "S11/FalseShore": {
+    "assetId": "117905212210740",
+    "sha256": "e156ea2f38a78d687ffc9a875b32c66911191ac39ffd9210c7353625892b0017",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S11/NS_FalseShore",
+    "operation": "operations/6988479e-d510-48b3-8935-1585af4f4893"
+  },
+  "S11/FogbankRoll": {
+    "assetId": "72917137522310",
+    "sha256": "17958b0d737e84f20ecaac8fa30ee8fefef73aeb810ada770acf91e88c2baf25",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S11/NS_FogbankRoll",
+    "operation": "operations/471a0447-192a-4405-8ae3-26fc4e247044"
+  },
+  "S11/HallOfDew": {
+    "assetId": "135287688479106",
+    "sha256": "a2c5c368e1626ff286441837163c5c05cfc9e131247b6eae333845f3fd5d13fd",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S11/NS_HallOfDew",
+    "operation": "operations/98dd5ec2-7a61-4474-a5c1-62e9adb94165"
+  },
+  "S12/BilgeSurge": {
+    "assetId": "110526216588779",
+    "sha256": "67dc2e3441d849e822de29fba4df31f5d6bac3d39352e5841f8191b7a2988548",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S12/NS_BilgeSurge",
+    "operation": "operations/eff2373a-dc3a-4567-bccf-abbd0b032d3c"
+  },
+  "S12/Bowbreaker": {
+    "assetId": "95887970899851",
+    "sha256": "6786f5efb4c2fe2062e3eb924b56753699031c57b371fa79c78f05a2b0dc0785",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S12/NS_Bowbreaker",
+    "operation": "operations/ec229600-57d3-49ad-b772-d1ca6e58d2dc"
+  },
+  "S12/DryDock": {
+    "assetId": "99435810196903",
+    "sha256": "93a36210cea46ef47304a919cefd4bff5041c479719ca708b992179b4c08c529",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S12/NS_DryDock",
+    "operation": "operations/395f614a-d8db-42f7-8af2-7e97422d0a19"
+  },
+  "S12/HullRoll": {
+    "assetId": "124173530842928",
+    "sha256": "21caeab7d7f6c515e9650b63a8843033fd333c3a22d8590060851b1b34c74c6d",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S12/NS_HullRoll",
+    "operation": "operations/fcaa61fa-cc65-4a9d-ae93-76bb0fdcea37"
+  },
+  "S12/KeelShove": {
+    "assetId": "77705987233931",
+    "sha256": "3bf37c3d75c1de1283e8e20ae754d86ec02f7aaa5ee61861145b2cca3ea08c5d",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S12/NS_KeelShove",
+    "operation": "operations/94fe24fd-1f02-4f96-9bf1-35d3e53d82ea"
+  },
+  "S13/ChiselTap": {
+    "assetId": "127515023351460",
+    "sha256": "8e4825f24ff66a2d37e5aaf1ec7c874c63a4b6a3e8ad16df36cbbdf02b19e891",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S13/NS_ChiselTap",
+    "operation": "operations/3e6832c1-e694-4e17-b962-279b411809fe"
+  },
+  "S13/FaultDrum": {
+    "assetId": "107344482761377",
+    "sha256": "241bdc78fc30ae034e2a994b878999f03e44fa1e0dee8215d24419b272ee71d3",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S13/NS_FaultDrum",
+    "operation": "operations/d9fae2b4-fdf0-4911-81a5-57128f6c43d9"
+  },
+  "S13/HeartwoodBeat": {
+    "assetId": "98361334443799",
+    "sha256": "158ac7adf66f8810ffd403f2c9d3ee83733f766616df93410396c5d6d9024671",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S13/NS_HeartwoodBeat",
+    "operation": "operations/e1a66eab-b54b-43f6-910a-110485c368c9"
+  },
+  "S13/HollowRoll": {
+    "assetId": "112932991560023",
+    "sha256": "1ff78edb960369ced420a4b823953f1dfa318321293f83d0ae322d07eb656c84",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S13/NS_HollowRoll",
+    "operation": "operations/3502570c-55d4-402a-89f9-172a6798dca9"
+  },
+  "S13/SoundingBore": {
+    "assetId": "106656573004638",
+    "sha256": "d2f165c0f4940f4bd3d14bf1f154e8ce52799777fc30a88a3a59461788d29b15",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S13/NS_SoundingBore",
+    "operation": "operations/296cd5fa-738b-4636-9993-1818241ff70d"
+  },
+  "S14/S14ElasticTurn": {
+    "assetId": "138560380244387",
+    "sha256": "1682dc69899a049b7fb3542704f369230b442b7862465c56b69ae5d57c7eed14",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S14/NS_S14ElasticTurn",
+    "operation": "operations/ab0eeb49-416b-4e19-abe4-b71cc2031444"
+  },
+  "S14/S14SilverSlipstream": {
+    "assetId": "138560380244387",
+    "sha256": "1682dc69899a049b7fb3542704f369230b442b7862465c56b69ae5d57c7eed14",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S14/NS_S14SilverSlipstream",
+    "operation": "operations/ab0eeb49-416b-4e19-abe4-b71cc2031444"
+  },
+  "S14/S14SlingLoop": {
+    "assetId": "138560380244387",
+    "sha256": "1682dc69899a049b7fb3542704f369230b442b7862465c56b69ae5d57c7eed14",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S14/NS_S14SlingLoop",
+    "operation": "operations/ab0eeb49-416b-4e19-abe4-b71cc2031444"
+  },
+  "S14/S14SnapSail": {
+    "assetId": "77633551225506",
+    "sha256": "1fd5e3ba583473da398a0f78641af0db87b12688d40ab51c195172c9d5f2ca64",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S14/NS_S14SnapSail",
+    "operation": "operations/754eb9e7-63e1-4538-9d0c-076c54567ca2"
+  },
+  "S14/S14VaneCut": {
+    "assetId": "138560380244387",
+    "sha256": "1682dc69899a049b7fb3542704f369230b442b7862465c56b69ae5d57c7eed14",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S14/NS_S14VaneCut",
+    "operation": "operations/ab0eeb49-416b-4e19-abe4-b71cc2031444"
+  },
+  "S15/S15Aftertone": {
+    "assetId": "100344565131113",
+    "sha256": "21b2f3519e77ccbb3b64a61041e23dac369f4d95531f9b2c7dc33b3aad51d15d",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S15/NS_S15Aftertone",
+    "operation": "operations/61caf51e-2eb0-433a-a035-2cdafea59b6c"
+  },
+  "S15/S15CoilDischarge": {
+    "assetId": "136219625826450",
+    "sha256": "788d5b36e3ad85006d810a4dc79ef4697dbb3b5e4460099a5b9accbbb84cdef5",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S15/NS_S15CoilDischarge",
+    "operation": "operations/c359fec4-8764-4c14-975b-7f2d81930020"
+  },
+  "S15/S15CrestSpark": {
+    "assetId": "136219625826450",
+    "sha256": "788d5b36e3ad85006d810a4dc79ef4697dbb3b5e4460099a5b9accbbb84cdef5",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S15/NS_S15CrestSpark",
+    "operation": "operations/c359fec4-8764-4c14-975b-7f2d81930020"
+  },
+  "S15/S15DaybreakChord": {
+    "assetId": "136219625826450",
+    "sha256": "788d5b36e3ad85006d810a4dc79ef4697dbb3b5e4460099a5b9accbbb84cdef5",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S15/NS_S15DaybreakChord",
+    "operation": "operations/c359fec4-8764-4c14-975b-7f2d81930020"
+  },
+  "S15/S15PitchPrism": {
+    "assetId": "136219625826450",
+    "sha256": "788d5b36e3ad85006d810a4dc79ef4697dbb3b5e4460099a5b9accbbb84cdef5",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S15/NS_S15PitchPrism",
+    "operation": "operations/c359fec4-8764-4c14-975b-7f2d81930020"
+  },
+  "S16/S16CopperWinter": {
+    "assetId": "112750486525603",
+    "sha256": "1d63f47f436812d42aaaa2cf63370300d7ad5d130ce70efc53d22b313725a97c",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S16/NS_S16CopperWinter",
+    "operation": "operations/25f9a79c-70d5-407b-a204-530bda7d46f3"
+  },
+  "S16/S16GillSpit": {
+    "assetId": "106311750052059",
+    "sha256": "a40526dc9037ea2e5c2e365cdb97c1241bd683480ecdde7d634960169343e9c0",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S16/NS_S16GillSpit",
+    "operation": "operations/28831448-8d01-461b-8251-8f9023267452"
+  },
+  "S16/S16PatinaTide": {
+    "assetId": "106311750052059",
+    "sha256": "a40526dc9037ea2e5c2e365cdb97c1241bd683480ecdde7d634960169343e9c0",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S16/NS_S16PatinaTide",
+    "operation": "operations/28831448-8d01-461b-8251-8f9023267452"
+  },
+  "S16/S16TarnishReversal": {
+    "assetId": "106311750052059",
+    "sha256": "a40526dc9037ea2e5c2e365cdb97c1241bd683480ecdde7d634960169343e9c0",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S16/NS_S16TarnishReversal",
+    "operation": "operations/28831448-8d01-461b-8251-8f9023267452"
+  },
+  "S16/S16VerdantFilm": {
+    "assetId": "106311750052059",
+    "sha256": "a40526dc9037ea2e5c2e365cdb97c1241bd683480ecdde7d634960169343e9c0",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S16/NS_S16VerdantFilm",
+    "operation": "operations/28831448-8d01-461b-8251-8f9023267452"
+  },
+  "S17/S17BreakwaterRing": {
+    "assetId": "111149926553943",
+    "sha256": "e3d9520284c1a5c0b9a1615b0cdcbcf36addc72ff5a569ad5063763299e7c8cf",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S17/NS_S17BreakwaterRing",
+    "operation": "operations/2dd4a524-e203-44a4-aa7f-08f7ac0247e8"
+  },
+  "S17/S17Floodgate": {
+    "assetId": "111149926553943",
+    "sha256": "e3d9520284c1a5c0b9a1615b0cdcbcf36addc72ff5a569ad5063763299e7c8cf",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S17/NS_S17Floodgate",
+    "operation": "operations/2dd4a524-e203-44a4-aa7f-08f7ac0247e8"
+  },
+  "S17/S17HarborMouth": {
+    "assetId": "70940267547471",
+    "sha256": "7517bedbeb27c796a82dfcae3b2dda60c09d463477e8b0d37f465845f48559b5",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S17/NS_S17HarborMouth",
+    "operation": "operations/69644aba-1471-453d-bfba-d75fda70fdcc"
+  },
+  "S17/S17SurgeTank": {
+    "assetId": "111149926553943",
+    "sha256": "e3d9520284c1a5c0b9a1615b0cdcbcf36addc72ff5a569ad5063763299e7c8cf",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S17/NS_S17SurgeTank",
+    "operation": "operations/2dd4a524-e203-44a4-aa7f-08f7ac0247e8"
+  },
+  "S17/S17TuskBrace": {
+    "assetId": "111149926553943",
+    "sha256": "e3d9520284c1a5c0b9a1615b0cdcbcf36addc72ff5a569ad5063763299e7c8cf",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S17/NS_S17TuskBrace",
+    "operation": "operations/2dd4a524-e203-44a4-aa7f-08f7ac0247e8"
+  },
+  "S18/S18CriticalAngle": {
+    "assetId": "109054656329577",
+    "sha256": "84ef9eb8cd97429eafa582145e8537abcc51ff06fe474cf2fae6d2446d428336",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S18/NS_S18CriticalAngle",
+    "operation": "operations/187866ef-9634-48fa-a623-361bf2a20194"
+  },
+  "S18/S18DoubleBevel": {
+    "assetId": "109054656329577",
+    "sha256": "84ef9eb8cd97429eafa582145e8537abcc51ff06fe474cf2fae6d2446d428336",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S18/NS_S18DoubleBevel",
+    "operation": "operations/187866ef-9634-48fa-a623-361bf2a20194"
+  },
+  "S18/S18GlassCircuit": {
+    "assetId": "109054656329577",
+    "sha256": "84ef9eb8cd97429eafa582145e8537abcc51ff06fe474cf2fae6d2446d428336",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S18/NS_S18GlassCircuit",
+    "operation": "operations/187866ef-9634-48fa-a623-361bf2a20194"
+  },
+  "S18/S18SickleSnap": {
+    "assetId": "109054656329577",
+    "sha256": "84ef9eb8cd97429eafa582145e8537abcc51ff06fe474cf2fae6d2446d428336",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S18/NS_S18SickleSnap",
+    "operation": "operations/187866ef-9634-48fa-a623-361bf2a20194"
+  },
+  "S18/S18TotalReflection": {
+    "assetId": "88455676229620",
+    "sha256": "f4046572e1988495eda2b38d381c8991235d935656ad981766ad57173d479c2d",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S18/NS_S18TotalReflection",
+    "operation": "operations/f69a7ef5-3e27-4724-a25d-98c9cb5b5807"
+  },
+  "S19/S19Defocus": {
+    "assetId": "129442086190661",
+    "sha256": "17c572c9ebcf4a2767c0357b002bb0def28d7a1cb50827fdd878bf7dc2e59ae0",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S19/NS_S19Defocus",
+    "operation": "operations/ac59b1c5-b9c1-497c-903c-677056257151"
+  },
+  "S19/S19DiopterField": {
+    "assetId": "84908112778997",
+    "sha256": "246c9a886979a33628c8f067045dd31abb893889573d7ced59cbbc63cb19d21b",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S19/NS_S19DiopterField",
+    "operation": "operations/89468167-5f02-46bc-b8c5-cbb98ce0d371"
+  },
+  "S19/S19LensShard": {
+    "assetId": "129442086190661",
+    "sha256": "17c572c9ebcf4a2767c0357b002bb0def28d7a1cb50827fdd878bf7dc2e59ae0",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S19/NS_S19LensShard",
+    "operation": "operations/ac59b1c5-b9c1-497c-903c-677056257151"
+  },
+  "S19/S19ParallaxFrost": {
+    "assetId": "129442086190661",
+    "sha256": "17c572c9ebcf4a2767c0357b002bb0def28d7a1cb50827fdd878bf7dc2e59ae0",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S19/NS_S19ParallaxFrost",
+    "operation": "operations/ac59b1c5-b9c1-497c-903c-677056257151"
+  },
+  "S19/S19SnowFocus": {
+    "assetId": "129442086190661",
+    "sha256": "17c572c9ebcf4a2767c0357b002bb0def28d7a1cb50827fdd878bf7dc2e59ae0",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S19/NS_S19SnowFocus",
+    "operation": "operations/ac59b1c5-b9c1-497c-903c-677056257151"
+  },
+  "S20/S20CloudburstStep": {
+    "assetId": "117928485117458",
+    "sha256": "74f5c22b4ec6fa311779a466dee85cd2c2161279c02dde193d5ab7c451a6a123",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S20/NS_S20CloudburstStep",
+    "operation": "operations/2e2b532f-59d3-4876-8b06-b394f4479d8a"
+  },
+  "S20/S20CrossingSqualls": {
+    "assetId": "117928485117458",
+    "sha256": "74f5c22b4ec6fa311779a466dee85cd2c2161279c02dde193d5ab7c451a6a123",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S20/NS_S20CrossingSqualls",
+    "operation": "operations/2e2b532f-59d3-4876-8b06-b394f4479d8a"
+  },
+  "S20/S20MonsoonSpindle": {
+    "assetId": "117928485117458",
+    "sha256": "74f5c22b4ec6fa311779a466dee85cd2c2161279c02dde193d5ab7c451a6a123",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S20/NS_S20MonsoonSpindle",
+    "operation": "operations/2e2b532f-59d3-4876-8b06-b394f4479d8a"
+  },
+  "S20/S20RainStride": {
+    "assetId": "117928485117458",
+    "sha256": "74f5c22b4ec6fa311779a466dee85cd2c2161279c02dde193d5ab7c451a6a123",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S20/NS_S20RainStride",
+    "operation": "operations/2e2b532f-59d3-4876-8b06-b394f4479d8a"
+  },
+  "S20/S20SeasonBreak": {
+    "assetId": "91839392502943",
+    "sha256": "35d67b9afe84b3624efc81b67c92eba771577fba28872cfd23d181bd3032bd94",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S20/NS_S20SeasonBreak",
+    "operation": "operations/b99e3d14-3371-4df2-96f9-eec7e3201893"
+  },
+  "S21/S21BasaltJab": {
+    "assetId": "88514256647229",
+    "sha256": "7571d5581d6f1e892c3282e842f07d4bd80b1b84463462ab281e6ebecc29963d",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S21/NS_S21BasaltJab",
+    "operation": "operations/e96a7ac8-b0d4-4b4b-ba9d-a2c8b0d6d59c"
+  },
+  "S21/S21CragPress": {
+    "assetId": "88514256647229",
+    "sha256": "7571d5581d6f1e892c3282e842f07d4bd80b1b84463462ab281e6ebecc29963d",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S21/NS_S21CragPress",
+    "operation": "operations/e96a7ac8-b0d4-4b4b-ba9d-a2c8b0d6d59c"
+  },
+  "S21/S21LoadPoint": {
+    "assetId": "88514256647229",
+    "sha256": "7571d5581d6f1e892c3282e842f07d4bd80b1b84463462ab281e6ebecc29963d",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S21/NS_S21LoadPoint",
+    "operation": "operations/e96a7ac8-b0d4-4b4b-ba9d-a2c8b0d6d59c"
+  },
+  "S21/S21MountainRelease": {
+    "assetId": "72284554062854",
+    "sha256": "711028892eb195c0323b1fb220d013c8e1e52dfcfdb51a21c1c8453fccf3f22d",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S21/NS_S21MountainRelease",
+    "operation": "operations/73458b82-71d5-4f73-8e16-de15d201d60e"
+  },
+  "S21/S21ShearBed": {
+    "assetId": "88514256647229",
+    "sha256": "7571d5581d6f1e892c3282e842f07d4bd80b1b84463462ab281e6ebecc29963d",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S21/NS_S21ShearBed",
+    "operation": "operations/e96a7ac8-b0d4-4b4b-ba9d-a2c8b0d6d59c"
+  },
+  "S22/S22BorrowedSecond": {
+    "assetId": "102112446117767",
+    "sha256": "f3df454bf3f7c26cf77365d4656776e8926284f469c922e8d095781a0debc1a2",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S22/NS_S22BorrowedSecond",
+    "operation": "operations/68135fa7-799a-4444-ac76-09197e05570b"
+  },
+  "S22/S22ClockworkPeal": {
+    "assetId": "102112446117767",
+    "sha256": "f3df454bf3f7c26cf77365d4656776e8926284f469c922e8d095781a0debc1a2",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S22/NS_S22ClockworkPeal",
+    "operation": "operations/68135fa7-799a-4444-ac76-09197e05570b"
+  },
+  "S22/S22MidnightBacklog": {
+    "assetId": "127300268111053",
+    "sha256": "a6a67fb87c4dba9b5b49f49b61d23a7e7f76b26f87a4b205f6a18c8b10b32300",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S22/NS_S22MidnightBacklog",
+    "operation": "operations/741cadf1-4490-4c63-a317-ff79596a93f0"
+  },
+  "S22/S22RidgeScrape": {
+    "assetId": "102112446117767",
+    "sha256": "f3df454bf3f7c26cf77365d4656776e8926284f469c922e8d095781a0debc1a2",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S22/NS_S22RidgeScrape",
+    "operation": "operations/68135fa7-799a-4444-ac76-09197e05570b"
+  },
+  "S22/S22SkippedBeat": {
+    "assetId": "102112446117767",
+    "sha256": "f3df454bf3f7c26cf77365d4656776e8926284f469c922e8d095781a0debc1a2",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S22/NS_S22SkippedBeat",
+    "operation": "operations/68135fa7-799a-4444-ac76-09197e05570b"
+  },
+  "S23/S23CloudseedBank": {
+    "assetId": "118753099601207",
+    "sha256": "8df378c9a270d7198d5cc6fa37fe00ceaa05fbb6334fd0b204088785dd1a4e49",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S23/NS_S23CloudseedBank",
+    "operation": "operations/75cc60ba-0c9e-4290-b15f-a087539e69c9"
+  },
+  "S23/S23FloatingNursery": {
+    "assetId": "118753099601207",
+    "sha256": "8df378c9a270d7198d5cc6fa37fe00ceaa05fbb6334fd0b204088785dd1a4e49",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S23/NS_S23FloatingNursery",
+    "operation": "operations/75cc60ba-0c9e-4290-b15f-a087539e69c9"
+  },
+  "S23/S23GerminationFront": {
+    "assetId": "118753099601207",
+    "sha256": "8df378c9a270d7198d5cc6fa37fe00ceaa05fbb6334fd0b204088785dd1a4e49",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S23/NS_S23GerminationFront",
+    "operation": "operations/75cc60ba-0c9e-4290-b15f-a087539e69c9"
+  },
+  "S23/S23PodBead": {
+    "assetId": "118753099601207",
+    "sha256": "8df378c9a270d7198d5cc6fa37fe00ceaa05fbb6334fd0b204088785dd1a4e49",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S23/NS_S23PodBead",
+    "operation": "operations/75cc60ba-0c9e-4290-b15f-a087539e69c9"
+  },
+  "S23/S23SeasonInABreath": {
+    "assetId": "131248610818756",
+    "sha256": "c21b5af85dd248c7870d7ecf70fd09e66d05d241e5340a5493c560bca09fadfa",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S23/NS_S23SeasonInABreath",
+    "operation": "operations/bdb11b4d-41e4-4e48-8d66-1f0fc616fecf"
+  },
+  "S24/S24CamberIce": {
+    "assetId": "83631877042912",
+    "sha256": "2df43397be3172ad927db436578099ed116f7f9d1e77b367b3740494d5eca85b",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S24/NS_S24CamberIce",
+    "operation": "operations/5f7d664b-1df2-40ca-9ebd-58afc2a30a44"
+  },
+  "S24/S24ContinentalDrift": {
+    "assetId": "94988120461004",
+    "sha256": "5ac082e4b5679868ec9aa4c3df4897ce253def63d43f95ae6ad026350a6949f6",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S24/NS_S24ContinentalDrift",
+    "operation": "operations/fd200441-90ba-4fc7-b389-9bdf7678f33c"
+  },
+  "S24/S24DriftShelf": {
+    "assetId": "83631877042912",
+    "sha256": "2df43397be3172ad927db436578099ed116f7f9d1e77b367b3740494d5eca85b",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S24/NS_S24DriftShelf",
+    "operation": "operations/5f7d664b-1df2-40ca-9ebd-58afc2a30a44"
+  },
+  "S24/S24ShelfBreak": {
+    "assetId": "83631877042912",
+    "sha256": "2df43397be3172ad927db436578099ed116f7f9d1e77b367b3740494d5eca85b",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S24/NS_S24ShelfBreak",
+    "operation": "operations/5f7d664b-1df2-40ca-9ebd-58afc2a30a44"
+  },
+  "S24/S24ShelfShard": {
+    "assetId": "83631877042912",
+    "sha256": "2df43397be3172ad927db436578099ed116f7f9d1e77b367b3740494d5eca85b",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S24/NS_S24ShelfShard",
+    "operation": "operations/5f7d664b-1df2-40ca-9ebd-58afc2a30a44"
+  },
+  "S25/S25CanopySnare": {
+    "assetId": "112910812952020",
+    "sha256": "124a9274a54f86579ced49f015e615536e9b37ca85356c3ea541f9faa4fd4463",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S25/NS_S25CanopySnare",
+    "operation": "operations/296ce002-18d3-465b-805c-cc762ce15837"
+  },
+  "S25/S25SlackLine": {
+    "assetId": "92225320840324",
+    "sha256": "59e4856214e4646b8dbb16eeaa34266e16527cbd6705b0b27f0e66e09a9bc5a6",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S25/NS_S25SlackLine",
+    "operation": "operations/706fef44-cb12-4a07-8883-e342cbb5d204"
+  },
+  "S25/S25StormLattice": {
+    "assetId": "92225320840324",
+    "sha256": "59e4856214e4646b8dbb16eeaa34266e16527cbd6705b0b27f0e66e09a9bc5a6",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S25/NS_S25StormLattice",
+    "operation": "operations/706fef44-cb12-4a07-8883-e342cbb5d204"
+  },
+  "S25/S25ThreadZap": {
+    "assetId": "92225320840324",
+    "sha256": "59e4856214e4646b8dbb16eeaa34266e16527cbd6705b0b27f0e66e09a9bc5a6",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S25/NS_S25ThreadZap",
+    "operation": "operations/706fef44-cb12-4a07-8883-e342cbb5d204"
+  },
+  "S25/S25TripMesh": {
+    "assetId": "92225320840324",
+    "sha256": "59e4856214e4646b8dbb16eeaa34266e16527cbd6705b0b27f0e66e09a9bc5a6",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S25/NS_S25TripMesh",
+    "operation": "operations/706fef44-cb12-4a07-8883-e342cbb5d204"
+  },
+  "S26/S26DeadStop": {
+    "assetId": "97470883777944",
+    "sha256": "23bc648d1ebf634eaa4ffa2b89dc2658942aa875960b4072cd54f049de192ef9",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S26/NS_S26DeadStop",
+    "operation": "operations/95c3e0af-37b6-460a-bc92-82577e626707"
+  },
+  "S26/S26HeelTransfer": {
+    "assetId": "97470883777944",
+    "sha256": "23bc648d1ebf634eaa4ffa2b89dc2658942aa875960b4072cd54f049de192ef9",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S26/NS_S26HeelTransfer",
+    "operation": "operations/95c3e0af-37b6-460a-bc92-82577e626707"
+  },
+  "S26/S26TasselKick": {
+    "assetId": "97470883777944",
+    "sha256": "23bc648d1ebf634eaa4ffa2b89dc2658942aa875960b4072cd54f049de192ef9",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S26/NS_S26TasselKick",
+    "operation": "operations/95c3e0af-37b6-460a-bc92-82577e626707"
+  },
+  "S26/S26ZephyrVault": {
+    "assetId": "97470883777944",
+    "sha256": "23bc648d1ebf634eaa4ffa2b89dc2658942aa875960b4072cd54f049de192ef9",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S26/NS_S26ZephyrVault",
+    "operation": "operations/95c3e0af-37b6-460a-bc92-82577e626707"
+  },
+  "S26/S26ZeroGravityHop": {
+    "assetId": "107492700667942",
+    "sha256": "55d5ae9d227e85b18e85f525b04e7ba3cdf889ddddc3192f327f879835978ab5",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S26/NS_S26ZeroGravityHop",
+    "operation": "operations/da337be4-120e-40e0-a3d7-02cd76bf3b7d"
+  },
+  "S27/S27BellNote": {
+    "assetId": "132682360899246",
+    "sha256": "317d39c9fb4255fc4728c419c9a9b28a83adad1957b975b9496b3b41a941172e",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S27/NS_S27BellNote",
+    "operation": "operations/c2f684e2-d29e-4f03-ba71-785c7ef0cb57"
+  },
+  "S27/S27BottomEcho": {
+    "assetId": "132682360899246",
+    "sha256": "317d39c9fb4255fc4728c419c9a9b28a83adad1957b975b9496b3b41a941172e",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S27/NS_S27BottomEcho",
+    "operation": "operations/c2f684e2-d29e-4f03-ba71-785c7ef0cb57"
+  },
+  "S27/S27DepthInterval": {
+    "assetId": "132682360899246",
+    "sha256": "317d39c9fb4255fc4728c419c9a9b28a83adad1957b975b9496b3b41a941172e",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S27/NS_S27DepthInterval",
+    "operation": "operations/c2f684e2-d29e-4f03-ba71-785c7ef0cb57"
+  },
+  "S27/S27OceanFloor": {
+    "assetId": "96539703198637",
+    "sha256": "9da6831ad99056974807bcffdba4229c071b9ffd2794af438b0050278ef1c4ec",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S27/NS_S27OceanFloor",
+    "operation": "operations/234a6c2d-13fa-40c2-aa1a-46a33a77339b"
+  },
+  "S27/S27SoundingBell": {
+    "assetId": "132682360899246",
+    "sha256": "317d39c9fb4255fc4728c419c9a9b28a83adad1957b975b9496b3b41a941172e",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S27/NS_S27SoundingBell",
+    "operation": "operations/c2f684e2-d29e-4f03-ba71-785c7ef0cb57"
+  },
+  "S28/S28BrineCurtain": {
+    "assetId": "123902629022383",
+    "sha256": "df661ca9ef6c3836e404d1c82519cd296690f19834a697ed3fae61340121e0eb",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S28/NS_S28BrineCurtain",
+    "operation": "operations/7d339d3d-a842-4d49-93d5-4e2d0a450533"
+  },
+  "S28/S28MidnightMantle": {
+    "assetId": "112300993876587",
+    "sha256": "e280864cc4b376e09db9ffa1894be86245dbbfec5005b36768a076e77cc553d5",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S28/NS_S28MidnightMantle",
+    "operation": "operations/75ab4881-59d0-43ab-a6b0-2b8a417bddab"
+  },
+  "S28/S28NegativeTide": {
+    "assetId": "123902629022383",
+    "sha256": "df661ca9ef6c3836e404d1c82519cd296690f19834a697ed3fae61340121e0eb",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S28/NS_S28NegativeTide",
+    "operation": "operations/7d339d3d-a842-4d49-93d5-4e2d0a450533"
+  },
+  "S28/S28SiphonDrop": {
+    "assetId": "123902629022383",
+    "sha256": "df661ca9ef6c3836e404d1c82519cd296690f19834a697ed3fae61340121e0eb",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S28/NS_S28SiphonDrop",
+    "operation": "operations/7d339d3d-a842-4d49-93d5-4e2d0a450533"
+  },
+  "S28/S28Undertint": {
+    "assetId": "123902629022383",
+    "sha256": "df661ca9ef6c3836e404d1c82519cd296690f19834a697ed3fae61340121e0eb",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S28/NS_S28Undertint",
+    "operation": "operations/7d339d3d-a842-4d49-93d5-4e2d0a450533"
+  },
+  "S29/S29FalseSpoor": {
+    "assetId": "99209411314341",
+    "sha256": "320c9aa5d8c0a3bcb718245185c3bc3d1d9cf11af10f8d2ef3e97c8eeef5e5c1",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S29/NS_S29FalseSpoor",
+    "operation": "operations/79983bb7-2fba-4435-8d53-cf4013afa96c"
+  },
+  "S29/S29RimeRake": {
+    "assetId": "99209411314341",
+    "sha256": "320c9aa5d8c0a3bcb718245185c3bc3d1d9cf11af10f8d2ef3e97c8eeef5e5c1",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S29/NS_S29RimeRake",
+    "operation": "operations/79983bb7-2fba-4435-8d53-cf4013afa96c"
+  },
+  "S29/S29TwinBlind": {
+    "assetId": "99209411314341",
+    "sha256": "320c9aa5d8c0a3bcb718245185c3bc3d1d9cf11af10f8d2ef3e97c8eeef5e5c1",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S29/NS_S29TwinBlind",
+    "operation": "operations/79983bb7-2fba-4435-8d53-cf4013afa96c"
+  },
+  "S29/S29VanishingPride": {
+    "assetId": "119834623970981",
+    "sha256": "4fc06ac021e364c093f980071cadc66cbc4d9a0fddc8819697c27bcc132f3cb8",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S29/NS_S29VanishingPride",
+    "operation": "operations/4fa627be-a005-4145-b9c2-96be0d398888"
+  },
+  "S29/S29WhiteoutRake": {
+    "assetId": "99209411314341",
+    "sha256": "320c9aa5d8c0a3bcb718245185c3bc3d1d9cf11af10f8d2ef3e97c8eeef5e5c1",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S29/NS_S29WhiteoutRake",
+    "operation": "operations/79983bb7-2fba-4435-8d53-cf4013afa96c"
+  },
+  "S30/S30CeilingDrop": {
+    "assetId": "101902081326003",
+    "sha256": "0b4d9e81c6752bed6bec33c19559c85e98ddf5d5f3fafa290687009f8eac6955",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S30/NS_S30CeilingDrop",
+    "operation": "operations/e66e979d-a15f-4541-beb9-28b928aec3cb"
+  },
+  "S30/S30CollapsedSky": {
+    "assetId": "96261359815666",
+    "sha256": "48e991fe8bb06c6a5f1b2cd69ba31acc7c2e40c0944990d9c5ddd44a89a4b906",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S30/NS_S30CollapsedSky",
+    "operation": "operations/cebd127d-4a10-4d02-9075-986c87de8a78"
+  },
+  "S30/S30DownburstPress": {
+    "assetId": "101902081326003",
+    "sha256": "0b4d9e81c6752bed6bec33c19559c85e98ddf5d5f3fafa290687009f8eac6955",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S30/NS_S30DownburstPress",
+    "operation": "operations/e66e979d-a15f-4541-beb9-28b928aec3cb"
+  },
+  "S30/S30ElbowBrace": {
+    "assetId": "101902081326003",
+    "sha256": "0b4d9e81c6752bed6bec33c19559c85e98ddf5d5f3fafa290687009f8eac6955",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S30/NS_S30ElbowBrace",
+    "operation": "operations/e66e979d-a15f-4541-beb9-28b928aec3cb"
+  },
+  "S30/S30PressureReversal": {
+    "assetId": "101902081326003",
+    "sha256": "0b4d9e81c6752bed6bec33c19559c85e98ddf5d5f3fafa290687009f8eac6955",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S30/NS_S30PressureReversal",
+    "operation": "operations/e66e979d-a15f-4541-beb9-28b928aec3cb"
+  },
+  "S31/S31BeaconRail": {
+    "assetId": "70893067276086",
+    "sha256": "696373dc7ac7b2cc6c28513530f3ab2f7f59b36dd34609b9f2abb66379311ad4",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S31/NS_S31BeaconRail",
+    "operation": "operations/f43a81e2-dbd8-4d85-883a-f1d74b01c126"
+  },
+  "S31/S31BlackoutBlink": {
+    "assetId": "70893067276086",
+    "sha256": "696373dc7ac7b2cc6c28513530f3ab2f7f59b36dd34609b9f2abb66379311ad4",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S31/NS_S31BlackoutBlink",
+    "operation": "operations/f43a81e2-dbd8-4d85-883a-f1d74b01c126"
+  },
+  "S31/S31DoubleExposureFlash": {
+    "assetId": "70893067276086",
+    "sha256": "696373dc7ac7b2cc6c28513530f3ab2f7f59b36dd34609b9f2abb66379311ad4",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S31/NS_S31DoubleExposureFlash",
+    "operation": "operations/f43a81e2-dbd8-4d85-883a-f1d74b01c126"
+  },
+  "S31/S31LanternSnap": {
+    "assetId": "70893067276086",
+    "sha256": "696373dc7ac7b2cc6c28513530f3ab2f7f59b36dd34609b9f2abb66379311ad4",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S31/NS_S31LanternSnap",
+    "operation": "operations/f43a81e2-dbd8-4d85-883a-f1d74b01c126"
+  },
+  "S31/S31NightDisplay": {
+    "assetId": "78811504188246",
+    "sha256": "b938e0def8f906abb3e4d690e107a5f826960d0a5d1756c4f4da519886bb73e9",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S31/NS_S31NightDisplay",
+    "operation": "operations/f0d3b449-c110-4d27-a5a9-692098e05873"
+  },
+  "S32/S32BlindTunnel": {
+    "assetId": "112591809756781",
+    "sha256": "c4599d96232513171d3305cd3f9e179ababd9e9425cf21948e4b4119d5d7786a",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S32/NS_S32BlindTunnel",
+    "operation": "operations/73a0a2e0-9c5d-4faf-8975-1ce1d572750d"
+  },
+  "S32/S32Epicenter": {
+    "assetId": "113227832986983",
+    "sha256": "b6b15e5085480f8799ca6c0f6921fc30eae435255e052537dd686920fd34a1a5",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S32/NS_S32Epicenter",
+    "operation": "operations/9e530015-ef2a-4763-b1b7-39f8e214e3a4"
+  },
+  "S32/S32FaultShove": {
+    "assetId": "112591809756781",
+    "sha256": "c4599d96232513171d3305cd3f9e179ababd9e9425cf21948e4b4119d5d7786a",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S32/NS_S32FaultShove",
+    "operation": "operations/73a0a2e0-9c5d-4faf-8975-1ce1d572750d"
+  },
+  "S32/S32OffsetFault": {
+    "assetId": "112591809756781",
+    "sha256": "c4599d96232513171d3305cd3f9e179ababd9e9425cf21948e4b4119d5d7786a",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S32/NS_S32OffsetFault",
+    "operation": "operations/73a0a2e0-9c5d-4faf-8975-1ce1d572750d"
+  },
+  "S32/S32ShovelSlap": {
+    "assetId": "112591809756781",
+    "sha256": "c4599d96232513171d3305cd3f9e179ababd9e9425cf21948e4b4119d5d7786a",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S32/NS_S32ShovelSlap",
+    "operation": "operations/73a0a2e0-9c5d-4faf-8975-1ce1d572750d"
+  },
+  "S33/S33CairnCircle": {
+    "assetId": "128904164620079",
+    "sha256": "6a3dc28d1eeaaaae23a0bd7403c3cddba7e7d21d928a51f661ecad4c197fc6c6",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S33/NS_S33CairnCircle",
+    "operation": "operations/7676faf6-90d6-4838-aaa1-a47d61f26acb"
+  },
+  "S33/S33Counterweight": {
+    "assetId": "128904164620079",
+    "sha256": "6a3dc28d1eeaaaae23a0bd7403c3cddba7e7d21d928a51f661ecad4c197fc6c6",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S33/NS_S33Counterweight",
+    "operation": "operations/7676faf6-90d6-4838-aaa1-a47d61f26acb"
+  },
+  "S33/S33ScuteDrive": {
+    "assetId": "128904164620079",
+    "sha256": "6a3dc28d1eeaaaae23a0bd7403c3cddba7e7d21d928a51f661ecad4c197fc6c6",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S33/NS_S33ScuteDrive",
+    "operation": "operations/7676faf6-90d6-4838-aaa1-a47d61f26acb"
+  },
+  "S33/S33StackCollapse": {
+    "assetId": "128904164620079",
+    "sha256": "6a3dc28d1eeaaaae23a0bd7403c3cddba7e7d21d928a51f661ecad4c197fc6c6",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S33/NS_S33StackCollapse",
+    "operation": "operations/7676faf6-90d6-4838-aaa1-a47d61f26acb"
+  },
+  "S33/S33UnbalancedOrbit": {
+    "assetId": "90501657778619",
+    "sha256": "df01f445717a5738ec680d8f85c74d3b6d67b0a50e847b45e59d39976f96819a",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S33/NS_S33UnbalancedOrbit",
+    "operation": "operations/d610e3a0-6855-48e5-943e-34ec0a46b1aa"
+  },
+  "S34/S34BeaconArray": {
+    "assetId": "92818535545626",
+    "sha256": "ae3b61bcd037a17a742a5dbbdaac95d08b689581b69847b447beed9c00642cbb",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S34/NS_S34BeaconArray",
+    "operation": "operations/4e2f8a95-3817-4454-a269-cc1a232d5014"
+  },
+  "S34/S34BeaconTap": {
+    "assetId": "92046943779316",
+    "sha256": "e788a2e9566fe312793cdcfda6ddcd739874079c08739825caebbb1cef1326f7",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S34/NS_S34BeaconTap",
+    "operation": "operations/bfe501e5-bcf2-4fab-82c4-f9dd788c5c66"
+  },
+  "S34/S34BearingSweep": {
+    "assetId": "92046943779316",
+    "sha256": "e788a2e9566fe312793cdcfda6ddcd739874079c08739825caebbb1cef1326f7",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S34/NS_S34BearingSweep",
+    "operation": "operations/bfe501e5-bcf2-4fab-82c4-f9dd788c5c66"
+  },
+  "S34/S34SignalLoss": {
+    "assetId": "92046943779316",
+    "sha256": "e788a2e9566fe312793cdcfda6ddcd739874079c08739825caebbb1cef1326f7",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S34/NS_S34SignalLoss",
+    "operation": "operations/bfe501e5-bcf2-4fab-82c4-f9dd788c5c66"
+  },
+  "S34/S34TwinMastArc": {
+    "assetId": "92046943779316",
+    "sha256": "e788a2e9566fe312793cdcfda6ddcd739874079c08739825caebbb1cef1326f7",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S34/NS_S34TwinMastArc",
+    "operation": "operations/bfe501e5-bcf2-4fab-82c4-f9dd788c5c66"
+  },
+  "S35/S35DialChip": {
+    "assetId": "125257904052416",
+    "sha256": "53fd2094546a4bf5ffabc121faa69998003077e509ee7f23b08c7fa3d2b8603f",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S35/NS_S35DialChip",
+    "operation": "operations/e626f66c-4790-4262-9081-aaef7b73248c"
+  },
+  "S35/S35LastHour": {
+    "assetId": "73991763916029",
+    "sha256": "9ea4fbe2c415ea706493910011c74123cfce689cee78f981688417bdd1400d9d",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S35/NS_S35LastHour",
+    "operation": "operations/8f5c968b-8d52-4350-83b8-7b1db922b740"
+  },
+  "S35/S35PausedWinter": {
+    "assetId": "125257904052416",
+    "sha256": "53fd2094546a4bf5ffabc121faa69998003077e509ee7f23b08c7fa3d2b8603f",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S35/NS_S35PausedWinter",
+    "operation": "operations/e626f66c-4790-4262-9081-aaef7b73248c"
+  },
+  "S35/S35QuarterTurn": {
+    "assetId": "125257904052416",
+    "sha256": "53fd2094546a4bf5ffabc121faa69998003077e509ee7f23b08c7fa3d2b8603f",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S35/NS_S35QuarterTurn",
+    "operation": "operations/e626f66c-4790-4262-9081-aaef7b73248c"
+  },
+  "S35/S35Snowclock": {
+    "assetId": "125257904052416",
+    "sha256": "53fd2094546a4bf5ffabc121faa69998003077e509ee7f23b08c7fa3d2b8603f",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S35/NS_S35Snowclock",
+    "operation": "operations/e626f66c-4790-4262-9081-aaef7b73248c"
+  },
+  "S36/S36DuneExchange": {
+    "assetId": "120491450086688",
+    "sha256": "9b31ce10578ee2480bdbd49c0c3965d7af871c57b1322370da0bb5764f4cbb03",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S36/NS_S36DuneExchange",
+    "operation": "operations/2d39fba7-1c45-4f74-ac21-45a540d1843d"
+  },
+  "S36/S36GranularSink": {
+    "assetId": "120491450086688",
+    "sha256": "9b31ce10578ee2480bdbd49c0c3965d7af871c57b1322370da0bb5764f4cbb03",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S36/NS_S36GranularSink",
+    "operation": "operations/2d39fba7-1c45-4f74-ac21-45a540d1843d"
+  },
+  "S36/S36HourglassRun": {
+    "assetId": "96125213101648",
+    "sha256": "a180781ed93f7402b88e7a473bd81ee49c5415e9b393d85295e7c3e53097f91a",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S36/NS_S36HourglassRun",
+    "operation": "operations/9afa30c9-bd17-4b18-86d8-632f78d56e8f"
+  },
+  "S36/S36SiroccoWheel": {
+    "assetId": "120491450086688",
+    "sha256": "9b31ce10578ee2480bdbd49c0c3965d7af871c57b1322370da0bb5764f4cbb03",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S36/NS_S36SiroccoWheel",
+    "operation": "operations/2d39fba7-1c45-4f74-ac21-45a540d1843d"
+  },
+  "S36/S36SpurKick": {
+    "assetId": "120491450086688",
+    "sha256": "9b31ce10578ee2480bdbd49c0c3965d7af871c57b1322370da0bb5764f4cbb03",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S36/NS_S36SpurKick",
+    "operation": "operations/2d39fba7-1c45-4f74-ac21-45a540d1843d"
+  },
+  "S37/S37AtlasHeave": {
+    "assetId": "113241886609222",
+    "sha256": "d379c7285954177fae1e8cfb7fe665d92a9668ce3c3dfa12e70f63a1727b8d0b",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S37/NS_S37AtlasHeave",
+    "operation": "operations/074033fa-3b0e-4728-99a9-3ab96cc3c856"
+  },
+  "S37/S37Cantilever": {
+    "assetId": "113241886609222",
+    "sha256": "d379c7285954177fae1e8cfb7fe665d92a9668ce3c3dfa12e70f63a1727b8d0b",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S37/NS_S37Cantilever",
+    "operation": "operations/074033fa-3b0e-4728-99a9-3ab96cc3c856"
+  },
+  "S37/S37FalseFloor": {
+    "assetId": "113241886609222",
+    "sha256": "d379c7285954177fae1e8cfb7fe665d92a9668ce3c3dfa12e70f63a1727b8d0b",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S37/NS_S37FalseFloor",
+    "operation": "operations/074033fa-3b0e-4728-99a9-3ab96cc3c856"
+  },
+  "S37/S37ShoulderTheSky": {
+    "assetId": "82134847747808",
+    "sha256": "dade0aa491ec698cbeabbd68786222a687a6bbcb715d803917c8bd30633afe6e",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S37/NS_S37ShoulderTheSky",
+    "operation": "operations/8fcaf614-c17e-4909-a5cf-190270997ec3"
+  },
+  "S37/S37SpadeNudge": {
+    "assetId": "113241886609222",
+    "sha256": "d379c7285954177fae1e8cfb7fe665d92a9668ce3c3dfa12e70f63a1727b8d0b",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S37/NS_S37SpadeNudge",
+    "operation": "operations/074033fa-3b0e-4728-99a9-3ab96cc3c856"
+  },
+  "S38/S38BellCrossing": {
+    "assetId": "127204537924477",
+    "sha256": "91a8f58a095195fdae1a48dc52e0c3052e9d43b2a6b88e0e9c6ee3d29fcb8a58",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S38/NS_S38BellCrossing",
+    "operation": "operations/b5c72990-2e15-499b-8731-80c7d0c57ede"
+  },
+  "S38/S38CalligraphyOfSound": {
+    "assetId": "93890530007866",
+    "sha256": "40926dbe54d8bb7f417a728b9db2e5dc55331b241eda7490dbb5012f626a741e",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S38/NS_S38CalligraphyOfSound",
+    "operation": "operations/02c55a1d-b840-44ee-8742-2c0e4e9ea92d"
+  },
+  "S38/S38PendantTap": {
+    "assetId": "127204537924477",
+    "sha256": "91a8f58a095195fdae1a48dc52e0c3052e9d43b2a6b88e0e9c6ee3d29fcb8a58",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S38/NS_S38PendantTap",
+    "operation": "operations/b5c72990-2e15-499b-8731-80c7d0c57ede"
+  },
+  "S38/S38SilentBrush": {
+    "assetId": "127204537924477",
+    "sha256": "91a8f58a095195fdae1a48dc52e0c3052e9d43b2a6b88e0e9c6ee3d29fcb8a58",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S38/NS_S38SilentBrush",
+    "operation": "operations/b5c72990-2e15-499b-8731-80c7d0c57ede"
+  },
+  "S38/S38ThreeChimePeal": {
+    "assetId": "127204537924477",
+    "sha256": "91a8f58a095195fdae1a48dc52e0c3052e9d43b2a6b88e0e9c6ee3d29fcb8a58",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S38/NS_S38ThreeChimePeal",
+    "operation": "operations/b5c72990-2e15-499b-8731-80c7d0c57ede"
+  },
+  "S39/S39FenCurtain": {
+    "assetId": "83242464316099",
+    "sha256": "204589ff939296cc8508824e73a73c041128c0e42731d647fb87a6860acbfab0",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S39/NS_S39FenCurtain",
+    "operation": "operations/17867e49-254e-4413-a76d-3b8186d96e0c"
+  },
+  "S39/S39FilterBed": {
+    "assetId": "83242464316099",
+    "sha256": "204589ff939296cc8508824e73a73c041128c0e42731d647fb87a6860acbfab0",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S39/NS_S39FilterBed",
+    "operation": "operations/17867e49-254e-4413-a76d-3b8186d96e0c"
+  },
+  "S39/S39MarshFan": {
+    "assetId": "83242464316099",
+    "sha256": "204589ff939296cc8508824e73a73c041128c0e42731d647fb87a6860acbfab0",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S39/NS_S39MarshFan",
+    "operation": "operations/17867e49-254e-4413-a76d-3b8186d96e0c"
+  },
+  "S39/S39ReedSpit": {
+    "assetId": "83242464316099",
+    "sha256": "204589ff939296cc8508824e73a73c041128c0e42731d647fb87a6860acbfab0",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S39/NS_S39ReedSpit",
+    "operation": "operations/17867e49-254e-4413-a76d-3b8186d96e0c"
+  },
+  "S39/S39RisingFen": {
+    "assetId": "83926655063799",
+    "sha256": "617ffe2b9cca9f882de5b781067af7b2ab36896e5c88eb6e8936a4c105cc2300",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S39/NS_S39RisingFen",
+    "operation": "operations/8d4ad948-e0be-4261-ab86-7637898d200c"
+  },
+  "S40/S40CrosscutGale": {
+    "assetId": "76450297804259",
+    "sha256": "229c31fe0c9bf26b0dff1a8b697b5d6851deb61dba11486bc58c21b6787b3852",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S40/NS_S40CrosscutGale",
+    "operation": "operations/9f77acb1-6d88-4125-8838-e66a36beb68a"
+  },
+  "S40/S40RudderStall": {
+    "assetId": "76450297804259",
+    "sha256": "229c31fe0c9bf26b0dff1a8b697b5d6851deb61dba11486bc58c21b6787b3852",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S40/NS_S40RudderStall",
+    "operation": "operations/9f77acb1-6d88-4125-8838-e66a36beb68a"
+  },
+  "S40/S40VaneFlick": {
+    "assetId": "76450297804259",
+    "sha256": "229c31fe0c9bf26b0dff1a8b697b5d6851deb61dba11486bc58c21b6787b3852",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S40/NS_S40VaneFlick",
+    "operation": "operations/9f77acb1-6d88-4125-8838-e66a36beb68a"
+  },
+  "S40/S40WakeCapture": {
+    "assetId": "76450297804259",
+    "sha256": "229c31fe0c9bf26b0dff1a8b697b5d6851deb61dba11486bc58c21b6787b3852",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S40/NS_S40WakeCapture",
+    "operation": "operations/9f77acb1-6d88-4125-8838-e66a36beb68a"
+  },
+  "S40/S40WeavingSquall": {
+    "assetId": "107095984785936",
+    "sha256": "6d327e94db6facfc359df7646af3abb8439f6ecba96f108ebfb770f3357a810d",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S40/NS_S40WeavingSquall",
+    "operation": "operations/4ab05596-0f68-4841-930e-97f4295fb651"
+  },
+  "S41/S41LobePress": {
+    "assetId": "76792552137546",
+    "sha256": "63e074c0f1a2b3e46208d5bfd2302204f749d6529c22486810f163c681047a99",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S41/NS_S41LobePress",
+    "operation": "operations/7c17bc68-b39f-41cd-8157-30ccaf7f205b"
+  },
+  "S41/S41MoontideBulwark": {
+    "assetId": "76792552137546",
+    "sha256": "63e074c0f1a2b3e46208d5bfd2302204f749d6529c22486810f163c681047a99",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S41/NS_S41MoontideBulwark",
+    "operation": "operations/7c17bc68-b39f-41cd-8157-30ccaf7f205b"
+  },
+  "S41/S41NeapPull": {
+    "assetId": "76792552137546",
+    "sha256": "63e074c0f1a2b3e46208d5bfd2302204f749d6529c22486810f163c681047a99",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S41/NS_S41NeapPull",
+    "operation": "operations/7c17bc68-b39f-41cd-8157-30ccaf7f205b"
+  },
+  "S41/S41SpringTide": {
+    "assetId": "85139444631991",
+    "sha256": "8f20e7c90c07941b780ad93d3f74581b59bc57494fd4d74139a07991e8269333",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S41/NS_S41SpringTide",
+    "operation": "operations/db1ef9e1-daec-44ea-a5c4-e656af415d9a"
+  },
+  "S41/S41TiltedTide": {
+    "assetId": "76792552137546",
+    "sha256": "63e074c0f1a2b3e46208d5bfd2302204f749d6529c22486810f163c681047a99",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S41/NS_S41TiltedTide",
+    "operation": "operations/7c17bc68-b39f-41cd-8157-30ccaf7f205b"
+  },
+  "S42/S42CrossMeridian": {
+    "assetId": "111669279139072",
+    "sha256": "274a517dc1af94b4598b04008a5b215c99eb2089cd057b906b4312273bf2d9eb",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S42/NS_S42CrossMeridian",
+    "operation": "operations/720e3c8e-993f-426d-9655-7a5cb7cb8b05"
+  },
+  "S42/S42ForkSweep": {
+    "assetId": "111669279139072",
+    "sha256": "274a517dc1af94b4598b04008a5b215c99eb2089cd057b906b4312273bf2d9eb",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S42/NS_S42ForkSweep",
+    "operation": "operations/720e3c8e-993f-426d-9655-7a5cb7cb8b05"
+  },
+  "S42/S42MeridianGyre": {
+    "assetId": "111669279139072",
+    "sha256": "274a517dc1af94b4598b04008a5b215c99eb2089cd057b906b4312273bf2d9eb",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S42/NS_S42MeridianGyre",
+    "operation": "operations/720e3c8e-993f-426d-9655-7a5cb7cb8b05"
+  },
+  "S42/S42PoleShift": {
+    "assetId": "71633673765914",
+    "sha256": "5b2b85c65cb53e719cfd9f8a1b63d5a3e9d02e993207eb2b5cddea67bd738f02",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S42/NS_S42PoleShift",
+    "operation": "operations/2b56ccc2-3971-4019-95a7-eeb2ed8e6c44"
+  },
+  "S42/S42ShortLatitude": {
+    "assetId": "111669279139072",
+    "sha256": "274a517dc1af94b4598b04008a5b215c99eb2089cd057b906b4312273bf2d9eb",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S42/NS_S42ShortLatitude",
+    "operation": "operations/720e3c8e-993f-426d-9655-7a5cb7cb8b05"
+  },
+  "S43/S43CrescentFall": {
+    "assetId": "90606192498665",
+    "sha256": "c5d8bf42320f00594fb2e8eb4b1395c9ab57846da86ff6bdf0fdf10051baeede",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S43/NS_S43CrescentFall",
+    "operation": "operations/5b65daba-8dfb-48f5-8174-fa710d902345"
+  },
+  "S43/S43EclipseClaw": {
+    "assetId": "90606192498665",
+    "sha256": "c5d8bf42320f00594fb2e8eb4b1395c9ab57846da86ff6bdf0fdf10051baeede",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S43/NS_S43EclipseClaw",
+    "operation": "operations/5b65daba-8dfb-48f5-8174-fa710d902345"
+  },
+  "S43/S43RingContact": {
+    "assetId": "90606192498665",
+    "sha256": "c5d8bf42320f00594fb2e8eb4b1395c9ab57846da86ff6bdf0fdf10051baeede",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S43/NS_S43RingContact",
+    "operation": "operations/5b65daba-8dfb-48f5-8174-fa710d902345"
+  },
+  "S43/S43Totality": {
+    "assetId": "71384592805766",
+    "sha256": "334682c572786066aef1136bac51063eddbabc5efb968dd28e4fc2342f46ead0",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S43/NS_S43Totality",
+    "operation": "operations/59ecd494-7e8a-4178-a07f-cc5e7d411e09"
+  },
+  "S43/S43UmbraEdge": {
+    "assetId": "90606192498665",
+    "sha256": "c5d8bf42320f00594fb2e8eb4b1395c9ab57846da86ff6bdf0fdf10051baeede",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S43/NS_S43UmbraEdge",
+    "operation": "operations/5b65daba-8dfb-48f5-8174-fa710d902345"
+  },
+  "S44/S44ShoreReply": {
+    "assetId": "92392994112401",
+    "sha256": "e58a7da463bcbcf3982d8f81264824c56caf98c2f0d0b31b4457f2b8f8ee0d84",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S44/NS_S44ShoreReply",
+    "operation": "operations/dea5c5f2-7fdf-4f58-8ec1-c1039f59db39"
+  },
+  "S44/S44SplitHorizon": {
+    "assetId": "92392994112401",
+    "sha256": "e58a7da463bcbcf3982d8f81264824c56caf98c2f0d0b31b4457f2b8f8ee0d84",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S44/NS_S44SplitHorizon",
+    "operation": "operations/dea5c5f2-7fdf-4f58-8ec1-c1039f59db39"
+  },
+  "S44/S44StillwaterAnswer": {
+    "assetId": "100221244739800",
+    "sha256": "86545e77d4675200a0e843a09f0443066e44906d5cbb82127fee00b954baf391",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S44/NS_S44StillwaterAnswer",
+    "operation": "operations/52d54903-4a59-453c-82e5-9dab9008a647"
+  },
+  "S44/S44WaterlineCall": {
+    "assetId": "92392994112401",
+    "sha256": "e58a7da463bcbcf3982d8f81264824c56caf98c2f0d0b31b4457f2b8f8ee0d84",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S44/NS_S44WaterlineCall",
+    "operation": "operations/dea5c5f2-7fdf-4f58-8ec1-c1039f59db39"
+  },
+  "S44/S44ZenithSounding": {
+    "assetId": "92392994112401",
+    "sha256": "e58a7da463bcbcf3982d8f81264824c56caf98c2f0d0b31b4457f2b8f8ee0d84",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S44/NS_S44ZenithSounding",
+    "operation": "operations/dea5c5f2-7fdf-4f58-8ec1-c1039f59db39"
+  },
+  "S45/S45ConstellationCircuit": {
+    "assetId": "80978194167516",
+    "sha256": "1dfc5b61b831a279e4fa930549c028a637a6ef31d29fb5a3aa1b9c344a16ac74",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S45/NS_S45ConstellationCircuit",
+    "operation": "operations/b62b983e-9c69-4771-b839-7c3a7a89da41"
+  },
+  "S45/S45NodeZap": {
+    "assetId": "92983891750160",
+    "sha256": "033813c1755fb793564532f5838518e5237d61cd3d91c2bba15258058aff4151",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S45/NS_S45NodeZap",
+    "operation": "operations/9bbbdb02-7c4a-4653-b0cd-c355244458e5"
+  },
+  "S45/S45OpenCircuit": {
+    "assetId": "92983891750160",
+    "sha256": "033813c1755fb793564532f5838518e5237d61cd3d91c2bba15258058aff4151",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S45/NS_S45OpenCircuit",
+    "operation": "operations/9bbbdb02-7c4a-4653-b0cd-c355244458e5"
+  },
+  "S45/S45ReversePolarity": {
+    "assetId": "92983891750160",
+    "sha256": "033813c1755fb793564532f5838518e5237d61cd3d91c2bba15258058aff4151",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S45/NS_S45ReversePolarity",
+    "operation": "operations/9bbbdb02-7c4a-4653-b0cd-c355244458e5"
+  },
+  "S45/S45StarlaceRelay": {
+    "assetId": "92983891750160",
+    "sha256": "033813c1755fb793564532f5838518e5237d61cd3d91c2bba15258058aff4151",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S45/NS_S45StarlaceRelay",
+    "operation": "operations/9bbbdb02-7c4a-4653-b0cd-c355244458e5"
+  },
+  "S46/S46AuroraWash": {
+    "assetId": "98705933271642",
+    "sha256": "96627f8785414b3a814b0854566e39267cb1464580c0121c1a2b7d07db7fd0a7",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S46/NS_S46AuroraWash",
+    "operation": "operations/8d4b8b59-c47c-4a6c-a64c-8dbe103a1aeb"
+  },
+  "S46/S46BleachedBand": {
+    "assetId": "98705933271642",
+    "sha256": "96627f8785414b3a814b0854566e39267cb1464580c0121c1a2b7d07db7fd0a7",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S46/NS_S46BleachedBand",
+    "operation": "operations/8d4b8b59-c47c-4a6c-a64c-8dbe103a1aeb"
+  },
+  "S46/S46GillDew": {
+    "assetId": "98705933271642",
+    "sha256": "96627f8785414b3a814b0854566e39267cb1464580c0121c1a2b7d07db7fd0a7",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S46/NS_S46GillDew",
+    "operation": "operations/8d4b8b59-c47c-4a6c-a64c-8dbe103a1aeb"
+  },
+  "S46/S46PolarDaylight": {
+    "assetId": "89170750564368",
+    "sha256": "d313a5a1960e4834b9e8a7755b9b549727c359d4ab1e4046c29763d0de2afd71",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S46/NS_S46PolarDaylight",
+    "operation": "operations/fb7093af-3255-4abd-9026-13ad5a87fad8"
+  },
+  "S46/S46SpectralMolt": {
+    "assetId": "98705933271642",
+    "sha256": "96627f8785414b3a814b0854566e39267cb1464580c0121c1a2b7d07db7fd0a7",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S46/NS_S46SpectralMolt",
+    "operation": "operations/8d4b8b59-c47c-4a6c-a64c-8dbe103a1aeb"
+  },
+  "S47/S47AphelionBrake": {
+    "assetId": "92955135584383",
+    "sha256": "fc3d2ff4981251ef0fb7be06dcf2e2d243e86474df4e6c404b866d609d7caff5",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S47/NS_S47AphelionBrake",
+    "operation": "operations/375c2208-f359-4692-9512-fae9879b95d3"
+  },
+  "S47/S47BrowJab": {
+    "assetId": "92955135584383",
+    "sha256": "fc3d2ff4981251ef0fb7be06dcf2e2d243e86474df4e6c404b866d609d7caff5",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S47/NS_S47BrowJab",
+    "operation": "operations/375c2208-f359-4692-9512-fae9879b95d3"
+  },
+  "S47/S47PerihelionSurge": {
+    "assetId": "92955135584383",
+    "sha256": "fc3d2ff4981251ef0fb7be06dcf2e2d243e86474df4e6c404b866d609d7caff5",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S47/NS_S47PerihelionSurge",
+    "operation": "operations/375c2208-f359-4692-9512-fae9879b95d3"
+  },
+  "S47/S47SlingshotBrow": {
+    "assetId": "92955135584383",
+    "sha256": "fc3d2ff4981251ef0fb7be06dcf2e2d243e86474df4e6c404b866d609d7caff5",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S47/NS_S47SlingshotBrow",
+    "operation": "operations/375c2208-f359-4692-9512-fae9879b95d3"
+  },
+  "S47/S47ThreeBodyPass": {
+    "assetId": "87800723178572",
+    "sha256": "b314acc0e48b085e79a45cea559be8487c0d22a9578f087a3e0dd8410709eb04",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S47/NS_S47ThreeBodyPass",
+    "operation": "operations/3385f52a-3c24-4e0e-8529-b0325c31be3a"
+  },
+  "S48/S48CometPaw": {
+    "assetId": "96223827526759",
+    "sha256": "95bc02dc08bb243528051afb3c3eb6e8f230452f933ab2ec6b6fec5ff994daed",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S48/NS_S48CometPaw",
+    "operation": "operations/fb914a9f-ebe7-477f-8a06-accd649adc6a"
+  },
+  "S48/S48CometShower": {
+    "assetId": "96223827526759",
+    "sha256": "95bc02dc08bb243528051afb3c3eb6e8f230452f933ab2ec6b6fec5ff994daed",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S48/NS_S48CometShower",
+    "operation": "operations/fb914a9f-ebe7-477f-8a06-accd649adc6a"
+  },
+  "S48/S48FallingTrail": {
+    "assetId": "109737666931263",
+    "sha256": "6d774c7d6058f236f9fed3d45e70b0ea42a15efc62728116fd6ccb39fc837007",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S48/NS_S48FallingTrail",
+    "operation": "operations/7e936453-683b-44fc-9b4d-9e890398f711"
+  },
+  "S48/S48LongTail": {
+    "assetId": "96223827526759",
+    "sha256": "95bc02dc08bb243528051afb3c3eb6e8f230452f933ab2ec6b6fec5ff994daed",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S48/NS_S48LongTail",
+    "operation": "operations/fb914a9f-ebe7-477f-8a06-accd649adc6a"
+  },
+  "S48/S48PerigeeSkip": {
+    "assetId": "96223827526759",
+    "sha256": "95bc02dc08bb243528051afb3c3eb6e8f230452f933ab2ec6b6fec5ff994daed",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S48/NS_S48PerigeeSkip",
+    "operation": "operations/fb914a9f-ebe7-477f-8a06-accd649adc6a"
+  },
+  "S49/S49FloodMark": {
+    "assetId": "102892641326038",
+    "sha256": "7f05ce327ba4bfb3999bce1144956d3ec9cb31aa54ec3daaace3f77c68413e78",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S49/NS_S49FloodMark",
+    "operation": "operations/66396af0-a980-4e78-96cc-1650304ab73d"
+  },
+  "S49/S49HighwaterLine": {
+    "assetId": "102892641326038",
+    "sha256": "7f05ce327ba4bfb3999bce1144956d3ec9cb31aa54ec3daaace3f77c68413e78",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S49/NS_S49HighwaterLine",
+    "operation": "operations/66396af0-a980-4e78-96cc-1650304ab73d"
+  },
+  "S49/S49JawPress": {
+    "assetId": "102892641326038",
+    "sha256": "7f05ce327ba4bfb3999bce1144956d3ec9cb31aa54ec3daaace3f77c68413e78",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S49/NS_S49JawPress",
+    "operation": "operations/66396af0-a980-4e78-96cc-1650304ab73d"
+  },
+  "S49/S49ReservoirBreach": {
+    "assetId": "114355062246501",
+    "sha256": "3e00f2adff093ec15badc5796e52154dd1fd62b0e0daf6a10be6c909852a0040",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S49/NS_S49ReservoirBreach",
+    "operation": "operations/cccd3ac2-d175-4ef9-a3bb-f8c36bf77675"
+  },
+  "S49/S49Spillway": {
+    "assetId": "102892641326038",
+    "sha256": "7f05ce327ba4bfb3999bce1144956d3ec9cb31aa54ec3daaace3f77c68413e78",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S49/NS_S49Spillway",
+    "operation": "operations/66396af0-a980-4e78-96cc-1650304ab73d"
+  },
+  "S50/S50CrownNote": {
+    "assetId": "140563870928692",
+    "sha256": "cafb8024cc34d4ab1eac7895d6d3c38cf28fb8d1cc3bab9d95a6436be76b4286",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S50/NS_S50CrownNote",
+    "operation": "operations/5c7d5503-8a56-4987-b33a-f2b75ad02e30"
+  },
+  "S50/S50OvertoneLadder": {
+    "assetId": "140563870928692",
+    "sha256": "cafb8024cc34d4ab1eac7895d6d3c38cf28fb8d1cc3bab9d95a6436be76b4286",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S50/NS_S50OvertoneLadder",
+    "operation": "operations/5c7d5503-8a56-4987-b33a-f2b75ad02e30"
+  },
+  "S50/S50PartialPeal": {
+    "assetId": "140563870928692",
+    "sha256": "cafb8024cc34d4ab1eac7895d6d3c38cf28fb8d1cc3bab9d95a6436be76b4286",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S50/NS_S50PartialPeal",
+    "operation": "operations/5c7d5503-8a56-4987-b33a-f2b75ad02e30"
+  },
+  "S50/S50SevenbellToll": {
+    "assetId": "140563870928692",
+    "sha256": "cafb8024cc34d4ab1eac7895d6d3c38cf28fb8d1cc3bab9d95a6436be76b4286",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S50/NS_S50SevenbellToll",
+    "operation": "operations/5c7d5503-8a56-4987-b33a-f2b75ad02e30"
+  },
+  "S50/S50SeventhInterval": {
+    "assetId": "124529341523203",
+    "sha256": "9d134fe8eece1d2d3433bfc41b48e1ec9a4c134cec0b22288ccbeb71a0c24ef7",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S50/NS_S50SeventhInterval",
+    "operation": "operations/2299189b-c25e-4810-9b82-8fcc8e23cf9f"
+  },
+  "S51/S51CoilCapacitor": {
+    "assetId": "108741464196679",
+    "sha256": "8e08877020e4f390fcc392bb5c2d2fc28a9492ff23c454afe8ac25d36c667aab",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S51/NS_S51CoilCapacitor",
+    "operation": "operations/4760f00e-fd80-4206-807c-f585e3a5b352"
+  },
+  "S51/S51CrownCircuit": {
+    "assetId": "108741464196679",
+    "sha256": "8e08877020e4f390fcc392bb5c2d2fc28a9492ff23c454afe8ac25d36c667aab",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S51/NS_S51CrownCircuit",
+    "operation": "operations/4760f00e-fd80-4206-807c-f585e3a5b352"
+  },
+  "S51/S51CrownedInduction": {
+    "assetId": "120520955450039",
+    "sha256": "2fe767a75de74c7eae53a88049aa00d93734deceaff10da17b929da34d4cd69e",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S51/NS_S51CrownedInduction",
+    "operation": "operations/769c38bd-975b-42d6-933b-a86f0138c4c6"
+  },
+  "S51/S51FangSpark": {
+    "assetId": "108741464196679",
+    "sha256": "8e08877020e4f390fcc392bb5c2d2fc28a9492ff23c454afe8ac25d36c667aab",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S51/NS_S51FangSpark",
+    "operation": "operations/4760f00e-fd80-4206-807c-f585e3a5b352"
+  },
+  "S51/S51HoodShutter": {
+    "assetId": "108741464196679",
+    "sha256": "8e08877020e4f390fcc392bb5c2d2fc28a9492ff23c454afe8ac25d36c667aab",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S51/NS_S51HoodShutter",
+    "operation": "operations/4760f00e-fd80-4206-807c-f585e3a5b352"
+  },
+  "S52/S52ArmillaryWinter": {
+    "assetId": "133148181757765",
+    "sha256": "b444da8499d5ab74209b22d52cfb50221f54267b2876df30f19c6711e4e5c004",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S52/NS_S52ArmillaryWinter",
+    "operation": "operations/65ace6e1-a29a-4a84-96ee-fb2ead0d09ef"
+  },
+  "S52/S52GrandConjunction": {
+    "assetId": "114346033164991",
+    "sha256": "2fb37129938f404bd6bebf0d593d68608a2e7fb6227a20fd88212f77a54f59b9",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S52/NS_S52GrandConjunction",
+    "operation": "operations/dce54074-6b40-4a93-a4f5-64a9c518f5a9"
+  },
+  "S52/S52Inclination": {
+    "assetId": "133148181757765",
+    "sha256": "b444da8499d5ab74209b22d52cfb50221f54267b2876df30f19c6711e4e5c004",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S52/NS_S52Inclination",
+    "operation": "operations/65ace6e1-a29a-4a84-96ee-fb2ead0d09ef"
+  },
+  "S52/S52Precession": {
+    "assetId": "133148181757765",
+    "sha256": "b444da8499d5ab74209b22d52cfb50221f54267b2876df30f19c6711e4e5c004",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S52/NS_S52Precession",
+    "operation": "operations/65ace6e1-a29a-4a84-96ee-fb2ead0d09ef"
+  },
+  "S52/S52TuskShard": {
+    "assetId": "133148181757765",
+    "sha256": "b444da8499d5ab74209b22d52cfb50221f54267b2876df30f19c6711e4e5c004",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S52/NS_S52TuskShard",
+    "operation": "operations/65ace6e1-a29a-4a84-96ee-fb2ead0d09ef"
+  },
+  "S53/S53Anneal": {
+    "assetId": "110797811189208",
+    "sha256": "0c2e164c485fa9dd5714bb757c832c6c2632ba6eaccc520ad34992cd8c61bf95",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S53/NS_S53Anneal",
+    "operation": "operations/fff76bc3-dba6-4608-b8d2-930b0ae2484f"
+  },
+  "S53/S53BellDrop": {
+    "assetId": "110797811189208",
+    "sha256": "0c2e164c485fa9dd5714bb757c832c6c2632ba6eaccc520ad34992cd8c61bf95",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S53/NS_S53BellDrop",
+    "operation": "operations/fff76bc3-dba6-4608-b8d2-930b0ae2484f"
+  },
+  "S53/S53GlassrainBank": {
+    "assetId": "110797811189208",
+    "sha256": "0c2e164c485fa9dd5714bb757c832c6c2632ba6eaccc520ad34992cd8c61bf95",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S53/NS_S53GlassrainBank",
+    "operation": "operations/fff76bc3-dba6-4608-b8d2-930b0ae2484f"
+  },
+  "S53/S53RainKiln": {
+    "assetId": "127286714235965",
+    "sha256": "0166603beadd0c3948ad88a5791f77461900929c5c603dc8521bace95c655be7",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S53/NS_S53RainKiln",
+    "operation": "operations/dc46c79a-4c34-4656-9a69-a58cf153ddae"
+  },
+  "S53/S53ViscosityFall": {
+    "assetId": "110797811189208",
+    "sha256": "0c2e164c485fa9dd5714bb757c832c6c2632ba6eaccc520ad34992cd8c61bf95",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S53/NS_S53ViscosityFall",
+    "operation": "operations/fff76bc3-dba6-4608-b8d2-930b0ae2484f"
+  },
+  "S54/S54DynamicSoar": {
+    "assetId": "115843215040941",
+    "sha256": "bc2a19c0df4b37a54e85c08067a9ee28b083536010ba7fb8639d71b216829e7a",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S54/NS_S54DynamicSoar",
+    "operation": "operations/79a74cc4-cd13-4ebe-a304-6c7dfe5e8f81"
+  },
+  "S54/S54EyeCrossing": {
+    "assetId": "126373864193723",
+    "sha256": "96849b0812ed37ee66435ac7e2b9bd64474ff427f6dbc845482dee305c42cae1",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S54/NS_S54EyeCrossing",
+    "operation": "operations/e95a4010-8512-4b9b-be8d-ccf64d528861"
+  },
+  "S54/S54PrimarySweep": {
+    "assetId": "115843215040941",
+    "sha256": "bc2a19c0df4b37a54e85c08067a9ee28b083536010ba7fb8639d71b216829e7a",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S54/NS_S54PrimarySweep",
+    "operation": "operations/79a74cc4-cd13-4ebe-a304-6c7dfe5e8f81"
+  },
+  "S54/S54TyphoonTurn": {
+    "assetId": "115843215040941",
+    "sha256": "bc2a19c0df4b37a54e85c08067a9ee28b083536010ba7fb8639d71b216829e7a",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S54/NS_S54TyphoonTurn",
+    "operation": "operations/79a74cc4-cd13-4ebe-a304-6c7dfe5e8f81"
+  },
+  "S54/S54WindShear": {
+    "assetId": "115843215040941",
+    "sha256": "bc2a19c0df4b37a54e85c08067a9ee28b083536010ba7fb8639d71b216829e7a",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S54/NS_S54WindShear",
+    "operation": "operations/79a74cc4-cd13-4ebe-a304-6c7dfe5e8f81"
+  },
+  "S55/S55AnchorPress": {
+    "assetId": "135390395782570",
+    "sha256": "b81017e9965c8f387b3b58dde3eee39aa4ca5d31c03587138943c82adb9e68b1",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S55/NS_S55AnchorPress",
+    "operation": "operations/f360fd98-d704-4d95-973a-dc20959b0f81"
+  },
+  "S55/S55IronFall": {
+    "assetId": "135390395782570",
+    "sha256": "b81017e9965c8f387b3b58dde3eee39aa4ca5d31c03587138943c82adb9e68b1",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S55/NS_S55IronFall",
+    "operation": "operations/f360fd98-d704-4d95-973a-dc20959b0f81"
+  },
+  "S55/S55LoadBearing": {
+    "assetId": "90470726771836",
+    "sha256": "e46c87a2bdfd3a9ba1b3fbe57e9c58810b4f06b5739117af79ad67182aa77f0e",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S55/NS_S55LoadBearing",
+    "operation": "operations/3b3a442e-b637-4c44-b923-2f9d487b20c3"
+  },
+  "S55/S55LodestarJab": {
+    "assetId": "135390395782570",
+    "sha256": "b81017e9965c8f387b3b58dde3eee39aa4ca5d31c03587138943c82adb9e68b1",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S55/NS_S55LodestarJab",
+    "operation": "operations/f360fd98-d704-4d95-973a-dc20959b0f81"
+  },
+  "S55/S55PoleSwap": {
+    "assetId": "135390395782570",
+    "sha256": "b81017e9965c8f387b3b58dde3eee39aa4ca5d31c03587138943c82adb9e68b1",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S55/NS_S55PoleSwap",
+    "operation": "operations/f360fd98-d704-4d95-973a-dc20959b0f81"
+  },
+  "S56/S56FrostClaw": {
+    "assetId": "76205702178304",
+    "sha256": "e2c321f74092b78b87b26a800285441620a13f4113f5ba1160a06ff3ed7136ec",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S56/NS_S56FrostClaw",
+    "operation": "operations/42536053-2fef-419b-8680-722447f14277"
+  },
+  "S56/S56LongEclipse": {
+    "assetId": "71035639022230",
+    "sha256": "4a03eedf85e3c7aea138593bdd63c4db33073198048713b3f5ce00331fc40b5c",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S56/NS_S56LongEclipse",
+    "operation": "operations/602e44c7-ab14-4d5a-9771-2b47f8d4119c"
+  },
+  "S56/S56LongnightFall": {
+    "assetId": "76205702178304",
+    "sha256": "e2c321f74092b78b87b26a800285441620a13f4113f5ba1160a06ff3ed7136ec",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S56/NS_S56LongnightFall",
+    "operation": "operations/42536053-2fef-419b-8680-722447f14277"
+  },
+  "S56/S56NightDouble": {
+    "assetId": "76205702178304",
+    "sha256": "e2c321f74092b78b87b26a800285441620a13f4113f5ba1160a06ff3ed7136ec",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S56/NS_S56NightDouble",
+    "operation": "operations/42536053-2fef-419b-8680-722447f14277"
+  },
+  "S56/S56StolenOutline": {
+    "assetId": "76205702178304",
+    "sha256": "e2c321f74092b78b87b26a800285441620a13f4113f5ba1160a06ff3ed7136ec",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S56/NS_S56StolenOutline",
+    "operation": "operations/42536053-2fef-419b-8680-722447f14277"
+  },
+  "S57/S57GoldenCadence": {
+    "assetId": "108337134926524",
+    "sha256": "67b263c559fbf063227845346276c11b96c43e6d3b4d6eebfb0ba1526cd4ea14",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S57/NS_S57GoldenCadence",
+    "operation": "operations/008ade02-e6e7-49f4-8c95-137c8d3c5c53"
+  },
+  "S57/S57NoonSprint": {
+    "assetId": "114926815677755",
+    "sha256": "b0589132810bffbdfe2085a21126201bfd6170eea2e334d8a190710a11bc2883",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S57/NS_S57NoonSprint",
+    "operation": "operations/faae6215-a85f-452c-9b4e-7986ce11807d"
+  },
+  "S57/S57StrideExposure": {
+    "assetId": "108337134926524",
+    "sha256": "67b263c559fbf063227845346276c11b96c43e6d3b4d6eebfb0ba1526cd4ea14",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S57/NS_S57StrideExposure",
+    "operation": "operations/008ade02-e6e7-49f4-8c95-137c8d3c5c53"
+  },
+  "S57/S57Sunstep": {
+    "assetId": "108337134926524",
+    "sha256": "67b263c559fbf063227845346276c11b96c43e6d3b4d6eebfb0ba1526cd4ea14",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S57/NS_S57Sunstep",
+    "operation": "operations/008ade02-e6e7-49f4-8c95-137c8d3c5c53"
+  },
+  "S57/S57SunwheelPeal": {
+    "assetId": "108337134926524",
+    "sha256": "67b263c559fbf063227845346276c11b96c43e6d3b4d6eebfb0ba1526cd4ea14",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S57/NS_S57SunwheelPeal",
+    "operation": "operations/008ade02-e6e7-49f4-8c95-137c8d3c5c53"
+  },
+  "S58/S58CrownSweep": {
+    "assetId": "88946512031708",
+    "sha256": "f5d27fca3f025fa83485ae9a9d1a50cc9a6a2f72308b208ef5c94198790258eb",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S58/NS_S58CrownSweep",
+    "operation": "operations/eebf457a-6f45-41bf-9061-aacfd1c14424"
+  },
+  "S58/S58FeatherVane": {
+    "assetId": "88946512031708",
+    "sha256": "f5d27fca3f025fa83485ae9a9d1a50cc9a6a2f72308b208ef5c94198790258eb",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S58/NS_S58FeatherVane",
+    "operation": "operations/eebf457a-6f45-41bf-9061-aacfd1c14424"
+  },
+  "S58/S58KiteGyre": {
+    "assetId": "88946512031708",
+    "sha256": "f5d27fca3f025fa83485ae9a9d1a50cc9a6a2f72308b208ef5c94198790258eb",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S58/NS_S58KiteGyre",
+    "operation": "operations/eebf457a-6f45-41bf-9061-aacfd1c14424"
+  },
+  "S58/S58SplitStorm": {
+    "assetId": "92398778411700",
+    "sha256": "f4b197d4d05a1e8eac8eed7e00f1caed081eb7a8dc1e1a2ee4a858d4a6d2bbb9",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S58/NS_S58SplitStorm",
+    "operation": "operations/44ffce83-8ed6-419f-b58b-1a0d4273b5e3"
+  },
+  "S58/S58TailRudder": {
+    "assetId": "88946512031708",
+    "sha256": "f5d27fca3f025fa83485ae9a9d1a50cc9a6a2f72308b208ef5c94198790258eb",
+    "moderation": "Approved",
+    "engine": "5.8.4-58902052+++UE5+Release-5.8",
+    "system": "/Game/PetVFX/S58/NS_S58TailRudder",
+    "operation": "operations/eebf457a-6f45-41bf-9061-aacfd1c14424"
+  }
+}

@@ -1,0 +1,341 @@
+{
+  "id": "S13",
+  "name": "Haildrum",
+  "ledger": "Tripo paid calls for the bird template pilot (claude-pilot-bird-1129)",
+  "budget": {
+    "cap": 150,
+    "mesh": 100,
+    "texture": 10,
+    "rig": 20,
+    "rig_retry": 20,
+    "rule": "owner decision 29 Nov; rig retry only with a coordinator-reviewed rig-retry.md; no second mesh or texture",
+    "regeneration_29nov": {
+      "mesh": 100,
+      "texture": 10,
+      "rig": 20,
+      "total_cap_after": 260
+    }
+  },
+  "spent": 260,
+  "tripo": [
+    {
+      "stage": "S2 mesh",
+      "intent": "S13-bird-pilot-1129-mesh-1",
+      "idempotency_key": "S13-bird-pilot-1129-mesh-1",
+      "logged_before_submit": "2026-11-29T19:47Z",
+      "kit": "D:/Roblox/SuperheroPets/pet-forge/S13/kit/attempts/3/views (agent_pick attempt 3)",
+      "slot_mapping": {
+        "front": {
+          "file": "front.png",
+          "muzzle": "beak toward viewer",
+          "sha256": "a32f01f495d96baa23ba1c385aff35d714e5fdbfbd0d0c0ee814c27fe7845568"
+        },
+        "left": {
+          "file": "right.png",
+          "muzzle": "beak points left (measured: mask extends left of centroid)",
+          "sha256": "e8f4e62b30cea269850d2ddf12e86fae144f9e3e2597a42aab9436d366b8888a"
+        },
+        "back": {
+          "file": "back.png",
+          "muzzle": "beak away from viewer",
+          "sha256": "3f66e3525f9cf44b5452cfb750238609e6b93901c60bce7fd8daa123e40f0bff"
+        },
+        "right": {
+          "file": "left.png",
+          "muzzle": "beak points right (measured)",
+          "sha256": "a137502208194f126d87263392055103dc0e2cd9a02a0e2eaae60190c630b549"
+        }
+      },
+      "settings": {
+        "family": "smart_mesh",
+        "model_version": "Nexus-v2.0-20260801",
+        "quad": true,
+        "face_limit": 5000,
+        "texture": false
+      },
+      "active_tasks_before_submit": 1,
+      "quote_credits": 100,
+      "task_id": "01a228d8-ce11-738b-b9f5-771e02bd55df",
+      "charge_credits": 100,
+      "status": "success",
+      "submitted": "2026-11-29T19:47:06.917Z",
+      "upload_check": {
+        "left_slot_bytes": 271601,
+        "left_slot_file": "right.png",
+        "right_slot_bytes": 268247,
+        "right_slot_file": "left.png"
+      },
+      "finished": "2026-11-29T19:47:36.129Z",
+      "model_id": "01a228d9-4040-7a28-b41d-90a08b0ad658",
+      "charge_note": "P2 Quad reference price (owner-approved quote); the MCP does not report the account balance",
+      "delivered": {
+        "format": "fbx (quad)",
+        "faces": 6403,
+        "quads": 4351,
+        "verts": 5399,
+        "file": "D:/Roblox/SuperheroPets/pet-forge/S13/tripo/mesh-1/Haildrum-P2-Quad.fbx"
+      },
+      "silhouette_qa": {
+        "front": 0.9091,
+        "left": 0.84,
+        "back": 0.9214,
+        "right": 0.8281,
+        "aspect_error": {
+          "front": 0.043,
+          "left": 0.04,
+          "back": 0.024,
+          "right": 0.04
+        },
+        "hard_rejects": {
+          "back_iou_below_0.85": false,
+          "face_at_rump": false
+        },
+        "profiles_below_0.85": "uniform registration offset from bbox fitting (4% aspect error on thin beak/tail); best-shift IoU left 0.892, right 0.892 (iou-shift-check.json)",
+        "report": "D:/Roblox/SuperheroPets/pet-forge/S13/tripo/mesh-1/qa/silhouette-qa.json"
+      }
+    },
+    {
+      "stage": "S4 texture",
+      "idempotency_key": "S13-bird-pilot-1129-texture-1",
+      "source_model_id": "01a228d9-4040-7a28-b41d-90a08b0ad658",
+      "settings": {
+        "texture_quality": "standard (2K)",
+        "delight": true,
+        "texture_alignment": "original_image",
+        "images": "kit attempt 3 views, same uploads and slot swap as the mesh: left=right.png (beak left), right=left.png (beak right)"
+      },
+      "active_tasks_before_submit": 1,
+      "quote_credits": 10,
+      "task_id": "01a228dc-775c-7753-9947-4781d1803655",
+      "charge_credits": 10,
+      "status": "success",
+      "logged_before_submit": "2026-11-29",
+      "submitted": "2026-11-29T19:51:06.856Z",
+      "finished": "2026-11-29T19:51:45.053Z",
+      "model_id": "01a228dd-0c9d-71dd-a9b5-7e697d09dd85",
+      "charge_note": "reference price; MCP does not report balance"
+    },
+    {
+      "stage": "S4 export",
+      "idempotency_key": "S13-bird-pilot-1129-export-fbx-1",
+      "source_model_id": "01a228dd-0c9d-71dd-a9b5-7e697d09dd85",
+      "format": "fbx zip, blender preset",
+      "quote_credits": 0,
+      "note": "format conversion, no generation credits"
+    },
+    {
+      "stage": "S4 rig",
+      "idempotency_key": "S13-bird-pilot-1129-rig-avian-1",
+      "source_model_id": "01a228dd-0c9d-71dd-a9b5-7e697d09dd85",
+      "source_note": "textured model (unrigged)",
+      "topology": "avian",
+      "spec": "tripo",
+      "quote_credits": 20,
+      "task_id": "01a228de-69d6-7015-8e5b-6414f9424b01",
+      "charge_credits": 20,
+      "status": "success",
+      "precondition": "coordinator Phase 0 done (bridge #1921); mesh gate passed by coordinator ruling 29 Nov",
+      "submitted": "2026-11-29T19:53:14.465Z",
+      "active_tasks_before_submit": 2,
+      "finished": "2026-11-29T19:54:03.563Z",
+      "model_id": "01a228df-29aa-7869-beb8-4de300f57984",
+      "charge_note": "reference price; MCP does not report balance",
+      "file": "D:/Roblox/SuperheroPets/pet-forge/S13/tripo/textured-1129/tripo-rig/Haildrum-tripo-rigged.fbx"
+    },
+    {
+      "stage": "S4 export (unused)",
+      "idempotency_key": "S13-bird-pilot-1129-export-fbx-2",
+      "note": "free re-export without fbx_preset to check orientation; identical +X front; kept as rig source",
+      "quote_credits": 0
+    },
+    {
+      "stage": "S2 mesh (regeneration)",
+      "idempotency_key": "S13-kit7-1129-mesh-2",
+      "logged_before_submit": "2026-11-29T20:15Z",
+      "authority": "owner approved regeneration from attempt 1, 29 Nov",
+      "kit": "D:/Roblox/SuperheroPets/pet-forge/S13/kit/attempts/1/views (owner pick attempt 1; limb_check pass)",
+      "slot_mapping": {
+        "front": {
+          "file": "front.png",
+          "muzzle": "beak toward viewer",
+          "sha256": "8e661b50da57e75acc5451b75bad8d1cd0acefbc0105e488e7f92bff8f7303d2",
+          "bytes": 290220
+        },
+        "left": {
+          "file": "right.png",
+          "muzzle": "beak points left (measured)",
+          "sha256": "fbeae78b9c55e189aaef1f32561ac53431c255cd2fe6111fa896b9dcb4e74c7a",
+          "bytes": 261789
+        },
+        "back": {
+          "file": "back.png",
+          "muzzle": "beak away from viewer",
+          "sha256": "2d66ac463eb3ca03f22752d78f34e25189fcf4bf77cce148297ce6c39c7ca204",
+          "bytes": 282576
+        },
+        "right": {
+          "file": "left.png",
+          "muzzle": "beak points right (measured)",
+          "sha256": "e6bc3429fc5fcf53bb298fb5f0fe6d7146b17ff30ac585fbf6c4cec469a040ac",
+          "bytes": 261129
+        }
+      },
+      "settings": {
+        "family": "smart_mesh",
+        "model_version": "Nexus-v2.0-20260801",
+        "quad": true,
+        "face_limit": 5000,
+        "texture": false
+      },
+      "active_tasks_before_submit": 0,
+      "quote_credits": 100,
+      "task_id": null,
+      "charge_credits": 0,
+      "status": "superseded (attempt 1 regeneration replaced by owner decision to use the raised-wing kit_v2); never submitted, no charge"
+    },
+    {
+      "stage": "S2 mesh (regeneration, kit_v2)",
+      "idempotency_key": "S13-kit7-1129-mesh-2",
+      "logged_before_submit": "2026-11-29T20:36Z",
+      "authority": "owner approved directly in the pilot session on 29 Nov (\"Yes go\") for mesh 100, texture 10, rig 20",
+      "kit": "D:/Roblox/SuperheroPets/pet-forge/S13/kit/attempts/6/views (agent_pick_v2 attempt 6; limb_check_v2 pass)",
+      "slot_mapping": {
+        "front": {
+          "file": "front.png",
+          "muzzle": "beak toward viewer",
+          "sha256": "af73bff0084d78fabe9561a73a3a405660f95697a132e45b27f84410c85741e2",
+          "bytes": 293461,
+          "grant": "01a22904-fd8f"
+        },
+        "left": {
+          "file": "right.png",
+          "muzzle": "beak points left (measured)",
+          "sha256": "b79f26ff4dd31b11080abaca66e409c8d49e36be0c0cf8ae930f49d450ff937c",
+          "bytes": 205438,
+          "grant": "01a22904-fedf"
+        },
+        "back": {
+          "file": "back.png",
+          "muzzle": "beak away from viewer",
+          "sha256": "2713f005e209ef4769b91cbdf2cd86856d27b0122b01ae31b09cc5ce28e7d659",
+          "bytes": 289662,
+          "grant": "01a22904-fe70"
+        },
+        "right": {
+          "file": "left.png",
+          "muzzle": "beak points right (measured)",
+          "sha256": "6cd30cbcd6ea430b2691a2762fa12e7280a42f627aeb96efd314329f1c79b1c3",
+          "bytes": 200674,
+          "grant": "01a22904-fe02"
+        }
+      },
+      "settings": {
+        "family": "smart_mesh",
+        "model_version": "Nexus-v2.0-20260801",
+        "quad": true,
+        "face_limit": 5000,
+        "texture": false
+      },
+      "quote_credits": 100,
+      "task_id": "01a22906-9e9d-746c-b7ed-8caa8cec4323",
+      "charge_credits": 100,
+      "status": "success",
+      "submitted": "2026-11-29T20:37:09.422Z",
+      "active_tasks_before_submit": 0,
+      "finished": "2026-11-29T20:37:38.192Z",
+      "model_id": "01a22907-0f0f-7c56-ae94-a141b0ba22f0",
+      "charge_note": "reference price; MCP does not report balance",
+      "delivered": {
+        "faces": 6782,
+        "quads": 4149,
+        "verts": 5529,
+        "file": "D:/Roblox/SuperheroPets/pet-forge/S13/tripo/mesh-2/Haildrum-P2-Quad-mesh2.fbx"
+      },
+      "silhouette_qa": {
+        "front": 0.9528,
+        "left": 0.7946,
+        "back": 0.9582,
+        "right": 0.7963,
+        "aspect_error": {
+          "front": 0.017,
+          "left": 0.063,
+          "back": 0.005,
+          "right": 0.062
+        },
+        "best_shift": {
+          "left": 0.8234,
+          "right": 0.823
+        },
+        "hard_rejects": {
+          "back_iou_below_0.85": false,
+          "face_at_rump": false
+        },
+        "profiles_note": "beak tilted slightly down and wing/tail edge offset vs the kit; whole-shape, not a local blemish; recorded for the close-out"
+      },
+      "limb_count": {
+        "feet_in_floor_slice": 2,
+        "feet": [
+          {
+            "x": -0.102,
+            "z": -0.042
+          },
+          {
+            "x": 0.098,
+            "z": -0.041
+          }
+        ],
+        "wings": 2,
+        "wings_note": "two half-spread raised wings in clay front/back/three-quarter",
+        "files": [
+          "D:/Roblox/SuperheroPets/pet-forge/S13/tripo/mesh-2/footcount.png",
+          "D:/Roblox/SuperheroPets/pet-forge/S13/tripo/mesh-2/qa/sheet.jpg"
+        ]
+      }
+    },
+    {
+      "stage": "S4 texture (regeneration)",
+      "idempotency_key": "S13-kit7-1129-texture-2",
+      "source_model_id": "01a22907-0f0f-7c56-ae94-a141b0ba22f0",
+      "settings": {
+        "texture_quality": "standard (2K)",
+        "delight": true,
+        "texture_alignment": "original_image",
+        "images": "attempt 6 uploads, left=right.png (beak left), right=left.png (beak right)"
+      },
+      "authority": "owner approved directly in the pilot session 29 Nov",
+      "quote_credits": 10,
+      "task_id": "01a22908-4444-7c63-84a5-5243beb45e11",
+      "status": "success",
+      "submitted": "2026-11-29T20:38:57.359Z",
+      "finished": "2026-11-29T20:39:39.168Z",
+      "model_id": "01a22908-e79f-79ae-9b57-039017d375e9",
+      "charge_credits": 10,
+      "charge_note": "reference price"
+    },
+    {
+      "stage": "S4 export (regeneration)",
+      "idempotency_key": "S13-kit7-1129-export-fbx-3",
+      "source_model_id": "01a22908-e79f-79ae-9b57-039017d375e9",
+      "quote_credits": 0
+    },
+    {
+      "stage": "S4 rig (regeneration)",
+      "idempotency_key": "S13-kit7-1129-rig-avian-2",
+      "source_model_id": "01a22908-e79f-79ae-9b57-039017d375e9",
+      "topology": "avian",
+      "spec": "tripo",
+      "authority": "owner approved directly in the pilot session 29 Nov",
+      "quote_credits": 20,
+      "task_id": "01a22909-2c1a-7bab-af97-52896abe2381",
+      "status": "success",
+      "submitted": "2026-11-29T20:39:56.711Z",
+      "finished": "2026-11-29T20:40:12.53Z",
+      "model_id": "01a22909-69f2-7316-8d48-120c85fada90",
+      "charge_credits": 20,
+      "charge_note": "reference price",
+      "file": "D:/Roblox/SuperheroPets/pet-forge/S13/tripo/textured-1129b/tripo-rig/Haildrum-tripo-rigged.fbx"
+    }
+  ],
+  "outcome": "Regenerated on the owner's go; ready for review. First mesh FAIL (four legs) kept for the record. Total 260 credits.",
+  "owner_approval": "owner approved regeneration from attempt 1, 29 Nov (relayed by claude-template-pilots-coord-1129: mesh 100 + texture 10 + rig 20, about 130 more, roughly 260 total; no rig retry or further spend without asking)"
+}

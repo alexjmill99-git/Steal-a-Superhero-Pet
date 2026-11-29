@@ -1,0 +1,148 @@
+{
+ "id": "S07",
+ "name": "Switchstep",
+ "worker": "claude-pilot-sprawler-1129",
+ "budget_credits": 150,
+ "budget_plan": {
+  "mesh": 100,
+  "texture": 10,
+  "rig": 20,
+  "rig_retry_reserved": 20
+ },
+ "spent_credits": 130,
+ "calls": [
+  {
+   "stage": "S2 mesh",
+   "tool": "tripo_multiview_to_model",
+   "idempotency_key": "S07-sprawler-pilot-1129-mesh-1",
+   "settings": {
+    "family": "smart_mesh",
+    "model_version": "Nexus-v2.0-20260801",
+    "quad": true,
+    "face_limit": 5000,
+    "texture": false
+   },
+   "slot_mapping": {
+    "front": {
+     "file": "front.png",
+     "muzzle": "toward the viewer",
+     "sha256": "b1ce5bc2f235cf5340a55f18661f505de651490958fcdbfe6e58214637a9888c"
+    },
+    "left": {
+     "file": "right.png",
+     "muzzle": "points left (head_x 235 of 1024)",
+     "sha256": "58b96a47f211e2a97aa192f2cea18f4778a9c268a6a72da732c0ee60ff074986"
+    },
+    "back": {
+     "file": "back.png",
+     "muzzle": "away from the viewer",
+     "sha256": "bd32b87f35ed1ed86952bac01cb9c315adf42aaef690e14325c4aa548fa98a6a"
+    },
+    "right": {
+     "file": "left.png",
+     "muzzle": "points right (head_x 782 of 1024)",
+     "sha256": "26cb68c9f9432819b5aaa443e6fef378d2cc0ada45d076cf9114ee2660f6112f"
+    }
+   },
+   "views_dir": "D:/Roblox/SuperheroPets/pet-forge/S07/kit/selected/views/",
+   "kit_pick": "attempt 4 (4-sep), kit/manifest.json agent_pick",
+   "quote_credits": 100,
+   "charge_credits": 100,
+   "task_id": "01a228da-acee-7a5c-bac3-edb25ce01a88",
+   "status": "success",
+   "logged_at": "2026-11-29",
+   "submitted_at": "2026-11-29T19:49:09.503Z",
+   "active_tasks_before_submit": 1,
+   "finished_at": "2026-11-29T19:49:38.639Z",
+   "model_id": "01a228db-1ece-7b37-94b7-c60db75eaa92",
+   "charge_note": "P2 Quad quote; the MCP exposes no balance read, so this is the documented reference price, not a verified account debit",
+   "files": {
+    "fbx": "D:/Roblox/SuperheroPets/pet-forge/S07/tripo/mesh-1/S07-mesh1-quad.fbx",
+    "glb": "D:/Roblox/SuperheroPets/pet-forge/S07/tripo/mesh-1/S07-mesh1.glb"
+   },
+   "counts": {
+    "faces": 6350,
+    "quads": 4350,
+    "tris_triangulated": 10700
+   },
+   "silhouette_qa": {
+    "front": 0.8528,
+    "left": 0.7864,
+    "back": 0.8447,
+    "right": 0.7975,
+    "aspect_error": {
+     "front": 0.05,
+     "left": 0.157,
+     "back": 0.0001,
+     "right": 0.115
+    },
+    "gate": "FAIL: back IoU 0.8447 < 0.85 (rejection rule). No face at the rump (clay back and three-quarter checked).",
+    "diagnosis": "Mesh belly hangs lower with less daylight between the inner legs than the sheet; the sheet's back view also draws the tail drooping to the floor while its profiles hold it level (excluding that drop only lifts back IoU to 0.8468). Profiles: mesh is longer/lower than the sheet (aspect 3.01 vs 2.60-2.70)."
+   },
+   "kit_profile_swap": {
+    "rule": "bridge #1923: Tripo Left gets the muzzle-LEFT image; verify by pixels, not file names",
+    "as_generated": {
+     "left.png": {
+      "muzzle": "points LEFT (head_x 304 of 1024)",
+      "sha256": "3fa710111d7c0f0fc172d78aced751ebc2acc8e3a81f4469cde1e1f07f9f57eb"
+     },
+     "right.png": {
+      "muzzle": "points RIGHT (head_x 710 of 1024)",
+      "sha256": "78273e1d2ef27407e2c3158bf95449ea2050f44065e3e87ae879d45207faf300"
+     }
+    },
+    "accepted_kit_copy": "kit/selected/views: left.png <- generated right.png (muzzle right), right.png <- generated left.png (muzzle left); hashes under slot_mapping",
+    "sent_to_tripo_left": "selected right.png = generated left.png, muzzle LEFT (verified head_x 235)"
+   },
+   "gate_result": "owner accepted at 0.845, 29 Nov (recorded deviation, relayed by claude-template-pilots-coord-1129)"
+  },
+  {
+   "stage": "S4 texture",
+   "tool": "tripo_texture_model",
+   "idempotency_key": "S07-sprawler-pilot-1129-texture-1",
+   "source_model_id": "01a228db-1ece-7b37-94b7-c60db75eaa92",
+   "settings": {
+    "texture_quality": "standard (2K)",
+    "delight": true,
+    "texture_alignment": "original_image",
+    "images": "same four uploaded kit views"
+   },
+   "slot_mapping": "same as the mesh call: front=front.png, left=right.png (muzzle left), back=back.png, right=left.png (muzzle right)",
+   "quote_credits": 10,
+   "charge_credits": 10,
+   "task_id": "01a228eb-08be-7d0e-b985-acaabceadb05",
+   "status": "success",
+   "active_tasks_before_submit": 1,
+   "model_id": "01a228eb-85f1-75ed-8724-605865e1f602",
+   "charge_note": "reference price; no balance read through the MCP"
+  },
+  {
+   "stage": "S4 rig",
+   "tool": "tripo_rig_model",
+   "idempotency_key": "S07-sprawler-pilot-1129-rig-1",
+   "source_model_id": "01a228eb-85f1-75ed-8724-605865e1f602",
+   "source_note": "textured model (texture task 01a228eb-08be-7d0e-b985-acaabceadb05)",
+   "settings": {
+    "topology": "quadruped",
+    "spec": "tripo (default)"
+   },
+   "quote_credits": 20,
+   "charge_credits": 20,
+   "task_id": "01a228ee-32b4-7b0d-b8a1-d5e5a98aeb64",
+   "status": "success",
+   "active_tasks_before_submit": 0,
+   "coordinator_gate": "Phase 0 done (bridge #1921), coordinator message 29 Nov",
+   "model_id": "01a228ee-9834-7c06-9488-83b687347cd9",
+   "charge_note": "reference price; no balance read through the MCP"
+  }
+ ],
+ "status": "integrated: cloud place 80629123213061 v230 (29 Nov); 130 of 150 credits",
+ "deviations": [
+  {
+   "gate": "back-view IoU 0.85",
+   "value": 0.8447,
+   "decision": "owner accepted at 0.845, 29 Nov",
+   "cause": "mesh belly hangs lower than the sheet; sheet back view draws the tail drooping to the floor while its profiles hold it level"
+  }
+ ]
+}

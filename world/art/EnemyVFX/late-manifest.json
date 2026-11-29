@@ -1,0 +1,1033 @@
+{
+  "settings": {
+    "engine": "Unreal Engine 5.8.4",
+    "systems": "/Game/EnemyVFX/Late/<Family>/NS_<Family>{Source,Crest,Ground,Impact}; one SimpleSpriteBurst emitter per stage (Spawn Time / Lifetime = stage window, Spawn Count = particles), material per stage",
+    "capture": "SceneCapture2D orthographic width 100 uu, SCS_SceneColorHDR, RTF_RGBA16F 256x256, straight alpha",
+    "frames": "32 frames per system at the cell centres (i + 0.5) / 32 of the look duration, 1/240 s steps",
+    "durations": {
+      "source": 1.0,
+      "crest": 0.6,
+      "ground": 1.2,
+      "impact": 1.0
+    },
+    "sheets": "source+crest 8x8 of 128 px (cells 0-31 source, 32-63 crest); ground/impact two 4x4 pages of 256 px"
+  },
+  "looks": {
+    "braceRam/ground1": {
+      "systems": [
+        "/Game/EnemyVFX/Late/BraceRam/NS_BraceRamGround"
+      ],
+      "sha256": "6cbce4fdc9c0e98e663a615a279159696e69f7308e6abe0660e29efb4f3d917f",
+      "brightestCell": 5,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 15,
+      "distinctCells": 16,
+      "grid": 4,
+      "sheet": "braceRam/BraceRamGround1.png",
+      "assetId": 88283567808613
+    },
+    "braceRam/ground2": {
+      "systems": [
+        "/Game/EnemyVFX/Late/BraceRam/NS_BraceRamGround"
+      ],
+      "sha256": "61619aa0e9dd5dd5bcb3492509bdc1c4dbc3d1020f65731c6008d41c72a3b186",
+      "brightestCell": 2,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 14,
+      "distinctCells": 16,
+      "grid": 4,
+      "sheet": "braceRam/BraceRamGround2.png",
+      "assetId": 135162275382165
+    },
+    "braceRam/impact1": {
+      "systems": [
+        "/Game/EnemyVFX/Late/BraceRam/NS_BraceRamImpact"
+      ],
+      "sha256": "ff4ad1d3cd780ecdfb7109918b4ab948be523d232fc87be908ae7844076adc0d",
+      "brightestCell": 10,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 15,
+      "distinctCells": 16,
+      "grid": 4,
+      "sheet": "braceRam/BraceRamImpact1.png",
+      "assetId": 138108659036379
+    },
+    "braceRam/impact2": {
+      "systems": [
+        "/Game/EnemyVFX/Late/BraceRam/NS_BraceRamImpact"
+      ],
+      "sha256": "0209cbe2a12d1faf71e99ceb2b7d3470bb41b864228dc4f1272f56a9f8f7c7a0",
+      "brightestCell": 0,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 15,
+      "distinctCells": 16,
+      "grid": 4,
+      "sheet": "braceRam/BraceRamImpact2.png",
+      "assetId": 123890031293432
+    },
+    "braceRam/source": {
+      "systems": [
+        "/Game/EnemyVFX/Late/BraceRam/NS_BraceRamSource",
+        "/Game/EnemyVFX/Late/BraceRam/NS_BraceRamCrest"
+      ],
+      "sha256": "60101c7612afe12ba5c008aa90e4a38cc0770ea0bd0ec52fedfeb32d70d4cd11",
+      "brightestCell": 43,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 63,
+      "distinctCells": 64,
+      "grid": 8,
+      "sheet": "braceRam/BraceRamSource.png",
+      "assetId": 139496004288644
+    },
+    "buttressDrive/ground1": {
+      "systems": [
+        "/Game/EnemyVFX/Late/ButtressDrive/NS_ButtressDriveGround"
+      ],
+      "sha256": "b877c5108cfa72808874af965c90822cf37426883eb0ebf259c3f5f1a18cc368",
+      "brightestCell": 5,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 15,
+      "distinctCells": 16,
+      "grid": 4,
+      "sheet": "buttressDrive/ButtressDriveGround1.png",
+      "assetId": 97051237176130
+    },
+    "buttressDrive/ground2": {
+      "systems": [
+        "/Game/EnemyVFX/Late/ButtressDrive/NS_ButtressDriveGround"
+      ],
+      "sha256": "0c92132605479f2f748ad177fae48c0cdc0a34b6ed9df0f7f4be928f804ff6f4",
+      "brightestCell": 0,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 14,
+      "distinctCells": 16,
+      "grid": 4,
+      "sheet": "buttressDrive/ButtressDriveGround2.png",
+      "assetId": 138651002899952
+    },
+    "buttressDrive/impact1": {
+      "systems": [
+        "/Game/EnemyVFX/Late/ButtressDrive/NS_ButtressDriveImpact"
+      ],
+      "sha256": "eb76994b2f22fcfb8dcaea0ae9c34527176a280a0a5b7eaf263e6100c1e7e274",
+      "brightestCell": 10,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 15,
+      "distinctCells": 16,
+      "grid": 4,
+      "sheet": "buttressDrive/ButtressDriveImpact1.png",
+      "assetId": 100356735831566
+    },
+    "buttressDrive/impact2": {
+      "systems": [
+        "/Game/EnemyVFX/Late/ButtressDrive/NS_ButtressDriveImpact"
+      ],
+      "sha256": "21634a7ecc581eb72503d736027fa67b0a6b065a1a3fbfcd41e0ebbed7e55cb7",
+      "brightestCell": 0,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 15,
+      "distinctCells": 16,
+      "grid": 4,
+      "sheet": "buttressDrive/ButtressDriveImpact2.png",
+      "assetId": 105050656620324
+    },
+    "buttressDrive/source": {
+      "systems": [
+        "/Game/EnemyVFX/Late/ButtressDrive/NS_ButtressDriveSource",
+        "/Game/EnemyVFX/Late/ButtressDrive/NS_ButtressDriveCrest"
+      ],
+      "sha256": "b71aaa473a06f38bf11354a4a08e6ca2a3b10c7877a2382192068673e9601cb3",
+      "brightestCell": 43,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 63,
+      "distinctCells": 64,
+      "grid": 8,
+      "sheet": "buttressDrive/ButtressDriveSource.png",
+      "assetId": 113007206892797
+    },
+    "closingSeal/ground1": {
+      "systems": [
+        "/Game/EnemyVFX/Late/ClosingSeal/NS_ClosingSealGround"
+      ],
+      "sha256": "b79b583d355f83c50ec13aaa06a6a0c1cbf7903e6a99896405aebdd615534144",
+      "brightestCell": 7,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 15,
+      "distinctCells": 16,
+      "grid": 4,
+      "sheet": "closingSeal/ClosingSealGround1.png",
+      "assetId": 127183234206686
+    },
+    "closingSeal/ground2": {
+      "systems": [
+        "/Game/EnemyVFX/Late/ClosingSeal/NS_ClosingSealGround"
+      ],
+      "sha256": "bf49ccc0430f48277ce3de1432f9930f88b1238812ad679a60cc94d675bf65aa",
+      "brightestCell": 0,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 15,
+      "distinctCells": 16,
+      "grid": 4,
+      "sheet": "closingSeal/ClosingSealGround2.png",
+      "assetId": 134150445169047
+    },
+    "closingSeal/groundLane1": {
+      "systems": [
+        "/Game/EnemyVFX/Late/ClosingSeal/NS_ClosingSealGroundLane"
+      ],
+      "sha256": "304d86af654feefbe75a7f503de4a2e7e5bdaed95cff3812f09ad5811c6c74e9",
+      "brightestCell": 10,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 15,
+      "distinctCells": 16,
+      "grid": 4,
+      "sheet": "closingSeal/ClosingSealGroundLane1.png",
+      "assetId": 130757002659070
+    },
+    "closingSeal/groundLane2": {
+      "systems": [
+        "/Game/EnemyVFX/Late/ClosingSeal/NS_ClosingSealGroundLane"
+      ],
+      "sha256": "f0d7c14c31098347201eca4d6e2373cf2766675d247acc55e01d8cfff493b6ef",
+      "brightestCell": 0,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 14,
+      "distinctCells": 16,
+      "grid": 4,
+      "sheet": "closingSeal/ClosingSealGroundLane2.png",
+      "assetId": 126650362496478
+    },
+    "closingSeal/impact1": {
+      "systems": [
+        "/Game/EnemyVFX/Late/ClosingSeal/NS_ClosingSealImpact"
+      ],
+      "sha256": "f9f2757a63f2566a8cb0412b9d6f7defb937c6409f4c3cfa1f5008ff01237520",
+      "brightestCell": 9,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 15,
+      "distinctCells": 16,
+      "grid": 4,
+      "sheet": "closingSeal/ClosingSealImpact1.png",
+      "assetId": 84467150827788
+    },
+    "closingSeal/impact2": {
+      "systems": [
+        "/Game/EnemyVFX/Late/ClosingSeal/NS_ClosingSealImpact"
+      ],
+      "sha256": "130afef93b7c9f24fe830d9a5c28530bc40ffa1cd862dc58d86a35db3fc3c513",
+      "brightestCell": 0,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 15,
+      "distinctCells": 16,
+      "grid": 4,
+      "sheet": "closingSeal/ClosingSealImpact2.png",
+      "assetId": 129439094518629
+    },
+    "closingSeal/source": {
+      "systems": [
+        "/Game/EnemyVFX/Late/ClosingSeal/NS_ClosingSealSource",
+        "/Game/EnemyVFX/Late/ClosingSeal/NS_ClosingSealCrest"
+      ],
+      "sha256": "8fc2f9059442f600674c82a20323fcbc1bd4337e446f7869af2f045c80892f0d",
+      "brightestCell": 7,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 63,
+      "distinctCells": 64,
+      "grid": 8,
+      "sheet": "closingSeal/ClosingSealSource.png",
+      "assetId": 131023092994648
+    },
+    "counterweight/ground1": {
+      "systems": [
+        "/Game/EnemyVFX/Late/Counterweight/NS_CounterweightGround"
+      ],
+      "sha256": "f656fe27409a83dd18b4b6da5671c33bdd5c591722d7f23672c7475f7f36d420",
+      "brightestCell": 6,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 15,
+      "distinctCells": 16,
+      "grid": 4,
+      "sheet": "counterweight/CounterweightGround1.png",
+      "assetId": 134104672428305
+    },
+    "counterweight/ground2": {
+      "systems": [
+        "/Game/EnemyVFX/Late/Counterweight/NS_CounterweightGround"
+      ],
+      "sha256": "84e350f544ebae900f5284fdc5bdc573e25b5b5ed16807066a6fdff7fc77ae56",
+      "brightestCell": 0,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 15,
+      "distinctCells": 16,
+      "grid": 4,
+      "sheet": "counterweight/CounterweightGround2.png",
+      "assetId": 134264041370188
+    },
+    "counterweight/impact1": {
+      "systems": [
+        "/Game/EnemyVFX/Late/Counterweight/NS_CounterweightImpact"
+      ],
+      "sha256": "137616880085a3fd02c1eb75497f87ad06f74482fb5fbc530ac26ff168197a6b",
+      "brightestCell": 10,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 15,
+      "distinctCells": 16,
+      "grid": 4,
+      "sheet": "counterweight/CounterweightImpact1.png",
+      "assetId": 113593051566975
+    },
+    "counterweight/impact2": {
+      "systems": [
+        "/Game/EnemyVFX/Late/Counterweight/NS_CounterweightImpact"
+      ],
+      "sha256": "f69b3f5c787541ede5e91cfa20ecd4920cd11dca2d53f36f776a1fc49c8c4286",
+      "brightestCell": 0,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 15,
+      "distinctCells": 16,
+      "grid": 4,
+      "sheet": "counterweight/CounterweightImpact2.png",
+      "assetId": 111275949525048
+    },
+    "counterweight/source": {
+      "systems": [
+        "/Game/EnemyVFX/Late/Counterweight/NS_CounterweightSource",
+        "/Game/EnemyVFX/Late/Counterweight/NS_CounterweightCrest"
+      ],
+      "sha256": "e57309dacdc5e2d498996ea751270fb35c657b0f8bd19d35fb6165d55b5dab56",
+      "brightestCell": 43,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 63,
+      "distinctCells": 64,
+      "grid": 8,
+      "sheet": "counterweight/CounterweightSource.png",
+      "assetId": 80162620292857
+    },
+    "fallingMarkers/ground1": {
+      "systems": [
+        "/Game/EnemyVFX/Late/FallingMarkers/NS_FallingMarkersGround"
+      ],
+      "sha256": "08fb4a064cd7bba49cfe19a5e6ba4d702949c00638b53f13fd98f899baea5890",
+      "brightestCell": 6,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 15,
+      "distinctCells": 16,
+      "grid": 4,
+      "sheet": "fallingMarkers/FallingMarkersGround1.png",
+      "assetId": 76171615525392
+    },
+    "fallingMarkers/ground2": {
+      "systems": [
+        "/Game/EnemyVFX/Late/FallingMarkers/NS_FallingMarkersGround"
+      ],
+      "sha256": "c28b5a1297f4f7b7b6fce6c3f1041e6a90bb90696c27e6bebaa3b10234f30b12",
+      "brightestCell": 0,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 15,
+      "distinctCells": 16,
+      "grid": 4,
+      "sheet": "fallingMarkers/FallingMarkersGround2.png",
+      "assetId": 124778387881629
+    },
+    "fallingMarkers/impact1": {
+      "systems": [
+        "/Game/EnemyVFX/Late/FallingMarkers/NS_FallingMarkersImpact"
+      ],
+      "sha256": "459713d835b452668c740593abfa7612bc4d4a71a612b2716326ca52babeb3c0",
+      "brightestCell": 10,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 15,
+      "distinctCells": 16,
+      "grid": 4,
+      "sheet": "fallingMarkers/FallingMarkersImpact1.png",
+      "assetId": 115757857483539
+    },
+    "fallingMarkers/impact2": {
+      "systems": [
+        "/Game/EnemyVFX/Late/FallingMarkers/NS_FallingMarkersImpact"
+      ],
+      "sha256": "d93efbed75529f5aa0b4889c9b686c9580146d07ca92101c6586dbf3fe58408c",
+      "brightestCell": 0,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 15,
+      "distinctCells": 16,
+      "grid": 4,
+      "sheet": "fallingMarkers/FallingMarkersImpact2.png",
+      "assetId": 126339673048490
+    },
+    "fallingMarkers/source": {
+      "systems": [
+        "/Game/EnemyVFX/Late/FallingMarkers/NS_FallingMarkersSource",
+        "/Game/EnemyVFX/Late/FallingMarkers/NS_FallingMarkersCrest"
+      ],
+      "sha256": "2de3432d515d3d4e0de91e989bc2ae7c5710f95512612c207c2a07898f19b98b",
+      "brightestCell": 44,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 63,
+      "distinctCells": 64,
+      "grid": 8,
+      "sheet": "fallingMarkers/FallingMarkersSource.png",
+      "assetId": 131775735790903
+    },
+    "meridianSight/ground1": {
+      "systems": [
+        "/Game/EnemyVFX/Late/MeridianSight/NS_MeridianSightGround"
+      ],
+      "sha256": "805db1e2b893540bc590de1a69455a664a8c0e2a30851cd29c98f0429a1c4b89",
+      "brightestCell": 10,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 15,
+      "distinctCells": 16,
+      "grid": 4,
+      "sheet": "meridianSight/MeridianSightGround1.png",
+      "assetId": 134023386500929
+    },
+    "meridianSight/ground2": {
+      "systems": [
+        "/Game/EnemyVFX/Late/MeridianSight/NS_MeridianSightGround"
+      ],
+      "sha256": "3bd87d8018cb017e878eff845ce2b6db16801c40b601d48d934793b64f7bc0c4",
+      "brightestCell": 0,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 14,
+      "distinctCells": 16,
+      "grid": 4,
+      "sheet": "meridianSight/MeridianSightGround2.png",
+      "assetId": 103115546804111
+    },
+    "meridianSight/impact1": {
+      "systems": [
+        "/Game/EnemyVFX/Late/MeridianSight/NS_MeridianSightImpact"
+      ],
+      "sha256": "5b437c25001d153fe52314e7ef5d63a59e567a6f05e17707bfe97be66f8d29da",
+      "brightestCell": 10,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 15,
+      "distinctCells": 16,
+      "grid": 4,
+      "sheet": "meridianSight/MeridianSightImpact1.png",
+      "assetId": 119528294338844
+    },
+    "meridianSight/impact2": {
+      "systems": [
+        "/Game/EnemyVFX/Late/MeridianSight/NS_MeridianSightImpact"
+      ],
+      "sha256": "d7ae69d84001d8c460ff915cfb536ba44a6413b64106ede8c3092443138f63ae",
+      "brightestCell": 0,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 15,
+      "distinctCells": 16,
+      "grid": 4,
+      "sheet": "meridianSight/MeridianSightImpact2.png",
+      "assetId": 104061968219902
+    },
+    "meridianSight/source": {
+      "systems": [
+        "/Game/EnemyVFX/Late/MeridianSight/NS_MeridianSightSource",
+        "/Game/EnemyVFX/Late/MeridianSight/NS_MeridianSightCrest"
+      ],
+      "sha256": "ca69cef270b7b4883f0cba11b619415c604cf7e55391e79f97a178b2c6275d4e",
+      "brightestCell": 44,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 63,
+      "distinctCells": 64,
+      "grid": 8,
+      "sheet": "meridianSight/MeridianSightSource.png",
+      "assetId": 89348296036575
+    },
+    "plateRebound/ground1": {
+      "systems": [
+        "/Game/EnemyVFX/Late/PlateRebound/NS_PlateReboundGround"
+      ],
+      "sha256": "3172857f8eeac5e1ccd5a3cba6b3f97a2c1f4a3c678a36628a435b58a98ce14d",
+      "brightestCell": 7,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 15,
+      "distinctCells": 16,
+      "grid": 4,
+      "sheet": "plateRebound/PlateReboundGround1.png",
+      "assetId": 84886617738605
+    },
+    "plateRebound/ground2": {
+      "systems": [
+        "/Game/EnemyVFX/Late/PlateRebound/NS_PlateReboundGround"
+      ],
+      "sha256": "6b01a893f8c13e82aad52adb2cc8718808deb1d6f1970d7528c14653c8192a9d",
+      "brightestCell": 0,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 15,
+      "distinctCells": 16,
+      "grid": 4,
+      "sheet": "plateRebound/PlateReboundGround2.png",
+      "assetId": 82547173412809
+    },
+    "plateRebound/impact1": {
+      "systems": [
+        "/Game/EnemyVFX/Late/PlateRebound/NS_PlateReboundImpact"
+      ],
+      "sha256": "a88aac70c7c454d91408d2cda10e0463a5899dd9f6848892e920bf99c411d267",
+      "brightestCell": 10,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 15,
+      "distinctCells": 16,
+      "grid": 4,
+      "sheet": "plateRebound/PlateReboundImpact1.png",
+      "assetId": 110656934010085
+    },
+    "plateRebound/impact2": {
+      "systems": [
+        "/Game/EnemyVFX/Late/PlateRebound/NS_PlateReboundImpact"
+      ],
+      "sha256": "34fea86d1058d3fb03ca9c4d3d253c7ec1e120ddaed60b8fa00f83991b138472",
+      "brightestCell": 0,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 15,
+      "distinctCells": 16,
+      "grid": 4,
+      "sheet": "plateRebound/PlateReboundImpact2.png",
+      "assetId": 75853460400015
+    },
+    "plateRebound/source": {
+      "systems": [
+        "/Game/EnemyVFX/Late/PlateRebound/NS_PlateReboundSource",
+        "/Game/EnemyVFX/Late/PlateRebound/NS_PlateReboundCrest"
+      ],
+      "sha256": "5758c107302b83b4dd75c5ca006b0a9e5d9c98efefdd1dd09159e47db430c4b7",
+      "brightestCell": 43,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 63,
+      "distinctCells": 64,
+      "grid": 8,
+      "sheet": "plateRebound/PlateReboundSource.png",
+      "assetId": 137043251212231
+    },
+    "pointerCast/ground1": {
+      "systems": [
+        "/Game/EnemyVFX/Late/PointerCast/NS_PointerCastGround"
+      ],
+      "sha256": "06741ec8d200755755a164089212ab964c52e5671d930368b02d32f44c201634",
+      "brightestCell": 10,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 15,
+      "distinctCells": 16,
+      "grid": 4,
+      "sheet": "pointerCast/PointerCastGround1.png",
+      "assetId": 116677861175026
+    },
+    "pointerCast/ground2": {
+      "systems": [
+        "/Game/EnemyVFX/Late/PointerCast/NS_PointerCastGround"
+      ],
+      "sha256": "90eafc6b5c29a00657edbc1d946894577a50094a5aa65c021f8afc8286303a9b",
+      "brightestCell": 0,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 15,
+      "distinctCells": 16,
+      "grid": 4,
+      "sheet": "pointerCast/PointerCastGround2.png",
+      "assetId": 121404551237461
+    },
+    "pointerCast/impact1": {
+      "systems": [
+        "/Game/EnemyVFX/Late/PointerCast/NS_PointerCastImpact"
+      ],
+      "sha256": "3005c7b83bcde6877913588c337eb5da0c3d1d34e3fd623abdbf14cc7332a3ea",
+      "brightestCell": 10,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 15,
+      "distinctCells": 16,
+      "grid": 4,
+      "sheet": "pointerCast/PointerCastImpact1.png",
+      "assetId": 128429709628238
+    },
+    "pointerCast/impact2": {
+      "systems": [
+        "/Game/EnemyVFX/Late/PointerCast/NS_PointerCastImpact"
+      ],
+      "sha256": "4d6b31d9e3cf08a9484c25c2e29df3b93cfc788d60f1d776c9992e4c523553e4",
+      "brightestCell": 0,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 15,
+      "distinctCells": 16,
+      "grid": 4,
+      "sheet": "pointerCast/PointerCastImpact2.png",
+      "assetId": 94819425600773
+    },
+    "pointerCast/source": {
+      "systems": [
+        "/Game/EnemyVFX/Late/PointerCast/NS_PointerCastSource",
+        "/Game/EnemyVFX/Late/PointerCast/NS_PointerCastCrest"
+      ],
+      "sha256": "86c78af1ef3150c3a49cb3f30eaccff67d88e21ba70138255bbc053a0a98b8e6",
+      "brightestCell": 44,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 63,
+      "distinctCells": 64,
+      "grid": 8,
+      "sheet": "pointerCast/PointerCastSource.png",
+      "assetId": 111732051629350
+    },
+    "recedingCrown/ground1": {
+      "systems": [
+        "/Game/EnemyVFX/Late/RecedingCrown/NS_RecedingCrownGround"
+      ],
+      "sha256": "4d6a6cf5214a9883ad793840881081c669b3dc4a3ebcc1115587ab3bddd96a49",
+      "brightestCell": 1,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 15,
+      "distinctCells": 16,
+      "grid": 4,
+      "sheet": "recedingCrown/RecedingCrownGround1.png",
+      "assetId": 117398120550925
+    },
+    "recedingCrown/ground2": {
+      "systems": [
+        "/Game/EnemyVFX/Late/RecedingCrown/NS_RecedingCrownGround"
+      ],
+      "sha256": "2543274858414e4b44b9f2212df6ec1e3ffd0e23bf94d98026a999ee967e1f4d",
+      "brightestCell": 3,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 14,
+      "distinctCells": 16,
+      "grid": 4,
+      "sheet": "recedingCrown/RecedingCrownGround2.png",
+      "assetId": 112085199354171
+    },
+    "recedingCrown/impact1": {
+      "systems": [
+        "/Game/EnemyVFX/Late/RecedingCrown/NS_RecedingCrownImpact"
+      ],
+      "sha256": "b6c7ec7e1dd02a4019ae99636b35ed481b8c054f55e221fa182cd945edd242b6",
+      "brightestCell": 11,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 15,
+      "distinctCells": 16,
+      "grid": 4,
+      "sheet": "recedingCrown/RecedingCrownImpact1.png",
+      "assetId": 138232982394096
+    },
+    "recedingCrown/impact2": {
+      "systems": [
+        "/Game/EnemyVFX/Late/RecedingCrown/NS_RecedingCrownImpact"
+      ],
+      "sha256": "803ce8606143b9c1afa6ad34a412cf77cb6ee71f9218418ca185318cc7f11643",
+      "brightestCell": 0,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 15,
+      "distinctCells": 16,
+      "grid": 4,
+      "sheet": "recedingCrown/RecedingCrownImpact2.png",
+      "assetId": 113715129438103
+    },
+    "recedingCrown/source": {
+      "systems": [
+        "/Game/EnemyVFX/Late/RecedingCrown/NS_RecedingCrownSource",
+        "/Game/EnemyVFX/Late/RecedingCrown/NS_RecedingCrownCrest"
+      ],
+      "sha256": "96a14892b006470c473145f72a9257125efb495f6753a96b3b938045b7e3b8fe",
+      "brightestCell": 7,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 63,
+      "distinctCells": 64,
+      "grid": 8,
+      "sheet": "recedingCrown/RecedingCrownSource.png",
+      "assetId": 102731445453847
+    },
+    "sealCleave/ground1": {
+      "systems": [
+        "/Game/EnemyVFX/Late/SealCleave/NS_SealCleaveGround"
+      ],
+      "sha256": "248016d97c97428a8f40437cdbef422ebc4148db212ce8362f19bd47346e3e9a",
+      "brightestCell": 5,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 15,
+      "distinctCells": 16,
+      "grid": 4,
+      "sheet": "sealCleave/SealCleaveGround1.png",
+      "assetId": 74245496405204
+    },
+    "sealCleave/ground2": {
+      "systems": [
+        "/Game/EnemyVFX/Late/SealCleave/NS_SealCleaveGround"
+      ],
+      "sha256": "270cfdb0c50daef680f0f00d22f41ca5dab42182f6bcd254ff524b53cbf1bb4d",
+      "brightestCell": 1,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 14,
+      "distinctCells": 16,
+      "grid": 4,
+      "sheet": "sealCleave/SealCleaveGround2.png",
+      "assetId": 114005148450830
+    },
+    "sealCleave/impact1": {
+      "systems": [
+        "/Game/EnemyVFX/Late/SealCleave/NS_SealCleaveImpact"
+      ],
+      "sha256": "efcb21f26fef05e2e37ff5d03813402ffd43a4cc863f4d10677b5bb4e3f58e69",
+      "brightestCell": 9,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 15,
+      "distinctCells": 16,
+      "grid": 4,
+      "sheet": "sealCleave/SealCleaveImpact1.png",
+      "assetId": 78565760989507
+    },
+    "sealCleave/impact2": {
+      "systems": [
+        "/Game/EnemyVFX/Late/SealCleave/NS_SealCleaveImpact"
+      ],
+      "sha256": "f7916ce45c69b14e033376116830e2aa6d21e779dd3e001b353a91758f94cada",
+      "brightestCell": 0,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 15,
+      "distinctCells": 16,
+      "grid": 4,
+      "sheet": "sealCleave/SealCleaveImpact2.png",
+      "assetId": 124408286846204
+    },
+    "sealCleave/source": {
+      "systems": [
+        "/Game/EnemyVFX/Late/SealCleave/NS_SealCleaveSource",
+        "/Game/EnemyVFX/Late/SealCleave/NS_SealCleaveCrest"
+      ],
+      "sha256": "d3abcc43812b1ad9d6fb29e58cf73ddc2c46b13e88612ad8a58545daa997b3bf",
+      "brightestCell": 7,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 63,
+      "distinctCells": 64,
+      "grid": 8,
+      "sheet": "sealCleave/SealCleaveSource.png",
+      "assetId": 115409661934506
+    },
+    "sealThrust/ground1": {
+      "systems": [
+        "/Game/EnemyVFX/Late/SealThrust/NS_SealThrustGround"
+      ],
+      "sha256": "a036ee912ac8f39668ce03405bb9c3a08463a6e6ade24cb9cba82404fca7471b",
+      "brightestCell": 5,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 15,
+      "distinctCells": 16,
+      "grid": 4,
+      "sheet": "sealThrust/SealThrustGround1.png",
+      "assetId": 136258349304553
+    },
+    "sealThrust/ground2": {
+      "systems": [
+        "/Game/EnemyVFX/Late/SealThrust/NS_SealThrustGround"
+      ],
+      "sha256": "6b8e4b5a50027b380fee032ee947ac4d24425c92063ab93734c8759ce71d5548",
+      "brightestCell": 0,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 14,
+      "distinctCells": 16,
+      "grid": 4,
+      "sheet": "sealThrust/SealThrustGround2.png",
+      "assetId": 139640817799250
+    },
+    "sealThrust/impact1": {
+      "systems": [
+        "/Game/EnemyVFX/Late/SealThrust/NS_SealThrustImpact"
+      ],
+      "sha256": "ffa5e814bff17056f165d6285008b5f547b3dab67bd7db5307b0eb3c1006217c",
+      "brightestCell": 9,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 15,
+      "distinctCells": 16,
+      "grid": 4,
+      "sheet": "sealThrust/SealThrustImpact1.png",
+      "assetId": 132327968174096
+    },
+    "sealThrust/impact2": {
+      "systems": [
+        "/Game/EnemyVFX/Late/SealThrust/NS_SealThrustImpact"
+      ],
+      "sha256": "c7cea9898ab4eeedcffb62d8500552a4f5173d4c3ceb4db94714ef99e48540ea",
+      "brightestCell": 0,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 15,
+      "distinctCells": 16,
+      "grid": 4,
+      "sheet": "sealThrust/SealThrustImpact2.png",
+      "assetId": 95988144414512
+    },
+    "sealThrust/source": {
+      "systems": [
+        "/Game/EnemyVFX/Late/SealThrust/NS_SealThrustSource",
+        "/Game/EnemyVFX/Late/SealThrust/NS_SealThrustCrest"
+      ],
+      "sha256": "6df57de1d95b727fdde697f444158a16fe83fc660a8f1a3b68dbea31747ae630",
+      "brightestCell": 7,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 63,
+      "distinctCells": 64,
+      "grid": 8,
+      "sheet": "sealThrust/SealThrustSource.png",
+      "assetId": 137887189037010
+    },
+    "steppedOrbit/ground1": {
+      "systems": [
+        "/Game/EnemyVFX/Late/SteppedOrbit/NS_SteppedOrbitGround"
+      ],
+      "sha256": "ac1b5ed2a69ea1b25985596273ab8fd4bf684a7ccaf13fafce7026d3845783f0",
+      "brightestCell": 1,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 15,
+      "distinctCells": 16,
+      "grid": 4,
+      "sheet": "steppedOrbit/SteppedOrbitGround1.png",
+      "assetId": 131765793523304
+    },
+    "steppedOrbit/ground2": {
+      "systems": [
+        "/Game/EnemyVFX/Late/SteppedOrbit/NS_SteppedOrbitGround"
+      ],
+      "sha256": "92aeb9957c714a03934dee4201b4ff3c107e7e8293c4dd2c3ecb096e634b85dd",
+      "brightestCell": 0,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 14,
+      "distinctCells": 16,
+      "grid": 4,
+      "sheet": "steppedOrbit/SteppedOrbitGround2.png",
+      "assetId": 122740613393177
+    },
+    "steppedOrbit/impact1": {
+      "systems": [
+        "/Game/EnemyVFX/Late/SteppedOrbit/NS_SteppedOrbitImpact"
+      ],
+      "sha256": "a2de76bf5c03f0c3be34675218ad7c3eba2fed4fde924011583d4cd4b6a842a0",
+      "brightestCell": 10,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 15,
+      "distinctCells": 16,
+      "grid": 4,
+      "sheet": "steppedOrbit/SteppedOrbitImpact1.png",
+      "assetId": 80124135370913
+    },
+    "steppedOrbit/impact2": {
+      "systems": [
+        "/Game/EnemyVFX/Late/SteppedOrbit/NS_SteppedOrbitImpact"
+      ],
+      "sha256": "7c2e433c08c609fb5bfed196f710f03e92677ff552e671880eab36413b46d800",
+      "brightestCell": 0,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 15,
+      "distinctCells": 16,
+      "grid": 4,
+      "sheet": "steppedOrbit/SteppedOrbitImpact2.png",
+      "assetId": 105824202104784
+    },
+    "steppedOrbit/source": {
+      "systems": [
+        "/Game/EnemyVFX/Late/SteppedOrbit/NS_SteppedOrbitSource",
+        "/Game/EnemyVFX/Late/SteppedOrbit/NS_SteppedOrbitCrest"
+      ],
+      "sha256": "8e0dd04aefbd8bd7dff0d5295c25ac5b557516b1055f7383abcd76e6ebe5e590",
+      "brightestCell": 44,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 63,
+      "distinctCells": 64,
+      "grid": 8,
+      "sheet": "steppedOrbit/SteppedOrbitSource.png",
+      "assetId": 99516237042592
+    },
+    "surveyRing/ground1": {
+      "systems": [
+        "/Game/EnemyVFX/Late/SurveyRing/NS_SurveyRingGround"
+      ],
+      "sha256": "8570c54ec2d5fe158d99583a4b7e28cc8dbecc2a4605e2c4f5cd76ec3a0f143f",
+      "brightestCell": 1,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 15,
+      "distinctCells": 16,
+      "grid": 4,
+      "sheet": "surveyRing/SurveyRingGround1.png",
+      "assetId": 137905935983505
+    },
+    "surveyRing/ground2": {
+      "systems": [
+        "/Game/EnemyVFX/Late/SurveyRing/NS_SurveyRingGround"
+      ],
+      "sha256": "965198e6ca8294b57feb979cef914f4371fe891b62f5c18432e6b5bcdbb2844e",
+      "brightestCell": 0,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 14,
+      "distinctCells": 16,
+      "grid": 4,
+      "sheet": "surveyRing/SurveyRingGround2.png",
+      "assetId": 74532848607818
+    },
+    "surveyRing/impact1": {
+      "systems": [
+        "/Game/EnemyVFX/Late/SurveyRing/NS_SurveyRingImpact"
+      ],
+      "sha256": "3744abafe1ca0ebc04afe69de310d75c42fa3562195a39fa419c5134e0b3f24c",
+      "brightestCell": 10,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 15,
+      "distinctCells": 16,
+      "grid": 4,
+      "sheet": "surveyRing/SurveyRingImpact1.png",
+      "assetId": 102665095527846
+    },
+    "surveyRing/impact2": {
+      "systems": [
+        "/Game/EnemyVFX/Late/SurveyRing/NS_SurveyRingImpact"
+      ],
+      "sha256": "90c56c476ba9d81220584737097448552b471957ba7eaf6c81d79fb8bbc0dbf5",
+      "brightestCell": 0,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 15,
+      "distinctCells": 16,
+      "grid": 4,
+      "sheet": "surveyRing/SurveyRingImpact2.png",
+      "assetId": 117550793631947
+    },
+    "surveyRing/source": {
+      "systems": [
+        "/Game/EnemyVFX/Late/SurveyRing/NS_SurveyRingSource",
+        "/Game/EnemyVFX/Late/SurveyRing/NS_SurveyRingCrest"
+      ],
+      "sha256": "39c400eb6775633c69f5d001421584e38f0f002ed19e1e08408be3c12a99afc2",
+      "brightestCell": 44,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 63,
+      "distinctCells": 64,
+      "grid": 8,
+      "sheet": "surveyRing/SurveyRingSource.png",
+      "assetId": 81242596528407
+    },
+    "twinPress/ground1": {
+      "systems": [
+        "/Game/EnemyVFX/Late/TwinPress/NS_TwinPressGround"
+      ],
+      "sha256": "a210af7d674a79cc38a9cf45ae84ae126d4381223cf6e7a5c33f55a65912fc0d",
+      "brightestCell": 5,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 15,
+      "distinctCells": 16,
+      "grid": 4,
+      "sheet": "twinPress/TwinPressGround1.png",
+      "assetId": 134970584620983
+    },
+    "twinPress/ground2": {
+      "systems": [
+        "/Game/EnemyVFX/Late/TwinPress/NS_TwinPressGround"
+      ],
+      "sha256": "77db4d311f9759fc5d313124fe890b8b63b586f9b016cc782cd038dd772abf60",
+      "brightestCell": 3,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 14,
+      "distinctCells": 16,
+      "grid": 4,
+      "sheet": "twinPress/TwinPressGround2.png",
+      "assetId": 87461425585881
+    },
+    "twinPress/impact1": {
+      "systems": [
+        "/Game/EnemyVFX/Late/TwinPress/NS_TwinPressImpact"
+      ],
+      "sha256": "b8a86bfecdd59ca7e5c752c281c046edf5c46ac1d57ed27b254a9c133c7433a3",
+      "brightestCell": 10,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 15,
+      "distinctCells": 16,
+      "grid": 4,
+      "sheet": "twinPress/TwinPressImpact1.png",
+      "assetId": 104054191149300
+    },
+    "twinPress/impact2": {
+      "systems": [
+        "/Game/EnemyVFX/Late/TwinPress/NS_TwinPressImpact"
+      ],
+      "sha256": "0c0aec3f667f0190cf2bb7f4b2fd890b13151ada4bf237ddabca57c39682d3e0",
+      "brightestCell": 0,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 15,
+      "distinctCells": 16,
+      "grid": 4,
+      "sheet": "twinPress/TwinPressImpact2.png",
+      "assetId": 72531544831277
+    },
+    "twinPress/source": {
+      "systems": [
+        "/Game/EnemyVFX/Late/TwinPress/NS_TwinPressSource",
+        "/Game/EnemyVFX/Late/TwinPress/NS_TwinPressCrest"
+      ],
+      "sha256": "80cbe5335649e82cdcbb493ba52adfdc073706c615cf0d0ddde25d0e8dcb9dab",
+      "brightestCell": 43,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 63,
+      "distinctCells": 64,
+      "grid": 8,
+      "sheet": "twinPress/TwinPressSource.png",
+      "assetId": 87545379482583
+    },
+    "twinStamps/ground1": {
+      "systems": [
+        "/Game/EnemyVFX/Late/TwinStamps/NS_TwinStampsGround"
+      ],
+      "sha256": "c23e013032f6201d2f192f7ddf6bb3a8631132c4fb33e2f6ca63cebb9553538c",
+      "brightestCell": 6,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 15,
+      "distinctCells": 16,
+      "grid": 4,
+      "sheet": "twinStamps/TwinStampsGround1.png",
+      "assetId": 103022774900231
+    },
+    "twinStamps/ground2": {
+      "systems": [
+        "/Game/EnemyVFX/Late/TwinStamps/NS_TwinStampsGround"
+      ],
+      "sha256": "448f32977ab496c97099b7c9976ed88215161b21894b284a3dd5f34f5ed10203",
+      "brightestCell": 0,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 15,
+      "distinctCells": 16,
+      "grid": 4,
+      "sheet": "twinStamps/TwinStampsGround2.png",
+      "assetId": 79847613847671
+    },
+    "twinStamps/impact1": {
+      "systems": [
+        "/Game/EnemyVFX/Late/TwinStamps/NS_TwinStampsImpact"
+      ],
+      "sha256": "763922baba8ee267980442176e41eab443d0d38c4056851d21248079394ac420",
+      "brightestCell": 9,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 15,
+      "distinctCells": 16,
+      "grid": 4,
+      "sheet": "twinStamps/TwinStampsImpact1.png",
+      "assetId": 80376425445695
+    },
+    "twinStamps/impact2": {
+      "systems": [
+        "/Game/EnemyVFX/Late/TwinStamps/NS_TwinStampsImpact"
+      ],
+      "sha256": "f46e508fa6d923235c1acf34519d5ea25efc150400c045c90be9925d53a58267",
+      "brightestCell": 0,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 15,
+      "distinctCells": 16,
+      "grid": 4,
+      "sheet": "twinStamps/TwinStampsImpact2.png",
+      "assetId": 96273534186458
+    },
+    "twinStamps/source": {
+      "systems": [
+        "/Game/EnemyVFX/Late/TwinStamps/NS_TwinStampsSource",
+        "/Game/EnemyVFX/Late/TwinStamps/NS_TwinStampsCrest"
+      ],
+      "sha256": "0b75eb3fab2d3cc51178a01d2e19713b2940e22b05a0d54cb3e4858a1c1cca41",
+      "brightestCell": 7,
+      "firstVisibleCell": 0,
+      "lastVisibleCell": 63,
+      "distinctCells": 64,
+      "grid": 8,
+      "sheet": "twinStamps/TwinStampsSource.png",
+      "assetId": 72639195026492
+    }
+  }
+}

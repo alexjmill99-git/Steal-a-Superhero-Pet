@@ -1,0 +1,30 @@
+{
+  "Rig": {
+    "hash": "799f1dae876caf958c200a47c77d162e4df0badc36ddebb2ceb21dd6c1dd6e61",
+    "file": "D:\\Roblox\\SuperheroPets\\pet-forge\\S11\\tripo\\game-rig-2\\Fogglass-game-rig.glb",
+    "operation": "operations/9efd7fc4-1988-4f3f-afb9-1b1fcc09b77f",
+    "at": "2026-11-29T21:37:43.796Z",
+    "assetId": "126822983485818"
+  },
+  "Color": {
+    "hash": "cb8131ab1a39aeeccf29925c119f68444198022e173c1e0a57d64a892d2175a0",
+    "file": "D:/Roblox/SuperheroPets/pet-forge/S11/tripo/textured-1/stud-finish/Fogglass-BaseColor.png",
+    "operation": "operations/c5d33b3c-64f9-49e9-92b2-f50816f290db",
+    "at": "2026-11-29T21:37:52.439Z",
+    "assetId": "81538684943311"
+  },
+  "Normal": {
+    "hash": "1ac53098df76abebe8592bf74b2c9efdf7e3cbaf5462b28d2e4263c300a457b4",
+    "file": "D:/Roblox/SuperheroPets/pet-forge/S11/tripo/textured-1/stud-finish/Fogglass-Normal.png",
+    "operation": "operations/283b1a94-009c-423d-98e5-e327f6d0b84b",
+    "at": "2026-11-29T21:37:57.736Z",
+    "assetId": "91700940340931"
+  },
+  "Roughness": {
+    "hash": "61b66e828791bd3e8f71e237d48f748cfe840ceafc66ef22163ccc5aeb331101",
+    "file": "D:/Roblox/SuperheroPets/pet-forge/S11/tripo/textured-1/stud-finish/Fogglass-Roughness.png",
+    "operation": "operations/6ed2309b-89f2-43b2-8a34-153032f20633",
+    "at": "2026-11-29T21:37:59.701Z",
+    "assetId": "73658580757794"
+  }
+}

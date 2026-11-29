@@ -1,0 +1,640 @@
+{
+ "topology": "serpent",
+ "tripo_topology": "serpentine",
+ "status": "draft (rules measured on S45 Starlace's Tripo serpentine rig 29 Nov; awaiting coordinator review and the pilot's gates)",
+ "reference_rigs": [],
+ "frame": "Model pivot on the floor under the body, +Y up, rig faces -Z.",
+ "sides": {
+  "L": "-X",
+  "R": "+X",
+  "note": "New templates use L = -X, the creature's anatomical left. Only the optional pectorals are sided."
+ },
+ "bones": {
+  "Body": {
+   "parent": "",
+   "note": "Hub only: Tripo serpentine Root's joint (mid-body, 24% height) is the whole-body lean and sway pivot. Its vertices go to Head, so Body carries no skin weight (unweighted fallback only).",
+   "synthetic": true
+  },
+  "Head": {
+   "parent": "Body",
+   "note": "Tripo serpentine Root's own vertices (the whole head, Tripo-smoothed into Spine_0), remapped by a weight rule; pivot on the Head/Spine1 boundary ring (the neck)."
+  },
+  "Spine1": {
+   "parent": "Body",
+   "note": "Neck band (Tripo Spine_0, pivot at the neck). Chain runs fore -> aft."
+  },
+  "Spine2": {
+   "parent": "Spine1"
+  },
+  "Spine3": {
+   "parent": "Spine2"
+  },
+  "Spine4": {
+   "parent": "Spine3"
+  },
+  "TailBase": {
+   "parent": "Spine4",
+   "note": "First half of Tripo's single tail bone, split geometrically."
+  },
+  "TailTip": {
+   "parent": "TailBase",
+   "note": "Ribbon tip, second half of the tail bone."
+  },
+  "FinL": {
+   "parent": "Spine1",
+   "side": "L",
+   "optional": true,
+   "note": "Pectoral (Tripo builds one bone per fin, parented to Spine_0)."
+  },
+  "FinR": {
+   "parent": "Spine1",
+   "side": "R",
+   "optional": true
+  }
+ },
+ "tripo_map": {
+  "note": "Measured on S45's Tripo serpentine rig (01a22903-f733-7c3f-8a65-dac2e6a559bf, 29 Nov). Tripo names lie: 'tripo::Head_0' is a side bone at the back of the head. Layout in game fractions: Root hub head [0, 0.24, 0.0] owns the whole head (1983 verts, centroid z -0.38), so a weight rule maps the Root to the game Head and moves its pivot to the neck ring (Head/Spine1 boundary); Body keeps only the Root's joint as the hub pivot. The body chain runs fore -> aft: Spine_0 head z -0.27 (neck), Spine_1 -0.10, Spine_2 0.06, Spine_3 0.17, then bone_6 0.37 (tail). Short upright bones on the chain (bone_9 on Spine_0, bone_7/bone_8 on Spine_2, Spine_4 on Spine_3; head y 0.45-0.54) are dorsal-node crowns and inherit their parent segment. Pectorals are bone_10 (+X) and bone_11 (-X) on Spine_0 at absx 0.25-0.28, y 0.24. Side bones bone_12 and Head_0 on the Root (absx 0.27, y 0.41, z -0.35) inherit Body and land in the Head region. Rules match by joint position, chained with 'within' so a node crown never starts a segment. The chain has no tie at Spine_3 for longest_path, so it does not use a 'segments' rule (Spine_3's node child Spine_4 would win the tie).",
+  "rules": [
+   {
+    "bone": "Head",
+    "within": "Body",
+    "where": {
+     "absx": [
+      0.2,
+      0.35
+     ],
+     "y": [
+      0.35,
+      0.45
+     ],
+     "z": [
+      -0.42,
+      -0.28
+     ]
+    },
+    "note": "Tripo side bones at the back of the head (bone_12, 'Head_0' at absx 0.27) join the Head; left on Body they tear at the neck."
+   },
+   {
+    "bone": "Spine1",
+    "within": "Body",
+    "where": {
+     "absx": [
+      0,
+      0.04
+     ],
+     "z": [
+      -0.32,
+      -0.2
+     ],
+     "y": [
+      0.3,
+      0.48
+     ]
+    }
+   },
+   {
+    "bone": "Fin{S}",
+    "within": "Spine1",
+    "where": {
+     "absx": [
+      0.15,
+      0.5
+     ],
+     "y": [
+      0.1,
+      0.35
+     ],
+     "z": [
+      -0.42,
+      -0.2
+     ]
+    }
+   },
+   {
+    "bone": "Spine2",
+    "within": "Spine1",
+    "where": {
+     "absx": [
+      0,
+      0.04
+     ],
+     "z": [
+      -0.16,
+      -0.02
+     ],
+     "y": [
+      0.22,
+      0.4
+     ]
+    }
+   },
+   {
+    "bone": "Spine3",
+    "within": "Spine2",
+    "where": {
+     "absx": [
+      0,
+      0.04
+     ],
+     "z": [
+      0.0,
+      0.12
+     ],
+     "y": [
+      0.22,
+      0.4
+     ]
+    }
+   },
+   {
+    "bone": "Spine4",
+    "within": "Spine3",
+    "where": {
+     "absx": [
+      0,
+      0.04
+     ],
+     "z": [
+      0.13,
+      0.22
+     ],
+     "y": [
+      0.28,
+      0.45
+     ]
+    }
+   }
+  ],
+  "weight_rules": [
+   {
+    "bone": "Head",
+    "where": {
+     "absx": [
+      0,
+      0.02
+     ],
+     "z": [
+      -0.03,
+      0.03
+     ],
+     "y": [
+      0.15,
+      0.35
+     ]
+    },
+    "pivot": {
+     "nearest": "Spine1",
+     "pct": 4
+    },
+    "note": "Tripo Root (head at mid-body) owns the head vertices; keep its smooth weights, move the pivot to the neck ring."
+   },
+   {
+    "bone": "TailBase",
+    "where": {
+     "absx": [
+      0,
+      0.04
+     ],
+     "z": [
+      0.3,
+      0.5
+     ],
+     "y": [
+      0.28,
+      0.45
+     ]
+    },
+    "segments_geometric": [
+     [
+      "TailBase",
+      0.5
+     ],
+     [
+      "TailTip",
+      1.0
+     ]
+    ]
+   }
+  ]
+ },
+ "regions": [],
+ "regions_note": "Template-level region bones: none (the head comes from Tripo's Root via a weight rule; a first draft used a Head region box and tore the neck: hard-turn p99 1.87 / 2.15%). Species add regions in settings rig.regions only when needed (owner decision 29 Nov), each with a reason, e.g. S45's Jaw.",
+ "sockets": {
+  "CastOrigin": {
+   "parent": "Head",
+   "at": "extreme",
+   "bone": "Head",
+   "axis": "-z",
+   "note": "Jaw tip / snout front."
+  },
+  "PortraitAim": {
+   "parent": "Head",
+   "at": "centroid",
+   "bone": "Head"
+  },
+  "TailEnd": {
+   "parent": "TailTip",
+   "at": "extreme",
+   "bone": "TailTip",
+   "axis": "+z",
+   "note": "Ribbon tip (bone name TailTip, so the socket is TailEnd)."
+  },
+  "Label": {
+   "parent": "Body",
+   "at": "above_top",
+   "clearance_studs": 0.6
+  },
+  "GroundFX": {
+   "parent": "Body",
+   "at": "floor_centre"
+  }
+ },
+ "pose": {
+  "controller": "src/shared/Pets/BodyPlanPose.luau",
+  "kind": "serpent",
+  "drives": [
+   "Body",
+   "Head",
+   "Spine1",
+   "Spine2",
+   "Spine3",
+   "Spine4",
+   "TailBase",
+   "TailTip",
+   "FinL",
+   "FinR"
+  ],
+  "wave": "Travelling lateral body wave down wave.chain (Spine1..Spine4, TailBase, TailTip): local yaw sin(phase - i*lag), amplitude tapering up toward the tail; the head counter-yaws the fore-body sway so the jaw-tip CastOrigin stays aimed; turns reach the neck first and the tail last through per-segment low-pass; casts calm the wave.",
+  "defaults": {
+   "cycle_idle_s": 2.6,
+   "cycle_travel_s": 0.95,
+   "wave": {
+    "chain": [
+     "Spine1",
+     "Spine2",
+     "Spine3",
+     "Spine4",
+     "TailBase",
+     "TailTip"
+    ],
+    "idle_amp_deg": 5,
+    "travel_amp_deg": 16,
+    "lag": 0.9,
+    "taper": 0.45,
+    "pitch_deg": 3,
+    "body_sway_deg": 4,
+    "head_stab": 0.85,
+    "head_listen_deg": 3,
+    "cast_calm": 0.75,
+    "turn_tc_s": 0.08,
+    "turn_tc_step_s": 0.06
+   },
+   "turn_lean_deg": 6,
+   "turn_head_lead_deg": 14,
+   "turn_body_bend_deg": 10,
+   "springs": {
+    "Spine1": 16,
+    "Spine2": 15,
+    "Spine3": 14,
+    "Spine4": 13,
+    "TailBase": 11,
+    "TailTip": 9,
+    "Fin{S}": 16,
+    "Head": 19
+   }
+  }
+ },
+ "extremes": [
+  {
+   "name": "wave peak (travel x1.25)",
+   "pose": {
+    "Spine1": [
+     0,
+     8,
+     0
+    ],
+    "Spine2": [
+     0,
+     -12,
+     0
+    ],
+    "Spine3": [
+     0,
+     16,
+     0
+    ],
+    "Spine4": [
+     0,
+     -18,
+     0
+    ],
+    "TailBase": [
+     0,
+     20,
+     0
+    ],
+    "TailTip": [
+     0,
+     -20,
+     0
+    ],
+    "Head": [
+     0,
+     -6,
+     0
+    ]
+   }
+  },
+  {
+   "name": "hard turn arc (bend into turn)",
+   "pose": {
+    "Head": [
+     0,
+     18,
+     0
+    ],
+    "Spine1": [
+     0,
+     -14,
+     0
+    ],
+    "Spine2": [
+     0,
+     -14,
+     0
+    ],
+    "Spine3": [
+     0,
+     -14,
+     0
+    ],
+    "Spine4": [
+     0,
+     -14,
+     0
+    ],
+    "TailBase": [
+     0,
+     -12,
+     0
+    ],
+    "TailTip": [
+     0,
+     -10,
+     0
+    ]
+   }
+  },
+  {
+   "name": "coil (recovery x1.2)",
+   "pose": {
+    "Head": [
+     -14.4,
+     8.4,
+     0.0
+    ],
+    "Spine1": [
+     0.0,
+     -18.0,
+     0.0
+    ],
+    "Spine2": [
+     0.0,
+     -18.0,
+     0.0
+    ],
+    "Spine3": [
+     0.0,
+     -18.0,
+     0.0
+    ],
+    "Spine4": [
+     0.0,
+     -18.0,
+     0.0
+    ],
+    "TailBase": [
+     0.0,
+     -15.6,
+     0.0
+    ],
+    "TailTip": [
+     0.0,
+     -13.2,
+     0.0
+    ]
+   }
+  },
+  {
+   "name": "rear strike (cast windup)",
+   "pose": {
+    "Body": [
+     14,
+     0,
+     0
+    ],
+    "Head": [
+     14,
+     0,
+     0
+    ],
+    "Spine2": [
+     -8,
+     0,
+     0
+    ],
+    "Spine3": [
+     -8,
+     0,
+     0
+    ],
+    "Jaw": [
+     -12,
+     0,
+     0
+    ],
+    "Fin{S}": [
+     0,
+     0,
+     -25
+    ]
+   },
+   "note": "Fore body rears from the Body hub (pivot mid-body); Spine2/3 bring the tail back toward the floor."
+  },
+  {
+   "name": "fin scull",
+   "pose": {
+    "Fin{S}": [
+     30,
+     0,
+     20
+    ]
+   }
+  },
+  {
+   "name": "jaw open (cast release, species with a Jaw region)",
+   "pose": {
+    "Jaw": [
+     -30,
+     0,
+     0
+    ],
+    "Head": [
+     8,
+     0,
+     0
+    ]
+   },
+   "note": "Negative pitch opens: the jaw tip sits at -Z ahead of its hinge."
+  },
+  {
+   "name": "head aim against the wave",
+   "pose": {
+    "Head": [
+     0,
+     24,
+     0
+    ],
+    "Spine1": [
+     0,
+     -10,
+     0
+    ],
+    "Spine2": [
+     0,
+     8,
+     0
+    ]
+   }
+  },
+  {
+   "name": "whip (M1-style follow x1.2)",
+   "pose": {
+    "Spine1": [
+     0.0,
+     -18.0,
+     0.0
+    ],
+    "Spine2": [
+     0.0,
+     15.6,
+     0.0
+    ],
+    "Spine3": [
+     0.0,
+     -13.2,
+     0.0
+    ],
+    "TailBase": [
+     0.0,
+     12.0,
+     0.0
+    ],
+    "Head": [
+     -4.8,
+     9.6,
+     0.0
+    ],
+    "Jaw": [
+     -31.2,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "name": "sky coil (Q-style follow x1.2)",
+   "pose": {
+    "Head": [
+     -7.2,
+     10.8,
+     0.0
+    ],
+    "Jaw": [
+     -12.0,
+     0.0,
+     0.0
+    ],
+    "Spine1": [
+     0.0,
+     -18.0,
+     0.0
+    ],
+    "Spine2": [
+     0.0,
+     -19.2,
+     0.0
+    ],
+    "Spine3": [
+     0.0,
+     -19.2,
+     0.0
+    ],
+    "Spine4": [
+     0.0,
+     -19.2,
+     0.0
+    ],
+    "TailBase": [
+     0.0,
+     -16.8,
+     0.0
+    ],
+    "TailTip": [
+     0.0,
+     -14.4,
+     0.0
+    ]
+   }
+  },
+  {
+   "name": "lunge (F-style follow x1.2)",
+   "pose": {
+    "Spine1": [
+     0,
+     7,
+     0
+    ],
+    "Spine2": [
+     0,
+     -10,
+     0
+    ],
+    "Spine3": [
+     0,
+     10,
+     0
+    ],
+    "Spine4": [
+     0,
+     -12,
+     0
+    ],
+    "TailBase": [
+     0,
+     17,
+     0
+    ],
+    "TailTip": [
+     0,
+     -19,
+     0
+    ],
+    "Head": [
+     -5,
+     -5,
+     0
+    ],
+    "Fin{S}": [
+     -24,
+     0,
+     -18
+    ]
+   }
+  }
+ ],
+ "measured": {
+  "on": "S45 Starlace Tripo serpentine rig (textured-1129), 29 Nov 2026",
+  "pilot": "S45 Starlace"
+ }
+}

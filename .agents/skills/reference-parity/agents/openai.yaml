@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reference Parity"
+  short_description: "Trace a feature to the reference footage before building it"
+  default_prompt: "Use $reference-parity to find the reference footage for this feature, write the parity sheet, and check our build against it."

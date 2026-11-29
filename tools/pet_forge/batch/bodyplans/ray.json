@@ -1,0 +1,103 @@
+{
+ "topology": "ray",
+ "tripo_topology": "aquatic",
+ "status": "draft (rules measured on S41 Moonphase's Tripo aquatic rig 29 Nov; pending convert_rig, deform_check and Play)",
+ "reference_rigs": [
+  "D:/Roblox/SuperheroPets/pet-forge/S41/tripo/s4-rig/Moonphase-tripo-rigged.fbx"
+ ],
+ "frame": "Model pivot on the floor under the disc, +Y up, rig faces -Z. The pet floats; the follower carrier supplies the hover height (S41: 1.8 studs at game scale).",
+ "sides": {
+  "L": "-X",
+  "R": "+X",
+  "note": "L is the creature's anatomical left (new-template convention). Measured on S41: pectoral root bone_13 at x -0.144 (L), bone_16 at x +0.140 (R); lobe Head_3 at x -0.120 (L), bone_7 at x +0.120 (R)."
+ },
+ "bones": {
+  "Root": {"parent": "", "synthetic": true, "note": "Floor pivot; Label and GroundFX hang here."},
+  "Body": {"parent": "Root", "note": "Disc centre. Pivots at Tripo's chest hub (Head_0 on S41), the first branching bone."},
+  "Head": {"parent": "Body"},
+  "LobeL": {"parent": "Head", "side": "L", "optional": true, "note": "Rolled cephalic lobe; expression bone (lobes unroll and flare on attention and casts)."},
+  "LobeR": {"parent": "Head", "side": "R", "optional": true},
+  "FinL": {"parent": "Body", "side": "L", "note": "Pectoral disc root (inner third)."},
+  "FinR": {"parent": "Body", "side": "R"},
+  "FinOuterL": {"parent": "FinL", "side": "L", "note": "Middle of the disc fin, hinge about 55% out."},
+  "FinOuterR": {"parent": "FinR", "side": "R"},
+  "FinTipL": {"parent": "FinOuterL", "side": "L", "note": "Crescent tip, outer ~20%."},
+  "FinTipR": {"parent": "FinOuterR", "side": "R"},
+  "Tail1": {"parent": "Body", "note": "Whip tail base."},
+  "Tail2": {"parent": "Tail1", "note": "Whip tail tip."}
+ },
+ "tripo_map": {
+  "note": "Measured on S41's Tripo aquatic rig (29 Nov, first aquatic rig in the project). Names lie, as on S01: Tripo calls the chest hub and the snout 'Head_0..2', the left cephalic lobe 'Head_3/Head_4', and the rear spine 'Spine_0..2'. Map by position only. Aquatic skeleton: Root (y 0.105) -> Head_0 chest hub (z -0.141, y 0.354; 831 weighted verts) with children: Head_1 -> Head_2 snout chain (z -0.24..-0.34) carrying the mouth (bone_4), two 2-bone lobe chains (Head_3/4 at x -0.12, bone_7/8 at x +0.12, z -0.41, hanging from y 0.26 to 0.14) and two tiny cheek chains off Head_1 (bone_9/10, bone_11/12, 12-34 verts, z -0.39, y 0.225 -> left on Head); two 3-bone pectoral chains (bone_13/14/15 and bone_16/17/18: heads at |x| 0.14, 0.32, 0.435, rising y 0.34 -> 0.58, z -0.145 -> +0.143 as the crescent sweeps back); Spine_0 with two ventral fin pairs (bone_20/21, bone_22/23 at |x| 0.1, y 0.17 -> 0.105, kept rigid on Body) and Spine_1 (z 0) -> Spine_2 (z 0.147) -> bone_26 (z 0.282), the whip tail. Pectoral segments use chain fraction t = i/3: t 0 Fin, 0.33 FinOuter, 0.67 FinTip. The lobe rule's y >= 0.24 and z <= -0.40 keep the cheek chains (y 0.225, z -0.392) on Head.",
+  "rules": [
+   {
+    "bone": "Head",
+    "within": "Body",
+    "where": {"z": [-0.5, -0.2], "absx": [0, 0.05], "y": [0.25, 1.0]}
+   },
+   {
+    "bone": "Lobe{S}",
+    "within": "Head",
+    "where": {"z": [-0.5, -0.40], "absx": [0.06, 0.25], "y": [0.24, 0.32]}
+   },
+   {
+    "bone": "Fin{S}",
+    "within": "Body",
+    "where": {"absx": [0.08, 0.3], "y": [0.25, 1.0], "z": [-0.35, 0.2], "leaf_absx": [0.3, 1.5]},
+    "segments": [["Fin{S}", 0.3], ["FinOuter{S}", 0.6], ["FinTip{S}", 1.0]]
+   },
+   {
+    "bone": "Tail",
+    "within": "Body",
+    "where": {"z": [0.08, 0.5], "absx": [0, 0.05]},
+    "segments": [["Tail1", 0.4], ["Tail2", 1.0]]
+   }
+  ]
+ },
+ "regions": [],
+ "regions_note": "Template-level region bones: none. The aquatic rig already carries the lobes as bones; species add region bones in settings rig.regions only when needed (owner decision 29 Nov), each with a reason.",
+ "sockets": {
+  "CastOrigin": {"parent": "Head", "at": "extreme", "bone": "Head", "axis": "-z", "note": "Front of the mouth between the lobes (S41 card: centred in front of the nose-lobe gap)."},
+  "PortraitAim": {"parent": "Head", "at": "centroid", "bone": "Head"},
+  "WingTipL": {"parent": "FinTipL", "at": "extreme", "bone": "FinTipL", "axis": "-x", "note": "Outer crescent tip; ghost-edge trail and giant-wingtip cast geometry size from here."},
+  "WingTipR": {"parent": "FinTipR", "at": "extreme", "bone": "FinTipR", "axis": "+x"},
+  "TailTip": {"parent": "Tail2", "at": "extreme", "bone": "Tail2", "axis": "+z", "optional": true},
+  "Label": {"parent": "Root", "at": "above_top", "clearance_studs": 0.6},
+  "GroundFX": {"parent": "Root", "at": "floor_centre", "note": "Floor point under the disc; with the carrier's hover the effect plants on the ground below."}
+ },
+ "pose": {
+  "controller": "src/shared/Pets/BodyPlanPose.luau",
+  "kind": "ray",
+  "drives": ["Body", "Head", "LobeL", "LobeR", "FinL", "FinR", "FinOuterL", "FinOuterR", "FinTipL", "FinTipR", "Tail1", "Tail2"],
+  "fin_wave": "Each fin root rolls with the beat; FinOuter follows outer_lag radians later and FinTip tip_lag later again with larger strokes, so the wave travels root -> tip. Body heaves against the stroke. Turns bank the disc and curl the dipping side's outer fin up by tip_guard_deg so a solid tip never cuts the floor. Whip tail trails the turn and carries the heave late. L at -X: negative roll lifts L (as avian Wing{S}); R mirrors.",
+  "defaults": {
+   "cycle_idle_s": 2.2,
+   "cycle_travel_s": 1.5,
+   "root_amp_deg": 9,
+   "root_amp_travel_deg": 15,
+   "outer_amp_deg": 14,
+   "outer_amp_travel_deg": 22,
+   "tip_amp_deg": 10,
+   "tip_amp_travel_deg": 16,
+   "outer_lag": 0.85,
+   "tip_lag": 0.7,
+   "root_bias_deg": 3,
+   "outer_bias_deg": 4,
+   "tip_guard_deg": 14,
+   "travel_pitch_deg": -6,
+   "pitch_amp_deg": 2.5,
+   "tail_amp_deg": 6,
+   "tail_lag": 1.6,
+   "tail_tip_lag": 0.7,
+   "lean_deg": 14,
+   "hover": true
+  }
+ },
+ "extremes": [
+  {"name": "stroke up", "pose": {"Fin{S}": [0, 4, -20], "FinOuter{S}": [0, 2, -28], "FinTip{S}": [0, 0, -20]}},
+  {"name": "stroke down", "pose": {"Fin{S}": [0, -4, 14], "FinOuter{S}": [0, -2, 22], "FinTip{S}": [0, 0, 16]}},
+  {"name": "bank (body roll + tip guard)", "pose": {"Body": [0, 0, -18], "FinOuter{S}": [0, 0, -14], "Head": [0, 12, 0]}},
+  {"name": "whip tail", "pose": {"Tail1": [12, -22, 0], "Tail2": [18, -30, 0]}},
+  {"name": "lobes unroll", "pose": {"Lobe{S}": [30, 0, 0], "Head": [-8, 0, 0]}},
+  {"name": "recovery droop", "pose": {"Fin{S}": [0, 0, 8], "FinOuter{S}": [0, 0, -10], "FinTip{S}": [0, 0, -14], "Tail1": [-6, 0, 0]}}
+ ]
+}

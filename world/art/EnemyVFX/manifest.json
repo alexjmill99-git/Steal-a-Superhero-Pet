@@ -1,0 +1,823 @@
+{
+  "settings": {
+    "engine": "Unreal Engine 5.8.4",
+    "emitter": "SimpleSpriteBurst, 1 sprite, Lifetime 0.16 s, deterministic seed 19",
+    "capture": "SceneCapture2D orthographic width 107, SCS_SceneColorHDR, RTF_RGBA16F 256x256",
+    "frames": "16 frames, 0.01 s steps (advance_simulation 4 x 0.0025 s), normalised age 0.03-0.97",
+    "sheet": "4x4 grid, 1024x1024 straight-alpha PNG, cells left-to-right top-to-bottom"
+  },
+  "looks": {
+    "amberCore/crest": {
+      "system": "/Game/EnemyVFX/amberCore/NS_AmberCoreCrest",
+      "status": "baked",
+      "sha256": "5be3c1f38096da714c35288d14b8f10451b26c0af89a369abd2d5e58645e5a09",
+      "brightestCell": 10,
+      "sheet": "amberCore/AmberCoreCrest.png"
+    },
+    "amberCore/ground": {
+      "system": "/Game/EnemyVFX/amberCore/NS_AmberCore",
+      "status": "baked",
+      "sha256": "df6acb253af028c6b6989c068889a2db5fbe1993cc12813655c2dfc954891be1",
+      "brightestCell": 6,
+      "sheet": "amberCore/AmberCore.png"
+    },
+    "amberCore/impact": {
+      "system": "/Game/EnemyVFX/amberCore/NS_AmberCoreImpact",
+      "status": "baked",
+      "sha256": "a99a9a40b7e6db0ae8dfaad522ccc7ab8bd03d7c7f5287527423426eff4d6280",
+      "brightestCell": 5,
+      "sheet": "amberCore/AmberCoreImpact.png"
+    },
+    "bandPulse/crest": {
+      "system": "/Game/EnemyVFX/bandPulse/NS_BandPulseCrest",
+      "status": "baked",
+      "sha256": "84af2da77edf39b5dfe89a91c7f5cf90a64408edf0fdf9efc86d0383fab57db9",
+      "brightestCell": 10,
+      "sheet": "bandPulse/BandPulseCrest.png"
+    },
+    "bandPulse/ground": {
+      "system": "/Game/EnemyVFX/bandPulse/NS_BandPulse",
+      "status": "baked",
+      "sha256": "39bad81950fc7449c54a2926022a501ddd9974b6758ed90d3b6c7543101b9702",
+      "brightestCell": 2,
+      "sheet": "bandPulse/BandPulse.png"
+    },
+    "bandPulse/groundR38": {
+      "system": "/Game/EnemyVFX/bandPulse/NS_BandPulseR38",
+      "status": "baked",
+      "sha256": "b0e9a7997fc4661772ca2eaac801b4075fba541f49c70e7fc1ef65b601d1d63b",
+      "brightestCell": 2,
+      "sheet": "bandPulse/BandPulseGroundR38.png"
+    },
+    "bandPulse/groundR46": {
+      "system": "/Game/EnemyVFX/bandPulse/NS_BandPulseR46",
+      "status": "baked",
+      "sha256": "139c84de824cb23d1a73218d315c734f561aa49d6999f2bfd6f33e5b484af686",
+      "brightestCell": 2,
+      "sheet": "bandPulse/BandPulseGroundR46.png"
+    },
+    "bandPulse/impact": {
+      "system": "/Game/EnemyVFX/bandPulse/NS_BandPulseImpact",
+      "status": "baked",
+      "sha256": "37de0f12f14cae0ad67e03ef0c5b82d6080ac7c26f066d6f18043390d1186ee1",
+      "brightestCell": 5,
+      "sheet": "bandPulse/BandPulseImpact.png"
+    },
+    "boltDown/crest": {
+      "system": "/Game/EnemyVFX/boltDown/NS_BoltDownCrest",
+      "status": "baked",
+      "sha256": "779b22b8496b6ee52543d95f03801836cb831a6ef7a56ed62a34fb9d798c4ee6",
+      "brightestCell": 10,
+      "sheet": "boltDown/BoltDownCrest.png"
+    },
+    "boltDown/ground": {
+      "system": "/Game/EnemyVFX/boltDown/NS_BoltDown",
+      "status": "baked",
+      "sha256": "e264e801722601a0fa2dbc88f301eeba8a4ccc555a7bf4ead98d51c213d3c5f0",
+      "brightestCell": 3,
+      "sheet": "boltDown/BoltDown.png"
+    },
+    "boltDown/impact": {
+      "system": "/Game/EnemyVFX/boltDown/NS_BoltDownImpact",
+      "status": "baked",
+      "sha256": "77a82955c149352c695543c47a132864b2b3b2ac39dc34b9423cbd8ff3f9f628",
+      "brightestCell": 5,
+      "sheet": "boltDown/BoltDownImpact.png"
+    },
+    "brassRipple/crest": {
+      "system": "/Game/EnemyVFX/brassRipple/NS_BrassRippleCrest",
+      "status": "baked",
+      "sha256": "dc495c97606df181ea4f4879d956386165a4fabc315240b81e711efe0642d98f",
+      "brightestCell": 10,
+      "sheet": "brassRipple/BrassRippleCrest.png"
+    },
+    "brassRipple/ground": {
+      "system": "/Game/EnemyVFX/brassRipple/NS_BrassRipple",
+      "status": "baked",
+      "sha256": "ff806b6f3d0a0902b9dde8f02fd996c025494dd66e650961bf4d87a416e590e7",
+      "brightestCell": 4,
+      "sheet": "brassRipple/BrassRipple.png"
+    },
+    "brassRipple/impact": {
+      "system": "/Game/EnemyVFX/brassRipple/NS_BrassRippleImpact",
+      "status": "baked",
+      "sha256": "c0cef839d6076b593441b18105376c6bcd5af05f5e30173fca94d380e7a3a153",
+      "brightestCell": 5,
+      "sheet": "brassRipple/BrassRippleImpact.png"
+    },
+    "ceramicKnock/crest": {
+      "system": "/Game/EnemyVFX/ceramicKnock/NS_CeramicKnockCrest",
+      "status": "baked",
+      "sha256": "98f58303881a79f13e5968cd04265238d09d10f08e62c2f996c055fa0d5e380c",
+      "brightestCell": 10,
+      "sheet": "ceramicKnock/CeramicKnockCrest.png"
+    },
+    "ceramicKnock/ground": {
+      "system": "/Game/EnemyVFX/ceramicKnock/NS_CeramicKnock",
+      "status": "baked",
+      "sha256": "2e1f1c1aac8b2a8fec379504161cc4354b96870402b2c2aee8a6dfa97f50d480",
+      "brightestCell": 4,
+      "sheet": "ceramicKnock/CeramicKnock.png"
+    },
+    "ceramicKnock/impact": {
+      "system": "/Game/EnemyVFX/ceramicKnock/NS_CeramicKnockImpact",
+      "status": "baked",
+      "sha256": "8ccc2d8c10964cea8ea19316e9b47a10e350d116a48bfd374340f57749b6b43c",
+      "brightestCell": 5,
+      "sheet": "ceramicKnock/CeramicKnockImpact.png"
+    },
+    "cloudSettle/crest": {
+      "system": "/Game/EnemyVFX/cloudSettle/NS_CloudSettleCrest",
+      "status": "baked",
+      "sha256": "89d37aeb8f16a8a119a11d6cf195a86905f4e324fc0ec49442b3aef345d5b7f8",
+      "brightestCell": 10,
+      "sheet": "cloudSettle/CloudSettleCrest.png"
+    },
+    "cloudSettle/ground": {
+      "system": "/Game/EnemyVFX/cloudSettle/NS_CloudSettle",
+      "status": "baked",
+      "sha256": "cebc49e873f15d15920435b3adfdd7b7cf424e4d9820ae5b4f6a1cfc9a1819ce",
+      "brightestCell": 6,
+      "sheet": "cloudSettle/CloudSettle.png"
+    },
+    "cloudSettle/impact": {
+      "system": "/Game/EnemyVFX/cloudSettle/NS_CloudSettleImpact",
+      "status": "baked",
+      "sha256": "9aa5f5b365bd55c457b3c2e5878a54ee9e887a6c8de51dc656d9f6a4410bb99f",
+      "brightestCell": 5,
+      "sheet": "cloudSettle/CloudSettleImpact.png"
+    },
+    "crownDischarge/crest": {
+      "system": "/Game/EnemyVFX/crownDischarge/NS_CrownDischargeCrest",
+      "status": "baked",
+      "sha256": "779b22b8496b6ee52543d95f03801836cb831a6ef7a56ed62a34fb9d798c4ee6",
+      "brightestCell": 10,
+      "sheet": "crownDischarge/CrownDischargeCrest.png"
+    },
+    "crownDischarge/ground": {
+      "system": "/Game/EnemyVFX/crownDischarge/NS_CrownDischarge",
+      "status": "baked",
+      "sha256": "4a143c66a2f0a61a1450ea7286aa29c4ae3bf869d30871f1e0bc0ad84d29938e",
+      "brightestCell": 4,
+      "sheet": "crownDischarge/CrownDischarge.png"
+    },
+    "crownDischarge/impact": {
+      "system": "/Game/EnemyVFX/crownDischarge/NS_CrownDischargeImpact",
+      "status": "baked",
+      "sha256": "77a82955c149352c695543c47a132864b2b3b2ac39dc34b9423cbd8ff3f9f628",
+      "brightestCell": 5,
+      "sheet": "crownDischarge/CrownDischargeImpact.png"
+    },
+    "dustRing/crest": {
+      "system": "/Game/EnemyVFX/dustRing/NS_DustRingCrest",
+      "status": "baked",
+      "sha256": "cb6f01b40d685d0f42e1b2c9896fcb8d6fdfa9f360737a81171d54621b10bd2c",
+      "brightestCell": 10,
+      "sheet": "dustRing/DustRingCrest.png"
+    },
+    "dustRing/ground": {
+      "system": "/Game/EnemyVFX/dustRing/NS_DustRing",
+      "status": "baked",
+      "sha256": "2d228892323870cc9ea2acaeac1ade680161cd11cc447b42bd3bf082a733ecbe",
+      "brightestCell": 4,
+      "sheet": "dustRing/DustRing.png"
+    },
+    "dustRing/impact": {
+      "system": "/Game/EnemyVFX/dustRing/NS_DustRingImpact",
+      "status": "baked",
+      "sha256": "5bb9b388c7a284ff5ea9f6664f68378dcf0a011ad45dbf2f0258f4cea1816c82",
+      "brightestCell": 5,
+      "sheet": "dustRing/DustRingImpact.png"
+    },
+    "dustTrail/crest": {
+      "system": "/Game/EnemyVFX/dustTrail/NS_DustTrailCrest",
+      "status": "baked",
+      "sha256": "cb6f01b40d685d0f42e1b2c9896fcb8d6fdfa9f360737a81171d54621b10bd2c",
+      "brightestCell": 10,
+      "sheet": "dustTrail/DustTrailCrest.png"
+    },
+    "dustTrail/ground": {
+      "system": "/Game/EnemyVFX/dustTrail/NS_DustTrail",
+      "status": "baked",
+      "sha256": "9746bbdc6c0117b781189d651d7e0d1d66dc47557ebe80b1d54deffcc43c62e7",
+      "brightestCell": 4,
+      "sheet": "dustTrail/DustTrail.png"
+    },
+    "dustTrail/impact": {
+      "system": "/Game/EnemyVFX/dustTrail/NS_DustTrailImpact",
+      "status": "baked",
+      "sha256": "5bb9b388c7a284ff5ea9f6664f68378dcf0a011ad45dbf2f0258f4cea1816c82",
+      "brightestCell": 5,
+      "sheet": "dustTrail/DustTrailImpact.png"
+    },
+    "emberPuff/crest": {
+      "system": "/Game/EnemyVFX/emberPuff/NS_EmberPuffCrest",
+      "status": "baked",
+      "sha256": "519a572ba3077fa3076d01a90393903659660fdb9e086d9fd200214acd6d121f",
+      "brightestCell": 10,
+      "sheet": "emberPuff/EmberPuffCrest.png"
+    },
+    "emberPuff/ground": {
+      "system": "/Game/EnemyVFX/emberPuff/NS_EmberPuff",
+      "status": "baked",
+      "sha256": "f754586e7bca8529806bdedb82a33a53813b136bd34030c83021596abf73561f",
+      "brightestCell": 4,
+      "sheet": "emberPuff/EmberPuff.png"
+    },
+    "emberPuff/impact": {
+      "system": "/Game/EnemyVFX/emberPuff/NS_EmberPuffImpact",
+      "status": "baked",
+      "sha256": "e9c53007058e6ee2d63f327472da92db174af6bd74afeab25356675739d9aa01",
+      "brightestCell": 5,
+      "sheet": "emberPuff/EmberPuffImpact.png"
+    },
+    "emberRing/crest": {
+      "system": "/Game/EnemyVFX/emberRing/NS_EmberRingCrest",
+      "status": "baked",
+      "sha256": "03264225867b4cc8949a33ae735b4ac34240faa6598b5ab812858b44c352d193",
+      "brightestCell": 10,
+      "sheet": "emberRing/EmberRingCrest.png"
+    },
+    "emberRing/ground": {
+      "system": "/Game/EnemyVFX/emberRing/NS_EmberRing",
+      "status": "baked",
+      "sha256": "e733fe2d9fada6acf89fa855871d662ed96cb01006fc7fb7f4ba4e071bf8550b",
+      "brightestCell": 4,
+      "sheet": "emberRing/EmberRing.png"
+    },
+    "emberRing/impact": {
+      "system": "/Game/EnemyVFX/emberRing/NS_EmberRingImpact",
+      "status": "baked",
+      "sha256": "10b7e5973f07148e4f51dbf19650ff41a1ed522983827a3d8a41a4fe1a222a39",
+      "brightestCell": 5,
+      "sheet": "emberRing/EmberRingImpact.png"
+    },
+    "flameSeam/crest": {
+      "system": "/Game/EnemyVFX/flameSeam/NS_FlameSeamCrest",
+      "status": "baked",
+      "sha256": "4d46fbe66b4a9981b63e3d1e1966e5f7227decb236b9abb674855411d3a5506b",
+      "brightestCell": 10,
+      "sheet": "flameSeam/FlameSeamCrest.png"
+    },
+    "flameSeam/ground": {
+      "system": "/Game/EnemyVFX/flameSeam/NS_FlameSeam",
+      "status": "baked",
+      "sha256": "84dd0be9a3339a4fda5564faba825b89e5e4d994789be6f17918bb06a3e1a7c0",
+      "brightestCell": 4,
+      "sheet": "flameSeam/FlameSeam.png"
+    },
+    "flameSeam/impact": {
+      "system": "/Game/EnemyVFX/flameSeam/NS_FlameSeamImpact",
+      "status": "baked",
+      "sha256": "2a86a0a25eaa362b45a52857c8f593478e8703624bc4e753e5f9b6888db079b1",
+      "brightestCell": 5,
+      "sheet": "flameSeam/FlameSeamImpact.png"
+    },
+    "frostLine/crest": {
+      "system": "/Game/EnemyVFX/frostLine/NS_FrostLineCrest",
+      "status": "baked",
+      "sha256": "5531df52a04aae3b88917c3ee147e33873ce59466f43be064ac4c93da2ff5179",
+      "brightestCell": 10,
+      "sheet": "frostLine/FrostLineCrest.png"
+    },
+    "frostLine/ground": {
+      "system": "/Game/EnemyVFX/frostLine/NS_FrostLine",
+      "status": "baked",
+      "sha256": "f01a60e734faa8f76f743637ed9b55397012fb6694f6d7c0cf51b1cc34b390b4",
+      "brightestCell": 5,
+      "sheet": "frostLine/FrostLine.png"
+    },
+    "frostLine/impact": {
+      "system": "/Game/EnemyVFX/frostLine/NS_FrostLineImpact",
+      "status": "baked",
+      "sha256": "1988fe22bfb423cf88c7fc806aa73bdaed6bc7e9254352d2a74eecba21953abf",
+      "brightestCell": 5,
+      "sheet": "frostLine/FrostLineImpact.png"
+    },
+    "gaugeBeam/crest": {
+      "system": "/Game/EnemyVFX/gaugeBeam/NS_GaugeBeamCrest",
+      "status": "baked",
+      "sha256": "5be3c1f38096da714c35288d14b8f10451b26c0af89a369abd2d5e58645e5a09",
+      "brightestCell": 10,
+      "sheet": "gaugeBeam/GaugeBeamCrest.png"
+    },
+    "gaugeBeam/ground": {
+      "system": "/Game/EnemyVFX/gaugeBeam/NS_GaugeBeam",
+      "status": "baked",
+      "sha256": "7a1c5e6048e7165f50031ea34992dde0abafa63a07744f66f74520308f49fe50",
+      "brightestCell": 5,
+      "sheet": "gaugeBeam/GaugeBeam.png"
+    },
+    "gaugeBeam/impact": {
+      "system": "/Game/EnemyVFX/gaugeBeam/NS_GaugeBeamImpact",
+      "status": "baked",
+      "sha256": "a99a9a40b7e6db0ae8dfaad522ccc7ab8bd03d7c7f5287527423426eff4d6280",
+      "brightestCell": 5,
+      "sheet": "gaugeBeam/GaugeBeamImpact.png"
+    },
+    "greenJet/crest": {
+      "system": "/Game/EnemyVFX/greenJet/NS_GreenJetCrest",
+      "status": "baked",
+      "sha256": "ed1b8972dab6c11a64787ef80d5960d09555a7b85bbe27f1e78f1d6df238c07f",
+      "brightestCell": 10,
+      "sheet": "greenJet/GreenJetCrest.png"
+    },
+    "greenJet/ground": {
+      "system": "/Game/EnemyVFX/greenJet/NS_GreenJet",
+      "status": "baked",
+      "sha256": "e03008603f92d5964e935912bac919e8440e8cc2f0f617b8dc6bcdea861117b2",
+      "brightestCell": 5,
+      "sheet": "greenJet/GreenJet.png"
+    },
+    "greenJet/impact": {
+      "system": "/Game/EnemyVFX/greenJet/NS_GreenJetImpact",
+      "status": "baked",
+      "sha256": "8698a27d4b5bef85fd02413163deaaa02f8ee1c9c77b58d277b8b5c7da0c06b3",
+      "brightestCell": 5,
+      "sheet": "greenJet/GreenJetImpact.png"
+    },
+    "greenRipple/crest": {
+      "system": "/Game/EnemyVFX/greenRipple/NS_GreenRippleCrest",
+      "status": "baked",
+      "sha256": "2d8e7ea1f881edfd9617045044bf10c3b65fef9499067e467f9113b13c455516",
+      "brightestCell": 10,
+      "sheet": "greenRipple/GreenRippleCrest.png"
+    },
+    "greenRipple/ground": {
+      "system": "/Game/EnemyVFX/greenRipple/NS_GreenRipple",
+      "status": "baked",
+      "sha256": "ed57636b56e3e8dc0e07419d8ad53b9a6b552ba37d427153435c4ccb62c0c830",
+      "brightestCell": 6,
+      "sheet": "greenRipple/GreenRipple.png"
+    },
+    "greenRipple/impact": {
+      "system": "/Game/EnemyVFX/greenRipple/NS_GreenRippleImpact",
+      "status": "baked",
+      "sha256": "c546207d63f599ded67b8394c173db7e29d25b01969e0a981751e1740a7e92df",
+      "brightestCell": 5,
+      "sheet": "greenRipple/GreenRippleImpact.png"
+    },
+    "iceTick/crest": {
+      "system": "/Game/EnemyVFX/iceTick/NS_IceTickCrest",
+      "status": "baked",
+      "sha256": "5531df52a04aae3b88917c3ee147e33873ce59466f43be064ac4c93da2ff5179",
+      "brightestCell": 10,
+      "sheet": "iceTick/IceTickCrest.png"
+    },
+    "iceTick/ground": {
+      "system": "/Game/EnemyVFX/iceTick/NS_IceTick",
+      "status": "baked",
+      "sha256": "8b233c5d231cb8d054dabf1003ad233a80ce06c935e3998c088bd7a3066a5518",
+      "brightestCell": 7,
+      "sheet": "iceTick/IceTick.png"
+    },
+    "iceTick/impact": {
+      "system": "/Game/EnemyVFX/iceTick/NS_IceTickImpact",
+      "status": "baked",
+      "sha256": "1988fe22bfb423cf88c7fc806aa73bdaed6bc7e9254352d2a74eecba21953abf",
+      "brightestCell": 5,
+      "sheet": "iceTick/IceTickImpact.png"
+    },
+    "lampFlash/crest": {
+      "system": "/Game/EnemyVFX/lampFlash/NS_LampFlashCrest",
+      "status": "baked",
+      "sha256": "5a696659ad1c07edacc8cda362d7685783d1555ff63933d9c38cb6caff878a0a",
+      "brightestCell": 10,
+      "sheet": "lampFlash/LampFlashCrest.png"
+    },
+    "lampFlash/ground": {
+      "system": "/Game/EnemyVFX/lampFlash/NS_LampFlash",
+      "status": "baked",
+      "sha256": "eac8dcc71ad78d1e4bd64fb0e6c198a5015c2258e93fbc2aeedaf61ad7d88f00",
+      "brightestCell": 1,
+      "sheet": "lampFlash/LampFlash.png"
+    },
+    "lampFlash/impact": {
+      "system": "/Game/EnemyVFX/lampFlash/NS_LampFlashImpact",
+      "status": "baked",
+      "sha256": "bf4cf058e7c8d98800f50df44fd869986e832225f682a42b67f6e47a62a56384",
+      "brightestCell": 5,
+      "sheet": "lampFlash/LampFlashImpact.png"
+    },
+    "lightTrace/crest": {
+      "system": "/Game/EnemyVFX/lightTrace/NS_LightTraceCrest",
+      "status": "baked",
+      "sha256": "631d55c59e6b92c81c78bfcb08385cb9f0129f59569dd22cfdffa7963312cda3",
+      "brightestCell": 10,
+      "sheet": "lightTrace/LightTraceCrest.png"
+    },
+    "lightTrace/ground": {
+      "system": "/Game/EnemyVFX/lightTrace/NS_LightTrace",
+      "status": "baked",
+      "sha256": "ab252be5a2f8b27622f892ee183c35deeac3ac93291da70f490a1d337411a920",
+      "brightestCell": 6,
+      "sheet": "lightTrace/LightTrace.png"
+    },
+    "lightTrace/impact": {
+      "system": "/Game/EnemyVFX/lightTrace/NS_LightTraceImpact",
+      "status": "baked",
+      "sha256": "3bf78673d9a0d6fba546878de2a316fec16d662e7fcae9623bbeda71d370d44c",
+      "brightestCell": 5,
+      "sheet": "lightTrace/LightTraceImpact.png"
+    },
+    "lowArc/crest": {
+      "system": "/Game/EnemyVFX/lowArc/NS_LowArcCrest",
+      "status": "baked",
+      "sha256": "8928f4557f10bf785222d7310e3cf41b79ec819aacac037174fcd49c5a5d0c65",
+      "brightestCell": 10,
+      "sheet": "lowArc/LowArcCrest.png"
+    },
+    "lowArc/ground": {
+      "system": "/Game/EnemyVFX/lowArc/NS_LowArc",
+      "status": "baked",
+      "sha256": "75226d3b1993afe8cad6bd6d878c93261b5e7a2def09a93da5a2b205b0d75b4e",
+      "brightestCell": 7,
+      "sheet": "lowArc/LowArc.png"
+    },
+    "lowArc/impact": {
+      "system": "/Game/EnemyVFX/lowArc/NS_LowArcImpact",
+      "status": "baked",
+      "sha256": "3ec10f5b51989f057622e2b7d604f4946957862434c5c0dc45129251e99321cb",
+      "brightestCell": 5,
+      "sheet": "lowArc/LowArcImpact.png"
+    },
+    "markerFall/crest": {
+      "system": "/Game/EnemyVFX/markerFall/NS_MarkerFallCrest",
+      "status": "baked",
+      "sha256": "ee7cbd46907f8bd894c4561d56838b0c19eee33e837e3001197d355fdaa515a2",
+      "brightestCell": 10,
+      "sheet": "markerFall/MarkerFallCrest.png"
+    },
+    "markerFall/ground": {
+      "system": "/Game/EnemyVFX/markerFall/NS_MarkerFall",
+      "status": "baked",
+      "sha256": "d0e834c6895313c42e14b195ca352c2684da7639ac3144946cc52f6129e6b9b5",
+      "brightestCell": 4,
+      "sheet": "markerFall/MarkerFall.png"
+    },
+    "markerFall/impact": {
+      "system": "/Game/EnemyVFX/markerFall/NS_MarkerFallImpact",
+      "status": "baked",
+      "sha256": "ac4181f5f3090306dafd50b5dcbef6b46bd9324408ebd0fb33a4d2e7d01cbd9b",
+      "brightestCell": 5,
+      "sheet": "markerFall/MarkerFallImpact.png"
+    },
+    "orbitCollapse/crest": {
+      "system": "/Game/EnemyVFX/orbitCollapse/NS_OrbitCollapseCrest",
+      "status": "baked",
+      "sha256": "0e1d61ad0a84697f555065cc0b738a90cedbfb0146841e56ae10fd480d7c4e1d",
+      "brightestCell": 10,
+      "sheet": "orbitCollapse/OrbitCollapseCrest.png"
+    },
+    "orbitCollapse/ground": {
+      "system": "/Game/EnemyVFX/orbitCollapse/NS_OrbitCollapse",
+      "status": "baked",
+      "sha256": "acf51ee5fd4b612c798e8979bce9bb62fdabd1d06962212e1a0807f2f1b79db8",
+      "brightestCell": 0,
+      "sheet": "orbitCollapse/OrbitCollapse.png"
+    },
+    "orbitCollapse/impact": {
+      "system": "/Game/EnemyVFX/orbitCollapse/NS_OrbitCollapseImpact",
+      "status": "baked",
+      "sha256": "aeaa26938fad008441ea4766ca67e2f292b9a9147346856a0f40fe8d5b33cdea",
+      "brightestCell": 5,
+      "sheet": "orbitCollapse/OrbitCollapseImpact.png"
+    },
+    "orbitStrike/crest": {
+      "system": "/Game/EnemyVFX/orbitStrike/NS_OrbitStrikeCrest",
+      "status": "baked",
+      "sha256": "0e1d61ad0a84697f555065cc0b738a90cedbfb0146841e56ae10fd480d7c4e1d",
+      "brightestCell": 10,
+      "sheet": "orbitStrike/OrbitStrikeCrest.png"
+    },
+    "orbitStrike/ground": {
+      "system": "/Game/EnemyVFX/orbitStrike/NS_OrbitStrike",
+      "status": "baked",
+      "sha256": "8d0c33daa61dbd759cc9f2114a18b56df50eed96e9a19223e810ce498a57aa60",
+      "brightestCell": 5,
+      "sheet": "orbitStrike/OrbitStrike.png"
+    },
+    "orbitStrike/impact": {
+      "system": "/Game/EnemyVFX/orbitStrike/NS_OrbitStrikeImpact",
+      "status": "baked",
+      "sha256": "aeaa26938fad008441ea4766ca67e2f292b9a9147346856a0f40fe8d5b33cdea",
+      "brightestCell": 5,
+      "sheet": "orbitStrike/OrbitStrikeImpact.png"
+    },
+    "pressSlam/crest": {
+      "system": "/Game/EnemyVFX/pressSlam/NS_PressSlamCrest",
+      "status": "baked",
+      "sha256": "70559df454f4b06242e0653dec748c1a9f0fe49b82caefb31e22932febdd8023",
+      "brightestCell": 10,
+      "sheet": "pressSlam/PressSlamCrest.png"
+    },
+    "pressSlam/ground": {
+      "system": "/Game/EnemyVFX/pressSlam/NS_PressSlam",
+      "status": "baked",
+      "sha256": "68184244ceb29c892e5131aa5a8b65b4991b2076287d13a4276a4937532ed494",
+      "brightestCell": 1,
+      "sheet": "pressSlam/PressSlam.png"
+    },
+    "pressSlam/impact": {
+      "system": "/Game/EnemyVFX/pressSlam/NS_PressSlamImpact",
+      "status": "baked",
+      "sha256": "a10629a715a8c933c2624153c5055888050742aedeede715cac3eff59e006a27",
+      "brightestCell": 5,
+      "sheet": "pressSlam/PressSlamImpact.png"
+    },
+    "pressureFront/crest": {
+      "system": "/Game/EnemyVFX/pressureFront/NS_PressureFrontCrest",
+      "status": "baked",
+      "sha256": "42de7a15c1e44c9ce5a5f03a728bd7e542e13b7ba72edb28406efedc7f57a519",
+      "brightestCell": 10,
+      "sheet": "pressureFront/PressureFrontCrest.png"
+    },
+    "pressureFront/ground": {
+      "system": "/Game/EnemyVFX/pressureFront/NS_PressureFront",
+      "status": "baked",
+      "sha256": "972a02a9ca2047d1092927d22332a1826f363fe3e6922996f9b25f10aa9124de",
+      "brightestCell": 4,
+      "sheet": "pressureFront/PressureFront.png"
+    },
+    "pressureFront/impact": {
+      "system": "/Game/EnemyVFX/pressureFront/NS_PressureFrontImpact",
+      "status": "baked",
+      "sha256": "fe3b24cd2a023f010d08621d2a490b45e632fb67a513647e118bdb4326896ae8",
+      "brightestCell": 5,
+      "sheet": "pressureFront/PressureFrontImpact.png"
+    },
+    "sandEruption/crest": {
+      "system": "/Game/EnemyVFX/sandEruption/NS_SandEruptionCrest",
+      "status": "baked",
+      "sha256": "b56e83a95a68747ab47c4bd664aaff9e9a5556ae6a71e2a473345eb93c4970fa",
+      "brightestCell": 10,
+      "sheet": "sandEruption/SandEruptionCrest.png"
+    },
+    "sandEruption/ground": {
+      "system": "/Game/EnemyVFX/sandEruption/NS_SandEruption",
+      "status": "baked",
+      "sha256": "bd2e7c9486cdb4966c86f769f717cadeaa2f0bf8efe0076eec9b4373f2a32604",
+      "brightestCell": 5,
+      "sheet": "sandEruption/SandEruption.png"
+    },
+    "sandEruption/impact": {
+      "system": "/Game/EnemyVFX/sandEruption/NS_SandEruptionImpact",
+      "status": "baked",
+      "sha256": "dc2ca0560ef0fa79589722c2fa0320236a8c190dcc81062cb08874ca78c2dfa4",
+      "brightestCell": 5,
+      "sheet": "sandEruption/SandEruptionImpact.png"
+    },
+    "sandWake/crest": {
+      "system": "/Game/EnemyVFX/sandWake/NS_SandWakeCrest",
+      "status": "baked",
+      "sha256": "b56e83a95a68747ab47c4bd664aaff9e9a5556ae6a71e2a473345eb93c4970fa",
+      "brightestCell": 10,
+      "sheet": "sandWake/SandWakeCrest.png"
+    },
+    "sandWake/ground": {
+      "system": "/Game/EnemyVFX/sandWake/NS_SandWake",
+      "status": "baked",
+      "sha256": "45de5fb43f56276c520a737e93df254639227826c933499ef5b487057435e5c0",
+      "brightestCell": 4,
+      "sheet": "sandWake/SandWake.png"
+    },
+    "sandWake/impact": {
+      "system": "/Game/EnemyVFX/sandWake/NS_SandWakeImpact",
+      "status": "baked",
+      "sha256": "dc2ca0560ef0fa79589722c2fa0320236a8c190dcc81062cb08874ca78c2dfa4",
+      "brightestCell": 5,
+      "sheet": "sandWake/SandWakeImpact.png"
+    },
+    "sealStamp/crest": {
+      "system": "/Game/EnemyVFX/sealStamp/NS_SealStampCrest",
+      "status": "baked",
+      "sha256": "e5349633fc512054172cf2b297218173765c9018968922d9a81768c0e4fff019",
+      "brightestCell": 10,
+      "sheet": "sealStamp/SealStampCrest.png"
+    },
+    "sealStamp/ground": {
+      "system": "/Game/EnemyVFX/sealStamp/NS_SealStamp",
+      "status": "baked",
+      "sha256": "60ea97a9e3741eb2f307cba9e890a79512a105eba9689ec98a18090141c4904c",
+      "brightestCell": 5,
+      "sheet": "sealStamp/SealStamp.png"
+    },
+    "sealStamp/impact": {
+      "system": "/Game/EnemyVFX/sealStamp/NS_SealStampImpact",
+      "status": "baked",
+      "sha256": "e9ffbffd0c6f4a27409862a072fe76b0065f3e074856dc5c32a424663fdf8468",
+      "brightestCell": 5,
+      "sheet": "sealStamp/SealStampImpact.png"
+    },
+    "sealSurge/crest": {
+      "system": "/Game/EnemyVFX/sealSurge/NS_SealSurgeCrest",
+      "status": "baked",
+      "sha256": "0ba89aa4ad3c7711a7fdf7b39db2054c187f1cd1efb049d87c9b6e3150cd6bf4",
+      "brightestCell": 10,
+      "sheet": "sealSurge/SealSurgeCrest.png"
+    },
+    "sealSurge/ground": {
+      "system": "/Game/EnemyVFX/sealSurge/NS_SealSurge",
+      "status": "baked",
+      "sha256": "3e7ad4b2c58034a7948941e317af63cb57ca6a3ae280b783ff90bad54d2b3a16",
+      "brightestCell": 6,
+      "sheet": "sealSurge/SealSurge.png"
+    },
+    "sealSurge/impact": {
+      "system": "/Game/EnemyVFX/sealSurge/NS_SealSurgeImpact",
+      "status": "baked",
+      "sha256": "e2618e5224276179b8fc03d676f9f030c5767ce7f6d4a8380a7380ddb635537b",
+      "brightestCell": 5,
+      "sheet": "sealSurge/SealSurgeImpact.png"
+    },
+    "shockRing/crest": {
+      "system": "/Game/EnemyVFX/shockRing/NS_ShockRingCrest",
+      "status": "baked",
+      "sha256": "a8342639eda384ff8f787902239dbc5b2f107410a6a676be1fad4ddb972c2fb6",
+      "brightestCell": 10,
+      "sheet": "shockRing/ShockRingCrest.png"
+    },
+    "shockRing/ground": {
+      "system": "/Game/EnemyVFX/shockRing/NS_ShockRing",
+      "status": "baked",
+      "sha256": "722fc59ba4ca4847206f094171dc3c0d80eebc1af530a7c8cff36c476612ba33",
+      "brightestCell": 4,
+      "sheet": "shockRing/ShockRing.png"
+    },
+    "shockRing/impact": {
+      "system": "/Game/EnemyVFX/shockRing/NS_ShockRingImpact",
+      "status": "baked",
+      "sha256": "cccc1e6d80770a99aa147bd5ba75c49ba3e4c7fd67e6f6ab8bae9cb188647864",
+      "brightestCell": 5,
+      "sheet": "shockRing/ShockRingImpact.png"
+    },
+    "signalBeam/crest": {
+      "system": "/Game/EnemyVFX/signalBeam/NS_SignalBeamCrest",
+      "status": "baked",
+      "sha256": "9b1873c015db28f54155a799f216adcc72c3bf1c1a8267842249ca8184b22155",
+      "brightestCell": 10,
+      "sheet": "signalBeam/SignalBeamCrest.png"
+    },
+    "signalBeam/ground": {
+      "system": "/Game/EnemyVFX/signalBeam/NS_SignalBeam",
+      "status": "baked",
+      "sha256": "c6b3d2ebca9d4abb0c58815d16f4ccef3217a15260fba8d116301246e374e947",
+      "brightestCell": 7,
+      "sheet": "signalBeam/SignalBeam.png"
+    },
+    "signalBeam/impact": {
+      "system": "/Game/EnemyVFX/signalBeam/NS_SignalBeamImpact",
+      "status": "baked",
+      "sha256": "2f36c4338bdf9f56081267337f0f693caa0b8f80cc2ffa026034fba662b3bc9e",
+      "brightestCell": 5,
+      "sheet": "signalBeam/SignalBeamImpact.png"
+    },
+    "slagDrop/crest": {
+      "system": "/Game/EnemyVFX/slagDrop/NS_SlagDropCrest",
+      "status": "baked",
+      "sha256": "77cf2f26445690f4a02496f7b935168287292d93fe9d24ac16dc18732ffc249b",
+      "brightestCell": 10,
+      "sheet": "slagDrop/SlagDropCrest.png"
+    },
+    "slagDrop/ground": {
+      "system": "/Game/EnemyVFX/slagDrop/NS_SlagDrop",
+      "status": "baked",
+      "sha256": "4fc915a0aa060a65a11096209da7e8eec849683d5d7277dc24820ef1b2e0e1cc",
+      "brightestCell": 4,
+      "sheet": "slagDrop/SlagDrop.png"
+    },
+    "slagDrop/impact": {
+      "system": "/Game/EnemyVFX/slagDrop/NS_SlagDropImpact",
+      "status": "baked",
+      "sha256": "e01709d799d3dfb1f21da6035d680f23cad9c965f12e2602fb5b59501cb1c189",
+      "brightestCell": 5,
+      "sheet": "slagDrop/SlagDropImpact.png"
+    },
+    "sparkBeam/crest": {
+      "system": "/Game/EnemyVFX/sparkBeam/NS_SparkBeamCrest",
+      "status": "baked",
+      "sha256": "f6627f5956847c2f231c47f314f85e6f2d7b6a65451e181729cb7a76216733ef",
+      "brightestCell": 10,
+      "sheet": "sparkBeam/SparkBeamCrest.png"
+    },
+    "sparkBeam/ground": {
+      "system": "/Game/EnemyVFX/sparkBeam/NS_SparkBeam",
+      "status": "baked",
+      "sha256": "908fff0a7a7b9ea41133754c12412a4f196688aa612fe40d71c05a4c921485fc",
+      "brightestCell": 5,
+      "sheet": "sparkBeam/SparkBeam.png"
+    },
+    "sparkBeam/impact": {
+      "system": "/Game/EnemyVFX/sparkBeam/NS_SparkBeamImpact",
+      "status": "baked",
+      "sha256": "a4f279a725925ba8ddcf59b55f525bc511f55b724c730b911f4adf57eb8e2ae0",
+      "brightestCell": 5,
+      "sheet": "sparkBeam/SparkBeamImpact.png"
+    },
+    "sparkTrail/crest": {
+      "system": "/Game/EnemyVFX/sparkTrail/NS_SparkTrailCrest",
+      "status": "baked",
+      "sha256": "f05e8b26810f0ca2d27fe2382bb51ebda1f855d3db3cba1ad5d399a52e12e1d0",
+      "brightestCell": 10,
+      "sheet": "sparkTrail/SparkTrailCrest.png"
+    },
+    "sparkTrail/ground": {
+      "system": "/Game/EnemyVFX/sparkTrail/NS_SparkTrail",
+      "status": "baked",
+      "sha256": "07ba36fa34509f3522eca5bbc58efab7016932b16006f4cd40b6a0a45f96b0ff",
+      "brightestCell": 6,
+      "sheet": "sparkTrail/SparkTrail.png"
+    },
+    "sparkTrail/impact": {
+      "system": "/Game/EnemyVFX/sparkTrail/NS_SparkTrailImpact",
+      "status": "baked",
+      "sha256": "6c60fd79ca47e8c043c05d7a6b5b35ac444d1e3b8b7e9335e8815fe97b6abe5c",
+      "brightestCell": 5,
+      "sheet": "sparkTrail/SparkTrailImpact.png"
+    },
+    "spikeCrown/crest": {
+      "system": "/Game/EnemyVFX/spikeCrown/NS_SpikeCrownCrest",
+      "status": "baked",
+      "sha256": "3d6ff788d4ad67d96c5c083ef362704ead6fc6fa10a12fab2cbd376a1e6105d1",
+      "brightestCell": 10,
+      "sheet": "spikeCrown/SpikeCrownCrest.png"
+    },
+    "spikeCrown/ground": {
+      "system": "/Game/EnemyVFX/spikeCrown/NS_SpikeCrown",
+      "status": "baked",
+      "sha256": "bf8628381cb7dd89d85414cb8705d8bb35550917bb89fe1cd60ce7e2e164de25",
+      "brightestCell": 6,
+      "sheet": "spikeCrown/SpikeCrown.png"
+    },
+    "spikeCrown/impact": {
+      "system": "/Game/EnemyVFX/spikeCrown/NS_SpikeCrownImpact",
+      "status": "baked",
+      "sha256": "8cbd68ed7c6bd5a313e156f24ac1dd57436fca6bd4d900cfd7f33932b0b240a9",
+      "brightestCell": 5,
+      "sheet": "spikeCrown/SpikeCrownImpact.png"
+    },
+    "toolArc/crest": {
+      "system": "/Game/EnemyVFX/toolArc/NS_ToolArcCrest",
+      "status": "baked",
+      "sha256": "da573279788cafcf55eea406b36c704fac996e8fe9000fcff4304f2661d08dbe",
+      "brightestCell": 10,
+      "sheet": "toolArc/ToolArcCrest.png"
+    },
+    "toolArc/ground": {
+      "system": "/Game/EnemyVFX/toolArc/NS_ToolArc",
+      "status": "baked",
+      "sha256": "1765ad2688e4d2bb33e1cdf98254dd516cccdd39a5f9e2cd58a405b81598f00f",
+      "brightestCell": 5,
+      "sheet": "toolArc/ToolArc.png"
+    },
+    "toolArc/impact": {
+      "system": "/Game/EnemyVFX/toolArc/NS_ToolArcImpact",
+      "status": "baked",
+      "sha256": "54393cd3b59d68609c87caf55af304b398dda6b46781d32096d758b3bdfcaa9f",
+      "brightestCell": 5,
+      "sheet": "toolArc/ToolArcImpact.png"
+    },
+    "vaporBurst/crest": {
+      "system": "/Game/EnemyVFX/vaporBurst/NS_VaporBurstCrest",
+      "status": "baked",
+      "sha256": "b32ed2e1f4080a4f4628ca18868cd420edf6e12bddafac2d80dc071a357f0a81",
+      "brightestCell": 10,
+      "sheet": "vaporBurst/VaporBurstCrest.png"
+    },
+    "vaporBurst/ground": {
+      "system": "/Game/EnemyVFX/vaporBurst/NS_VaporBurst",
+      "status": "baked",
+      "sha256": "a6e09ce0888a0349db1f1683b667aa1332cc70001b1ca81e3286683cc9fa370e",
+      "brightestCell": 6,
+      "sheet": "vaporBurst/VaporBurst.png"
+    },
+    "vaporBurst/impact": {
+      "system": "/Game/EnemyVFX/vaporBurst/NS_VaporBurstImpact",
+      "status": "baked",
+      "sha256": "0b65c5e473a369c1da858d286b511f38c302a03a4a8cf5dd6fc1ced85cedd36f",
+      "brightestCell": 5,
+      "sheet": "vaporBurst/VaporBurstImpact.png"
+    },
+    "whitePulse/crest": {
+      "system": "/Game/EnemyVFX/whitePulse/NS_WhitePulseCrest",
+      "status": "baked",
+      "sha256": "ea225feab1dc147972b6e19147d0bbe8d7b8cd9ab5535f18abe5d5d559e73707",
+      "brightestCell": 10,
+      "sheet": "whitePulse/WhitePulseCrest.png"
+    },
+    "whitePulse/ground": {
+      "system": "/Game/EnemyVFX/whitePulse/NS_WhitePulse",
+      "status": "baked",
+      "sha256": "75a08c144814a29ce8aedf655bf0d89503f7394f0f1807f72229eee17509de8f",
+      "brightestCell": 4,
+      "sheet": "whitePulse/WhitePulse.png"
+    },
+    "whitePulse/impact": {
+      "system": "/Game/EnemyVFX/whitePulse/NS_WhitePulseImpact",
+      "status": "baked",
+      "sha256": "a88396e75ab16fdce24c207e2f6833356cbf99591dda9187f662ab47874788f3",
+      "brightestCell": 5,
+      "sheet": "whitePulse/WhitePulseImpact.png"
+    }
+  }
+}

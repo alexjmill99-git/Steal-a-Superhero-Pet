@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="iris" x2="0" y2="1">
+      <stop stop-color="#9b4818"/>
+      <stop offset="1" stop-color="#ffd57a"/>
+    </linearGradient>
+    <g id="eye">
+      <path d="M28 193Q36 141 63 122Q89 104 116 117Q145 133 151 188Q161 250 136 293Q116 325 87 322Q57 323 40 288Q19 253 28 193Z" fill="#4a3131"/>
+      <path d="M38 197Q45 150 68 135Q91 122 114 133Q138 147 142 196Q151 246 128 282Q111 306 87 305Q62 305 48 278Q31 244 38 197Z" fill="#fff0c8"/>
+      <path d="M66 206Q73 173 92 161Q110 152 125 176Q138 200 131 242Q122 278 102 282Q84 286 71 263Q61 237 66 206Z" fill="url(#iris)"/>
+      <path d="M83 213Q85 190 98 184Q113 178 120 202Q127 231 114 254Q105 268 93 262Q79 255 83 213Z" fill="#262b2c"/>
+      <ellipse cx="90" cy="201" rx="12" ry="18" fill="#fff8dd"/>
+      <ellipse cx="114" cy="253" rx="6" ry="9" fill="#ffdf9b"/>
+      <path d="M42 113Q55 80 81 77Q100 76 121 106Q96 91 79 96Q59 98 42 113Z" fill="#8c543e"/>
+      <path d="M23 336Q32 320 50 323Q72 323 80 341Q79 353 54 356Q29 357 23 346Z" fill="#d77f65"/>
+      <ellipse cx="46" cy="362" rx="6" ry="8" fill="#a05b48"/>
+      <ellipse cx="72" cy="369" rx="5" ry="6" fill="#a05b48"/>
+      <ellipse cx="97" cy="347" rx="5" ry="7" fill="#a05b48"/>
+    </g>
+  </defs>
+  <use xlink:href="#eye"/>
+  <use xlink:href="#eye" transform="translate(512) scale(-1 1)"/>
+</svg>

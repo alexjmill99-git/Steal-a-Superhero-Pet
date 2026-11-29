@@ -6,6 +6,8 @@ The encounter changes as the player's loadout and target change. In the Ruins, a
 
 The values below are examples transcribed from overhead nameplates. They describe individual targets in this recording. A field can contain several levels of the same named enemy.
 
+The owner confirms that the reference enemies use Roblox avatar rigs throughout. The [enemy buildouts](build/phases/08-enemy-rig-buildouts.md) pair the visible body, outfit and accessories with a dressing recipe for each launch mob and guardian. They also include field and court looks from the three later regions recorded in Fresh.
+
 | Area | Field enemies and behavior observed | Boss and observed outcome |
 | --- | --- | --- |
 | **The Ruins** | **Puncher Noob, Slugger Noob, Brawler Noob**. Level 1 examples show 12/12 HP. Yellow heads and arms, green legs and differently colored torsos make a family of simple block avatars. Several face and run toward the player, show red exclamation marks and bunch together. At 02:29–02:34 orange/red ground discs appear around the player and nearby enemies. Several fall together after an attack. The named variants are visible, while an exclusive move for each variant is unresolved. | **Noob King, Level 5, 150 HP.** Enlarged blue-torso, green-legged Noob with a crown and crossed sword hilts. At 02:39–02:41 he faces the approaching player, becomes red-highlighted and projects a long red strip. The player sidesteps off its centerline. The king is down with **K.O.!** by 02:43. Later visits at 05:08–05:12 and 08:40–08:45 show the same arena encounter and loot. |
@@ -14,6 +16,19 @@ The values below are examples transcribed from overhead nameplates. They describ
 | **Frozen Peaks** | **Frost Ninja**. Dark outfit with cyan symbols, pale head and dark head adornments. Level 45 shows 31.3K HP at 10:23, Level 50 shows 62.9K around 10:53 and Level 54 shows 110K at 11:18. Multiple ninjas pursue, cluster, acquire individual damage counters and become encased in ice. The player stands off, then repositions among tents, trees and the ice crossing. A group near the crossing is still alive as the player leaves for the boss. | **Dominus Frigidus, Level 60, 1.52M HP.** Tall, light-robed figure with a dark face, cyan detailing and black markings. At 11:24–11:31 the player can deal hits and coat it in ice. By 11:30 its bar still reads about 1.51M/1.52M. A frontal lane, bright line strikes and a large red ground circle precede rapid HP losses. At 11:36 the player dies and loses three carried packs. The boss's loot and the next arena are outside the recorded run. |
 
 ## How a fight reads in motion
+
+### Boss rematches in the fresh run
+
+The paid multipliers, equipped card and avatar defenses change over the session. The following paired results establish the shape of difficulty on this account.
+
+| Target | First pressure point | Later result |
+| --- | --- | --- |
+| Frigidus · 1.52M HP | Three-pack loss at Lv36 / 89.1K. | Wins at Lv47 / 467K in ~31 s, Lv53 / 1.08M in ~20 s and Lv69 / 9.16M in ~2 s. Champion and Legend wrappers both appear. |
+| Infernus · 203M HP | Lv69 / ~9.16M attempts the fight, then chooses to take four wrappers back through snow. | Sun King's ranged beam and field farming bring the player to Lv76 / 26.4M. K.O. opens the Card Shrine and Toxic Wasteland at 25:46. |
+| Vespertilio · 109B HP | At Lv102 / 1.01B the player takes major damage from warning strips and discs and retreats. | Toxic Scavengers and stat purchases bring the player to Lv129 / ~40.7B. The rematch takes roughly seven seconds. |
+| Aureus · 238T HP | The Lv157 / 2.05T attempt encounters targeted circles and lightning. | After more Valkyrie farming, the Lv164 / 5.37T player deals substantial cumulative damage but leaves with the boss alive. |
+
+The roughly 537-fold step in boss HP from Volcano to Toxic, then approximately 2,180-fold into Thunder Peaks, comes with ordinary mobs worth much more Power. Fit enemy rewards and boss health together when extending the pet campaign. [Middle fights](17b-fresh-middle.md) · [Late fights](17c-fresh-late.md)
 
 | Beat | Evidence on screen | Consequence for a build |
 | --- | --- | --- |

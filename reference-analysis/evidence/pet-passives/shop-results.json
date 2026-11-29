@@ -1,0 +1,331 @@
+{
+ "E01": {
+  "idle": true,
+  "loaded": true,
+  "decay": true,
+  "printed": true,
+  "wake": true
+ },
+ "F01": {
+  "idle": true,
+  "loaded": true,
+  "decay": true,
+  "printed": false,
+  "wake": true
+ },
+ "L09": {
+  "idle": true,
+  "loaded": true,
+  "decay": true,
+  "printed": false,
+  "wake": true
+ },
+ "L06": {
+  "idle": true,
+  "loaded": true,
+  "decay": true,
+  "printed": false,
+  "wake": true
+ },
+ "E05": {
+  "idle": true,
+  "loaded": true,
+  "decay": true,
+  "printed": true,
+  "wake": true
+ },
+ "S26": {
+  "idle": true,
+  "loaded": true,
+  "decay": true,
+  "printed": false,
+  "wake": true
+ },
+ "L01": {
+  "idle": true,
+  "loaded": true,
+  "decay": true,
+  "printed": false,
+  "wake": true
+ },
+ "P02": {
+  "idle": true,
+  "loaded": true,
+  "decay": true,
+  "printed": true,
+  "wake": true
+ },
+ "S43": {
+  "idle": true,
+  "loaded": true,
+  "decay": true,
+  "printed": false,
+  "wake": true
+ },
+ "L05": {
+  "idle": true,
+  "loaded": true,
+  "decay": true,
+  "printed": false,
+  "wake": true
+ },
+ "S44": {
+  "idle": true,
+  "loaded": true,
+  "decay": true,
+  "printed": false,
+  "wake": true
+ },
+ "L04": {
+  "idle": true,
+  "loaded": true,
+  "decay": true,
+  "printed": false,
+  "wake": true
+ },
+ "P01": {
+  "idle": true,
+  "loaded": true,
+  "decay": true,
+  "printed": true,
+  "wake": true
+ },
+ "L13": {
+  "idle": true,
+  "loaded": true,
+  "decay": true,
+  "printed": false,
+  "wake": true
+ },
+ "S45": {
+  "idle": true,
+  "loaded": true,
+  "decay": true,
+  "printed": false,
+  "wake": true
+ },
+ "L08": {
+  "idle": true,
+  "loaded": true,
+  "decay": true,
+  "printed": false,
+  "wake": true
+ },
+ "L17": {
+  "idle": true,
+  "loaded": true,
+  "decay": true,
+  "printed": false,
+  "wake": true
+ },
+ "L12": {
+  "idle": true,
+  "loaded": true,
+  "decay": true,
+  "printed": false,
+  "wake": true
+ },
+ "S33": {
+  "idle": true,
+  "loaded": true,
+  "decay": true,
+  "printed": false,
+  "wake": true
+ },
+ "S56": {
+  "idle": true,
+  "loaded": true,
+  "decay": true,
+  "printed": false,
+  "wake": true
+ },
+ "S52": {
+  "idle": true,
+  "loaded": true,
+  "decay": true,
+  "printed": false,
+  "wake": true
+ },
+ "S42": {
+  "idle": true,
+  "loaded": true,
+  "decay": true,
+  "printed": false,
+  "wake": true
+ },
+ "L16": {
+  "idle": true,
+  "loaded": true,
+  "decay": true,
+  "printed": false,
+  "wake": true
+ },
+ "S57": {
+  "idle": true,
+  "loaded": true,
+  "decay": true,
+  "printed": false,
+  "wake": true
+ },
+ "S54": {
+  "idle": true,
+  "loaded": true,
+  "decay": true,
+  "printed": false,
+  "wake": true
+ },
+ "L11": {
+  "idle": true,
+  "loaded": true,
+  "decay": true,
+  "printed": false,
+  "wake": true
+ },
+ "S31": {
+  "idle": true,
+  "loaded": true,
+  "decay": true,
+  "printed": false,
+  "wake": true
+ },
+ "L15": {
+  "idle": true,
+  "loaded": true,
+  "decay": true,
+  "printed": false,
+  "wake": true
+ },
+ "E04": {
+  "idle": true,
+  "loaded": true,
+  "decay": true,
+  "printed": true,
+  "wake": true
+ },
+ "S36": {
+  "idle": true,
+  "loaded": true,
+  "decay": true,
+  "printed": false,
+  "wake": true
+ },
+ "L02": {
+  "idle": true,
+  "loaded": true,
+  "decay": true,
+  "printed": false,
+  "wake": true
+ },
+ "S39": {
+  "idle": true,
+  "loaded": true,
+  "decay": true,
+  "printed": false,
+  "wake": true
+ },
+ "S34": {
+  "idle": true,
+  "loaded": true,
+  "decay": true,
+  "printed": false,
+  "wake": true
+ },
+ "E03": {
+  "idle": true,
+  "loaded": true,
+  "decay": true,
+  "printed": true,
+  "wake": true
+ },
+ "L10": {
+  "idle": true,
+  "loaded": true,
+  "decay": true,
+  "printed": false,
+  "wake": true
+ },
+ "S38": {
+  "idle": true,
+  "loaded": true,
+  "decay": true,
+  "printed": false,
+  "wake": true
+ },
+ "L14": {
+  "idle": true,
+  "loaded": true,
+  "decay": true,
+  "printed": false,
+  "wake": true
+ },
+ "S40": {
+  "idle": true,
+  "loaded": true,
+  "decay": true,
+  "printed": false,
+  "wake": true
+ },
+ "S50": {
+  "idle": true,
+  "loaded": true,
+  "decay": true,
+  "printed": false,
+  "wake": true
+ },
+ "S30": {
+  "idle": true,
+  "loaded": true,
+  "decay": true,
+  "printed": false,
+  "wake": true
+ },
+ "L03": {
+  "idle": true,
+  "loaded": true,
+  "decay": true,
+  "printed": false,
+  "wake": true
+ },
+ "S55": {
+  "idle": true,
+  "loaded": true,
+  "decay": true,
+  "printed": false,
+  "wake": true
+ },
+ "E02": {
+  "idle": true,
+  "loaded": true,
+  "decay": true,
+  "printed": true,
+  "wake": true
+ },
+ "L18": {
+  "idle": true,
+  "loaded": true,
+  "decay": true,
+  "printed": false,
+  "wake": true
+ },
+ "E06": {
+  "idle": true,
+  "loaded": true,
+  "decay": true,
+  "printed": true,
+  "wake": true
+ },
+ "S51": {
+  "idle": true,
+  "loaded": true,
+  "decay": true,
+  "printed": false,
+  "wake": true
+ },
+ "L07": {
+  "idle": true,
+  "loaded": true,
+  "decay": true,
+  "printed": false,
+  "wake": true
+ }
+}

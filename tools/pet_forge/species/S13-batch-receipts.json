@@ -1,0 +1,30 @@
+{
+  "Rig": {
+    "hash": "1e6f730ad644f54cfe4e8c0cde3e17d66037b26dd2fa0475627662551e87ed36",
+    "file": "D:\\Roblox\\SuperheroPets\\pet-forge\\S13\\tripo\\textured-1129b\\tripo-rig\\Haildrum-game-rig.glb",
+    "operation": "operations/fcc25d0c-4a74-46de-a8aa-cf53720fbf82",
+    "at": "2026-11-29T21:38:06.051Z",
+    "assetId": "126410955254530"
+  },
+  "Color": {
+    "hash": "df93084bac76971d79d9e6084d26a849bd0d1e7ce99b21f401679d67f83dd43d",
+    "file": "D:/Roblox/SuperheroPets/pet-forge/S13/tripo/textured-1129b/stud-finish/Haildrum-BaseColor.png",
+    "operation": "operations/43042c61-11cf-482f-9211-820b8d6324b1",
+    "at": "2026-11-29T21:38:24.245Z",
+    "assetId": "108768677535750"
+  },
+  "Normal": {
+    "hash": "7ba6701c2d2dceefa9116198cf9c56348a56a32ba994c9e41ed7287f23551c7d",
+    "file": "D:/Roblox/SuperheroPets/pet-forge/S13/tripo/textured-1129b/stud-finish/Haildrum-Normal.png",
+    "operation": "operations/3050b514-99de-4114-987e-a14fa905efd3",
+    "at": "2026-11-29T21:38:29.610Z",
+    "assetId": "114677320540178"
+  },
+  "Roughness": {
+    "hash": "51c5549f3de619d22d5b7a2392a7f7cf65bfb507ad2b26e32b4894d61dbc7f9c",
+    "file": "D:/Roblox/SuperheroPets/pet-forge/S13/tripo/textured-1129b/stud-finish/Haildrum-Roughness.png",
+    "operation": "operations/536006ab-46ed-4493-a7d3-ac3a4bdfe7e9",
+    "at": "2026-11-29T21:38:33.169Z",
+    "assetId": "87674926373645"
+  }
+}

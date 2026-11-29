@@ -1,0 +1,86 @@
+{
+ "id": "S01", "name": "Springback", "extends": "tools/pet_forge/species/S01.json",
+ "topology": "quadruped", "bodyplan": "bodyplans/quadruped.json",
+ "work": "D:/Roblox/SuperheroPets/pet-forge/S01/tripo/k7-pass2-textured-1128",
+ "game": {"fit_axis": "z", "studs_per_unit": 7.14, "palette": {"copper": "e97536", "rust": "913f25", "cream": "f4d3a4", "claw": "69412e"}},
+ "studs": {
+  "basecolor": "D:/Roblox/SuperheroPets/pet-forge/S01/tripo/k7-pass2-textured-1128/fbx/Springback-K7-P2-Quad-textured-1128.fbm/Springback-K7-P2-Quad-textured-1128_basecolor.jpg",
+  "surface": "D:/Roblox/SuperheroPets/pet-forge/S01/tripo/k7-pass2-textured-1128/surface-for-bake.npz",
+  "out": "D:/Roblox/SuperheroPets/pet-forge/S01/tripo/k7-pass2-textured-1128/stud-finish",
+  "fit_axis_blender": 1, "fit_studs": 7.14, "front": "tail_high",
+  "front_note": "The S01 bake picked the front as the end away from the raised tail; kept so the output is byte-identical.",
+  "colour": [["r", ">", 150], ["r", ">", "g", 1.6], ["g", ">", 45], ["b", "<", 90]],
+  "colour_note": "orange armour plates, not cream skin or dark claws",
+  "smooth": [{"front": [0, 0.22], "up": [0, 0.62]}],
+  "smooth_note": "head and snout stay smooth"
+ },
+ "rig": {
+  "source_fbx": "D:/Roblox/SuperheroPets/pet-forge/S01/tripo/k7-pass2-textured-1128/fbx/Springback-K7-P2-Quad-textured-1128.fbx",
+  "tripo_rigged": "D:/Roblox/SuperheroPets/pet-forge/S01/tripo/k7-pass2-textured-1128/tripo-rig/Springback-tripo-rigged.fbx",
+  "blender_front": "-Y", "studs_per_unit": 7.14, "rig_name": "SpringbackRig", "local_content": "SuperheroPetBatchPilot",
+  "maps": {"Color": "D:/Roblox/SuperheroPets/pet-forge/S01/tripo/k7-pass2-textured-1128/stud-finish/Springback-BaseColor.png",
+           "Normal": "D:/Roblox/SuperheroPets/pet-forge/S01/tripo/k7-pass2-textured-1128/stud-finish/Springback-Normal.png",
+           "Roughness": "D:/Roblox/SuperheroPets/pet-forge/S01/tripo/k7-pass2-textured-1128/stud-finish/Springback-Roughness.png"},
+  "sockets": {"CastOrigin": {"parent": "TailTip", "at": "extreme", "bone": "TailTip", "axis": "+z", "note": "Kinetic charge leaves from the spring tail tip, as on the current rig"}},
+  "anchors": [{"bone": "TailTip", "name": "Spring cap", "socket": "CastOrigin", "note": "PetPassiveCatalog aura and trail anchor"}],
+  "game_template_joints": "D:/Roblox/SuperheroPets/pet-forge/batch-pilot/SpringbackRig.json"
+ },
+ "motion": {
+  "kind": "quadruped", "lead_joint": "TailBase",
+  "cycle": {"idle_s": 0.72, "travel_s": 0.58},
+  "breath": {"amp": 0.025, "period_s": 2.4}, "bob": {"travel": 0.065},
+  "gait": {"front_swing_deg": 24, "hind_swing_deg": 22},
+  "secondary": [
+   {"bone": "Head", "angles": [4, 0, 0], "source": "listen"},
+   {"bone": "TailBase", "angles": [4, 0, 0], "source": "listen"},
+   {"bone": "TailBase", "angles": [0, 0, 6], "source": "step"},
+   {"bone": "TailArc", "angles": [0, 0, -5], "source": "step"}
+  ],
+  "turn": {"style": "head_first", "full_rate": 3, "lean_deg": 6, "head_lead_deg": 12, "tail_counter_deg": 10},
+  "idle_accent": {"name": "spring wind", "period_s": 6.5, "delay_s": 3, "duration_s": 0.9, "pose": {"TailTip": [0, 0, 35], "TailArc": [0, 14, 0], "Head": [6, 0, 0]}},
+  "recovery": {"body_drop": 0.16, "breath_amp": 0.022, "breath_period_s": 2.5, "pose": {"Head": [-16, 0, 0], "Front{S}": [-28, 0, 0], "Hind{S}": [22, 0, 0], "TailBase": [12, 0, 0]}},
+  "casts": {
+   "SpringJab": {"slot": 1, "lead": "TailTip", "socket": "CastOrigin", "timing": {"clock": "server", "beats": 3, "note": "three tail jabs; the finisher uncoils fully"},
+    "windup": {"TailBase": [0, 24, 0], "TailArc": [0, 12, -18], "TailTip": [0, 0, -24], "Head": [-8, 0, 0], "Front{S}": [-9, 0, 0], "Hind{S}": [8, 0, 0]},
+    "follow": {"TailBase": [0, -40, 0], "TailArc": [0, -24, 30], "TailTip": [0, 0, 32], "Head": [10, 0, 0]},
+    "body": {"windup": [0, -0.15, 0.12], "follow": [0, 0, -0.20]}},
+   "PressureWave": {"slot": 2, "lead": "Body", "socket": "CastOrigin", "timing": {"clock": "server", "note": "rolls into an armoured ball and drives down the lane"},
+    "windup": {"Head": [-30, 0, 0], "Front{S}": [-45, 0, 0], "Hind{S}": [45, 0, 0], "TailBase": [-35, 0, 0], "TailArc": [-30, 0, 0]},
+    "follow": {"Head": [-34, 0, 0], "Front{S}": [-50, 0, 0], "Hind{S}": [50, 0, 0], "TailBase": [-40, 0, 0], "TailArc": [-30, 0, 0]},
+    "body": {"windup": [0, -0.25, 0.10], "follow": [0, -0.18, -0.55]}},
+   "RatchetReturn": {"slot": 3, "lead": "TailTip", "socket": "CastOrigin", "timing": {"clock": "server", "note": "the tail fires forward over the back as a cable and reels back"},
+    "windup": {"TailBase": [-10, 0, 0], "TailArc": [-25, 0, 0], "TailTip": [0, 0, -30], "Front{S}": [8, 0, 0]},
+    "follow": {"TailBase": [-35, 0, 0], "TailArc": [-40, 0, 0], "TailTip": [-30, 0, 0], "Head": [-10, 0, 0], "Front{S}": [10, 0, 0], "Hind{S}": [-8, 0, 0]},
+    "body": {"windup": [0, -0.08, 0.15], "follow": [0, 0, 0.12]}},
+   "DoubleWind": {"slot": 4, "lead": "TailBase", "socket": "CastOrigin", "timing": {"clock": "server", "note": "slams the tail into the floor; columns rise left and right"},
+    "windup": {"TailBase": [-30, 0, 0], "TailArc": [-20, 0, 0], "Hind{S}": [12, 0, 0], "Head": [8, 0, 0]},
+    "follow": {"TailBase": [40, 0, 0], "TailArc": [35, 0, 0], "TailTip": [20, 0, 0], "Head": [6, 0, 0], "Front{S}": [-6, 0, 0]},
+    "body": {"windup": [0, -0.12, 0.10], "follow": [0, -0.18, 0]}},
+   "Unstrung": {"slot": 5, "lead": "Body", "socket": "CastOrigin", "timing": {"clock": "server", "note": "coils tight for 1 s, then fires itself as a cannonball"},
+    "windup": {"Head": [-38, 0, 0], "Front{S}": [-55, 0, 0], "Hind{S}": [55, 0, 0], "TailBase": [-45, 0, 0], "TailArc": [-40, 0, 0], "TailTip": [-30, 0, 0]},
+    "follow": {"Head": [12, 0, 0], "Front{S}": [35, 0, 0], "Hind{S}": [-40, 0, 0], "TailBase": [20, 0, 0], "TailTip": [0, 0, 62]},
+    "body": {"windup": [0, -0.35, 0.05], "follow": [0, 0.35, -0.5]}}
+  }
+ },
+ "casts": ["SpringJab", "PressureWave", "RatchetReturn", "DoubleWind", "Unstrung"],
+ "kit": {
+  "source_note": "Filled from D:/Roblox/SuperheroPets/pet-forge/S01/springback-turnaround-1128-v1/prompt.txt. That Codex run did not save its two construction images, so they are null and the generator marks the attempt blocked until they are chosen.",
+  "pack_render": "D:/Roblox/SuperheroPets/pet-forge/S01/kit/pack-render.png",
+  "construction": [
+   {"path": null, "borrow": "the way overlapping rows change a flank's contour"},
+   {"path": null, "borrow": "the way individual segments of a raised tail turn through a bend"}
+  ],
+  "identity": "Springback, a copper-armored pangolin that stores recoil in its tail",
+  "identity_borrow": "the broad, pointed scales and tapering tail tip",
+  "form": "Set the long, low body in a braced stance, its weight over broad forepaws and its wedge-shaped snout reaching just past the foreclaws. Attach one foreleg at each shoulder and one hind leg at each hip. Plant all four feet and stagger the toes slightly so the far paws can peek past the near ones in profile. Give each forepaw five digits with three long digging claws, the middle claw reaching farthest. Give the hind feet longer heels and shorter, blunter toes.",
+  "construction_text": "Build a continuous armored arch from the crown over the shoulders and rump. Lay three staggered rows of broad copper-orange scutes down each flank, tips pointing down and back. Lift each tip just clear of the next plate so a narrow dark-umber seam shows below it. Leave a slim band of warm cream belly visible above the legs. From a thick root at the rump, sweep one tail back, up, and forward into a single open C above the rear third of the body. Narrow the plates toward the free tip. Angle the curl so daylight shows through it from behind and the tip clears the back. Keep that bend fixed as the camera turns.",
+  "expression": "Give Springback the pack's intent, bright-eyed expression. Let a pointed forehead scale shade each amber eye. Model an upper lid with a visible edge, a cheek beneath it, and a cream muzzle that projects in two narrowing steps to a small nose with nostrils. Part the jaws slightly to expose the warm mouth interior. In profile, the brow, muzzle tip, and lower jaw should each break the contour. Keep the expression legible in single-color clay.",
+  "lead": "nose", "baseline": "paw baseline", "lowest": "paws",
+  "landmarks": ["the tail opening", "the shoulder-plate edges", "the foremost claw"],
+  "margins": ["the nose", "claws", "coil"],
+  "detail": "Show the underside of each lifted scute and the thickness of the tail rim.",
+  "anatomy_checks": ["the raised tail has an open centre from behind", "three copper armour rows overlap toward the rump", "the digging foreclaws read distinctly from the shorter hind toes"],
+  "size_studs": [2.4, 2.6, 3.8], "symmetric": false, "expected_large_components": {}
+ },
+ "placement": {"roster": "Starters S01 (SpringbackRig)", "pack": "starter", "drop": "starter choice", "shop": "none", "card_portrait": "existing S01 card art", "note": "Existing starter; the pilot changes the rig only."}
+}

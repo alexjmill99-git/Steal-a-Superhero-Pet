@@ -1,0 +1,43 @@
+{
+  "f82d1680057fc9cbcb3cc90b746df0bcfa959430e30eb61e10a7c7de0535d91e": {
+    "operation": "operations/906e599a-944b-44d7-8877-7cebfb93a3e9",
+    "uploaded": "2026-11-28T20:10:32.527Z",
+    "assetId": "99183370255206"
+  },
+  "latest": "51aea7f6792cdf03861f94eac884b6a7faeabf00b7ee02824fb5dd462106122a",
+  "837516bd41380c49e28aeecbda7af723ce9a5da3d253ede1b506d4e6fd4ff56d": {
+    "operation": "operations/06c8db35-4844-4af2-b7d5-920e511d5e23",
+    "uploaded": "2026-11-28T20:13:14.939Z",
+    "assetId": "119713122271291"
+  },
+  "c9d6634edf5fdcf2609f98c40c850c93b8fa5e6b5ccf618f812d5b89b7a14e1a": {
+    "operation": "operations/bcaf2e85-7b73-4d2e-914a-1eed242b15bd",
+    "uploaded": "2026-11-28T20:18:34.040Z",
+    "assetId": "125588925852351"
+  },
+  "d7b141a9af75eb8c1e3f75985652acb22118c1555b628371e8f246515dc93b8d": {
+    "operation": "operations/638f6781-db60-418a-8dc4-27013ac78ac0",
+    "uploaded": "2026-11-28T20:20:45.515Z",
+    "assetId": "119866044084379"
+  },
+  "cd4ea7b287df2f5bc857176de79cf9d75f590e46f13d02719d931384cb7411f0": {
+    "operation": "operations/e7721780-fe25-432b-aacc-a5da8a071489",
+    "uploaded": "2026-11-28T20:27:28.254Z",
+    "assetId": "118496324511829"
+  },
+  "7a27c618382ead8af14d1995fa51aa3098aef94628fe41492b762575c391d212": {
+    "operation": "operations/7f3523ff-a19b-4db1-bd57-fd2b6ae739f5",
+    "uploaded": "2026-11-28T20:28:05.934Z",
+    "assetId": "132335777432430"
+  },
+  "932fd9e1b359945d0e84c79a3d6ffbd730a610f85fc855a77270fee5cef4e9a3": {
+    "operation": "operations/5408c8c5-52ae-4a3f-b111-8f8a998bdc06",
+    "uploaded": "2026-11-28T20:43:41.628Z",
+    "assetId": "128149904682492"
+  },
+  "51aea7f6792cdf03861f94eac884b6a7faeabf00b7ee02824fb5dd462106122a": {
+    "operation": "operations/84b91da8-710f-491c-a086-28e7b62ddeb3",
+    "uploaded": "2026-11-28T21:03:01.785Z",
+    "assetId": "82012450926853"
+  }
+}

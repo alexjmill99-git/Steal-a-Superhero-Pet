@@ -1,0 +1,349 @@
+{
+  "version": "w1-design-1",
+  "status": "Provisional design, base luck. See world-one-pet-drops.md for evidence, open measurements and modifiers.",
+  "provenance": {
+    "index": "ref: Fresh 02:45–03:01, including the 44 Exclusive silhouettes.",
+    "apprentice": "derived: each displayed Rookie percentage at Fresh 02:11–02:18 multiplied by 10,000 and normalized by the resulting weight total.",
+    "otherStandardPacks": "proposal: per-species weights; selected source tooltips at Fresh 02:52.5 and 28:38 and observed single-pack reveals constrain some entries.",
+    "draws": "ref: Fresh and A single openings for tiers 1–6. proposal: three draws at tiers 7–10.",
+    "bossChests": "proposal: matches the ten personal tier distributions and first-clear rule in src/server/managers/EncounterRewards.luau. Percent per wrapper with carry space.",
+    "exclusivePacks": "ref: A 01:29–01:45 for the first four wrappers' odds and one-card yields. proposal: original species assignments and five additional rotating packs.",
+    "petStats": "proposal: displayed Lv1 values before modifiers, preserving measured starter and comparison fixtures. See the design notes."
+  },
+  "starterChoices": ["S01", "S02", "S03"],
+  "indexBonusPercent": {"Common": 5, "Uncommon": 5, "Rare": 10, "Epic": 10, "Legendary": 15, "Mythic": 20, "God": 25, "Secret": 30, "Cosmic": 40, "Ancient": 50},
+  "ordinaryPets": [
+    {"id": "S01", "name": "Springback", "rarity": "Common", "penCashPerSecond": 5, "baseCoefficient": 1},
+    {"id": "S02", "name": "Echowing", "rarity": "Common", "penCashPerSecond": 5, "baseCoefficient": 1},
+    {"id": "S03", "name": "Prismhorn", "rarity": "Common", "penCashPerSecond": 6, "baseCoefficient": 1},
+    {"id": "S04", "name": "Zipjack", "rarity": "Common", "penCashPerSecond": 6, "baseCoefficient": 1},
+    {"id": "S05", "name": "Mistcloak", "rarity": "Uncommon", "penCashPerSecond": 14, "baseCoefficient": 1.25},
+    {"id": "S06", "name": "Fennecho", "rarity": "Uncommon", "penCashPerSecond": 15, "baseCoefficient": 1.25},
+    {"id": "S07", "name": "Switchstep", "rarity": "Uncommon", "penCashPerSecond": 14, "baseCoefficient": 1.25},
+    {"id": "S08", "name": "Rivetclaw", "rarity": "Uncommon", "penCashPerSecond": 17, "baseCoefficient": 1.3},
+    {"id": "S09", "name": "Frostveil", "rarity": "Rare", "penCashPerSecond": 38, "baseCoefficient": 1.5},
+    {"id": "S10", "name": "Voltquill", "rarity": "Rare", "penCashPerSecond": 40, "baseCoefficient": 1.5},
+    {"id": "S11", "name": "Fogglass", "rarity": "Rare", "penCashPerSecond": 37, "baseCoefficient": 1.5},
+    {"id": "S12", "name": "Shellsling", "rarity": "Rare", "penCashPerSecond": 35, "baseCoefficient": 1.5},
+    {"id": "S13", "name": "Haildrum", "rarity": "Epic", "penCashPerSecond": 98, "baseCoefficient": 2},
+    {"id": "S14", "name": "Skyrush", "rarity": "Epic", "penCashPerSecond": 100, "baseCoefficient": 2},
+    {"id": "S15", "name": "Coilcrest", "rarity": "Epic", "penCashPerSecond": 95, "baseCoefficient": 2},
+    {"id": "S16", "name": "Verdigris", "rarity": "Epic", "penCashPerSecond": 92, "baseCoefficient": 2},
+    {"id": "S17", "name": "Breakwater", "rarity": "Legendary", "penCashPerSecond": 240, "baseCoefficient": 3},
+    {"id": "S18", "name": "Glassbolt", "rarity": "Legendary", "penCashPerSecond": 250, "baseCoefficient": 3},
+    {"id": "S19", "name": "Snowlens", "rarity": "Legendary", "penCashPerSecond": 260, "baseCoefficient": 3},
+    {"id": "S20", "name": "Rainlope", "rarity": "Legendary", "penCashPerSecond": 270, "baseCoefficient": 3},
+    {"id": "S21", "name": "Cragfist", "rarity": "Mythic", "penCashPerSecond": 750, "baseCoefficient": 5},
+    {"id": "S22", "name": "Clocktide", "rarity": "Mythic", "penCashPerSecond": 780, "baseCoefficient": 5},
+    {"id": "S23", "name": "Cloudseed", "rarity": "Mythic", "penCashPerSecond": 820, "baseCoefficient": 5},
+    {"id": "S47", "name": "Sunorbit", "rarity": "God", "penCashPerSecond": 2000, "baseCoefficient": 8},
+    {"id": "S25", "name": "Stormnet", "rarity": "God", "penCashPerSecond": 2200, "baseCoefficient": 8.25},
+    {"id": "S32", "name": "Faultline", "rarity": "God", "penCashPerSecond": 2400, "baseCoefficient": 8.5},
+    {"id": "S27", "name": "Deepcall", "rarity": "Secret", "penCashPerSecond": 6000, "baseCoefficient": 12},
+    {"id": "S28", "name": "Inkwake", "rarity": "Secret", "penCashPerSecond": 7200, "baseCoefficient": 13},
+    {"id": "S29", "name": "Whiteout", "rarity": "Secret", "penCashPerSecond": 8500, "baseCoefficient": 14},
+    {"id": "S41", "name": "Moonphase", "rarity": "Cosmic", "penCashPerSecond": 24000, "baseCoefficient": 24},
+    {"id": "S48", "name": "Cometrail", "rarity": "Cosmic", "penCashPerSecond": 28500, "baseCoefficient": 26},
+    {"id": "S37", "name": "Atlasback", "rarity": "Ancient", "penCashPerSecond": 70000, "baseCoefficient": 40},
+    {"id": "S58", "name": "Dronecrown", "rarity": "Ancient", "penCashPerSecond": 90000, "baseCoefficient": 46}
+  ],
+  "standardPacks": [
+    {
+      "key": "Apprentice",
+      "referencePack": "Rookie",
+      "draws": 3,
+      "weightTotal": 999801,
+      "starredIds": ["S21", "S22", "S23"],
+      "groups": [
+        {"ids": ["S01", "S02", "S03", "S04"], "weightEach": 175000},
+        {"ids": ["S05", "S06", "S07", "S08"], "weightEach": 55000},
+        {"ids": ["S09", "S10", "S11", "S12"], "weightEach": 16200},
+        {"ids": ["S13", "S14", "S15", "S16"], "weightEach": 3000},
+        {"ids": ["S17", "S18", "S19", "S20"], "weightEach": 700},
+        {"ids": ["S21", "S22", "S23"], "weightEach": 67}
+      ]
+    },
+    {
+      "key": "Relay",
+      "referencePack": "Hero",
+      "draws": 3,
+      "weightTotal": 6000,
+      "starredIds": ["S21", "S22", "S23"],
+      "groups": [
+        {"ids": ["S01", "S02", "S03", "S04"], "weightEach": 660},
+        {"ids": ["S05", "S06", "S07", "S08"], "weightEach": 465},
+        {"ids": ["S09", "S10", "S11", "S12"], "weightEach": 270},
+        {"ids": ["S13", "S14", "S15", "S16"], "weightEach": 84},
+        {"ids": ["S17", "S18", "S19", "S20"], "weightEach": 18},
+        {"ids": ["S21", "S22", "S23"], "weightEach": 4}
+      ]
+    },
+    {
+      "key": "Field",
+      "referencePack": "Fighter",
+      "draws": 3,
+      "weightTotal": 24000,
+      "starredIds": ["S47"],
+      "groups": [
+        {"ids": ["S01", "S02", "S03", "S04"], "weightEach": 1800},
+        {"ids": ["S05", "S06", "S07", "S08"], "weightEach": 1980},
+        {"ids": ["S09", "S10", "S11", "S12"], "weightEach": 1440},
+        {"ids": ["S13", "S14", "S15", "S16"], "weightEach": 600},
+        {"ids": ["S17", "S18", "S19", "S20"], "weightEach": 153},
+        {"ids": ["S21", "S22", "S23"], "weightEach": 32},
+        {"ids": ["S47"], "weightEach": 12}
+      ]
+    },
+    {
+      "key": "Warden",
+      "referencePack": "Champion",
+      "draws": 3,
+      "weightTotal": 1000,
+      "starredIds": ["S47", "S25"],
+      "groups": [
+        {"ids": ["S05", "S06", "S07", "S08"], "weightEach": 75},
+        {"ids": ["S09", "S10", "S11", "S12"], "weightEach": 90},
+        {"ids": ["S13", "S14", "S15", "S16"], "weightEach": 60},
+        {"ids": ["S17", "S18", "S19", "S20"], "weightEach": 20},
+        {"ids": ["S21", "S22", "S23"], "weightEach": 6},
+        {"ids": ["S47", "S25"], "weightEach": 1}
+      ]
+    },
+    {
+      "key": "Horizon",
+      "referencePack": "Legend",
+      "draws": 4,
+      "weightTotal": 1200,
+      "starredIds": ["S47", "S25", "S32"],
+      "groups": [
+        {"ids": ["S09", "S10", "S11", "S12"], "weightEach": 84},
+        {"ids": ["S13", "S14", "S15", "S16"], "weightEach": 108},
+        {"ids": ["S17", "S18", "S19", "S20"], "weightEach": 75},
+        {"ids": ["S21", "S22", "S23"], "weightEach": 40},
+        {"ids": ["S47", "S25", "S32"], "weightEach": 4}
+      ]
+    },
+    {
+      "key": "Meridian",
+      "referencePack": "Elite",
+      "draws": 4,
+      "weightTotal": 6000,
+      "starredIds": ["S27"],
+      "groups": [
+        {"ids": ["S09", "S10", "S11", "S12"], "weightEach": 255},
+        {"ids": ["S13", "S14", "S15", "S16"], "weightEach": 450},
+        {"ids": ["S17", "S18", "S19", "S20"], "weightEach": 510},
+        {"ids": ["S21", "S22", "S23"], "weightEach": 320},
+        {"ids": ["S47", "S25", "S32"], "weightEach": 54},
+        {"ids": ["S27"], "weightEach": 18}
+      ]
+    },
+    {
+      "key": "Zenith",
+      "referencePack": "Godly",
+      "draws": 3,
+      "weightTotal": 2000,
+      "starredIds": ["S27", "S28"],
+      "groups": [
+        {"ids": ["S13", "S14", "S15", "S16"], "weightEach": 70},
+        {"ids": ["S17", "S18", "S19", "S20"], "weightEach": 255},
+        {"ids": ["S21", "S22", "S23"], "weightEach": 154},
+        {"ids": ["S47", "S25", "S32"], "weightEach": 60},
+        {"ids": ["S27", "S28"], "weightEach": 29}
+      ]
+    },
+    {
+      "key": "Nightwatch",
+      "referencePack": "Secret",
+      "draws": 3,
+      "weightTotal": 1200,
+      "starredIds": ["S41"],
+      "groups": [
+        {"ids": ["S17", "S18", "S19", "S20"], "weightEach": 105},
+        {"ids": ["S21", "S22", "S23"], "weightEach": 150},
+        {"ids": ["S47", "S25", "S32"], "weightEach": 80},
+        {"ids": ["S27", "S28", "S29"], "weightEach": 26},
+        {"ids": ["S41"], "weightEach": 12}
+      ]
+    },
+    {
+      "key": "Orbit",
+      "referencePack": "Cosmic",
+      "draws": 3,
+      "weightTotal": 1200,
+      "starredIds": ["S37"],
+      "groups": [
+        {"ids": ["S17", "S18", "S19", "S20"], "weightEach": 57},
+        {"ids": ["S21", "S22", "S23"], "weightEach": 150},
+        {"ids": ["S47", "S25", "S32"], "weightEach": 112},
+        {"ids": ["S27", "S28", "S29"], "weightEach": 48},
+        {"ids": ["S41", "S48"], "weightEach": 18},
+        {"ids": ["S37"], "weightEach": 6}
+      ]
+    },
+    {
+      "key": "Crown",
+      "referencePack": "Supreme",
+      "draws": 3,
+      "weightTotal": 600,
+      "starredIds": ["S37", "S58"],
+      "groups": [
+        {"ids": ["S21", "S22", "S23"], "weightEach": 24},
+        {"ids": ["S47", "S25", "S32"], "weightEach": 80},
+        {"ids": ["S27", "S28", "S29"], "weightEach": 66},
+        {"ids": ["S41", "S48"], "weightEach": 36},
+        {"ids": ["S37", "S58"], "weightEach": 9}
+      ]
+    }
+  ],
+  "bossChests": [
+    {"zone": 1, "region": "Calibration Yard", "guardianId": "W1.Custodian", "boss": "Yard Custodian", "firstClear": {"Apprentice": 100}, "wrapperPercent": {"Apprentice": 90, "Relay": 10}},
+    {"zone": 2, "region": "Relay Grove", "guardianId": "W1.Marshal", "boss": "Relay Marshal", "wrapperPercent": {"Relay": 70, "Field": 30}},
+    {"zone": 3, "region": "Sunwell Basin", "guardianId": "W1.Regent", "boss": "Sunwell Regent", "wrapperPercent": {"Field": 70, "Warden": 25, "Horizon": 5}},
+    {"zone": 4, "region": "Rime Array", "guardianId": "W1.Astronomer", "boss": "Rime Astronomer", "wrapperPercent": {"Warden": 50, "Horizon": 30, "Meridian": 15, "Zenith": 5}},
+    {"zone": 5, "region": "Cinder Works", "guardianId": "W1.Infernus", "boss": "Furnace Warden", "wrapperPercent": {"Warden": 20, "Horizon": 40, "Meridian": 30, "Zenith": 10}},
+    {"zone": 6, "region": "Reclamation Yard", "guardianId": "W1.Vespertilio", "boss": "Purge Overseer", "wrapperPercent": {"Horizon": 40, "Meridian": 35, "Zenith": 20, "Nightwatch": 5}},
+    {"zone": 7, "region": "Conductor Terrace", "guardianId": "W1.Aureus", "boss": "Gilded Conductor", "wrapperPercent": {"Meridian": 45, "Zenith": 35, "Nightwatch": 15, "Orbit": 5}},
+    {"zone": 8, "region": "Bulwark Span", "guardianId": "W1.Formidulosus", "boss": "Buttress Colossus", "wrapperPercent": {"Meridian": 25, "Zenith": 40, "Nightwatch": 25, "Orbit": 10}},
+    {"zone": 9, "region": "Meridian Reach", "guardianId": "W1.Astra", "boss": "Meridian Seer", "wrapperPercent": {"Zenith": 40, "Nightwatch": 35, "Orbit": 20, "Crown": 5}},
+    {"zone": 10, "region": "Seal Spire", "guardianId": "W1.Empyreus", "boss": "Spire Sealkeeper", "wrapperPercent": {"Zenith": 25, "Nightwatch": 40, "Orbit": 25, "Crown": 10}}
+  ],
+  "exclusivePacks": [
+    {
+      "name": "Three Tempests",
+      "referencePack": "Anime",
+      "draws": 1,
+      "source": "Limited shop rotation",
+      "starredIds": ["L03"],
+      "outcomes": [
+        {"id": "L01", "name": "Stormray", "rarity": "Sovereign", "penCashPerSecond": 260000, "baseCoefficient": 117, "weight": 50},
+        {"id": "L02", "name": "Rapierfin", "rarity": "Sovereign", "penCashPerSecond": 264000, "baseCoefficient": 119, "weight": 33},
+        {"id": "L03", "name": "Stillwind", "rarity": "Sovereign", "penCashPerSecond": 268000, "baseCoefficient": 121, "weight": 17}
+      ]
+    },
+    {
+      "name": "Bell Tower Court",
+      "referencePack": "Dominus",
+      "draws": 1,
+      "source": "Limited shop rotation",
+      "starredIds": ["L07", "L08"],
+      "outcomes": [
+        {"id": "L04", "name": "Ashbell", "rarity": "Legendary", "penCashPerSecond": 300, "baseCoefficient": 3.3, "weight": 50},
+        {"id": "L05", "name": "Duskfang", "rarity": "Mythic", "penCashPerSecond": 950, "baseCoefficient": 5.5, "weight": 25},
+        {"id": "L06", "name": "Belltusk", "rarity": "God", "penCashPerSecond": 2700, "baseCoefficient": 9.2, "weight": 15},
+        {"id": "L07", "name": "Reapjack", "rarity": "Secret", "penCashPerSecond": 7700, "baseCoefficient": 13, "weight": 7},
+        {"id": "L08", "name": "Dawnpyre", "rarity": "Ancient", "penCashPerSecond": 90000, "baseCoefficient": 46, "weight": 3}
+      ]
+    },
+    {
+      "name": "Polar Soundings",
+      "referencePack": "Korblox",
+      "draws": 1,
+      "source": "Limited shop rotation",
+      "dailyRewardDay": 7,
+      "starredIds": ["L12", "L13"],
+      "outcomes": [
+        {"id": "L09", "name": "Bigtop", "rarity": "Legendary", "penCashPerSecond": 270, "baseCoefficient": 3.1, "weight": 50},
+        {"id": "L10", "name": "Steelcoat", "rarity": "Mythic", "penCashPerSecond": 850, "baseCoefficient": 5.1, "weight": 25},
+        {"id": "L11", "name": "Icewire", "rarity": "God", "penCashPerSecond": 2400, "baseCoefficient": 8.4, "weight": 15},
+        {"id": "L12", "name": "Melonmind", "rarity": "Secret", "penCashPerSecond": 6800, "baseCoefficient": 12, "weight": 7},
+        {"id": "L13", "name": "Silverglass", "rarity": "Cosmic", "penCashPerSecond": 70000, "baseCoefficient": 40, "weight": 3}
+      ]
+    },
+    {
+      "name": "Sunfoil Guild",
+      "referencePack": "Gold Rush",
+      "draws": 1,
+      "source": "Limited shop rotation",
+      "dailyRewardDay": 4,
+      "starredIds": ["L17", "L18"],
+      "outcomes": [
+        {"id": "L14", "name": "Foilroll", "rarity": "Epic", "penCashPerSecond": 120, "baseCoefficient": 2.2, "weight": 50},
+        {"id": "L15", "name": "Sunstreak", "rarity": "Legendary", "penCashPerSecond": 380, "baseCoefficient": 3.6, "weight": 25},
+        {"id": "L16", "name": "Foilwing", "rarity": "Mythic", "penCashPerSecond": 950, "baseCoefficient": 5.5, "weight": 15},
+        {"id": "L17", "name": "Sunbastion", "rarity": "God", "penCashPerSecond": 2600, "baseCoefficient": 8.5, "weight": 5},
+        {"id": "L18", "name": "Goldchirr", "rarity": "Secret", "penCashPerSecond": 7500, "baseCoefficient": 12, "weight": 5}
+      ]
+    },
+    {
+      "name": "Weatherfront",
+      "referencePack": null,
+      "draws": 1,
+      "source": "Limited shop rotation",
+      "starredIds": ["S31", "S54"],
+      "outcomes": [
+        {"id": "S26", "name": "Zephyroo", "rarity": "Mythic", "penCashPerSecond": 780, "baseCoefficient": 5, "weight": 40},
+        {"id": "S36", "name": "Sirocco", "rarity": "God", "penCashPerSecond": 2100, "baseCoefficient": 8, "weight": 30},
+        {"id": "S30", "name": "Macewing", "rarity": "Secret", "penCashPerSecond": 7200, "baseCoefficient": 13, "weight": 18},
+        {"id": "S31", "name": "Blueflash", "rarity": "Cosmic", "penCashPerSecond": 28000, "baseCoefficient": 32, "weight": 9},
+        {"id": "S54", "name": "Typhoon", "rarity": "Exotic", "penCashPerSecond": 96000, "baseCoefficient": 52, "weight": 3}
+      ]
+    },
+    {
+      "name": "Tideglass",
+      "referencePack": null,
+      "draws": 1,
+      "source": "Limited shop rotation",
+      "starredIds": ["S53", "S49"],
+      "outcomes": [
+        {"id": "S24", "name": "Starglide", "rarity": "Legendary", "penCashPerSecond": 260, "baseCoefficient": 3, "weight": 40},
+        {"id": "S35", "name": "Luckdial", "rarity": "Limited", "penCashPerSecond": 3100, "baseCoefficient": 9.5, "weight": 30},
+        {"id": "S46", "name": "Mendgill", "rarity": "Limited", "penCashPerSecond": 7000, "baseCoefficient": 13, "weight": 18},
+        {"id": "S53", "name": "Clearbell", "rarity": "Limited", "penCashPerSecond": 18000, "baseCoefficient": 21, "weight": 9},
+        {"id": "S49", "name": "Wrathjaw", "rarity": "Limited", "penCashPerSecond": 52000, "baseCoefficient": 36, "weight": 3}
+      ]
+    },
+    {
+      "name": "Canopy Signal",
+      "referencePack": null,
+      "draws": 1,
+      "source": "Limited shop rotation",
+      "starredIds": ["S38", "S50"],
+      "outcomes": [
+        {"id": "S39", "name": "Jadestance", "rarity": "Clan", "penCashPerSecond": 2400, "baseCoefficient": 8.5, "weight": 40},
+        {"id": "S40", "name": "Shifttail", "rarity": "Clan", "penCashPerSecond": 3800, "baseCoefficient": 10, "weight": 30},
+        {"id": "S34", "name": "Bowhorn", "rarity": "Clan", "penCashPerSecond": 5800, "baseCoefficient": 12, "weight": 18},
+        {"id": "S38", "name": "Chimecrest", "rarity": "Clan", "penCashPerSecond": 9200, "baseCoefficient": 15, "weight": 9},
+        {"id": "S50", "name": "Sevenbell", "rarity": "Limited", "penCashPerSecond": 23000, "baseCoefficient": 26, "weight": 3}
+      ]
+    },
+    {
+      "name": "Night Sky",
+      "referencePack": null,
+      "draws": 1,
+      "source": "Limited shop rotation",
+      "starredIds": ["S44", "S56"],
+      "outcomes": [
+        {"id": "S42", "name": "Meridart", "rarity": "Developer", "penCashPerSecond": 3300, "baseCoefficient": 9.5, "weight": 40},
+        {"id": "S45", "name": "Starlace", "rarity": "Developer", "penCashPerSecond": 5500, "baseCoefficient": 12, "weight": 30},
+        {"id": "S43", "name": "Eclipsa", "rarity": "Developer", "penCashPerSecond": 8000, "baseCoefficient": 14, "weight": 18},
+        {"id": "S44", "name": "Zenith", "rarity": "Creator", "penCashPerSecond": 14000, "baseCoefficient": 19, "weight": 9},
+        {"id": "S56", "name": "Longnight", "rarity": "Creator", "penCashPerSecond": 30000, "baseCoefficient": 28, "weight": 3}
+      ]
+    },
+    {
+      "name": "Crown Vault",
+      "referencePack": null,
+      "draws": 1,
+      "source": "Limited shop rotation",
+      "starredIds": ["S57", "S51"],
+      "outcomes": [
+        {"id": "S33", "name": "Cairnshell", "rarity": "Limited", "penCashPerSecond": 9500, "baseCoefficient": 15, "weight": 40},
+        {"id": "S52", "name": "Orbithorn", "rarity": "Limited", "penCashPerSecond": 16000, "baseCoefficient": 20, "weight": 30},
+        {"id": "S55", "name": "Lodestar", "rarity": "Apex", "penCashPerSecond": 42000, "baseCoefficient": 34, "weight": 18},
+        {"id": "S57", "name": "Sunwheel", "rarity": "Admin", "penCashPerSecond": 82000, "baseCoefficient": 48, "weight": 9},
+        {"id": "S51", "name": "Crownfang", "rarity": "Admin", "penCashPerSecond": 110000, "baseCoefficient": 58, "weight": 3}
+      ]
+    }
+  ],
+  "featured": {"id": "F01", "name": "Razorlynx", "rarity": "Exotic", "penCashPerSecond": 130000, "baseCoefficient": 70, "source": "Featured direct grant", "quantity": 1, "probabilityPercent": 100},
+  "mysteryWrapperPercent": {"Apprentice": 30, "Relay": 30, "Field": 25, "Warden": 10, "Horizon": 5},
+  "luck": {
+    "base": 1,
+    "potion": 1.5,
+    "personalOrServer": 2,
+    "combination": "greatest eligible multiplier",
+    "appliesTo": "starredIds on each individual pet draw",
+    "otherOutcomesScale": "(1 - m*q) / (1 - q), where q is the sum of base probabilities for starred IDs"
+  }
+}

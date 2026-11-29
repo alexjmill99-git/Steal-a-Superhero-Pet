@@ -1,0 +1,145 @@
+{
+  "id": "S55",
+  "name": "Lodestar",
+  "ledger": "Tripo paid calls for the primate template pilot (claude-pilot-primate-1129)",
+  "budget": {
+    "cap": 150,
+    "mesh": 100,
+    "texture": 10,
+    "rig": 20,
+    "rig_retry": 20,
+    "rule": "owner decision 29 Nov; rig retry only with a coordinator-reviewed rig-retry.md; no second mesh or texture"
+  },
+  "spent": 130,
+  "tripo": [
+    {
+      "stage": "S2 mesh",
+      "intent": "multiview_to_model",
+      "idempotency_key": "S55-primate-1129-mesh-1",
+      "kit": "D:/Roblox/SuperheroPets/pet-forge/S55/kit/attempts/2/views (agent_pick attempt 2)",
+      "settings": {
+        "family": "smart_mesh",
+        "model_version": "Nexus-v2.0-20260801",
+        "quad": true,
+        "face_limit": 5000,
+        "texture": false
+      },
+      "slot_mapping": {
+        "front": {
+          "file": "front.png",
+          "muzzle": "toward the viewer",
+          "sha256": "5ea1784491bd98a5faa0259f32dee8585817b29d44e50a98dcefd5539987f83b"
+        },
+        "left": {
+          "file": "right.png",
+          "muzzle": "points left",
+          "sha256": "f851e1a82dbff80cd381ebaedfb443f84a86f14364f348d3fbf22d94efd65912"
+        },
+        "back": {
+          "file": "back.png",
+          "muzzle": "away from the viewer",
+          "sha256": "ab666323c4b24fb08e4c5e9f28078a05e0564821c8dbc86c2643793dcd1ab107"
+        },
+        "right": {
+          "file": "left.png",
+          "muzzle": "points right",
+          "sha256": "d28cdf4c1a4a8c0dbeb8218f6404bb125592689188c0607afa91515197694979"
+        }
+      },
+      "slot_check": "verified visually on views-strip.png before submission (29 Nov)",
+      "quote": 100,
+      "task_id": "01a228d9-8d8f-75cc-a54d-4764f2bc10a4",
+      "charge": 100,
+      "status": "success; accepted",
+      "submitted": "2026-11-29T19:47:55Z",
+      "model_id": "01a228da-100a-7a8d-9a6f-8fd01a3a21cc",
+      "finished": "2026-11-29T19:48:29Z",
+      "charge_note": "P2 Quad reference price; MCP reports no balance",
+      "download": "D:/Roblox/SuperheroPets/pet-forge/S55/tripo/mesh-1/S55-mesh-1.fbx (5527 verts, 6996 faces)",
+      "qa": {
+        "front": 0.9247,
+        "left": 0.8657,
+        "back": 0.9185,
+        "right": 0.8679,
+        "aspect_error_profiles": [
+          0.0818,
+          0.0842
+        ],
+        "verdict": "PASS reject gates (back IoU >= 0.85, no face at rump in clay-back). Profiles exceed the proposed 5% aspect tolerance because the mesh is longer than the sheet (0.93 vs sheet 0.86), i.e. closer to the card's 0.97; accepted, no retry.",
+        "files": "D:/Roblox/SuperheroPets/pet-forge/S55/tripo/mesh-1/qa"
+      }
+    },
+    {
+      "stage": "S4 texture",
+      "intent": "texture_model",
+      "idempotency_key": "S55-primate-1129-texture-1",
+      "source_model_id": "01a228da-100a-7a8d-9a6f-8fd01a3a21cc",
+      "settings": {
+        "texture_quality": "standard (2K)",
+        "delight": true,
+        "texture_alignment": "original_image"
+      },
+      "slot_mapping": {
+        "front": {
+          "file": "front.png",
+          "muzzle": "toward the viewer",
+          "sha256": "5ea1784491bd98a5faa0259f32dee8585817b29d44e50a98dcefd5539987f83b"
+        },
+        "left": {
+          "file": "right.png",
+          "muzzle": "points left",
+          "sha256": "f851e1a82dbff80cd381ebaedfb443f84a86f14364f348d3fbf22d94efd65912"
+        },
+        "back": {
+          "file": "back.png",
+          "muzzle": "away from the viewer",
+          "sha256": "ab666323c4b24fb08e4c5e9f28078a05e0564821c8dbc86c2643793dcd1ab107"
+        },
+        "right": {
+          "file": "left.png",
+          "muzzle": "points right",
+          "sha256": "d28cdf4c1a4a8c0dbeb8218f6404bb125592689188c0607afa91515197694979"
+        }
+      },
+      "slot_note": "same uploads as the mesh; Tripo left = right.png (muzzle left), right = left.png (muzzle right)",
+      "quote": 10,
+      "task_id": "01a228dc-6176-7e7f-ba75-98a576c32299",
+      "charge": 10,
+      "status": "success",
+      "model_id": "01a228dd-0efb-7c61-8030-926e12b67005",
+      "finished": "2026-11-29T19:51:45Z",
+      "charge_note": "2K texture reference price; MCP reports no balance",
+      "export": {
+        "task_id": "01a228dd-4f06-76df-bed1-655c0fa03efa",
+        "export_id": "01a228dd-61e8-7e24-ab35-13dba8d6f148",
+        "file": "D:/Roblox/SuperheroPets/pet-forge/S55/tripo/textured-1129/fbx/Lodestar-K7-P2-Quad-textured-1129.fbx",
+        "verts": 5527,
+        "faces": 6996,
+        "texture": "2048 packed jpg",
+        "blender_front": "+X",
+        "review": "tex-strip.png: face plane, amber eyes, bronze star, charcoal fists match the card; no baked lighting. PASS"
+      }
+    },
+    {
+      "stage": "S4 rig",
+      "intent": "rig_model",
+      "idempotency_key": "S55-primate-1129-rig-1",
+      "source_model_id": "01a228dd-0efb-7c61-8030-926e12b67005",
+      "settings": {
+        "topology": "biped",
+        "spec": "tripo"
+      },
+      "gate": "Phase 0 done (coordinator handoff #1921, 29 Nov)",
+      "quote": 20,
+      "task_id": "01a228df-1b01-79c9-a16f-617348a6e838",
+      "charge": 20,
+      "status": "success; accepted (sides ok, rest 0.0, all deform gates pass)",
+      "submitted": "2026-11-29T19:53:59Z",
+      "model_id": "01a228df-d4b8-7827-8c63-c4363de3ed96",
+      "finished": "2026-11-29T19:54:47Z",
+      "charge_note": "rig reference price; MCP reports no balance",
+      "download": "D:/Roblox/SuperheroPets/pet-forge/S55/tripo/textured-1129/tripo-rig/Lodestar-tripo-rigged.fbx"
+    }
+  ],
+  "rig_retry": "not needed"
+}

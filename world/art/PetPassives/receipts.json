@@ -1,0 +1,257 @@
+{
+  "PetPassives_F01_L01.png": {
+    "hash": "4de0cab3705bbb665df2e602caabd9f09ae5328fb1cad383392e4cdd3ab2aca7",
+    "operation": "operations/66314cc0-2692-469d-acb6-0f94e7824314",
+    "assetId": "129413543470895"
+  },
+  "PetPassives_L02_L03.png": {
+    "hash": "1d6c1fc2d0a6b7e0b0d9bff6710053222b5877c0935c58bec263aed2685796bd",
+    "operation": "operations/dc83d5d3-df57-4217-af72-7615cef29fdb",
+    "assetId": "121959527389022"
+  },
+  "PetPassives_P01_P02.png": {
+    "hash": "064a39caba4495c025080504b09cc2d77469aa5bc0a2d5f3fff8c044705ec2bf",
+    "operation": "operations/d918a3fa-0b16-462c-9f3b-13a98f7161fb",
+    "assetId": "121081421382560"
+  },
+  "PetPassives_E01_E02.png": {
+    "hash": "3559a1996cdf4bb8adfc988cf67a567f9d39f84b8b99cfdb97ce64705ec8789a",
+    "operation": "operations/abb1ed95-59f2-47a7-8718-6a8f8f2b85bd",
+    "assetId": "76131336220435"
+  },
+  "PetPassives_E03_E04.png": {
+    "hash": "f3f126e4976132ee43367cf7b7afa5d84b3b8e81f1638c553f48f420f05a79ba",
+    "operation": "operations/230ac179-b4f9-4d69-a357-a72c044280d7",
+    "assetId": "74575638031007"
+  },
+  "PetPassives_E05_E06.png": {
+    "hash": "1ab914560a18525cf4c6aef28becce249039a6bbf4c1d457700cac460e6c8609",
+    "operation": "operations/2a9b136f-01ab-4bc5-a2be-a3c24a35e6f8",
+    "assetId": "122776328988591"
+  },
+  "PetPassives_L04_L05.png": {
+    "hash": "dbd7c90f34bcf85933e30e9f8bb89f276234f4e7cf8c7ceb71dbb9b21cdc7c2e",
+    "operation": "operations/c633900e-b2c9-4b77-b907-db54001b1b08",
+    "assetId": "125392426504608"
+  },
+  "PetPassives_L06_L07.png": {
+    "hash": "932e71d4a806a5102bab5e94d52c9f51759c95b56d47878e9fb54fe46d4869b4",
+    "operation": "operations/ed901227-8de2-4213-a0f0-fa57207ba299",
+    "assetId": "72175965303837"
+  },
+  "PetPassives_L08_L09.png": {
+    "hash": "650429e5b295404e2c1772255c372b6a759926a43e2503fa9b4b77c0e28f96de",
+    "operation": "operations/66b7efe4-12d3-451c-b6da-7fc83b6d701f",
+    "assetId": "121317233994428"
+  },
+  "PetPassives_L10_L11.png": {
+    "hash": "55c03bdf482c137d1586cfa744726dd90841ae7b5f7bc830263a1cdb1052be91",
+    "operation": "operations/2635b625-7ed6-43a1-96d0-aa6fc12f9e6e",
+    "assetId": "102614469238565"
+  },
+  "PetPassives_L12_L13.png": {
+    "hash": "7f4fa6999bc893560bfd0c128f3da5ee1b3c5e573b9f8a9b6c68f581430d1f29",
+    "operation": "operations/6d65e42e-c68c-4204-b408-ca59dc194d10",
+    "assetId": "129290953804425"
+  },
+  "PetPassives_L14_L15.png": {
+    "hash": "411a5563613ecd49b344d869dc5bfdfc27a48b01d6329ac75ae21af9548b634b",
+    "operation": "operations/aaa0c333-b8be-42f1-98cd-80b1257c8cc7",
+    "assetId": "73599030631994"
+  },
+  "PetPassives_L16_L17.png": {
+    "hash": "c7b6408b2899ebd19ca39a5050888ed5bd932aff80cf3098dbfe79eecf687178",
+    "operation": "operations/5f87f598-a1e8-4ee7-bab4-c4745cf897e3",
+    "assetId": "77049189122024"
+  },
+  "PetPassives_L18_S33.png": {
+    "hash": "65878ce80ee2c709fe6680253fd54b4bf70258fa1ef2a8d6d5929e816f7dccb6",
+    "operation": "operations/eed4b43a-cd98-4956-be1f-4e33db2a68e6",
+    "assetId": "71011026535008"
+  },
+  "PetPassives_S52_S55.png": {
+    "hash": "0a081e9c338d23894ebb9a55b0edf1177311b5336498afc3a408f43051b15e73",
+    "operation": "operations/f5340c99-7ef0-4a2f-bd9d-72825e156cf7",
+    "assetId": "139841530538032"
+  },
+  "PetPassives_S57_S51.png": {
+    "hash": "802a17d9a1878c9001d801f374a658fc7267aa5f41f219c54d449ba11a2d2211",
+    "operation": "operations/d8651151-f2cb-4a91-b744-e5309c0ab622",
+    "assetId": "76130225794503"
+  },
+  "PetPassives_S39_S40.png": {
+    "hash": "0169d8ca866ae77a8511a27953362270b4366b2dd7c3c7c542b1c0cb8c21b440",
+    "operation": "operations/5c9c2c54-93b5-484b-ab43-d4b4dbab5fff",
+    "assetId": "114239951769861"
+  },
+  "PetPrintStride_E01.png": {
+    "hash": "e398ef36f89eecb6f7b17b2b4a42bb2ec56e26ca392405814d90e01008390e7b",
+    "operation": "operations/184c5d9e-45cc-48c3-97fd-6f73565a71b4",
+    "assetId": "131113578848232"
+  },
+  "PetPrintStride_E02.png": {
+    "hash": "f38a9c20edd035009a3263a91a947e2b16bd4a969c570bc957a17f7d14431059",
+    "operation": "operations/6b384ca1-0ddc-43cb-b41e-8e7a3b9a2782",
+    "assetId": "103837289096572"
+  },
+  "PetPrintStride_E03.png": {
+    "hash": "3e91521e16a81aee08452f3f09aaf0e536e67354d180faee187f2d214ba7e762",
+    "operation": "operations/c9a7d513-176b-477e-9859-69721e474386",
+    "assetId": "75355598760743"
+  },
+  "PetPrintStride_E04.png": {
+    "hash": "849c586ac47592c110f4f218914f46d8d2cd9d7107041c16d9fb44242084bbe6",
+    "operation": "operations/9059ea94-333a-491a-b631-eccb6edd978d",
+    "assetId": "94790634665424"
+  },
+  "PetPrintStride_E05.png": {
+    "hash": "b4dab123301eb4168611551e83abf9b7fc5a01691e56f1e203b65c6c36483fe6",
+    "operation": "operations/f622127b-867b-451c-89e5-1d2bd079e7d1",
+    "assetId": "118438594544203"
+  },
+  "PetPrintStride_E06.png": {
+    "hash": "2de90abce3c01f326198d4efddb232dd6dc609b06160da426be8e2a5d472e6d8",
+    "operation": "operations/0f5db4d5-2604-4a1e-90c5-76ecb7b29f5e",
+    "assetId": "138181012436336"
+  },
+  "PetPrintStride_P01.png": {
+    "hash": "8be3519175f91bee874bb620340439fd04a93528d817a83ee061a1f18cdfc9e0",
+    "operation": "operations/1e18ef38-7a5f-4b5e-b204-a835645721e7",
+    "assetId": "133788703027813"
+  },
+  "PetPrintStride_P02.png": {
+    "hash": "0a05483fb1ff681135f894f3fd9d6e94e898167f5decde79893e71bb741b1a3d",
+    "operation": "operations/af566945-94ad-4854-b19f-7e5f90948b2f",
+    "assetId": "140009689430245"
+  },
+  "PetPassives_S34_S38.png": {
+    "hash": "f25cc84ab090af5b36ef13fc4c61cab20ed59465983bf635f8d760de069810a4",
+    "operation": "operations/1ac91807-da7d-4afc-b6bb-42cebd9b6af5",
+    "assetId": "94966226100174"
+  },
+  "PetPassives_S50_S26.png": {
+    "hash": "d3d136ff8b591668d49a7132d49446444f9ef6575dc7d78c25ebb58f62444cf8",
+    "operation": "operations/88cde680-026a-4de7-8244-5b178b2a5c8a",
+    "assetId": "98962500467943"
+  },
+  "PetPassives_S36_S30.png": {
+    "hash": "24e538e58d236ba2c36c7aee99590bd3569b6876a1ee6be9fdb418f1338e0168",
+    "operation": "operations/40263b3f-9db0-4174-91c9-70a77884de16",
+    "assetId": "90765350451432"
+  },
+  "PetPassives_S31_S54.png": {
+    "hash": "91a110cf36470833d53eed16f2d5cb319967a3e29915903241b29a8615de0daf",
+    "operation": "operations/b075e09d-3e09-4594-b897-a6c9e36a0ca6",
+    "assetId": "109612595854773"
+  },
+  "PetPassives_S42_S45.png": {
+    "hash": "3d8d58afba5d49de31b63dff72391c71d0753a29adea2459fc2dfd40596f71db",
+    "operation": "operations/7b93b8ce-dc5d-45c8-be89-57074c755f73",
+    "assetId": "126160343002847"
+  },
+  "PetPassives_S43_S44.png": {
+    "hash": "2b8dbf3b06d02b60b0a7c675259b4123454e5585d43c70df0588010b1ace5a3d",
+    "operation": "operations/ad6a4d04-ee96-4094-9d0e-0a463f1a9de7",
+    "assetId": "121972147040306"
+  },
+  "PetPassives_S56_S01.png": {
+    "hash": "35e71111b018e8e1c04c5cad70f5bfafdb7d4d7075a4b69728b6d9617b39b9b9",
+    "operation": "operations/74afaeb8-f067-480c-b685-b6aaefeb682e",
+    "assetId": "114211467070353"
+  },
+  "PetPassives_S02_S03.png": {
+    "hash": "de30569abe39d82dc5dc062018bcca956de45b00c0545cbde0c138daec0de3d5",
+    "operation": "operations/dd12e56f-3d05-4f60-ac83-825b403f6854",
+    "assetId": "83799471398437"
+  },
+  "PetPassives_S04_S05.png": {
+    "hash": "a7b83d5b727a00285a0eff343406050b3c6042f5ec60fac11cd0e3a470b4f80a",
+    "operation": "operations/359532e6-4b01-4aeb-a1fa-91cf41670f4d",
+    "assetId": "91968197949821"
+  },
+  "PetPassives_S06_S07.png": {
+    "hash": "7bbd0a22916fec01b00b459e88e394153c412da5095206356ee185c2f4bdac9f",
+    "operation": "operations/de0b17dc-9702-4054-b559-47f8c68f013a",
+    "assetId": "96635692388282"
+  },
+  "PetPassives_S08_S09.png": {
+    "hash": "ac917c08d7eea8b98195f07df085e87b15eb8a3d94d4806675fa796070821242",
+    "operation": "operations/e2e91b3d-0cf6-4a23-b3eb-a01082ff9ea6",
+    "assetId": "114894987678627"
+  },
+  "PetPassives_S10_S11.png": {
+    "hash": "ccd0d41174004c2e5885eda5165826e4b4dd2ad1a8dee8fe4641e0c6ad203d19",
+    "operation": "operations/95021177-08d3-4515-b262-6da7186fd546",
+    "assetId": "140197481481817"
+  },
+  "PetPassives_S12_S13.png": {
+    "hash": "52c52a79edf0850ba08a22cbb330f8819691c99101212553a27169055cf76021",
+    "operation": "operations/30935bf9-399a-4cc0-9cef-0ca17890fff0",
+    "assetId": "83164816789593"
+  },
+  "PetPassives_S14_S15.png": {
+    "hash": "2159820189d34d1c5897813a84e80876a7b6077fa2288f9f424d4ddbd5a36728",
+    "operation": "operations/c8b94a3a-834a-4b5d-af83-1cd318726e5f",
+    "assetId": "108216587657218"
+  },
+  "PetPassives_S16_S17.png": {
+    "hash": "d48c251f3a8a25844d210bd755482434345d1df135babf2bfd495a364265f5ed",
+    "operation": "operations/c860470a-7633-42df-8772-52a4440e4c26",
+    "assetId": "111171305895347"
+  },
+  "PetPassives_S18_S19.png": {
+    "hash": "62511ea980578ea85a9b0f809d3bafd7dcc5e09f5f5b963b75b010cb5b4b6fc8",
+    "operation": "operations/dc7e6935-c4b2-4953-98c3-20f72f5b5da9",
+    "assetId": "139464767829896"
+  },
+  "PetPassives_S20_S21.png": {
+    "hash": "2d30a91d6316c2a2ce6846dfffd0004d20ab214c6df34bf119cdd7caa3665427",
+    "operation": "operations/9e95a409-7745-4020-9f9b-0c454879076e",
+    "assetId": "90599302306758"
+  },
+  "PetPassives_S22_S23.png": {
+    "hash": "1884d98833ae36351a393afede80a1232428bd464ca9e8cbe6ce519ba2abaef7",
+    "operation": "operations/9dcc3bdd-5c4b-44ce-921e-78019e79afec",
+    "assetId": "99922225092279"
+  },
+  "PetPassives_S47_S25.png": {
+    "hash": "468825fe9a2acf32261cda92391c7295664b4b793e35cc9692807794438a2f91",
+    "operation": "operations/03190cbd-5368-475b-b52c-90ea547edd90",
+    "assetId": "96653302382348"
+  },
+  "PetPassives_S32_S27.png": {
+    "hash": "99d70c0482c46d9b291a2166a5c5469759ff2463fc934069618e6b764a8c7a61",
+    "operation": "operations/9fa13033-b3ee-463c-ab94-2d134b97a276",
+    "assetId": "106784390852652"
+  },
+  "PetPassives_S28_S29.png": {
+    "hash": "6c3cd47e9656a2c78dabe0c0e1a836c8d6a90cf2bec8f5b00d1b0ce3ef133386",
+    "operation": "operations/f5a3d59d-a89f-4890-8762-b220fc6886cc",
+    "assetId": "80462683273966"
+  },
+  "PetPassives_S41_S48.png": {
+    "hash": "f93ba7a908f7574a35fc50c5e9a598de03f02fceae69c5ac3fbe89c893678ab6",
+    "operation": "operations/87211618-2dd1-4989-9f95-aa3103acc922",
+    "assetId": "137072467358846"
+  },
+  "PetPassives_S37_S58.png": {
+    "hash": "ecc0fa3c9fb7070679eb2d16f164d8e708c952a37e7c29c267cfe8d9c55048f2",
+    "operation": "operations/ca8d40d8-e248-443f-b9f2-b54b4234ff31",
+    "assetId": "101898878031031"
+  },
+  "PetPassives_S24_S35.png": {
+    "hash": "9abc0f2e27ea1e239978b1900a5a1a1622609f0f67f4a31d1871e94d5bbca134",
+    "operation": "operations/e463ff12-a2d7-46fe-8a0e-6939e67e2dc7",
+    "assetId": "107893160923670"
+  },
+  "PetPassives_S46_S53.png": {
+    "hash": "9979a687ad49f1f8ab4d4984687591fecf12f3a11864b0c8890b414aa34ed353",
+    "operation": "operations/e41a3798-a7e7-42cf-9169-b6a839c2ab6a",
+    "assetId": "88221871823264"
+  },
+  "PetPassives_S49.png": {
+    "hash": "96ea3e562f6de2451a90a38bd65eeb3e01f1a6f29c74ca2fa8a63e32a405cb25",
+    "operation": "operations/fec240c9-d554-498c-82c8-05161b9a439f",
+    "assetId": "112571393810026"
+  }
+}

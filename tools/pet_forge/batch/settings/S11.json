@@ -1,0 +1,912 @@
+{
+ "id": "S11",
+ "name": "Fogglass",
+ "extends": "tools/pet_forge/species/S11.json",
+ "template_pilot": {
+  "template": "hopper",
+  "worker": "claude-pilot-hopper-1129",
+  "brief": "reference-analysis/build/production/template-pilot-handoff.md",
+  "budget_credits": 150
+ },
+ "topology": "hopper",
+ "tripo_topology": "quadruped",
+ "bodyplan": "bodyplans/hopper.json",
+ "work": "D:/Roblox/SuperheroPets/pet-forge/S11/tripo",
+ "game": {
+  "fit_axis": "z",
+  "studs_per_unit": null,
+  "fit_note": "Fit the game model to the native S11 lineup length of 5.77 studs (5.75 x 4.01 x 5.77 beside the 5.51-stud R15 avatar, world/art/NextTen/README.md). A crouched frog is as long as it is wide, so length carries the scale; the eye turrets set the height.",
+  "fit_studs": 5.77,
+  "palette": {
+   "stone": "8e8f86",
+   "camo_cream": "d8d2b2",
+   "seam_dark": "4c524c",
+   "belly": "e6e2cc",
+   "lens_green": "b7d1ac",
+   "lens_rim": "6f8a72",
+   "mouth_pink": "e79ea4",
+   "eye": "e8a33a",
+   "mint_mark": "cfe7d3"
+  }
+ },
+ "studs": {
+  "basecolor": "D:/Roblox/SuperheroPets/pet-forge/S11/tripo/textured-1/maps/tripo_rgb_01a228d9-363e-78ef-bc20-4aafa0cd83d1.png",
+  "basecolor_note": "Lossless PNG of the 2K JPEG embedded in the Tripo textured FBX (task 01a228d9-363e-78ef-bc20-4aafa0cd83d1), extracted with Blender.",
+  "surface": "D:/Roblox/SuperheroPets/pet-forge/S11/tripo/textured-1/surface-for-bake-yfront.npz",
+  "surface_note": "read_surface.py output with xyz rotated 90 deg about Blender Z (x,y)->(y,-x) so the muzzle is at low Y, the frame bake_studs.py assumes. The Tripo FBX has the muzzle at +X. UVs untouched; stud pitch is rotation-invariant.",
+  "out": "D:/Roblox/SuperheroPets/pet-forge/S11/tripo/textured-1/stud-finish",
+  "fit_axis_blender": 1,
+  "fit_studs": 5.77,
+  "front": "low_y",
+  "colour": [
+   [
+    "r",
+    ">",
+    95
+   ],
+   [
+    "g",
+    "<",
+    "r",
+    1.08
+   ],
+   [
+    "r",
+    "<",
+    "g",
+    1.25
+   ],
+   [
+    "b",
+    ">",
+    40
+   ]
+  ],
+  "colour_note": "stone-grey skin and cream camo blotches; excludes the green cheek lenses and dark rims (g > 1.08 r), pink mouth and amber eyes (r > 1.25 g) and dark seams (r <= 95)",
+  "studded": [
+   {
+    "front": [
+     0.42,
+     1.0
+    ],
+    "up": [
+     0.45,
+     1.0
+    ]
+   },
+   {
+    "front": [
+     0.45,
+     1.0
+    ],
+    "up": [
+     0.08,
+     0.6
+    ],
+    "absx": [
+     0.3,
+     0.5
+    ]
+   }
+  ],
+  "studded_note": "Back plates behind the head, and the outer thighs and shanks. Head, eye turrets, cheek lenses, mouth, belly, inner limbs, forelimbs, hands and toe pads stay smooth (AGENTS.md: square studs by anatomical region, smooth trim)."
+ },
+ "rig": {
+  "blender_front": "+X",
+  "rig_name": "FogglassRig",
+  "local_content": "SuperheroPetTemplatePilots",
+  "sockets": {
+   "CastOrigin": {
+    "parent": "CheekL",
+    "at": "extreme",
+    "bone": "CheekL",
+    "axis": "-z",
+    "note": "Card rig line: socket on the forward cheek between rim and lip. Cheek pop bubbles and the Fogbank lenses leave the cheek lens."
+   },
+   "CastOriginR": {
+    "parent": "CheekR",
+    "at": "extreme",
+    "bone": "CheekR",
+    "axis": "-z",
+    "note": "Mirror cheek socket for alternating Cheek pop beats"
+   },
+   "Mouth": {
+    "parent": "Jaw",
+    "at": "extreme",
+    "bone": "Jaw",
+    "axis": "-z",
+    "note": "Front of the lower lip and tongue: M1 spit, False shore tongue-lash clones"
+   },
+   "Eyes": {
+    "parent": "Head",
+    "at": "frac",
+    "frac": [
+     0.0,
+     0.93,
+     -0.27
+    ],
+    "note": "Between the eye turrets, for the Hall of dew giant-eye lenses"
+   },
+   "PortraitAim": {
+    "parent": "Head",
+    "at": "centroid",
+    "bone": "Head",
+    "note": "Card and collection portrait aim"
+   },
+   "Label": {
+    "parent": "Body",
+    "at": "above_top",
+    "clearance_studs": 0.6,
+    "note": "Clears the eye turrets"
+   },
+   "GroundFX": {
+    "parent": "Body",
+    "at": "floor_centre",
+    "note": "Hop landing ring and Double exposure field split"
+   }
+  },
+  "source_fbx": "D:/Roblox/SuperheroPets/pet-forge/S11/tripo/textured-1/Fogglass-P2-Quad-textured.fbx",
+  "tripo_rigged": "D:/Roblox/SuperheroPets/pet-forge/S11/tripo/tripo-rig/Fogglass-tripo-rigged.fbx",
+  "tripo_rig_task": "01a228da-c7e4-776a-822b-e3c6e2227b51",
+  "tripo_rig_model": "01a228db-13e9-7122-9059-771c0d4fc6f8",
+  "blender_front_note": "Tripo's textured and rigged FBX put the muzzle at Blender +X (eye turrets at +X, tongue shell at +X); tripo_skeleton.py with +X puts the head hub at the front.",
+  "studs_per_unit": 5.77,
+  "studs_per_unit_note": "Source FBX length (Blender X) is 1.000 units; fit to the native S11 length 5.77 studs gives 5.64 W x 4.33 H x 5.77 L studs (native lineup 5.75 x 4.01 x 5.77).",
+  "maps": {
+   "Color": "D:/Roblox/SuperheroPets/pet-forge/S11/tripo/textured-1/stud-finish/Fogglass-BaseColor.png",
+   "Normal": "D:/Roblox/SuperheroPets/pet-forge/S11/tripo/textured-1/stud-finish/Fogglass-Normal.png",
+   "Roughness": "D:/Roblox/SuperheroPets/pet-forge/S11/tripo/textured-1/stud-finish/Fogglass-Roughness.png"
+  },
+  "regions": [
+   {
+    "bone": "Front{S}",
+    "parent": "Body",
+    "mirror": true,
+    "box": {
+     "x": [
+      -0.32,
+      -0.13
+     ],
+     "y": [
+      0.22,
+      0.4
+     ],
+     "z": [
+      -0.15,
+      0.02
+     ]
+    },
+    "pivot": [
+     -0.22,
+     0.38,
+     -0.06
+    ],
+    "feather": 0.03,
+    "take_from": [
+     "Body",
+     "Head"
+    ],
+    "reason": "Locomotion: Tripo's quadruped rig built no forelimb chain for S11 (six single bones at the hands hanging off the root, forearm vertices weighted to Head). The hop's forelimb reach and landing catch need the upper arm to move on its own."
+   },
+   {
+    "bone": "FrontLower{S}",
+    "parent": "Front{S}",
+    "mirror": true,
+    "box": {
+     "x": [
+      -0.31,
+      -0.08
+     ],
+     "y": [
+      0.08,
+      0.24
+     ],
+     "z": [
+      -0.24,
+      0.0
+     ]
+    },
+    "pivot": [
+     -0.2,
+     0.22,
+     -0.08
+    ],
+    "feather": 0.03,
+    "take_from": [
+     "Body",
+     "Head",
+     "HindPaw{S}",
+     "HindLower{S}"
+    ],
+    "reason": "Locomotion: forearm, same Tripo gap; the landing catch folds the elbow (species card: two slender forearms). take_from includes the same-side hind paw and shank: Tripo bled hind-toe weight onto the fingers (push pose stretched 10x before)."
+   },
+   {
+    "bone": "FrontPaw{S}",
+    "parent": "FrontLower{S}",
+    "mirror": true,
+    "box": {
+     "x": [
+      -0.37,
+      0.005
+     ],
+     "y": [
+      -0.02,
+      0.1
+     ],
+     "z": [
+      -0.4,
+      -0.09
+     ]
+    },
+    "pivot": [
+     -0.19,
+     0.07,
+     -0.15
+    ],
+    "feather": 0.02,
+    "take_from": [
+     "Body",
+     "Head",
+     "HindPawL",
+     "HindPawR",
+     "HindLower{S}"
+    ],
+    "reason": "Locomotion: hand and toe pads, same Tripo gap; the hand spreads on the catch and must leave the floor in the air. take_from includes both hind paws and the same-side shank: Tripo bled hind-toe weight onto the fingers (push pose stretched 10x before)."
+   },
+   {
+    "bone": "Cheek{S}",
+    "parent": "Head",
+    "mirror": true,
+    "box": {
+     "x": [
+      -0.37,
+      -0.09
+     ],
+     "y": [
+      0.43,
+      0.8
+     ],
+     "z": [
+      -0.38,
+      -0.09
+     ]
+    },
+    "pivot": [
+     -0.15,
+     0.6,
+     -0.15
+    ],
+    "feather": 0.01,
+    "take_from": [
+     "Head"
+    ],
+    "reason": "Species card rig line: separate cheek controls; every cast inflates the cheek lens (card model line) and CastOrigin rides it. The cheek sac is its own mesh shell, so the box holds exactly the sac and rim. shells_only (proposed converter option) keeps the 194 head vertices that share the box (mouth corners, under the eye turrets) on Head.",
+    "shells_only": true,
+    "shell_min_inside": 0.9
+   }
+  ],
+  "regions_note": "Throat (card candidate) not added: no separable throat region on the mesh, and the 26-bone limit is tight (17 bones + 7 sockets). Jaw comes from Tripo's own jaw bone through the template's Jaw rule (expression rule; M1 spits from the mouth)."
+ },
+ "motion": {
+  "kind": "hopper",
+  "note": "S11 Fogglass on the hopper kind. Pitch sign (measured on the rig with deform_check posing): + raises the front of a bone / swings a hanging limb forward. Cast performances below are DRAFTS from roster-2 so every slot has a distinct physical performance; the ability overhaul (#1456, claude-ability-coordinator-1128) owns and may replace them.",
+  "lead_joint": "HindL",
+  "lead_joint_note": "Travel starts from both hind legs (the push); casts lead from the cheeks (CastOrigin on CheekL).",
+  "cycle": {
+   "idle_s": 1.6,
+   "travel_s": 0.62
+  },
+  "breath": {
+   "amp": 0.02,
+   "period_s": 2.2
+  },
+  "bob": {
+   "travel": 0.0
+  },
+  "hop": {
+   "height": 0.45,
+   "crouch_drop": 0.1,
+   "launch_pitch_deg": 12,
+   "land_pitch_deg": -10,
+   "turn_yaw_deg": 8,
+   "head_level": 0.6,
+   "hind": {
+    "thigh_fold_deg": 14,
+    "thigh_push_deg": -38,
+    "shank_fold_deg": -12,
+    "shank_push_deg": 46,
+    "foot_fold_deg": 8,
+    "foot_push_deg": -40,
+    "trail_deg": -20,
+    "splay_deg": 6
+   },
+   "front": {
+    "reach_deg": 30,
+    "absorb_deg": -28,
+    "catch_paw_deg": 18,
+    "push_deg": -10
+   }
+  },
+  "springs": {
+   "Hind{S}": 30,
+   "HindLower{S}": 28,
+   "HindPaw{S}": 26,
+   "Front{S}": 24,
+   "FrontLower{S}": 22,
+   "FrontPaw{S}": 20,
+   "Head": 18,
+   "Jaw": 26,
+   "Cheek{S}": 16
+  },
+  "turn": {
+   "style": "whole_body",
+   "full_rate": 3,
+   "lean_deg": 5,
+   "head_lead_deg": 8
+  },
+  "secondary": [
+   {
+    "bone": "Cheek{S}",
+    "angles": [
+     0,
+     5,
+     0
+    ],
+    "source": "listen",
+    "note": "cheek lenses swell and settle with the breath (throat-pulse stand-in, expression rule)"
+   },
+   {
+    "bone": "Jaw",
+    "angles": [
+     3,
+     0,
+     0
+    ],
+    "source": "listen"
+   },
+   {
+    "bone": "Head",
+    "angles": [
+     3,
+     0,
+     0
+    ],
+    "source": "listen"
+   }
+  ],
+  "idle_accent": {
+   "name": "lens flex",
+   "period_s": 7.0,
+   "delay_s": 3.5,
+   "duration_s": 1.1,
+   "pose": {
+    "Cheek{S}": [
+     0,
+     16,
+     4
+    ],
+    "Head": [
+     8,
+     0,
+     0
+    ],
+    "Jaw": [
+     6,
+     0,
+     0
+    ],
+    "Front{S}": [
+     4,
+     0,
+     0
+    ]
+   }
+  },
+  "recovery": {
+   "body_drop": 0.12,
+   "breath_amp": 0.02,
+   "breath_period_s": 2.6,
+   "pose": {
+    "Head": [
+     -12,
+     0,
+     0
+    ],
+    "Jaw": [
+     4,
+     0,
+     0
+    ],
+    "Front{S}": [
+     14,
+     0,
+     0
+    ],
+    "FrontLower{S}": [
+     -10,
+     0,
+     0
+    ],
+    "Hind{S}": [
+     8,
+     0,
+     0
+    ],
+    "Cheek{S}": [
+     0,
+     -8,
+     0
+    ]
+   }
+  },
+  "casts": {
+   "CheekPop": {
+    "slot": 1,
+    "lead": "CheekL",
+    "socket": "CastOrigin",
+    "timing": {
+     "clock": "server",
+     "beats": 3,
+     "note": "M1 barrage: each beat the cheeks swell, then the head snaps forward and the mouth pops a glass bubble; the finisher swells both lenses fully"
+    },
+    "windup": {
+     "Cheek{S}": [
+      0,
+      18,
+      6
+     ],
+     "Head": [
+      8,
+      0,
+      0
+     ],
+     "Jaw": [
+      -2,
+      0,
+      0
+     ],
+     "Front{S}": [
+      -6,
+      0,
+      0
+     ]
+    },
+    "follow": {
+     "Cheek{S}": [
+      0,
+      -10,
+      0
+     ],
+     "Head": [
+      -10,
+      0,
+      0
+     ],
+     "Jaw": [
+      24,
+      0,
+      0
+     ],
+     "Front{S}": [
+      6,
+      0,
+      0
+     ]
+    },
+    "body": {
+     "windup": [
+      0,
+      -0.06,
+      0.08
+     ],
+     "follow": [
+      0,
+      0,
+      -0.14
+     ]
+    }
+   },
+   "FogbankRoll": {
+    "slot": 2,
+    "lead": "Jaw",
+    "socket": "Mouth",
+    "timing": {
+     "clock": "server",
+     "note": "E roamer: rears on the hind legs with a deep inhale, then drops onto the hands and blows the fog bank down the lane"
+    },
+    "windup": {
+     "Head": [
+      18,
+      0,
+      0
+     ],
+     "Jaw": [
+      18,
+      0,
+      0
+     ],
+     "Front{S}": [
+      28,
+      0,
+      0
+     ],
+     "FrontLower{S}": [
+      -18,
+      0,
+      0
+     ],
+     "Hind{S}": [
+      -14,
+      0,
+      0
+     ],
+     "HindLower{S}": [
+      16,
+      0,
+      0
+     ],
+     "Cheek{S}": [
+      0,
+      20,
+      0
+     ]
+    },
+    "follow": {
+     "Head": [
+      -14,
+      0,
+      0
+     ],
+     "Jaw": [
+      30,
+      0,
+      0
+     ],
+     "Front{S}": [
+      -12,
+      0,
+      0
+     ],
+     "FrontLower{S}": [
+      -24,
+      0,
+      0
+     ],
+     "Cheek{S}": [
+      0,
+      -12,
+      0
+     ]
+    },
+    "body": {
+     "windup": [
+      0,
+      0.22,
+      0.1
+     ],
+     "follow": [
+      0,
+      -0.12,
+      -0.3
+     ]
+    }
+   },
+   "FalseShore": {
+    "slot": 3,
+    "lead": "HindL",
+    "socket": "Mouth",
+    "timing": {
+     "clock": "server",
+     "note": "F clones: a deep load, a vertical leap in place as the copies hop out in a fan, and a tongue-lash on landing"
+    },
+    "windup": {
+     "Hind{S}": [
+      16,
+      0,
+      0
+     ],
+     "HindLower{S}": [
+      -14,
+      0,
+      0
+     ],
+     "HindPaw{S}": [
+      10,
+      0,
+      0
+     ],
+     "Head": [
+      -8,
+      0,
+      0
+     ],
+     "Front{S}": [
+      -8,
+      0,
+      0
+     ]
+    },
+    "follow": {
+     "Hind{S}": [
+      -34,
+      0,
+      4
+     ],
+     "HindLower{S}": [
+      40,
+      0,
+      0
+     ],
+     "HindPaw{S}": [
+      -34,
+      0,
+      0
+     ],
+     "Head": [
+      10,
+      0,
+      0
+     ],
+     "Jaw": [
+      34,
+      0,
+      0
+     ],
+     "Front{S}": [
+      24,
+      0,
+      0
+     ]
+    },
+    "body": {
+     "windup": [
+      0,
+      -0.16,
+      0.06
+     ],
+     "follow": [
+      0,
+      0.42,
+      -0.12
+     ]
+    }
+   },
+   "DoubleExposure": {
+    "slot": 4,
+    "lead": "Head",
+    "socket": "Eyes",
+    "timing": {
+     "clock": "server",
+     "note": "R time: arms spread and the head tilts as the field splits apart for 0.6 s; on the snap the arms clap in and the head jerks level"
+    },
+    "windup": {
+     "Front{S}": [
+      10,
+      -22,
+      -26
+     ],
+     "FrontLower{S}": [
+      0,
+      0,
+      -10
+     ],
+     "Head": [
+      6,
+      0,
+      18
+     ],
+     "Cheek{S}": [
+      0,
+      14,
+      0
+     ]
+    },
+    "follow": {
+     "Front{S}": [
+      6,
+      20,
+      18
+     ],
+     "FrontLower{S}": [
+      -16,
+      0,
+      8
+     ],
+     "Head": [
+      -6,
+      0,
+      -6
+     ],
+     "Jaw": [
+      12,
+      0,
+      0
+     ]
+    },
+    "body": {
+     "windup": [
+      0,
+      0.04,
+      0.04
+     ],
+     "follow": [
+      0,
+      -0.08,
+      -0.04
+     ]
+    }
+   },
+   "HallOfDew": {
+    "slot": 5,
+    "lead": "Head",
+    "socket": "Eyes",
+    "timing": {
+     "clock": "server",
+     "note": "Q beam: rises tall on extended hind legs and stares up while the lens walls rise, then bows and locks its gaze as the beams cross"
+    },
+    "windup": {
+     "Hind{S}": [
+      -22,
+      0,
+      0
+     ],
+     "HindLower{S}": [
+      26,
+      0,
+      0
+     ],
+     "HindPaw{S}": [
+      -20,
+      0,
+      0
+     ],
+     "Head": [
+      26,
+      0,
+      0
+     ],
+     "Front{S}": [
+      34,
+      0,
+      0
+     ],
+     "FrontLower{S}": [
+      -12,
+      0,
+      0
+     ],
+     "Cheek{S}": [
+      0,
+      22,
+      8
+     ]
+    },
+    "follow": {
+     "Hind{S}": [
+      -10,
+      0,
+      0
+     ],
+     "HindLower{S}": [
+      10,
+      0,
+      0
+     ],
+     "Head": [
+      -18,
+      0,
+      0
+     ],
+     "Jaw": [
+      14,
+      0,
+      0
+     ],
+     "Front{S}": [
+      -6,
+      0,
+      0
+     ],
+     "Cheek{S}": [
+      0,
+      -6,
+      0
+     ]
+    },
+    "body": {
+     "windup": [
+      0,
+      0.3,
+      0.08
+     ],
+     "follow": [
+      0,
+      0.08,
+      -0.1
+     ]
+    }
+   }
+  },
+  "rig": "FogglassRig",
+  "rig_note": "ReplicatedStorage model name for this species (private hook: spawnPet prefers a profiled rig over the native/atlas model)."
+ },
+ "casts": [
+  "CheekPop",
+  "FogbankRoll",
+  "FalseShore",
+  "DoubleExposure",
+  "HallOfDew"
+ ],
+ "casts_source": "reference-analysis/build/production/pet-ability-overhaul/roster-2-mind-magic-and-reality.md (S11 Fogglass: M1 Cheek pop, E Fogbank roll, F False shore, R Double exposure, Q Hall of dew)",
+ "kit": {
+  "source_note": "Template pilot 29 Nov. Image 1 is the S11 holo card front cropped to the frog. Images 2-3 are the owner-approved PetReference3 Mesa Ram gameplay frames (1:09 and 1:14) used for Prismhorn kit 7: a studded-toy creature with overlapping plates and visible joints. Design reference: the native S11 neutral model in world/art/NextTen (raised eye turrets, stepped cheek lens rims, folded hind legs).",
+  "pack_render": "D:/Roblox/SuperheroPets/pet-forge/S11/kit/pack-render.png",
+  "pack_render_source": {
+   "file": "D:/Roblox/SuperheroPets/holo-cards/fronts/S11.png",
+   "crop_xywh": [
+    78,
+    296,
+    618,
+    436
+   ]
+  },
+  "construction": [
+   {
+    "path": "D:/Roblox/SuperheroPets/pet-forge/Prismhorn-reference-only-prompt/02-mesa-ram-quarter.jpg",
+    "borrow": "the depth between the brow, eye and muzzle and how a chunky toy creature carries its weight over its limbs",
+    "timestamp": "PetReference3 1:09"
+   },
+   {
+    "path": "D:/Roblox/SuperheroPets/pet-forge/Prismhorn-reference-only-prompt/03-mesa-ram-flank.jpg",
+    "borrow": "the way broad overlapping plates step down the back and flank and how each limb bends at visible joints beneath them",
+    "timestamp": "PetReference3 1:14"
+   }
+  ],
+  "identity": "Fogglass, a stone-grey treefrog illusionist that inflates its cheek sacs into smoky glass lenses",
+  "identity_borrow": "the stone-grey skin with cream camouflage blotches, the pale mint swirl on the back, the large amber eyes, the wide happy mouth with a pink tongue and the two round pale sea-green cheek sacs",
+  "form": "Crouch Fogglass low and alert, ready to hop, not jumping: a broad flat body, a wide low head set straight ahead and no tail. Fold one strong hind leg at each hip in three clear segments: a thick thigh angled forward and out from the hip, a shank folded back beside it so the knee points forward and out, and a long flat rear foot with long webbed toes ending in round toe pads, resting on the ground and pointing forward and out, with the heel tucked up under the hip. Keep a thin visible gap between each thigh and the flank and between each shank and its thigh. Set two slender forelimbs under the chest, each bending at a visible elbow to a small hand with four splayed fingers and round toe pads planted ahead of the body. Put the four feet in separate quadrants, the hind feet wider apart than the hands, with daylight between the limbs and the belly in the front and back views. Raise two rounded eye turrets on top of the head, separated by a clear dip. Mount one round inflated cheek sac on each side of the jaw just behind the mouth corners, each a sphere about a sixth of the body width, attached at its back.",
+  "construction_text": "Build the back and outer thighs from broad overlapping stone-grey plates that step down from the spine to the flanks, each lower edge lifted slightly so a thin darker seam shows beneath it, with the cream camouflage blotches riding on the plates and the pale mint swirl on the back plate. Keep the belly, throat and inner limbs as smoother pale cream planes. Seat each cheek sac in a thick dark-green rim ring with a visible thickness, so the smoky pale-green sac reads as a glass lens set in an opaque bezel. Give each eye turret a raised lid ridge, and give the toe pads round thick discs.",
+  "expression": "Give Fogglass the pack's bright, mischievous expression. Seat a large amber eye in the front of each turret with a horizontal dark pupil and a heavy upper lid ridge that overhangs it slightly. Cut a wide smiling mouth across the front of the head from cheek sac to cheek sac, slightly open to show the pink tongue, under a projecting rounded upper lip with two small nostrils on top. In profile, the eye turret, the lid ridge, the upper lip and the cheek sac should break the contour. Keep the expression legible in single-color clay.",
+  "lead": "nose",
+  "baseline": "toe-pad baseline",
+  "lowest": "toe pads",
+  "landmarks": [
+   "the eye turrets",
+   "the cheek sacs",
+   "the knees",
+   "the toe pads"
+  ],
+  "margins": [
+   "the eye turrets",
+   "the cheek sacs",
+   "the knees",
+   "the rear toes"
+  ],
+  "detail": "Show the thickness of the cheek-sac rims, the lid ridges and the edges of the lifted back plates.",
+  "anatomy_checks": [
+   "no tail",
+   "two folded hind legs, each showing thigh, knee, shank and a long flat rear foot",
+   "two slender forelimbs with small four-fingered hands",
+   "two raised eye turrets",
+   "two separate round cheek sacs set in rims",
+   "daylight between limbs and belly in front and back views"
+  ],
+  "size_studs": [
+   2.4,
+   1.9,
+   2.3
+  ],
+  "size_note": "designs.json card size (width x height x length). The native lineup model is 5.75 x 4.01 x 5.77 (1.43 : 1 : 1.44); the card box is 1.26 : 1 : 1.21. Selection tolerance is 20%.",
+  "symmetric": true,
+  "expected_large_components": {},
+  "generator": "Codex CLI image_generation (owner ChatGPT allowance) via generate_sheets.py"
+ },
+ "placement": {
+  "roster": "S11 Fogglass (new FogglassRig)",
+  "pack": "per world-one-pet-drops.md (Rare collection)",
+  "drop": "World One drop per world-one-pet-drops.md",
+  "shop": "per pack",
+  "card_portrait": "existing S11 holo card art (4:5 and 2:3 via shared card renderer)",
+  "note": "Native neutral model in world/art/NextTen is design reference only; the Tripo body replaces it."
+ }
+}

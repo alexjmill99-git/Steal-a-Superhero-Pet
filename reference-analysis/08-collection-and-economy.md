@@ -2,6 +2,8 @@
 
 At 03:16 one Rookie Pack yields **three owned copies across two new card types**. At 08:21 the Index reads **7/77** even though the inventory owns more than seven copies. At 08:14 one of those discoveries changes from a $38/s producer into the player’s fighting card. The game needs distinct records for a pack, a discovered type, a stack of copies, a combat selection and a base assignment.
 
+Unprefixed timestamps below refer to the original recording, A. **Fresh** timestamps refer to [GameReferenceFresh.mp4](../GameReferenceFresh.mp4). The fresh run follows the same systems through a full carrier, higher-tier packs, two-copy draws on an evolved species and seven normal rebirths.
+
 ## From a chest to an owned card
 
 | State | What the player sees | Transition in the footage |
@@ -23,6 +25,21 @@ At 03:16 one Rookie Pack yields **three owned copies across two new card types**
 | 06:40–06:42 | Fighter | Kicker, Toxic, Sparky |
 
 The four openings plus the initial Puncher produce 13 owned copies. The later counts reconcile as Slugger 3, Kicker 3, Toxic 2, Sparky 2, and one each of Brawler, Frostbite and Puncher. This is an audit of this sequence, not a drop-rate estimate. The limited paid packs in the shop explicitly advertise one card per pack. Use the product definition when interpreting quantity.
+
+**Fresh single-wrapper yields.** These openings link a wrapper consumed to the number of cards revealed. The same species can appear more than once, including twice at its current evolved level.
+
+| Wrapper | Draws in a single observed opening | One recorded result |
+| --- | ---: | --- |
+| Rookie | 3 | Slugger, Slugger, Brawler (A 03:14–03:17). The full unboosted Rookie odds panel is transcribed at Fresh 02:11–02:18. [Opening and chances](17a-fresh-opening.md) |
+| Hero | 3 | Brawler, Splash, Frostbite (Fresh 22:05). |
+| Fighter | 3 | Kicker, Guardian, Magnetron (Fresh 22:15). |
+| Champion | 3 | Sparky, Lazer, Mecha (Fresh 22:24). |
+| Legend | 4 | Frostbite twice, Chrono, Sun King (Fresh 23:10–23:19). [Single-pack prompt and result](evidence/fresh-mid-collection.jpg) |
+| Elite | 4 | Guardian, Lazer, Magnetron, Mecha (Fresh 27:53). The claimed Elite reward later gives two evolved Magnetrons (29:45–29:53). [Late-run pack and evolution evidence](17c-fresh-late.md) |
+
+Tie the authored reward count to each wrapper. Batch-opening multiple wrappers combines their reveals. The sample establishes the six listed standard wrappers and leaves the yield of later tiers open. Index rows can themselves award a wrapper, creating another chance at a discovery without entering combat.
+
+**Card Shrine.** Its locked screen names Dominus Infernus at Fresh 06:47–07:12. The fifth boss's defeat at 25:46 explicitly unlocks it. The recording establishes the prerequisite. A post-unlock visit showing its available actions, input and resulting reward would settle how to implement the shrine itself. [Fifth-boss unlock](evidence/fresh-mid-gates-and-cargo.jpg)
 
 ### Verified card examples at Level 1
 
@@ -56,13 +73,29 @@ At 07:04.25, Holder 10 is open after “Best cards placed: 6.” Kicker ×3 appe
 - **Discovery.** Index starts at 1/77, rises to 3/77 after the first Rookie Pack and reads 7/77 after the later openings. Four Common entries complete a row and expose Claim. Earlier the same row advertises +5% next to cash/Power symbols. The overall bonus still reads +0% at 08:24.7; completing the row and applying its bonus are separate moments.
 - **Finding a missing card.** Undiscovered entries are silhouettes with locks and question marks. A discovered card’s detail lists packs and “1 in N” values. Puncher and Slugger show Rookie 1 in 6, Hero 1 in 9 and Fighter 1 in 13 in their respective detail views. Common, Uncommon, Rare, Epic and Legendary row labels are seen as the index scrolls. These examples do not establish the complete loot table.
 
+Fresh 02:45–03:01 scrolls the entire Index. The ten ordinary rarity rows hold 4 Common, 4 Uncommon, 4 Rare, 4 Epic, 4 Legendary, 3 Mythic, 3 God, 3 Secret, 2 Cosmic and 2 Ancient cards. The next header reads **Exclusive 0/44 · Robux & limited packs**. That accounts for all 77 entries. Multiple boss wrappers can point to the same ordinary species. [Upper-row counters](evidence/world-one-index-rows.jpg) · [Exclusive grid](evidence/world-one-exclusive-slots.jpg)
+
+### Completed Index rows on the fresh account
+
+| Row | Fresh claim | What changes |
+| --- | --- | --- |
+| Common, 4/4 | 09:55 | +5% Cash & Power and one Hero Pack. Its three cards include Mecha, which the player uses against later bosses. |
+| Rare, 4/4 | 22:52–22:53 | +10 percentage points and one Champion Pack. The aggregate goes from +5% to +15% at 20/77 discovered. |
+| Legendary, 4/4 | 22:55–22:56 | +15 percentage points and one Legend Pack. The header now reads +30% at the same discovery count. Uncommon is still 3/4. The additional Legend supplies the God card Sun King at 23:19. |
+| Uncommon, 4/4 | 28:35–28:40 | +5 percentage points and one Fighter Pack. The later claim is consistent with the incomplete row seen when Rare and Legendary paid out. |
+| Epic, 4/4 | 28:35–28:40 | +10 percentage points and one Elite Pack. The aggregate moves from +35% to +45%. Both fresh reward wrappers are visible at 29:28. |
+
+Discovery, row completion and claiming are separate events. The player can claim a higher rarity while an earlier row is incomplete. The live header, checkmark, confetti and wrapper give immediate feedback. The footage measures the displayed bonuses and granted wrappers; isolating the per-tick multiplier formula would require holding the other modifiers constant. [Index claims and loadout changes](17b-fresh-middle.md) [Later claims and openings](17c-fresh-late.md)
+
+**Evolved duplicates and bulk use.** At Fresh 28:42–28:45, Merge All reports four merges and takes Magnetron from Level 1 ×6 to Level 2 ×2. At 29:45–29:53, the Elite pack gives two more Magnetrons at Level 2 and the grid reads Level 2 ×4. The species keeps its level and rate. [Fusion and duplicate evidence](15-duplicate-placement-and-evolution.md)
+
 ## Sources, sinks and purchasing power
 
 | Resource | Visible sources | Visible uses or exposures |
 | --- | --- | --- |
 | Cash, green bills and $ | Starts at $100; enemy K.O.s, boss chest rewards and base cash/second. Cash bundles and green totals appear during combat. | Bench, stat upgrades, trails, auras and potions. The same wallet that is short for a $250 bench at 02:04 can pay $3K for a trail at 07:45. |
 | Power / level progress | Bench repetitions, battle/loot rewards and a free +5K shop step. A completed level increases maximum HP early in the run. | Gates/objectives, rebirth eligibility and combat progression. A larger Power total is insufficient to establish affordability or survival on its own. |
-| Pack capacity | Base upgrade menu shows five packs before upgrades. Wrapper count travels with the avatar. | Limits an expedition’s carried loot. Three are lost below capacity on death. Behavior when trying to take a sixth pack is unverified. |
+| Pack capacity | Base upgrade menu starts at five. Fresh 30:46–31:02 shows $5K to increase from five to six, $20K quoted next and ten slots at rank 5/10. | At Fresh 21:18–21:56 the player opens more chests while full. Currency and Power still arrive, an overflow warning appears and five wrappers bank. With ten slots, a later 6/10 return credits six packs (39:45), including a repeat win on the same boss. [Capacity and bank frames](evidence/fresh-mid-gates-and-cargo.jpg) |
 | Cards, copies and discoveries | Combat/chest packs, daily reward and paid shop offers. | One fighting card, home income, five-copy fusion requirement and Index sets. Card-detail screens express utility before the player has to select a role. |
 | Robux | Displayed by the Roblox currency icon, including on buttons with colored backgrounds. | Fixed card, packs, boosts, currency, upgrade shortcuts, luck, skip and recovery offers. See [the shop chapter](05-monetization.md) and [three native product prompts in B](12-second-recording.md). |
 
@@ -73,10 +106,10 @@ At 07:04.25, Holder 10 is open after “Best cards placed: 6.” Kicker ×3 appe
 | Stats · 01:02–01:07 | Cash Multiplier ×1, level 0/50, $1.5K. Max Health +0%, 0/50, first FREE. Carry Capacity 5, 0/10, $5K. Crit Chance 10%, 0/50, $2K. Ability Cooldown −0%, 0/50, $2.5K. Streak Time 5s, 0/50, $1K. | Free health purchase at 03:50–03:51 visibly grants +10%, changes the next price to $775 and raises HUD max HP from 444 to 488. Other rows are offers here. |
 | Bench · A 00:24, 03:47, 07:20; B 00:07–00:13 | $250 for 1 → 2, then $315. B shows $20.2K, $25.4K and $32K paid in succession, then $40.4K quoted for 23 → 24. | The bench stays usable through the upgrades and purchase prompts. A neighbor's sign quotes $256K for 31 → 32. [Second recording](12-second-recording.md) |
 | Trails · 04:01–04:03, 07:45–07:46 | Walk speed 30 before White. White free +8; Lime $3K +15; Sky $15K +22; Bubblegum $60K +30; Frost $240K +40. Menu shows 14 total. | White yields 38. Buying and equipping Lime yields 45 with 2/14 owned. The two bonuses replace one another in these displayed totals. |
-| Auras · 04:09–04:11, 07:56–07:59 | 14 total. Glow free ×1.5 Power & HP, Windy $9K ×2, Cold $45K ×3, Emerald $180K ×4, Lightning $820K ×5. | Glow becomes equipped and max HP rises to 733 at Level 23. The attempt at Windy leads to a cash offer. A successful Windy grant is unobserved. |
-| Potions · 04:23–04:25 | Luck, Power and Strength bottles; 3/3 stock each, zero owned, $10K or 19 Robux each. Each promises ×1.5 to its respective stat for 5:00. The Strength bottle names Damage. | The countdown to new stock reads about 24:42; Restock is 29 Robux. Inventory consumption, stacking and expiration remain unknown. |
-| Rebirth · 01:00–01:01 | Level 10 first requirement; ×1 → ×1.5 cash and Power. | UI says cash kept, Power reset. Skip Rebirth is a separately priced shortcut. Standard, paid and subsequent rebirths are untested. |
+| Auras · 04:09–04:11, 07:56–07:59 | 14 total. Glow free ×1.5 Power & HP, Windy $9K ×2, Cold $45K ×3, Emerald $180K ×4, Lightning $820K ×5. | A's attempt at Windy opens a cash offer. Fresh buys Windy at 10:39, Cold around 12:17, Emerald at 17:29 and Lightning at 24:10. Lightning takes displayed max HP from 14.2K to 17.7K at Level 69. |
+| Potions · A 04:23–04:25; Fresh 17:31–17:45, 24:49–24:56 | A shows Luck, Power and Strength (Damage). Fresh visibly stocks **Luck, Power and Health Potion I**. Base slots hold up to three, $10K or 19 Robux each, ×1.5 for 5:00. | Fresh lets the player buy stock into Items, then **Use** each bottle. Two of one kind show ×1.5 with nearly ten minutes left. Using another at 24:53–24:55 adds five minutes to the running timer. The three types coexist and consuming the last items restores the empty state. A matched pair of per-species odds panels would establish what Luck changes in the displayed table. |
+| Rebirth · A 01:00–01:01; Fresh 31:18–33:42 | Level 10 first requirement, ×1 → ×1.5 Cash & Power. Fresh shows seven normal rebirths, reaching ×4.5. | The player keeps the wallet, evolved cards, income assignments, trainer tier, expanded capacity and prior boss checks. The first reset shows Level 1, 0 Power and 0/100 XP; the temporary boost timer continues. [Recorded thresholds and retention](17c-fresh-late.md) |
 
 ## Tuning questions for the build
 
-Test two clean routes, one taking the +5K claim and one leaving it untouched. Record time to first boss, first $250, first three-card reveal and first $/s. Then run the same zone with the same card on a holder and in combat. Compare cash per minute, boss duration and packs banked per trip. These measures expose whether equipping the stronger card pays for the income forgone. The present run supplies the $38/s opportunity cost; it cannot establish the optimal loadout for the population.
+The two first-session references now exist. A accepts the free +5K. In Fresh the first playable HUD appears at 00:49, Noob King falls at 01:29.5 and the Rookie wrapper banks at 01:58.5. Use the latter as the initial earned route in the pet prototype. Compare cash per minute, boss time and packs banked when the same strong pet fights or earns at home. A demonstrates a $38/s opportunity cost for Frostbite. Fresh shows that a new card from a free row-completion reward can change the next expedition's kit. [Unboosted first-session progression](17a-fresh-opening.md)

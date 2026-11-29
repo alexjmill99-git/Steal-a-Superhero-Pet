@@ -1,0 +1,885 @@
+{
+ "id": "S27",
+ "name": "Deepcall",
+ "extends": "tools/pet_forge/species/S27.json",
+ "template_pilot": {
+  "template": "swimmer",
+  "worker": "claude-pilot-swimmer-1129",
+  "brief": "reference-analysis/build/production/template-pilot-handoff.md",
+  "budget_credits": 150,
+  "status": "integrated 29 Nov: main place 80629123213061 v214 (ReplicatedStorage.DeepcallRig); checkout world/art/Pilots/DeepcallRig.rbxmx mapped in code.project.json"
+ },
+ "topology": "aquatic",
+ "tripo_topology": "aquatic",
+ "bodyplan": "bodyplans/swimmer.json",
+ "work": "D:/Roblox/SuperheroPets/pet-forge/S27/tripo/textured-1129",
+ "game": {
+  "fit_axis": "z",
+  "studs_per_unit": 20,
+  "fit_studs": 20,
+  "fit_note": "Owner decision 29 Nov: Deepcall is a huge whale, several times the player but not real-life size (a humpback at this game's human scale would be ~48 studs). Fitted to 20 studs long: 11.2 x 14.4 x 20 studs (fluke raised), body ~2x and length ~3.6x the 5.5-stud avatar. Large species get their own sizes (pet-atlas README, Size by species).",
+  "hover": {
+   "height_studs": 0.9,
+   "note": "Species card rig: floats on a shallow water ribbon; the ribbon is VFX under the body, not model."
+  },
+  "palette": {
+   "indigo": "4a3a8c",
+   "indigo_dark": "2c2160",
+   "cream": "f3e3c3",
+   "gold": "d9a640",
+   "violet_eye": "9a7fd6",
+   "tongue": "e8708a"
+  }
+ },
+ "studs": {
+  "basecolor": "D:/Roblox/SuperheroPets/pet-forge/S27/tripo/textured-1129/fbx/tripo_convert_01a228e4-93ba-785e-ac7a-25c3cf486e2c.fbm/tripo_rgb_01a228e3-7310-76dd-9d75-8692588a4f9f.jpg",
+  "surface": "D:/Roblox/SuperheroPets/pet-forge/S27/tripo/textured-1129/surface-for-bake-yfront.npz",
+  "surface_note": "read_surface.py output rotated about Z ((x,y)->(y,-x)): the Tripo FBX has its length on Blender X with the snout at +X, and bake_studs.py reads front from low Y. Positions only; mesh and UVs untouched.",
+  "out": "D:/Roblox/SuperheroPets/pet-forge/S27/tripo/textured-1129/stud-finish",
+  "fit_axis_blender": 1,
+  "fit_studs": 20,
+  "front": "low_y",
+  "colour": [
+   [
+    "b",
+    ">",
+    70
+   ],
+   [
+    "r",
+    "<",
+    120
+   ],
+   [
+    "b",
+    ">",
+    "r",
+    1.2
+   ]
+  ],
+  "colour_note": "indigo hide (texture median 67,47,97); cream belly/spots/blowhole ring, gold seam and fluke rim, pink mouth and violet eye fail the test and stay smooth",
+  "studded": [
+   {
+    "front": [
+     0.22,
+     0.86
+    ],
+    "up": [
+     0.38,
+     1.0
+    ],
+    "absx": [
+     0,
+     0.26
+    ]
+   }
+  ],
+  "studded_note": "the back hide plates from behind the head to the tail stock; head (tubercles, eye, mouth), pectoral flippers and the fluke stay smooth trim"
+ },
+ "rig": {
+  "source_fbx": "D:/Roblox/SuperheroPets/pet-forge/S27/tripo/textured-1129/fbx/tripo_convert_01a228e4-93ba-785e-ac7a-25c3cf486e2c.fbx",
+  "tripo_rigged": "D:/Roblox/SuperheroPets/pet-forge/S27/tripo/textured-1129/tripo-rig/Deepcall-tripo-rigged-pecfix.glb",
+  "tripo_rigged_raw": "D:/Roblox/SuperheroPets/pet-forge/S27/tripo/textured-1129/tripo-rig/Deepcall-tripo-rigged.fbx",
+  "tripo_rig_fix": {
+   "why": "Tripo aquatic rig 01a228e6-5674 gave the +X (game R) pectoral one bone (tripo::Head_3) whose weights bled onto 303 head-top vertices around the blowhole rings; raising the right flipper folded the head top (deform_check 9-39 flipped tris, all Head vertices on the rings).",
+   "fix": "free weight post-processing (handoff Rig retry step 2): D:/Roblox/SuperheroPets/pet-forge/S27/tripo/mirror_pectoral_weights.py gives every +X vertex the weights of its mirror vertex (mesh mirrors exactly: median distance 1e-7) with the -X chain bone_12..14 remapped to Head_3, and strips Head_3 from centre-plane vertices; bones and surface fingerprint unchanged.",
+   "report": "D:/Roblox/SuperheroPets/pet-forge/S27/tripo/textured-1129/tripo-rig/mirrorfix-report.json"
+  },
+  "blender_front": "+X",
+  "studs_per_unit": 20,
+  "studs_per_unit_note": "Tripo source length 1.0 unit along Blender X -> 20 studs (owner decision 29 Nov: huge whale)",
+  "maps": {
+   "Color": "D:/Roblox/SuperheroPets/pet-forge/S27/tripo/textured-1129/stud-finish/Deepcall-BaseColor.png",
+   "Normal": "D:/Roblox/SuperheroPets/pet-forge/S27/tripo/textured-1129/stud-finish/Deepcall-Normal.png",
+   "Roughness": "D:/Roblox/SuperheroPets/pet-forge/S27/tripo/textured-1129/stud-finish/Deepcall-Roughness.png"
+  },
+  "rig_name": "DeepcallRig",
+  "local_content": "SuperheroPetTemplatePilots",
+  "tail_axis": "pitch",
+  "tail_axis_note": "Whale fluke is horizontal and beats up and down (template swimmer: per-species tail_axis; L02 later uses yaw plus a Sail bone).",
+  "sockets": {
+   "CastOrigin": {
+    "parent": "Head",
+    "at": "extreme",
+    "bone": "Head",
+    "axis": "-z",
+    "note": "The mouth front: every move is a call, released from the open mouth."
+   },
+   "Blowhole": {
+    "parent": "Head",
+    "at": "extreme",
+    "bone": "Head",
+    "axis": "+y",
+    "note": "Species card rig: blowhole socket tilts forward with the head's nod; spout and call pulse leave here and must clear the forehead."
+   },
+   "FlukeTip": {
+    "parent": "Fluke",
+    "at": "extreme",
+    "bone": "Fluke",
+    "axis": "+z",
+    "note": "Tide call finisher fluke slap and Q breach landing."
+   },
+   "FlipperTipL": {
+    "parent": "PectoralL",
+    "at": "extreme",
+    "bone": "PectoralL",
+    "axis": "-y"
+   },
+   "FlipperTipR": {
+    "parent": "PectoralR",
+    "at": "extreme",
+    "bone": "PectoralR",
+    "axis": "-y"
+   },
+   "GroundFX": {
+    "parent": "Body",
+    "at": "floor_centre",
+    "note": "Water ribbon and floor-summon origin under the body"
+   },
+   "PortraitAim": {
+    "parent": "Head",
+    "at": "centroid",
+    "bone": "Head",
+    "note": "Card and collection portrait aim"
+   },
+   "Label": {
+    "parent": "Body",
+    "at": "above_top",
+    "clearance_studs": 0.6,
+    "note": "Clears the raised fluke"
+   }
+  },
+  "region_bones_note": "Jaw added at S4 on the real rig (reason in rig.regions). No others: pectorals, tail and fluke come from Tripo bones.",
+  "body_bone": "tripo::Head_0",
+  "body_bone_note": "Pivot Body at mid-body (Tripo Head_0, z 0) instead of Tripo's rear hub Spine_0 (z +0.12), so banking and pitching turn about the barrel's centre.",
+  "regions": [
+   {
+    "bone": "Jaw",
+    "parent": "Head",
+    "box": {
+     "x": [
+      -0.22,
+      0.22
+     ],
+     "y": [
+      0.2,
+      0.49
+     ],
+     "z": [
+      -0.52,
+      -0.24
+     ]
+    },
+    "pivot": [
+     0,
+     0.5,
+     -0.24
+    ],
+    "feather": 0.09,
+    "take_from": [
+     "Head",
+     "Body"
+    ],
+    "mirror": false,
+    "reason": "Casts and expression: every Deepcall move is a call released from the open mouth (Tide call, Shark run, Whirlpool, Sea wall, Release the deep), and the AGENTS.md expression rule asks for a physical mouth; the lower jaw opens on each call's release."
+   }
+  ],
+  "cloud": {
+   "model_asset": 108884974905973,
+   "mesh": "rbxassetid://94763909206994",
+   "maps": {
+    "Color": "rbxassetid://116417952890012",
+    "Normal": "rbxassetid://92620394985592",
+    "Roughness": "rbxassetid://129880993474718"
+   },
+   "checkout_file": "world/art/Pilots/DeepcallRig.rbxmx",
+   "sha256": "4613dc364500e33880e993b14a580350fdc7b227c377dcbf6d48f5fb2fc3ddd0",
+   "saved_version": 214,
+   "private_tests_note": "prepare_private.py keeps mapped rigs; nothing special needed.",
+   "checkout_note": "29 Nov: the binary .rbxm broke Rojo (AnimationController.Tags type); replaced by an .rbxmx written from the cloud rig's instance tree (26 instances, no tags/attributes). Studio comparison against Model 108884974905973: 25/25 descendants identical, same pivot; Play spawns and animates."
+  }
+ },
+ "motion": {
+  "kind": "swimmer",
+  "note": "Swim cycle on Tripo aquatic bones: travelling wave TailBase -> TailStock -> Fluke on pitch (whale), heave, head nod (card: blowhole tilts with the nod), pectoral scull a quarter beat ahead, banked head-first turns with the tail countering and the outside flipper opening. Floats over a water ribbon (hover).",
+  "lead_joint": "TailBase",
+  "lead_joint_note": "A whale's stroke starts at the rear body and travels to the fluke; casts are calls led by the Jaw (mouth) or the fluke.",
+  "cycle": {
+   "idle_s": 3.2,
+   "travel_s": 1.5
+  },
+  "breath": {
+   "amp": 0.143,
+   "period_s": 3.4
+  },
+  "bob": {
+   "idle": 0.0,
+   "travel": 0.0,
+   "note": "heave comes from swim.heave"
+  },
+  "hover": {
+   "studs": 2.5,
+   "note": "Follower float (generic PetController hook from apply_hook.py): the rig's floor pivot follows at ground + 2.5 in every role except Recovery (ground + 0). At 20 studs the flipper tips are the lowest point and a 14 deg bank drops the outer tip ~1.35 studs, so 2.5 keeps ~1.1 studs of clearance over the water ribbon."
+  },
+  "swim": {
+   "tail_axis": "pitch",
+   "chain": [
+    "TailBase",
+    "TailStock",
+    "Fluke"
+   ],
+   "tail_amp_deg": [
+    5,
+    11,
+    20
+   ],
+   "tail_lag": 0.75,
+   "idle_scale": 0.35,
+   "heave": 0.381,
+   "body_pitch_deg": 3,
+   "head_nod_deg": 3,
+   "pec_roll_deg": 4,
+   "pec_roll_amp_deg": 9,
+   "pec_sweep_deg": 6,
+   "pec_sweep_amp_deg": 6,
+   "pec_lead": 1.57,
+   "travel_pitch_deg": -4
+  },
+  "springs": {
+   "Body": 14,
+   "Head": 18,
+   "Jaw": 26,
+   "TailBase": 14,
+   "TailStock": 12,
+   "Fluke": 10,
+   "Fluke{S}": 10,
+   "Pectoral{S}": 16
+  },
+  "turn": {
+   "style": "bank",
+   "full_rate": 2.5,
+   "lean_deg": 14,
+   "head_lead_deg": 10,
+   "tail_counter_deg": 8,
+   "wing_bank_deg": 12,
+   "wing_bank_note": "flipper bank: the outside pectoral opens and the inside one tucks"
+  },
+  "secondary": [
+   {
+    "bone": "Fluke{S}",
+    "angles": [
+     6,
+     0,
+     0
+    ],
+    "source": "step",
+    "note": "lobes flex behind the stroke"
+   },
+   {
+    "bone": "Jaw",
+    "angles": [
+     -2,
+     0,
+     0
+    ],
+    "source": "listen"
+   }
+  ],
+  "idle_accent": {
+   "name": "spout and hum",
+   "period_s": 7.5,
+   "delay_s": 3,
+   "duration_s": 1.2,
+   "pose": {
+    "Head": [
+     9,
+     0,
+     0
+    ],
+    "Jaw": [
+     -10,
+     0,
+     0
+    ],
+    "TailStock": [
+     -8,
+     0,
+     0
+    ],
+    "Fluke": [
+     -12,
+     0,
+     0
+    ],
+    "Pectoral{S}": [
+     0,
+     -6,
+     -8
+    ]
+   },
+   "note": "head lifts so the Blowhole socket clears the forehead, a short hum through the parted jaw, fluke lifts"
+  },
+  "recovery": {
+   "body_drop": 0.476,
+   "breath_amp": 0.119,
+   "breath_period_s": 3.0,
+   "pose": {
+    "Pectoral{S}": [
+     0,
+     26,
+     -12
+    ],
+    "Head": [
+     -14,
+     0,
+     0
+    ],
+    "Jaw": [
+     -4,
+     0,
+     0
+    ],
+    "TailBase": [
+     8,
+     0,
+     0
+    ],
+    "TailStock": [
+     10,
+     0,
+     0
+    ],
+    "Fluke": [
+     12,
+     0,
+     0
+    ]
+   },
+   "note": "Recovery rests at ground + 0 (hook). Recovery pose lifts the lowest point (flipper tips) to +0.148 x 4.762 = +0.705 studs; with body_drop 0.476 and breath 0.119 the lowest point stays at +0.11 (limit -0.05). Values scaled x4.762 for the 20-stud whale."
+  },
+  "casts": {
+   "S27BellNote": {
+    "slot": 1,
+    "lead": "Jaw",
+    "socket": "CastOrigin",
+    "note": "interim (claude-pilot-swimmer-1129, 29 Nov): authored for the template pilot from the roster-4 kit; the ability overhaul replaces it when S27's kit migrates (claude-ability-coordinator-1128, #1456)",
+    "timing": {
+     "clock": "server",
+     "beats": 3,
+     "note": "Tide call: three calls (swordfish, crab claw, fluke); each beat the head rears and the jaw snaps open; the finisher slaps the fluke down"
+    },
+    "windup": {
+     "Head": [
+      10,
+      0,
+      0
+     ],
+     "Jaw": [
+      -8,
+      0,
+      0
+     ],
+     "TailBase": [
+      -6,
+      0,
+      0
+     ],
+     "TailStock": [
+      -12,
+      0,
+      0
+     ],
+     "Fluke": [
+      -20,
+      0,
+      0
+     ],
+     "Pectoral{S}": [
+      0,
+      -6,
+      -10
+     ]
+    },
+    "follow": {
+     "Head": [
+      -12,
+      0,
+      0
+     ],
+     "Jaw": [
+      -18,
+      0,
+      0
+     ],
+     "TailBase": [
+      8,
+      0,
+      0
+     ],
+     "TailStock": [
+      18,
+      0,
+      0
+     ],
+     "Fluke": [
+      30,
+      0,
+      0
+     ],
+     "Pectoral{S}": [
+      0,
+      8,
+      6
+     ]
+    },
+    "body": {
+     "windup": [
+      0.0,
+      0.476,
+      0.714
+     ],
+     "follow": [
+      0.0,
+      -0.571,
+      -0.952
+     ]
+    }
+   },
+   "S27SoundingBell": {
+    "slot": 2,
+    "lead": "TailBase",
+    "socket": "CastOrigin",
+    "note": "interim (claude-pilot-swimmer-1129, 29 Nov): authored for the template pilot from the roster-4 kit; the ability overhaul replaces it when S27's kit migrates (claude-ability-coordinator-1128, #1456)",
+    "timing": {
+     "clock": "server",
+     "note": "Shark run: coils, then one power stroke drives it forward down the lane, jaws open as the sharks breach"
+    },
+    "windup": {
+     "Pectoral{S}": [
+      0,
+      30,
+      -10
+     ],
+     "Head": [
+      -8,
+      0,
+      0
+     ],
+     "TailBase": [
+      -10,
+      0,
+      0
+     ],
+     "TailStock": [
+      -16,
+      0,
+      0
+     ],
+     "Fluke": [
+      -22,
+      0,
+      0
+     ]
+    },
+    "follow": {
+     "Pectoral{S}": [
+      0,
+      34,
+      -4
+     ],
+     "Head": [
+      10,
+      0,
+      0
+     ],
+     "Jaw": [
+      -16,
+      0,
+      0
+     ],
+     "TailBase": [
+      10,
+      0,
+      0
+     ],
+     "TailStock": [
+      20,
+      0,
+      0
+     ],
+     "Fluke": [
+      28,
+      0,
+      0
+     ]
+    },
+    "body": {
+     "windup": [
+      0.0,
+      0.238,
+      1.19
+     ],
+     "follow": [
+      0.0,
+      0.0,
+      -2.857
+     ]
+    }
+   },
+   "S27BottomEcho": {
+    "slot": 3,
+    "lead": "Body",
+    "socket": "GroundFX",
+    "note": "interim (claude-pilot-swimmer-1129, 29 Nov): authored for the template pilot from the roster-4 kit; the ability overhaul replaces it when S27's kit migrates (claude-ability-coordinator-1128, #1456)",
+    "timing": {
+     "clock": "server",
+     "note": "Whirlpool: rolls onto its side and sweeps the tail sideways in a circle over the spinning water"
+    },
+    "windup": {
+     "Body": [
+      0,
+      0,
+      -24
+     ],
+     "Head": [
+      0,
+      -14,
+      0
+     ],
+     "PectoralL": [
+      0,
+      -6,
+      10
+     ],
+     "PectoralR": [
+      0,
+      8,
+      -18
+     ],
+     "TailBase": [
+      0,
+      14,
+      0
+     ],
+     "TailStock": [
+      0,
+      18,
+      0
+     ],
+     "Fluke": [
+      0,
+      16,
+      0
+     ]
+    },
+    "follow": {
+     "Body": [
+      0,
+      0,
+      28
+     ],
+     "Head": [
+      0,
+      16,
+      0
+     ],
+     "PectoralL": [
+      0,
+      8,
+      -18
+     ],
+     "PectoralR": [
+      0,
+      -6,
+      10
+     ],
+     "TailBase": [
+      0,
+      -16,
+      0
+     ],
+     "TailStock": [
+      0,
+      -22,
+      0
+     ],
+     "Fluke": [
+      0,
+      -20,
+      0
+     ]
+    },
+    "body": {
+     "windup": [
+      0.0,
+      -0.476,
+      0.0
+     ],
+     "follow": [
+      0.0,
+      -0.476,
+      0.0
+     ]
+    }
+   },
+   "S27DepthInterval": {
+    "slot": 4,
+    "lead": "Pectoral{S}",
+    "socket": "GroundFX",
+    "note": "interim (claude-pilot-swimmer-1129, 29 Nov): authored for the template pilot from the roster-4 kit; the ability overhaul replaces it when S27's kit migrates (claude-ability-coordinator-1128, #1456)",
+    "timing": {
+     "clock": "server",
+     "note": "Sea wall: rears up with both flippers raised wide, then slams them down as the kelp ring bursts"
+    },
+    "windup": {
+     "Body": [
+      12,
+      0,
+      0
+     ],
+     "Head": [
+      16,
+      0,
+      0
+     ],
+     "Jaw": [
+      -10,
+      0,
+      0
+     ],
+     "Pectoral{S}": [
+      0,
+      -10,
+      -24
+     ],
+     "TailStock": [
+      8,
+      0,
+      0
+     ],
+     "Fluke": [
+      10,
+      0,
+      0
+     ]
+    },
+    "follow": {
+     "Body": [
+      -6,
+      0,
+      0
+     ],
+     "Head": [
+      -8,
+      0,
+      0
+     ],
+     "Pectoral{S}": [
+      0,
+      4,
+      14
+     ],
+     "TailStock": [
+      -6,
+      0,
+      0
+     ],
+     "Fluke": [
+      -10,
+      0,
+      0
+     ]
+    },
+    "body": {
+     "windup": [
+      0.0,
+      1.667,
+      0.476
+     ],
+     "follow": [
+      0.0,
+      -0.952,
+      0.0
+     ]
+    }
+   },
+   "S27OceanFloor": {
+    "slot": 5,
+    "lead": "Fluke",
+    "socket": "FlukeTip",
+    "note": "interim (claude-pilot-swimmer-1129, 29 Nov): authored for the template pilot from the roster-4 kit; the ability overhaul replaces it when S27's kit migrates (claude-ability-coordinator-1128, #1456)",
+    "timing": {
+     "clock": "server",
+     "note": "Release the deep: dives (head down, fluke up), then breaches nose-high with the jaw open and lands"
+    },
+    "windup": {
+     "Body": [
+      -14,
+      0,
+      0
+     ],
+     "Head": [
+      -18,
+      0,
+      0
+     ],
+     "TailBase": [
+      -14,
+      0,
+      0
+     ],
+     "TailStock": [
+      -24,
+      0,
+      0
+     ],
+     "Fluke": [
+      -30,
+      0,
+      0
+     ],
+     "Pectoral{S}": [
+      0,
+      20,
+      -6
+     ]
+    },
+    "follow": {
+     "Body": [
+      22,
+      0,
+      0
+     ],
+     "Head": [
+      14,
+      0,
+      0
+     ],
+     "Jaw": [
+      -16,
+      0,
+      0
+     ],
+     "TailBase": [
+      12,
+      0,
+      0
+     ],
+     "TailStock": [
+      18,
+      0,
+      0
+     ],
+     "Fluke": [
+      24,
+      0,
+      0
+     ],
+     "Pectoral{S}": [
+      0,
+      -10,
+      -20
+     ]
+    },
+    "body": {
+     "windup": [
+      0.0,
+      -1.429,
+      0.476
+     ],
+     "follow": [
+      0.0,
+      3.81,
+      -1.429
+     ]
+    }
+   }
+  },
+  "cycle_note": "slower strokes for a 20-stud whale (was 2.6 / 1.15 at 4.2 studs) so the mass reads",
+  "scale_note": "All position values (breath, heave, hover, recovery drop, cast body offsets) are studs at the 20-stud fit; angles unchanged."
+ },
+ "casts": [
+  "S27BellNote",
+  "S27SoundingBell",
+  "S27BottomEcho",
+  "S27DepthInterval",
+  "S27OceanFloor"
+ ],
+ "casts_source": "reference-analysis/build/production/pet-ability-overhaul/roster-4-creatures-craft-and-elements.md (S27 Deepcall: M1 Tide call, E Shark run, F Whirlpool, R Sea wall, Q Release the deep); move ids from designs.json",
+ "kit": {
+  "source_note": "Template pilot 29 Nov. Image 1 is the S27 holo card front cropped to the whale. Images 2-3 are PetReference3 gameplay frames of its two swimmers (2:06 the blue swimmer with long smooth panels, plated head and edged flippers; 0:28 the long dark-indigo swimmer with a continuous gold seam route and stepped flipper plates).",
+  "pack_render": "D:/Roblox/SuperheroPets/pet-forge/S27/kit/pack-render.png",
+  "pack_render_source": {
+   "file": "D:/Roblox/SuperheroPets/holo-cards/fronts/S27.png",
+   "crop_xywh": [
+    78,
+    312,
+    620,
+    410
+   ]
+  },
+  "construction": [
+   {
+    "path": "D:/Roblox/SuperheroPets/pet-forge/S27/kit/ref/pr3-0206.jpg",
+    "borrow": "how a toy sea creature is built from long overlapping body panels with a plated head and flippers that have a raised edge band",
+    "timestamp": "PetReference3 2:06"
+   },
+   {
+    "path": "D:/Roblox/SuperheroPets/pet-forge/S27/kit/ref/pr3-0028.jpg",
+    "borrow": "how one continuous gold seam line runs along the flank between the dark back and the lower body, and how a flipper is built from stepped plates",
+    "timestamp": "PetReference3 0:28"
+   }
+  ],
+  "identity": "Deepcall, an indigo humpback whale that summons spectral sea beasts out of the floor",
+  "identity_borrow": "the indigo hide with scattered cream spots, the cream grooved underjaw and belly, the long pectoral flippers with scalloped cream edges, the gold rim on the tail fluke, the violet eye and the friendly open smile",
+  "form": "Float Deepcall level in calm water, not leaping: a large bulb forehead, a tapering barrel body and a narrow tailstock that sweeps upward in one smooth curve so the fluke rides high at the rear. Attach exactly two long pectoral flippers, one low on each side just behind the mouth corner, each about a third of the body length, angled down, out and back so their tips are the lowest point of the creature, with daylight between each flipper and the belly in the front and back views. End the tail in a single horizontal fluke, nearly as wide as the flipper span, with two broad lobes, a central notch one third of the fluke width and scalloped trailing edges. Add a small dorsal hump two thirds of the way back. No hind legs, no vertical fish tail and no other fins.",
+  "construction_text": "Build the indigo back from broad overlapping hide plates that step back from the forehead over the shoulders and down the tailstock, each rear edge lifted so a thin dark seam shows beneath it. Run a narrow pale-gold seam line along the boundary between the indigo back and the cream belly as one continuous route from the mouth corner to the tailstock. Make the cream underjaw and throat a stack of deep parallel grooves running from the chin back to the belly. Give each flipper a row of rounded knobs along its leading edge and a scalloped cream trailing panel with a visible thickness. Rim the fluke's trailing edge in a warm metallic gold band with a visible thickness. Set rows of rounded cream knobs on top of the head and a few cream spots along the flanks. Surround the blowhole on top of the head, just behind the forehead, with a narrow raised pale ring.",
+  "expression": "Give Deepcall the pack's warm, confident expression. Seat a large violet eye low on each side of the head just above the mouth corner, under a heavy angled brow ridge, with a visible upper and lower lid. Curve the long mouth line upward into a smile that rises toward the eye, with the jaws slightly parted to show a pink tongue. Give the lower jaw a rounded chin that projects slightly past the upper jaw. In profile, the bulb forehead, the brow ridge over the eye, the blowhole ring, the chin and the mouth corner should each break the contour. Keep the expression legible in single-color clay.",
+  "lead": "snout",
+  "baseline": "flipper-tip baseline",
+  "lowest": "flipper tips",
+  "landmarks": [
+   "the eye",
+   "the blowhole ring",
+   "the dorsal hump",
+   "the fluke notch",
+   "the flipper tips"
+  ],
+  "margins": [
+   "the snout",
+   "the fluke tips",
+   "the flipper tips"
+  ],
+  "detail": "Show the thickness of the lifted hide plate edges, the flipper trailing panels and the gold fluke rim.",
+  "anatomy_checks": [
+   "exactly two pectoral flippers and no other limbs",
+   "one horizontal two-lobed fluke with a central notch, no vertical tail fin",
+   "a small dorsal hump",
+   "a blowhole with a pale ring on top of the head",
+   "a cream grooved underjaw",
+   "daylight between each flipper and the belly in front and back views"
+  ],
+  "size_studs": [
+   2.2,
+   2.4,
+   4.2
+  ],
+  "size_note": "designs.json card size (width x height x length). Height comes from the lifted fluke and the lowered flipper tips.",
+  "symmetric": true,
+  "expected_large_components": {},
+  "generator": "Codex CLI image_generation (owner ChatGPT allowance) via generate_sheets.py"
+ },
+ "placement": {
+  "roster": "S27 Deepcall (new DeepcallRig)",
+  "pack": "Secret collection per designs.json",
+  "drop": "per world-one-pet-drops.md",
+  "shop": "per pack",
+  "card_portrait": "existing S27 holo card art (4:5 and 2:3 via shared card renderer)",
+  "note": "No earlier body; the Tripo body is the first model."
+ },
+ "mesh_checks": {
+  "limb_count": "PASS (#1978): 2 floor contacts at a 0.04-fraction cell = the two pectoral flipper tips, mirrored (lateral 0.06 / 0.947, length 0.56); one fluke mass at the rear top (lobes joined at the notch, as the card's single two-lobed fluke); no hind legs, no vertical tail fin; rig has 2 pectoral chains, 2 mirrored fluke-lobe chains, 1 tail spine chain, 0 leg chains. D:/Roblox/SuperheroPets/pet-forge/S27/tripo/textured-1129/limb-count.json",
+  "silhouette": "back 0.964, front 0.961, left 0.806, right 0.803; brief rule PASS (back >= 0.85, no rump face); profile deviation = tail-stock posture, recorded for close-out (coordinator ruling 29 Nov)",
+  "limb_check": "PASS per view (sheet and clay top/underside/front/back; foot slice 2 flipper tips). kit/manifest.json limb_check; qa/limb_check.json"
+ }
+}

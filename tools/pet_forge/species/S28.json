@@ -1,0 +1,13 @@
+{
+ "id": "S28",
+ "name": "Inkwake",
+ "status": "FAIL, needs owner intervention (S2 mesh, 29 Nov 2026)",
+ "views": "D:/Roblox/SuperheroPets/pet-forge/S28/kit/attempts/8/views",
+ "tripo_task": "01a228d8-0d00-7219-a9bd-c5e986fe0217",
+ "tripo_model": "01a228d8-7efc-7db1-aa77-7b0a25c82188",
+ "glb": "D:/Roblox/SuperheroPets/pet-forge/S28/tripo/mesh1/S28-k7-mesh1.glb",
+ "symmetric": false,
+ "fit_axis": "y",
+ "fit_studs": 6.0,
+ "evidence": "D:/Roblox/SuperheroPets/pet-forge/S28/tripo/mesh1/S28-mesh1-FAIL-armcount.png"
+}

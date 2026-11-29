@@ -1,0 +1,19 @@
+{
+    "FileVersion": 3,
+    "Category": "VFX",
+    "Description": "Niagara authoring project for Steal a Superhero Pet",
+    "Plugins": [
+        {
+            "Name": "Niagara",
+            "Enabled": true
+        },
+        {
+            "Name": "NiagaraToolsets",
+            "Enabled": true
+        },
+        {
+            "Name": "PythonScriptPlugin",
+            "Enabled": true
+        }
+    ]
+}

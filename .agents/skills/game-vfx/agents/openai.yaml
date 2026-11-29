@@ -1,0 +1,4 @@
+interface:
+  display_name: "Game VFX"
+  short_description: "Author pet, mob and boss effects in Unreal Niagara and verify playback in Roblox"
+  default_prompt: "Use $game-vfx to author this effect in Unreal Engine Niagara, bake it, and verify it during Roblox gameplay."

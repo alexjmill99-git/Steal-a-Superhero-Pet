@@ -4,7 +4,7 @@ The map teaches its route by letting the player see through it. From the home be
 
 ## Route traced on camera
 
-This diagram follows connections the avatar traverses. Arrow length has no relationship to distance.
+This diagram combines the original expeditions and Fresh. The player travels as far as the seventh boss. Arrow length has no relationship to distance.
 
 ```mermaid
 flowchart LR
@@ -16,18 +16,24 @@ flowchart LR
     D --> S["Sand Sultan courtyard"]
     S --> I["Frozen Peaks · camps and ice field"]
     I --> B["Dominus Frigidus courtyard"]
+    B --> V["The Volcano · Magma Imps and Dominus Infernus"]
+    V --> T["Toxic Wasteland · Toxic Scavengers and Dominus Vespertilio"]
+    T --> P["Thunder Peaks · Valkyries and Dominus Aureus"]
     K -. "Home portal used" .-> H
     O -. "Home portal used" .-> H
-    B -. "Death and respawn" .-> H
+    B -. "Death in A · successful return in Fresh" .-> H
+    R -. "Walk into safe hub with cargo" .-> H
 ```
 
 | Visit | What establishes the connection | What it means for the route |
 | --- | --- | --- |
 | First expedition, 02:05–02:52 | The player leaves the yellow plot, follows chevrons into the Noob field, enters a paved courtyard, defeats the king, claims loot and uses the small portal. The yellow plot reappears. | This first excursion teaches a complete out-and-back trip before the player needs to learn a second biome. |
 | Second expedition, 04:48–06:03 | The player traverses the same approach, passes the king's arena and continues through the green arch. They fight in the forest, defeat the Outlaw, then return home from that courtyard. | The same familiar arena can be a stopping point on one trip and a waypoint on another. |
-| Third expedition, 08:28–11:40 | The player retraces the Ruins and Forest, continues past the Outlaw into sand at 09:12–09:14, defeats the Sand Sultan and crosses from sand to snow at 10:20–10:23. The ice boss survives. | The longest recorded run establishes four named combat areas. Dark structures and a warmer-colored area can be glimpsed beyond the ice gate at 11:25. Its identity and play space remain unresolved. |
+| Third expedition, 08:28–11:40 | The player retraces the Ruins and Forest, continues past the Outlaw into sand at 09:12–09:14, defeats the Sand Sultan and crosses from sand to snow at 10:20–10:23. The ice boss survives. | This run in A establishes four named areas. The warmer-colored region glimpsed beyond the ice gate at 11:25 is confirmed as The Volcano in Fresh 15:47. |
 
 ## Home plot and social lawn
+
+Fresh identifies the dark area beyond the fourth gate as **The Volcano**. Lava strips lead to a pillared court. At 25:46 defeating Infernus opens a green industrial field, **Toxic Wasteland**, and unlocks the hub's Card Shrine. Its combat pockets sit among crates, fencing, pipes and bright pools. At 36:58 the player reaches **Thunder Peaks**, with steel-gray paving, lightning pylons, winged shields and a shield-lined court entrance. At 39:39 the player has walked back to the previous court and can fight its respawned boss. World 1's ten-boss index and actual later route are in the [fresh progression guide](17-fresh-world-one-progression.md).
 
 | Space or object | Arrangement and use visible in the capture | Footage |
 | --- | --- | --- |

@@ -1,0 +1,30 @@
+{
+  "Rig": {
+    "hash": "558703828f03235d6a7cff9756c178c807e893d0a841a3a234f98e0bfbed2b6a",
+    "file": "D:\\Roblox\\SuperheroPets\\pet-forge\\S18\\tripo\\textured-1129\\tripo-rig\\Glassbolt-game-rig.glb",
+    "operation": "operations/9f947fc8-b193-4315-8b9a-35499a860344",
+    "at": "2026-11-29T21:37:51.323Z",
+    "assetId": "73467354609972"
+  },
+  "Color": {
+    "hash": "3767fd3000256162a7e5f55d0faf8434991330699a6c19028aa4d50655b8f302",
+    "file": "D:/Roblox/SuperheroPets/pet-forge/S18/tripo/textured-1129/stud-finish/Glassbolt-BaseColor.png",
+    "operation": "operations/ae252d8d-3b63-4543-b28d-d4705d9ee99b",
+    "at": "2026-11-29T21:38:01.983Z",
+    "assetId": "119247287071112"
+  },
+  "Normal": {
+    "hash": "d24c0f9f32f05e0d3878a9bf8a4f3fb1bd30aac42a4fad0ff0c8b8f2769e3b7d",
+    "file": "D:/Roblox/SuperheroPets/pet-forge/S18/tripo/textured-1129/stud-finish/Glassbolt-Normal.png",
+    "operation": "operations/778c2c70-ff8f-4dd6-b0e0-7b615a66fc03",
+    "at": "2026-11-29T21:38:07.334Z",
+    "assetId": "129871179787473"
+  },
+  "Roughness": {
+    "hash": "1f099b612bc0eed7c0ac9d3fe9680afd505a69c25cf0876e6bc30ce5f498faab",
+    "file": "D:/Roblox/SuperheroPets/pet-forge/S18/tripo/textured-1129/stud-finish/Glassbolt-Roughness.png",
+    "operation": "operations/97883e58-6619-483e-96ab-da7b0e174cd5",
+    "at": "2026-11-29T21:38:09.401Z",
+    "assetId": "120030342067239"
+  }
+}

@@ -1,0 +1,185 @@
+{
+ "id": "S27",
+ "name": "Deepcall",
+ "budget": {
+  "cap_credits": 150,
+  "plan": {
+   "mesh": 100,
+   "texture": 10,
+   "rig": 20,
+   "rig_retry_reserved": 20
+  },
+  "source": "template-pilot-handoff.md owner decision 29 Nov",
+  "spent_credits": 130,
+  "rig_retry_spent": 0
+ },
+ "tripo": [
+  {
+   "stage": "S2 mesh",
+   "tool": "tripo_multiview_to_model",
+   "idempotency_key": "S27-deepcall-pilot-1129-mesh-1",
+   "settings": {
+    "family": "smart_mesh",
+    "model_version": "Nexus-v2.0-20260801",
+    "quad": true,
+    "face_limit": 5000,
+    "texture": false
+   },
+   "quote_credits": 100,
+   "slot_log": {
+    "logged_before_submit": true,
+    "kit": "D:/Roblox/SuperheroPets/pet-forge/S27/kit/attempts/1/views",
+    "front": {
+     "file": "front.png",
+     "muzzle": "toward the viewer",
+     "sha256": "8fba277a0a2285b9b0a5f7393723dacfad75100c3219bd518f0d6f6715ddd793"
+    },
+    "left": {
+     "file": "right.png",
+     "muzzle": "points left",
+     "sha256": "576dbf2fa2a992cec8854f0d81dcb818f56f008744dedbec2963ad530353c705"
+    },
+    "back": {
+     "file": "back.png",
+     "muzzle": "away from the viewer",
+     "sha256": "500eec4c1c9fb87c49937f362eb84b940a55cb5117cd4e5fdb571eed343fb098"
+    },
+    "right": {
+     "file": "left.png",
+     "muzzle": "points right",
+     "sha256": "6f3f43e14575079e4ab1e70fa73e3589614b6720c97335591565d315e89862fd"
+    },
+    "verified_by": "visual composite D:/Roblox/SuperheroPets/pet-forge/S27/s0/lr-check.jpg"
+   },
+   "task_id": "01a228da-acda-7cae-a14a-af8db1f8895f",
+   "charge_credits": "100 (quote; MCP reports no charge, balance read in Tripo web)",
+   "status": "success 2026-11-29T19:51:25Z",
+   "submitted_after_active_tasks": 0,
+   "model_id": "01a228dc-bf0a-74c0-a182-79362d955049",
+   "delivery": {
+    "fbx": "D:/Roblox/SuperheroPets/pet-forge/S27/tripo/mesh-1/Deepcall-P2-Quad-mesh.fbx",
+    "sha256": "aca99aa44ec2549be1a7b83c0a7b45fb19fc90bc14cba18a33ee02c3f899b27d",
+    "polys": 6640,
+    "verts": 5470
+   },
+   "silhouette_qa": {
+    "front": 0.9609,
+    "left": 0.8058,
+    "back": 0.9637,
+    "right": 0.8033,
+    "aspect_error_max": 0.0478,
+    "face_at_rump": false,
+    "gate": "S3 FAIL on profiles (<0.85); back gate passes",
+    "cause": "tail stock rises backward instead of curling up, fluke lower and further back than kit profiles; small chin shortfall",
+    "hard_gate": "PASS per pilot reject rule (coordinator ruling 29 Nov): back IoU 0.964 >= 0.85, no face at the rump",
+    "deviation": "Profile IoU 0.80: tail stock rises backward instead of curling up. Chrome Retry Selection unavailable for MCP meshes (not listed in web workspace). Flagged for owner close-out."
+   }
+  },
+  {
+   "stage": "S4 texture",
+   "tool": "tripo_texture_model",
+   "idempotency_key": "S27-deepcall-pilot-1129-texture-1",
+   "source_model_id": "01a228dc-bf0a-74c0-a182-79362d955049",
+   "settings": {
+    "texture_quality": "standard (2K)",
+    "delight": true,
+    "texture_alignment": "original_image"
+   },
+   "images_slots": {
+    "front": "front.png",
+    "left": "right.png (muzzle left)",
+    "back": "back.png",
+    "right": "left.png (muzzle right)"
+   },
+   "active_tasks_before_submit": 0,
+   "quote_credits": 10,
+   "task_id": "01a228e3-7310-76dd-9d75-8692588a4f9f",
+   "submitted": "2026-11-29T19:58:44Z",
+   "status": "success",
+   "model_id": "01a228e4-18fa-717c-8683-e4327f6092eb",
+   "charge_credits": "10 (quote; MCP reports no charge)"
+  },
+  {
+   "stage": "S4 export",
+   "tool": "tripo_export_model fbx zip 2048 (no credit charge)",
+   "idempotency_key": "S27-deepcall-pilot-1129-export-fbx-1",
+   "task_id": "01a228e4-93ba-785e-ac7a-25c3cf486e2c",
+   "export_id": "01a228e4-a654-7711-b90f-d2c38c1d2d01",
+   "source_model_id": "01a228e4-18fa-717c-8683-e4327f6092eb",
+   "quote_credits": 0,
+   "charge_credits": 0,
+   "files": "D:/Roblox/SuperheroPets/pet-forge/S27/tripo/textured-1129/fbx/",
+   "fbx_sha256": "aa65ca95d5842c539f4eb38aaedeedb42c5981c2b5d61e651860c96d66db2d81"
+  },
+  {
+   "stage": "S4 rig",
+   "tool": "tripo_rig_model",
+   "idempotency_key": "S27-deepcall-pilot-1129-rig-1",
+   "source_model_id": "01a228e4-18fa-717c-8683-e4327f6092eb",
+   "settings": {
+    "topology": "aquatic",
+    "spec": "tripo (default)"
+   },
+   "active_tasks_before_submit": 0,
+   "quote_credits": 20,
+   "task_id": "01a228e6-5674-7a8d-aa29-66f97db9d376",
+   "submitted": "2026-11-29T20:01:53Z",
+   "status": "success 2026-11-29T20:04:27Z",
+   "phase0_go": "coordinator message + bridge #1921",
+   "model_id": "01a228e8-adf2-70c7-90b7-8b265d374c75",
+   "charge_credits": "20 (quote; MCP reports no charge)",
+   "delivery": {
+    "fbx": "D:/Roblox/SuperheroPets/pet-forge/S27/tripo/textured-1129/tripo-rig/Deepcall-tripo-rigged.fbx",
+    "sha256": "c0d37713fd2be34df759c4b5d4010d15e583b83b81f9b87e97f215cb55b0895e"
+   },
+   "free_fixes": [
+    "template rule: each pectoral mapped to one rigid Pectoral{S} (Tripo gave -X a 3-bone chain, +X one bone)",
+    "weight post-processing: confine_pectoral_weights.py (pectoral bleed onto head)",
+    "Jaw region bone (feather 0.09)"
+   ],
+   "rig_retry_used": false
+  }
+ ],
+ "codex_s0": {
+  "attempts": 4,
+  "seconds": 334.2,
+  "tokens": 97415,
+  "note": "owner ChatGPT allowance, not Tripo credits"
+ },
+ "mesh_checks": {
+  "limb_count": "PASS (#1978): 2 floor contacts at a 0.04-fraction cell = the two pectoral flipper tips, mirrored (lateral 0.06 / 0.947, length 0.56); one fluke mass at the rear top (lobes joined at the notch, as the card's single two-lobed fluke); no hind legs, no vertical tail fin; rig has 2 pectoral chains, 2 mirrored fluke-lobe chains, 1 tail spine chain, 0 leg chains. D:/Roblox/SuperheroPets/pet-forge/S27/tripo/textured-1129/limb-count.json",
+  "silhouette": "back 0.964, front 0.961, left 0.806, right 0.803; brief rule PASS (back >= 0.85, no rump face); profile deviation = tail-stock posture, recorded for close-out (coordinator ruling 29 Nov)",
+  "limb_check": "PASS per view (sheet and clay top/underside/front/back; foot slice 2 flipper tips). kit/manifest.json limb_check; qa/limb_check.json"
+ },
+ "status": "integrated",
+ "play": "D:/Roblox/SuperheroPets/pet-forge/S27/play/v3-huge/ (current, 20 studs); v2-hover0.9 and play/ root are the earlier 4.2-stud passes",
+ "rescale_29nov": {
+  "owner_words": "This pet is way too small, he should be huge, multitudes bigger than the player it is a whale. They shouldn't be full real life replica sized, but he should be very big. These larger animals like this should be different sizes. Add this to documents too.",
+  "fit_studs": {
+   "before": 4.2,
+   "after": 20
+  },
+  "rig_size_studs": [
+   11.162,
+   14.385,
+   19.99
+  ],
+  "credits_spent": 0,
+  "atlas_row": "AtlasBodyRecipes S27 5.5/5.2/9.7 -> 11.2/14.4/20.0",
+  "play": "D:/Roblox/SuperheroPets/pet-forge/S27/play/v3-huge/",
+  "shared_diff": "D:/Roblox/SuperheroPets/pet-forge/S27/notes/CompanionMotion-giant-follow.diff"
+ },
+ "s8": {
+  "owner_approval": "relayed by coordinator 29 Nov (bridge #2155): integrate S27 at 20 studs",
+  "uploads": "tools/pet_forge/species/S27-batch-receipts.json",
+  "imported_mesh": "rbxassetid://94763909206994 (from Model 132931987088749)",
+  "cloud_rig_model": 108884974905973,
+  "cloud_rig_file": "D:/Roblox/SuperheroPets/pet-forge/S27/cloud/DeepcallRig.rbxm",
+  "sha256": "7f64ec64a6b87db402fe5bca0a3e0b5517bbe7b67dcfa029eb848079afb2b9f1",
+  "credits": 0,
+  "saved_version": 214,
+  "version_note": "failed moderation; reconciled via reconcile_cloud_change",
+  "main_place_play_check": "spawns from cloud rig, 11.16x14.38x19.99, floats 2.50, all driven bones animate, BodyPlanPose.Has true",
+  "checkout": "world/art/Pilots/DeepcallRig.rbxm + code.project.json mapping"
+ }
+}

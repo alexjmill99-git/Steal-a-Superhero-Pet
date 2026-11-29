@@ -1,0 +1,30 @@
+{
+  "Rig": {
+    "hash": "ebc7b41fdd3f9958921fff61c69c09e133d4f926e715302c9cf7d1e576aabfb7",
+    "file": "D:\\Roblox\\SuperheroPets\\pet-forge\\S17\\tripo\\tripo-rig\\Breakwater-game-rig.glb",
+    "operation": "operations/2e7542ff-d7cd-4d65-9c90-fd0f1b40eb45",
+    "at": "2026-11-29T21:38:33.482Z",
+    "assetId": "80221721463130"
+  },
+  "Color": {
+    "hash": "18aaef082f2fd22dc33599ff0e3cc1f8f352411f9ddf6461b9c5912eb70e0ab5",
+    "file": "D:/Roblox/SuperheroPets/pet-forge/S17/tripo/textured-1/stud-finish/Breakwater-BaseColor.png",
+    "operation": "operations/d48c0d4e-04cf-4dfd-aa8e-06398f623e76",
+    "at": "2026-11-29T21:38:42.102Z",
+    "assetId": "123680270472599"
+  },
+  "Normal": {
+    "hash": "70c05b9447863f63bb9ad58056b0abe6e9cdd6cac24d4eb527c5f5fd23beb828",
+    "file": "D:/Roblox/SuperheroPets/pet-forge/S17/tripo/textured-1/stud-finish/Breakwater-Normal.png",
+    "operation": "operations/eb72684a-f522-46a4-9785-d9b48c523d3a",
+    "at": "2026-11-29T21:38:47.581Z",
+    "assetId": "85665327228934"
+  },
+  "Roughness": {
+    "hash": "fca97391dfe6643e718386c27f4a176c3aa7cb894578f82cded35e3436ce4f87",
+    "file": "D:/Roblox/SuperheroPets/pet-forge/S17/tripo/textured-1/stud-finish/Breakwater-Roughness.png",
+    "operation": "operations/07534889-2c6e-440f-abd8-3d693d93a215",
+    "at": "2026-11-29T21:38:49.689Z",
+    "assetId": "89044712355020"
+  }
+}

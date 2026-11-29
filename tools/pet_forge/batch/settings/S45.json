@@ -1,0 +1,951 @@
+{
+ "id": "S45",
+ "name": "Starlace",
+ "extends": "tools/pet_forge/species/S45.json",
+ "template_pilot": {
+  "template": "serpent",
+  "worker": "claude-pilot-serpent-1129",
+  "brief": "reference-analysis/build/production/template-pilot-handoff.md",
+  "budget_credits": 150
+ },
+ "topology": "serpentine",
+ "tripo_topology": "serpentine",
+ "bodyplan": "bodyplans/serpent.json",
+ "work": "D:/Roblox/SuperheroPets/pet-forge/S45/tripo/textured-1129",
+ "game": {
+  "fit_axis": "z",
+  "studs_per_unit": null,
+  "fit_note": "Fit the game model to the designs.json length of 4.4 studs (1.7 x 1.8 x 4.4). The eel reads through its length beside the 5.51-stud R15 avatar; the raised head carries the height.",
+  "fit_studs": 4.4,
+  "palette": {
+   "violet": "4a2a6e",
+   "violet_dark": "2e1846",
+   "lilac_fin": "b07ad6",
+   "belly": "8f6cb4",
+   "speckle": "c9c4dc",
+   "node_base": "2a2238",
+   "node_crown": "f4e48a",
+   "eye": "f2d230",
+   "mouth": "e88aa4"
+  }
+ },
+ "studs": {
+  "basecolor": "D:/Roblox/SuperheroPets/pet-forge/S45/tripo/textured-1129/fbx/tripo_convert_01a22901-9028-7a16-a1fd-703f16e0d5a0.fbm/tripo_rgb_01a228ff-afff-79bf-b4e4-ef932000074f.jpg",
+  "surface": "D:/Roblox/SuperheroPets/pet-forge/S45/tripo/textured-1129/surface-for-bake.npz",
+  "out": "D:/Roblox/SuperheroPets/pet-forge/S45/tripo/textured-1129/stud-finish",
+  "fbx": "D:/Roblox/SuperheroPets/pet-forge/S45/tripo/textured-1129/fbx/tripo_convert_01a22901-9028-7a16-a1fd-703f16e0d5a0.fbx",
+  "tripo_model_id": "01a22900-2bbe-74aa-9c42-591273122ba6",
+  "fit_axis_blender": 1,
+  "fit_studs": 4.4,
+  "front": "low_y",
+  "front_note": "Export orientation -y: length on Blender Y, head at low Y (measured: low-Y end 0.25 wide, 0.189 tall; high-Y end 0.056 wide).",
+  "colour": [
+   [
+    "r",
+    "<",
+    130
+   ],
+   [
+    "g",
+    "<",
+    70
+   ],
+   [
+    "b",
+    ">",
+    50
+   ],
+   [
+    "b",
+    ">",
+    "g",
+    1.6
+   ]
+  ],
+  "colour_note": "deep violet skin panels only; lilac fins and belly, yellow node crowns and eyes, pink mouth and grey speckles stay smooth",
+  "smooth": [
+   {
+    "front": [
+     0,
+     0.2
+    ]
+   },
+   {
+    "front": [
+     0.86,
+     1
+    ]
+   },
+   {
+    "absx": [
+     0,
+     0.07
+    ],
+    "up": [
+     0.6,
+     1
+    ]
+   }
+  ],
+  "smooth_note": "head and jaw (matte jaw edge), tail tip, and the dorsal node sockets stay smooth"
+ },
+ "rig": {
+  "source_fbx": "D:/Roblox/SuperheroPets/pet-forge/S45/tripo/textured-1129/fbx/tripo_convert_01a22901-9028-7a16-a1fd-703f16e0d5a0.fbx",
+  "tripo_rigged": "D:/Roblox/SuperheroPets/pet-forge/S45/tripo/textured-1129/tripo-rig/Starlace-tripo-rigged.fbx",
+  "tripo_rig_model_id": "01a22903-f733-7c3f-8a65-dac2e6a559bf",
+  "blender_front": "-Y",
+  "studs_per_unit": 4.4,
+  "rig_name": "StarlacePackRig",
+  "local_content": "SuperheroPetTemplatePilots",
+  "maps": {
+   "Color": "D:/Roblox/SuperheroPets/pet-forge/S45/tripo/textured-1129/stud-finish/Starlace-BaseColor.png",
+   "Normal": "D:/Roblox/SuperheroPets/pet-forge/S45/tripo/textured-1129/stud-finish/Starlace-Normal.png",
+   "Roughness": "D:/Roblox/SuperheroPets/pet-forge/S45/tripo/textured-1129/stud-finish/Starlace-Roughness.png"
+  },
+  "regions": [
+   {
+    "bone": "Jaw",
+    "parent": "Head",
+    "box": {
+     "x": [
+      -0.3,
+      0.3
+     ],
+     "y": [
+      0,
+      0.285
+     ],
+     "z": [
+      -0.5,
+      -0.36
+     ]
+    },
+    "pivot": [
+     0,
+     0.29,
+     -0.37
+    ],
+    "feather": 0.02,
+    "take_from": [
+     "Head"
+    ],
+    "reason": "Expression rule (AGENTS.md: model and move the muzzle where the anatomy calls for it): the card's open smiling mouth is a separate lower jaw, and every S45 cast releases from the jaw tip (M1 'a moving current sheet leaves the jaw'), so the jaw opening is the cast's physical performance."
+   }
+  ],
+  "regions_note": "Head comes from the serpent template (Tripo serpentine has no head bone). Jaw is the only species region. Pectorals are Tripo bones (FinL/FinR), not regions; no hood.",
+  "sockets": {
+   "CastOrigin": {
+    "parent": "Jaw",
+    "at": "extreme",
+    "bone": "Jaw",
+    "axis": "-z",
+    "note": "Lower-jaw tip. Card: a jaw-tip emitter; M1 bolts and the R current leave here."
+   },
+   "Node1": {
+    "parent": "Head",
+    "at": "frac",
+    "frac": [
+     0,
+     0.97,
+     -0.294
+    ],
+    "note": "First dorsal relay node crown (measured z -0.29, sits over the neck on the back of the head; stays behind the face in portrait)."
+   },
+   "Node2": {
+    "parent": "Spine1",
+    "at": "frac",
+    "frac": [
+     0,
+     0.77,
+     -0.156
+    ],
+    "note": "Second node crown"
+   },
+   "Node3": {
+    "parent": "Spine2",
+    "at": "frac",
+    "frac": [
+     0,
+     0.78,
+     -0.023
+    ],
+    "note": "Middle node; F Open circuit disconnects it"
+   },
+   "Node4": {
+    "parent": "Spine3",
+    "at": "frac",
+    "frac": [
+     0,
+     0.66,
+     0.106
+    ],
+    "note": "Fourth node crown"
+   },
+   "Node5": {
+    "parent": "Spine4",
+    "at": "frac",
+    "frac": [
+     0,
+     0.7,
+     0.239
+    ],
+    "note": "Fifth node crown"
+   },
+   "GroundFX": {
+    "parent": "Body",
+    "at": "floor_centre",
+    "note": "Under the mid body for the F ribbon-swim wake"
+   }
+  },
+  "mirror_pivots": true,
+  "anchors": [
+   {
+    "bone": "Body",
+    "name": "Torso Core",
+    "pos": [
+     0,
+     0.45,
+     0.1
+    ],
+    "size": [
+     0.8,
+     0.8,
+     3.0
+    ],
+    "note": "Explicit: the serpent template's Body is a weightless hub, so the auto Body-vertex bounds are empty. Covers the eel's body tube (studs, game frame) for PetPassives sizing."
+   }
+  ],
+  "pack": {
+   "decision": "Owner request 29 Nov 2026 (this session): the S45 'pet' is a pack of 4 Starlace in a backwards diamond, all using the same animations. Owner choices: single eel in front with the longest gap, flanks behind, one rear; full size each (4.4 studs); staggered timing.",
+   "builder": "D:/Roblox/SuperheroPets/pet-forge/S45/scripts/make_pack_rig.py (run after convert_rig.py; rewrites <rig_name>.rbxmx as the pack, keeps <rig_name>.single.rbxmx)",
+   "echo_script": "D:/Roblox/SuperheroPets/pet-forge/S45/scripts/PackEcho.luau",
+   "frame": "rig frame, studs, -Z forward; the lead's floor pivot is the model pivot that PetController places at the follow point",
+   "members": [
+    {
+     "name": "Lead",
+     "lead": true,
+     "offset": [
+      0,
+      0,
+      0
+     ],
+     "delay_s": 0,
+     "note": "original MeshPart, PrimaryPart, driven by PetController/BodyPlanPose; owns CastOrigin, Node1-5, Label"
+    },
+    {
+     "name": "PackEel2",
+     "offset": [
+      -2.4,
+      0,
+      6.2
+     ],
+     "delay_s": 0.14,
+     "note": "left flank (creature's left, -X); 1.8-stud gap behind the lead's tail"
+    },
+    {
+     "name": "PackEel3",
+     "offset": [
+      2.4,
+      0,
+      6.2
+     ],
+     "delay_s": 0.2,
+     "note": "right flank"
+    },
+    {
+     "name": "PackEel4",
+     "offset": [
+      0,
+      0,
+      10.0
+     ],
+     "delay_s": 0.32,
+     "note": "rear point, between and just behind the flanks"
+    }
+   ],
+   "note": "Delays are 15-35% of the 0.95 s travel wave, so the school ripples rather than mirrors; casts ripple back through the pack the same way. Pack cost: 4 skinned meshes of 5627 verts each."
+  }
+ },
+ "motion": {
+  "kind": "serpent",
+  "lead_joint": "Head",
+  "lead_note": "The head leads: it starts the travelling wave and every S45 cast releases from the jaw tip (card rig note: a jaw-tip emitter aims from a stable head).",
+  "cycle": {
+   "idle_s": 2.6,
+   "travel_s": 0.95
+  },
+  "breath": {
+   "amp": 0.015,
+   "period_s": 2.6
+  },
+  "bob": {
+   "idle": 0.06,
+   "travel": 0.04,
+   "note": "hover heave in the serpent kind (Body offset, one per wave cycle)"
+  },
+  "wave": {
+   "chain": [
+    "Spine1",
+    "Spine2",
+    "Spine3",
+    "Spine4",
+    "TailBase",
+    "TailTip"
+   ],
+   "idle_amp_deg": 5,
+   "travel_amp_deg": 16,
+   "lag": 0.9,
+   "taper": 0.45,
+   "pitch_deg": 3,
+   "body_sway_deg": 4,
+   "head_stab": 0.85,
+   "head_listen_deg": 3,
+   "cast_calm": 0.75,
+   "turn_tc_s": 0.08,
+   "turn_tc_step_s": 0.06,
+   "fin_amp_deg": 12,
+   "fin_spread_deg": 0,
+   "jaw_breath_deg": 4
+  },
+  "turn": {
+   "style": "head_first",
+   "full_rate": 3,
+   "lean_deg": 6,
+   "head_lead_deg": 14,
+   "body_bend_deg": 10
+  },
+  "springs": {
+   "Head": 19,
+   "Jaw": 30,
+   "Spine1": 16,
+   "Spine2": 15,
+   "Spine3": 14,
+   "Spine4": 13,
+   "TailBase": 11,
+   "TailTip": 9,
+   "Fin{S}": 16
+  },
+  "secondary": [
+   {
+    "bone": "Jaw",
+    "angles": [
+     -3,
+     0,
+     0
+    ],
+    "source": "listen"
+   }
+  ],
+  "idle_accent": {
+   "name": "relay flicker",
+   "period_s": 7,
+   "delay_s": 3,
+   "duration_s": 1.0,
+   "pose": {
+    "Head": [
+     10,
+     0,
+     0
+    ],
+    "Jaw": [
+     -12,
+     0,
+     0
+    ],
+    "Spine1": [
+     0,
+     6,
+     0
+    ],
+    "TailBase": [
+     0,
+     -14,
+     0
+    ],
+    "TailTip": [
+     0,
+     28,
+     0
+    ],
+    "Fin{S}": [
+     20,
+     0,
+     0
+    ]
+   },
+   "note": "The head lifts, the jaw parts and a flick runs to the tail tip, as the five nodes would relay a spark."
+  },
+  "recovery": {
+   "body_drop": 0.0,
+   "breath_amp": 0.012,
+   "breath_period_s": 2.9,
+   "pose": {
+    "Head": [
+     -12,
+     7,
+     0
+    ],
+    "Jaw": [
+     0,
+     0,
+     0
+    ],
+    "Spine1": [
+     0,
+     -15,
+     0
+    ],
+    "Spine2": [
+     0,
+     -15,
+     0
+    ],
+    "Spine3": [
+     0,
+     -15,
+     0
+    ],
+    "Spine4": [
+     0,
+     -15,
+     0
+    ],
+    "TailBase": [
+     0,
+     -13,
+     0
+    ],
+    "TailTip": [
+     0,
+     -11,
+     0
+    ],
+    "Fin{S}": [
+     -10,
+     0,
+     0
+    ]
+   },
+   "note": "Coiled low with the head tucked toward the curl; the template's 'coil (recovery x1.2)' extreme is this pose x1.2. Body stays on the floor (no drop: the eel already rests its belly on the ground)."
+  },
+  "casts": {
+   "S45NodeZap": {
+    "slot": 1,
+    "lead": "Head",
+    "socket": "CastOrigin",
+    "provisional": true,
+    "timing": {
+     "clock": "server",
+     "beats": 3,
+     "note": "three body whips; each releases a bolt from the jaw (roster-3 M1)"
+    },
+    "windup": {
+     "Spine1": [
+      0,
+      18,
+      0
+     ],
+     "Spine2": [
+      0,
+      -14,
+      0
+     ],
+     "Spine3": [
+      0,
+      10,
+      0
+     ],
+     "Head": [
+      6,
+      -12,
+      0
+     ],
+     "Jaw": [
+      -6,
+      0,
+      0
+     ]
+    },
+    "follow": {
+     "Spine1": [
+      0,
+      -15,
+      0
+     ],
+     "Spine2": [
+      0,
+      13,
+      0
+     ],
+     "Spine3": [
+      0,
+      -11,
+      0
+     ],
+     "TailBase": [
+      0,
+      10,
+      0
+     ],
+     "Head": [
+      -4,
+      8,
+      0
+     ],
+     "Jaw": [
+      -26,
+      0,
+      0
+     ]
+    },
+    "body": {
+     "windup": [
+      0,
+      0,
+      0.08
+     ],
+     "follow": [
+      0,
+      0,
+      -0.12
+     ]
+    }
+   },
+   "S45StarlaceRelay": {
+    "slot": 2,
+    "lead": "Head",
+    "socket": "CastOrigin",
+    "provisional": true,
+    "timing": {
+     "clock": "server",
+     "note": "rears and bites down; one bolt jumps through the disc and back (roster-3 E)"
+    },
+    "windup": {
+     "Body": [
+      12,
+      0,
+      0
+     ],
+     "Head": [
+      12,
+      0,
+      0
+     ],
+     "Spine2": [
+      -7,
+      0,
+      0
+     ],
+     "Spine3": [
+      -7,
+      0,
+      0
+     ],
+     "Jaw": [
+      -10,
+      0,
+      0
+     ],
+     "Fin{S}": [
+      0,
+      0,
+      -20
+     ]
+    },
+    "follow": {
+     "Body": [
+      4,
+      0,
+      0
+     ],
+     "Head": [
+      -14,
+      0,
+      0
+     ],
+     "Spine2": [
+      -3,
+      0,
+      0
+     ],
+     "Jaw": [
+      -30,
+      0,
+      0
+     ],
+     "Fin{S}": [
+      25,
+      0,
+      10
+     ]
+    },
+    "body": {
+     "windup": [
+      0,
+      0.15,
+      0.05
+     ],
+     "follow": [
+      0,
+      0.04,
+      -0.1
+     ]
+    }
+   },
+   "S45OpenCircuit": {
+    "slot": 3,
+    "lead": "Spine1",
+    "socket": "GroundFX",
+    "provisional": true,
+    "timing": {
+     "clock": "server",
+     "note": "coils back, then lunges straight across the fan as a ribbon of light (roster-3 F, RUSH)"
+    },
+    "windup": {
+     "Spine1": [
+      0,
+      -14,
+      0
+     ],
+     "Spine2": [
+      0,
+      -16,
+      0
+     ],
+     "Spine3": [
+      0,
+      -16,
+      0
+     ],
+     "Spine4": [
+      0,
+      -12,
+      0
+     ],
+     "Head": [
+      4,
+      10,
+      0
+     ]
+    },
+    "follow": {
+     "Spine1": [
+      0,
+      6,
+      0
+     ],
+     "Spine2": [
+      0,
+      -8,
+      0
+     ],
+     "Spine3": [
+      0,
+      8,
+      0
+     ],
+     "Spine4": [
+      0,
+      -10,
+      0
+     ],
+     "TailBase": [
+      0,
+      14,
+      0
+     ],
+     "TailTip": [
+      0,
+      -16,
+      0
+     ],
+     "Head": [
+      -4,
+      -4,
+      0
+     ],
+     "Fin{S}": [
+      -20,
+      0,
+      -15
+     ]
+    },
+    "body": {
+     "windup": [
+      0,
+      0,
+      0.25
+     ],
+     "follow": [
+      0,
+      0,
+      -0.8
+     ]
+    }
+   },
+   "S45ReversePolarity": {
+    "slot": 4,
+    "lead": "TailTip",
+    "socket": "TailEnd",
+    "provisional": true,
+    "timing": {
+     "clock": "server",
+     "note": "the tail lifts and the pulse runs tail to jaw, then back twice as bright (roster-3 R, RETURN); the tail snaps back to the floor line, never below it (chain pitch is measured from the neck)"
+    },
+    "windup": {
+     "Spine4": [
+      -8,
+      0,
+      0
+     ],
+     "TailBase": [
+      -18,
+      0,
+      0
+     ],
+     "TailTip": [
+      -24,
+      0,
+      0
+     ],
+     "Head": [
+      6,
+      0,
+      0
+     ],
+     "Jaw": [
+      -8,
+      0,
+      0
+     ]
+    },
+    "follow": {
+     "Spine4": [
+      2,
+      0,
+      0
+     ],
+     "TailBase": [
+      3,
+      0,
+      0
+     ],
+     "TailTip": [
+      5,
+      0,
+      0
+     ],
+     "Head": [
+      -8,
+      0,
+      0
+     ],
+     "Jaw": [
+      -24,
+      0,
+      0
+     ],
+     "Fin{S}": [
+      15,
+      0,
+      0
+     ]
+    },
+    "body": {
+     "windup": [
+      0,
+      0,
+      0
+     ],
+     "follow": [
+      0,
+      0,
+      -0.1
+     ]
+    }
+   },
+   "S45ConstellationCircuit": {
+    "slot": 5,
+    "lead": "Head",
+    "socket": "CastOrigin",
+    "provisional": true,
+    "timing": {
+     "clock": "server",
+     "note": "head lifts to the sky to call the constellation, then coils to bite its own tail (roster-3 Q, SKY)"
+    },
+    "windup": {
+     "Body": [
+      10,
+      0,
+      0
+     ],
+     "Head": [
+      24,
+      0,
+      0
+     ],
+     "Jaw": [
+      -22,
+      0,
+      0
+     ],
+     "Spine2": [
+      -6,
+      0,
+      0
+     ],
+     "Spine3": [
+      -6,
+      0,
+      0
+     ],
+     "Fin{S}": [
+      0,
+      0,
+      -25
+     ]
+    },
+    "follow": {
+     "Head": [
+      -6,
+      9,
+      0
+     ],
+     "Jaw": [
+      -10,
+      0,
+      0
+     ],
+     "Spine1": [
+      0,
+      -15,
+      0
+     ],
+     "Spine2": [
+      0,
+      -16,
+      0
+     ],
+     "Spine3": [
+      0,
+      -16,
+      0
+     ],
+     "Spine4": [
+      0,
+      -16,
+      0
+     ],
+     "TailBase": [
+      0,
+      -14,
+      0
+     ],
+     "TailTip": [
+      0,
+      -12,
+      0
+     ]
+    },
+    "body": {
+     "windup": [
+      0,
+      0.12,
+      0
+     ],
+     "follow": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "casts_note": "Provisional performances so every current cast slot moves distinctly in the pilot Play review. The ability overhaul owns cast performances (#1456): claude-ability-coordinator-1128 replaces these entries; sockets Node1-5, CastOrigin (jaw tip), TailEnd and GroundFX are provided.",
+  "hover": {
+   "studs": 1.1,
+   "note": "Follower float (generic PetController hover hook): the floor pivot follows at ground + 1.1 in every role except Recovery (ground + 0, where the coil rests on the floor), ahead of the Atlas Flying path (PivotHeight 1.45, which S45's atlas recipe sets). Card F: 'it swims through the air'; the travelling wave reads clear of the floor and the wave's yaw never digs a segment into the ground. The lowest point (pectoral tip) sits about 1.1 studs up."
+  }
+ },
+ "casts": [
+  "S45NodeZap",
+  "S45StarlaceRelay",
+  "S45OpenCircuit",
+  "S45ReversePolarity",
+  "S45ConstellationCircuit"
+ ],
+ "casts_source": "reference-analysis/build/production/pet-ability-overhaul/roster-3-energy-and-blasts.md (S45 Starlace: M1 Node zap, E Starlace relay, F Open circuit, R Reverse polarity, Q Constellation circuit; hook Relay)",
+ "kit": {
+  "source_note": "Template pilot 29 Nov. Image 1 is the S45 holo card front cropped to the eel. Images 2-3 are PetReference3 frames of the two long swimmers in the pen: the Trench Mosasaur at 2:06 (banded body segments, a dorsal row of raised plates, lateral node studs and flat paddle fins) and the Voltcoil Eel at 0:30 (a ribbon eel whose single accent stripe runs continuously across its body sections, with a dark fin edge). Earlier attempts 1-5 in this folder predate kit 7 and are not reused.",
+  "pack_render": "D:/Roblox/SuperheroPets/pet-forge/S45/kit/pack-render.png",
+  "pack_render_source": {
+   "file": "D:/Roblox/SuperheroPets/holo-cards/fronts/S45.png",
+   "crop_xywh": [
+    70,
+    300,
+    620,
+    440
+   ]
+  },
+  "construction": [
+   {
+    "path": "D:/Roblox/SuperheroPets/pet-forge/S45/kit/construction-trench-swimmer-2m06.jpg",
+    "borrow": "how a long toy swimmer is built from banded body segments that step down in girth toward the tail, with a row of raised plates riding the dorsal line and flat paddle fins with a visible thickness",
+    "timestamp": "PetReference3 2:06"
+   },
+   {
+    "path": "D:/Roblox/SuperheroPets/pet-forge/S45/kit/construction-voltcoil-eel-0m30.jpg",
+    "borrow": "how a ribbon eel keeps one continuous accent line running across its body sections and finishes its body with a thick, darker fin edge",
+    "timestamp": "PetReference3 0:30"
+   }
+  ],
+  "identity": "Starlace, a deep violet star-eel that stores current in five glowing relay nodes along its back",
+  "identity_borrow": "the deep violet skin with muted silver speckles, the lilac fins, the lighter violet belly, the yellow eye, the open smiling mouth and the five star-yellow relay nodes along its back",
+  "form": "Lay Starlace out as one long, continuously tapering eel, straight along its length when seen from above, with a gentle vertical wave in profile: the broad head and neck lifted clear of the ground and looking forward, the middle of the body resting low near the ground, and the tail rising slightly before it flattens into a tapered ribbon tip. It has no legs and no pelvic fins. Set one small paired pectoral fin on each side immediately behind the head, angled out and slightly down so it shows in the front and back views. Run one continuous lilac fin ribbon along the back from just behind the first node, around the tail tip, and forward along the belly as the anal fin, so the tail reads as one flat ribbon. Raise five dark relay nodes along the dorsal midline at even spacing from behind the head to the start of the tail, each crowned with a pale yellow star-cut cap, alternating slightly taller and shorter. Keep the first node behind the back of the head.",
+  "construction_text": "Build the body from five broad banded segments, one under each relay node, each a little narrower than the one in front, with a thin darker seam where each band overlaps the next so the body reads as jointed sections in profile. Keep the lighter violet belly as one smooth continuous strip along the underside, and run a single thin pale silver lateral line along each flank through all five bands. Give each relay node a dark socket ring with a visible thickness, seated into the band, and a pale yellow faceted crown. Give the pectorals and the fin ribbon a thick lilac edge so they read as solid paddles rather than flat cards.",
+  "expression": "Give Starlace the pack's bright, eager expression. Make the head broad and slightly flattened, wider than the neck. Seat one large yellow eye high on each side of the head under a short angled brow ledge, with a visible upper lid edge and a dark pupil. Open the mouth in a wide smile with a separate lower jaw, a pink mouth interior and a matte jaw edge, the jaw tip projecting ahead of the eyes. In profile, the brow ledge, the eye, the open jaw gap and the pectoral root should break the contour. Keep the expression legible in single-color clay.",
+  "lead": "jaw tip",
+  "baseline": "belly baseline",
+  "lowest": "belly",
+  "landmarks": [
+   "the five relay node crowns",
+   "the eye",
+   "the pectoral fins",
+   "the tail tip"
+  ],
+  "margins": [
+   "the jaw tip",
+   "the tail tip",
+   "the node crowns",
+   "the pectoral tips"
+  ],
+  "detail": "Show the thickness of the fin edges, the band seams and the node socket rings.",
+  "anatomy_checks": [
+   "one continuous legless eel body, no pelvic fins",
+   "one pair of small pectoral fins just behind the head",
+   "five dorsal relay nodes, the first behind the head",
+   "continuous dorsal fin ribbon joining the tail and the anal fin",
+   "open jaw with a separate lower jaw",
+   "no face or second head at the tail"
+  ],
+  "size_studs": [
+   1.7,
+   1.8,
+   4.4
+  ],
+  "size_note": "designs.json card size (width x height x length). Width is the pectoral span; height is the raised head.",
+  "symmetric": true,
+  "symmetry_reason": "Straight in plan on purpose (pilot decision 29 Nov): the earlier S-curve sheets broke mirror IoU and a straight bilateral body gives the serpentine rig a clean chain; the S-curve and travelling wave come from the motion, not the mesh.",
+  "expected_large_components": {},
+  "generator": "Codex CLI image_generation (owner ChatGPT allowance) via generate_sheets.py"
+ },
+ "placement": {
+  "roster": "S45 Starlace (new StarlaceRig)",
+  "pack": "per designs.json Celestial collection",
+  "drop": "per world-one-pet-drops.md",
+  "shop": "per pack",
+  "card_portrait": "existing S45 holo card art (4:5 and 2:3 via shared card renderer)",
+  "note": "Tripo body replaces any earlier S45 model."
+ },
+ "casts_ids_note": "Full PetController action ids from src/shared/Pets/ExtendedRosterCombatMoves.luau S45 (handoff #2024)."
+}

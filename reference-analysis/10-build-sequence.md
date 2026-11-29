@@ -4,6 +4,8 @@ The smallest prototype that preserves the reference’s main decision needs **a 
 
 The milestones below use the original recording's card, bench and holder terminology. The [current pet design](14-superhero-pets.md) supplies the player-facing equivalents and supersedes earlier open questions answered by the owner. The [production specification](build/README.md) expands these milestones into data definitions, tunable numbers, world dimensions, encounter behavior, original art and content, a complete release route, and launch verification.
 
+The [fresh World 1 recording](17-fresh-world-one-progression.md) supplies a measured sequence from first control to six different boss wins and seven rebirths. For the first increment, compare 00:49–01:58.5 in Fresh: on the unpaid route, the first stat tick lands at seven seconds, Level 10 at 27 seconds, the first boss win at 41 seconds and the first bank at roughly 70 seconds. Include walking home as a supported bank route alongside the court portal. In the second court the same player spends roughly 24 seconds fighting Outlaw before buying any multiplier. These are comparison points for the drum and pet prototype.
+
 ## Build order and acceptance checks
 
 | Playable increment | Implement together | Check it through normal play |
@@ -43,16 +45,26 @@ The linked VacuumBrainrot chat was an investigation of client audio errors, auth
 | [Architecture guide](../../VacuumBrainrot/Documentation/CODEX_GAME_ARCHITECTURE.md) and [feature-to-layer map](../../VacuumBrainrot/Documentation/FEATURE_LAYER_MAP.md) show how an existing project connects user-facing features with their owners. | Apply that traceability to an entire field-to-home transaction. Test interrupted transitions in Studio alongside a normal successful return. |
 | [Studio snapshot workflow](../../VacuumBrainrot/docs/README.md) and [mobile verification notes](../../VacuumBrainrot/Documentation/MobileVerificationChecklist.md) document inspection of an authored place and device-specific UI. | Verify the real HUD with quest, warning, offer and combat input on screen at the same time. Compare multiple occupied bases, a deep sightline and a high-effect encounter against the [frame atlas](evidence/README.md). |
 
-## Open questions that change the design
+## What the fresh run resolves
 
-| Decision still open | Evidence needed | Why the answer matters |
-| --- | --- | --- |
-| What is the unaided early curve? | Fresh run without the free +5K, logging time, levels, hits and cash to first boss, first bench upgrade and first return. | Sets training pace, requirements and whether the first boss teaches avoidance to a properly matched player. |
-| Who owns a fight and its rewards? | Two players arrive before/after engagement. Compare gates, chests, respawn clocks and deposited packs on both screens. | Controls co-op, late arrivals, repeat farming and fairness. |
-| How do deposit, death, disconnect and capacity interact? | Try a full carrier, sixth pickup, zero-cargo death, portal during damage, disconnect with cargo, declining/timing out a recovery. | Defines the exact loss contract. The clip covers one loss of three packs and an in-session respawn. |
-| How do bulk evolution, a newly drawn duplicate after promotion and the fifth move work? | If available, record one new duplicate of an evolved species, a successful Merge All with two eligible species, or a Level 5 card using its fifth slot. | Direct placement, free Fuse at Level 1, paid +1 at Level 2, live income updates and the R unlock are already demonstrated in the [new recording](15-duplicate-placement-and-evolution.md). |
-| What stays after rebirth, rejoin or a day away? | Record a normal rebirth and a timed absence with a known holder setup. Compare actual cash credited to the exit quote and inspect active boosts, daily timer and surviving unlocks. | The screenshot verifies the offline promise. The original rate, cap, receipt and broader save rules are unconfirmed; use [documented provisional defaults](13-exit-and-offline-income.md) for implementation. |
-| How do Worlds, Items, Codes, Settings and later zones work? | Open each surface, use one applicable item/teleport and clear the snow court. Watch the same route on touch and gamepad. | These endpoints exist or are hinted on screen. Their contents, controls and progression cannot be recovered from desktop evidence alone. |
-| Do offers and return hooks improve actual outcomes? | Eligible offer impressions, prompt outcomes, grants, opt-outs, subsequent play, acquisition source and D1/D7 cohorts. | A recording can establish placement and price; only playtests and population data can establish response. |
+| Build rule | Reference evidence |
+| --- | --- |
+| Early balance and first spending loop | The initial field takes L2/120 Power to L17/6.45K before the King fight. The first bank funds two bench upgrades. Equipment, income and the free tutorial vendors follow at 02:08–03:45. [Opening measurements](17a-fresh-opening.md) |
+| Extraction at capacity | Frigidus raises the carrier to 5/5. Later chests animate and the player still earns cash and Power, but receives a capacity warning and banks exactly five wrappers at 21:56. Carry upgrades later expand the limit to ten. [Overflow and bank](17b-fresh-middle.md) |
+| Collection awards | Fresh shows successful Merge All, two newly drawn Magnetrons joining an already evolved Lv2 stack, and verified Index claims with permanent bonuses and specific reward wrappers. [Bulk evolution and collection](17c-fresh-late.md) |
+| Prestige and stage persistence | Seven normal home rebirths reset player level and Power while bench tier, assigned cards, evolution, capacity, running potion timers and prior boss checks carry over. The eighth threshold is displayed. [Prestige sequence](17c-fresh-late.md) |
+| World, shrine and utility access | Snow is cleared. Infernus opens the Card Shrine. The player subsequently clears Vespertilio and reaches the living Aureus. Worlds previews show every boss in the preceding world is required. Items demonstrates repeated potion use extending time. Desktop Settings shows Auto Attack, audio, motion, visual quality and UI scale. [World progression and capture boundaries](17-fresh-world-one-progression.md) |
+
+## Questions that still change implementation
+
+Use the [recording checklist](16-recording-checklist.md) for capture priority and exact shots. Each test below concerns a different state transition.
+
+| Open rule | What would settle it |
+| --- | --- |
+| Chest and co-op eligibility | Start with empty carriers. Compare banking after skipping a chest with opening it. With two players compare spectator, one-hit contributor, gates, chest prompts and the two deposited inventories. |
+| Leaving a server with cargo or income | On a cheap 1/5 run, compare inventory before disconnect and after rejoin. Separately, with known producers, record the exit quote, time away, actual wallet credit and any claim. A normal home rebirth does not measure either rejoin rule. [Offline income](13-exit-and-offline-income.md) |
+| Combat and campaign after the last demonstrated point | Show a Level 5 card's fifth slot, binding, actual cast and cooldown. For the remaining campaign, continue from a successful Aureus fight to the later courts and final World 1 transition. The shrine unlock condition is known; its usable controls and transaction after unlocking are still needed. |
+| Interface cases beyond the desktop observations | The full unboosted Rookie odds and a running Luck timer are visible at different times. A before/after reading on the same wrapper would show whether displayed odds change. The Codes interaction, touch controls and an actual unlocked inter-world destination remain useful when verifying those features. |
+| Effect on return behavior | Collect offer impressions, completed grants, dismissals, subsequent play and acquisition and retention cohorts in the new game. Reference footage can document the player-facing flow. Population data is required for performance conclusions. |
 
 The first build review can settle a concrete question: after two trips, can a player point to the cash they earned, the card they chose to fight with, and the pack they risked by walking past the portal?

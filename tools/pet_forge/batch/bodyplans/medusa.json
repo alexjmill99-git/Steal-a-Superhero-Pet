@@ -1,0 +1,1102 @@
+{
+ "topology": "medusa",
+ "tripo_topology": "others",
+ "status": "draft v2 (29 Nov): four separate oral-arm chains on the 45-degree diagonals, measured on the owner-approved S53 Blender rebuild (the owner rejected the Tripo braided-arm mesh).",
+ "reference_rigs": [
+  "D:/Roblox/SuperheroPets/pet-forge/S53/tripo/rig-1129/S53-rigged.fbx (Tripo others rig 01a22901-9786-7063-966e-591d8510f2ef)",
+  "D:/Roblox/SuperheroPets/pet-forge/S53/blender-rebuild/texture/Clearbell-textured.fbx (owner-approved Blender rebuild: Tripo bell unchanged, four Aurelia-style oral arms from a central manubrium, 64-strand marginal fringe), skinned from the same Tripo others rig"
+ ],
+ "frame": "Model pivot on the floor (Root), +Y up, rig faces -Z. The medusa floats: pose.defaults.float_studs lifts the body above Root.",
+ "sides": {
+  "L": "-X",
+  "R": "+X",
+  "note": "New template: L is the creature's anatomical left (-X), as avian. Measured on S53: the mesh is mirror-symmetric (arm centroids x = -0.265 / +0.269 at 0.18 height)."
+ },
+ "bones": {
+  "Root": {
+   "parent": "",
+   "synthetic": true,
+   "note": "Floor pivot; GroundFX and Label hang here."
+  },
+  "Body": {
+   "parent": "Root",
+   "note": "The bell, manubrium and every Tripo bone (tripo::Root, the hub, Head_0, the Spine chain, the rim spokes and the downward limb tree). A real jelly hangs four oral arms from a central manubrium; Tripo's limb tree does not separate them, so the four arm chains are carved from Body by quadrant."
+  },
+  "ArmFL": {
+   "parent": "Body",
+   "side": "L",
+   "optional": true,
+   "note": "region bone: front-left oral arm root"
+  },
+  "ArmFMidL": {
+   "parent": "ArmFL",
+   "side": "L",
+   "optional": true,
+   "note": "region bone"
+  },
+  "ArmFTipL": {
+   "parent": "ArmFMidL",
+   "side": "L",
+   "optional": true,
+   "note": "region bone"
+  },
+  "ArmFR": {
+   "parent": "Body",
+   "side": "R",
+   "optional": true,
+   "note": "region bone: front-right oral arm root"
+  },
+  "ArmFMidR": {
+   "parent": "ArmFR",
+   "side": "R",
+   "optional": true,
+   "note": "region bone"
+  },
+  "ArmFTipR": {
+   "parent": "ArmFMidR",
+   "side": "R",
+   "optional": true,
+   "note": "region bone"
+  },
+  "ArmBL": {
+   "parent": "Body",
+   "side": "L",
+   "optional": true,
+   "note": "region bone: back-left oral arm root"
+  },
+  "ArmBMidL": {
+   "parent": "ArmBL",
+   "side": "L",
+   "optional": true,
+   "note": "region bone"
+  },
+  "ArmBTipL": {
+   "parent": "ArmBMidL",
+   "side": "L",
+   "optional": true,
+   "note": "region bone"
+  },
+  "ArmBR": {
+   "parent": "Body",
+   "side": "R",
+   "optional": true,
+   "note": "region bone: back-right oral arm root"
+  },
+  "ArmBMidR": {
+   "parent": "ArmBR",
+   "side": "R",
+   "optional": true,
+   "note": "region bone"
+  },
+  "ArmBTipR": {
+   "parent": "ArmBMidR",
+   "side": "R",
+   "optional": true,
+   "note": "region bone"
+  },
+  "RimL": {
+   "parent": "Body",
+   "side": "L",
+   "optional": true,
+   "note": "region bone"
+  },
+  "RimR": {
+   "parent": "Body",
+   "side": "R",
+   "optional": true,
+   "note": "region bone"
+  },
+  "RimFront": {
+   "parent": "Body",
+   "optional": true,
+   "note": "region bone"
+  },
+  "RimBack": {
+   "parent": "Body",
+   "optional": true,
+   "note": "region bone"
+  }
+ },
+ "tripo_map": {
+  "note": "Measured on S53's Tripo `others` rig (29 Nov). The FBX faces Blender +X (settings blender_front +X). Skeleton: tripo::Root (head at 0.27 height, 11 children) with a hub bone_1; off the hub a downward limb tree bone_2 (centre chain bone_3-4, left chain bone_5-7, right chain bone_8-11) and a horizontal tripo::Spine_0..2 running back at 0.5-0.58 height; tripo::Head_0 up into the crown; about nine radial rim spokes from Root (16-17 back, 18 and 28 front, 19 left, 21-22, 23-24, 25-26, 27 right; asymmetric); bone_20 straight down from Root. Weights: the centre chain bone_4 owns the lower arms on BOTH sides (the braided inner ribbons), so Tripo gives no per-side arm split; rim and dome weights are patchy by azimuth. Therefore every Tripo bone maps to Body (no rules), and the four oral arms and the rim quadrants come from region bones. v1 mapped the limb tree to an Arms carrier, which only fitted Tripo's braided two-root arms. Map by position only; Tripo's Spine/Head names are a radial guess.",
+  "rules": []
+ },
+ "regions": [
+  {
+   "bone": "ArmF{S}",
+   "parent": "Body",
+   "mirror": true,
+   "box": {
+    "x": [
+     -0.8,
+     0.003
+    ],
+    "y": [
+     -0.3,
+     0.412
+    ],
+    "z": [
+     -0.8,
+     0.003
+    ]
+   },
+   "pivot": [
+    -0.046,
+    0.47,
+    -0.048
+   ],
+   "feather": 0.025,
+   "take_from": [
+    "Body"
+   ],
+   "reason": "Species card: four oral-arm bundles that trail and sting from different sides (M1 Unseen sting); owner 29 Nov: the arms must read as a real jellyfish's four oral arms. The front-left arm is everything below 0.44 height in its quadrant (x < 0, z < 0). The rebuild keeps every arm vertex at least 0.026 from both centre lines, so box faces at 0.003 with feather 0.025 move each arm fully and leave its neighbours untouched. Two boxes, because the marginal fringe (from 0.412 height, at least 0.297 from both centre lines) sits beside the arm tops: the whole quadrant only below 0.412, and from 0.30 to 0.50 only within 0.285 of both centre lines (the arm curtain rises to 0.47 and flares to 0.25 there). The manubrium's lobe in the quadrant goes with its arm, and the seams between lobes fall on the centre lines. Pivot at the top of the arm curtain where it meets the manubrium (0.47 height), so the whole curtain swings from its root.",
+   "boxes": [
+    {
+     "x": [
+      -0.8,
+      0.003
+     ],
+     "y": [
+      -0.3,
+      0.412
+     ],
+     "z": [
+      -0.8,
+      0.003
+     ]
+    },
+    {
+     "x": [
+      -0.285,
+      0.003
+     ],
+     "y": [
+      0.3,
+      0.5
+     ],
+     "z": [
+      -0.285,
+      0.003
+     ]
+    }
+   ]
+  },
+  {
+   "bone": "ArmFMid{S}",
+   "parent": "ArmF{S}",
+   "mirror": true,
+   "box": {
+    "x": [
+     -0.8,
+     0.1
+    ],
+    "y": [
+     -0.3,
+     0.335
+    ],
+    "z": [
+     -0.8,
+     0.1
+    ]
+   },
+   "pivot": [
+    -0.112,
+    0.314,
+    -0.074
+   ],
+   "feather": 0.045,
+   "take_from": [
+    "ArmF{S}"
+   ],
+   "reason": "Trailing oral arms (card rig note) bend along their length so the curtain ripples instead of swinging as a plank; the M1 sting whips from the middle. Pivot on the arm centreline at 1/3 of its length (0.31 height, an edge loop of the rebuild); the 0.29-0.335 blend straddles it."
+  },
+  {
+   "bone": "ArmFTip{S}",
+   "parent": "ArmFMid{S}",
+   "mirror": true,
+   "box": {
+    "x": [
+     -0.8,
+     0.1
+    ],
+    "y": [
+     -0.3,
+     0.18
+    ],
+    "z": [
+     -0.8,
+     0.1
+    ]
+   },
+   "pivot": [
+    -0.135,
+    0.159,
+    -0.152
+   ],
+   "feather": 0.045,
+   "take_from": [
+    "ArmFMid{S}"
+   ],
+   "reason": "The card's casts show the arm tips flashing into view (M1, E); the tips lead the sting and trail last in the float. Pivot on the centreline at 2/3 of the length (0.16 height, an edge loop)."
+  },
+  {
+   "bone": "ArmB{S}",
+   "parent": "Body",
+   "mirror": true,
+   "box": {
+    "x": [
+     -0.8,
+     0.003
+    ],
+    "y": [
+     -0.3,
+     0.412
+    ],
+    "z": [
+     -0.003,
+     0.8
+    ]
+   },
+   "pivot": [
+    -0.046,
+    0.47,
+    0.048
+   ],
+   "feather": 0.025,
+   "take_from": [
+    "Body"
+   ],
+   "reason": "Species card: four oral-arm bundles that trail and sting from different sides (M1 Unseen sting); owner 29 Nov: the arms must read as a real jellyfish's four oral arms. The back-left arm is everything below 0.44 height in its quadrant (x < 0, z > 0). The rebuild keeps every arm vertex at least 0.026 from both centre lines, so box faces at 0.003 with feather 0.025 move each arm fully and leave its neighbours untouched. Two boxes, because the marginal fringe (from 0.412 height, at least 0.297 from both centre lines) sits beside the arm tops: the whole quadrant only below 0.412, and from 0.30 to 0.50 only within 0.285 of both centre lines (the arm curtain rises to 0.47 and flares to 0.25 there). The manubrium's lobe in the quadrant goes with its arm, and the seams between lobes fall on the centre lines. Pivot at the top of the arm curtain where it meets the manubrium (0.47 height), so the whole curtain swings from its root.",
+   "boxes": [
+    {
+     "x": [
+      -0.8,
+      0.003
+     ],
+     "y": [
+      -0.3,
+      0.412
+     ],
+     "z": [
+      -0.003,
+      0.8
+     ]
+    },
+    {
+     "x": [
+      -0.285,
+      0.003
+     ],
+     "y": [
+      0.3,
+      0.5
+     ],
+     "z": [
+      -0.003,
+      0.285
+     ]
+    }
+   ]
+  },
+  {
+   "bone": "ArmBMid{S}",
+   "parent": "ArmB{S}",
+   "mirror": true,
+   "box": {
+    "x": [
+     -0.8,
+     0.1
+    ],
+    "y": [
+     -0.3,
+     0.335
+    ],
+    "z": [
+     -0.1,
+     0.8
+    ]
+   },
+   "pivot": [
+    -0.112,
+    0.314,
+    0.074
+   ],
+   "feather": 0.045,
+   "take_from": [
+    "ArmB{S}"
+   ],
+   "reason": "Trailing oral arms (card rig note) bend along their length so the curtain ripples instead of swinging as a plank; the M1 sting whips from the middle. Pivot on the arm centreline at 1/3 of its length (0.31 height, an edge loop of the rebuild); the 0.29-0.335 blend straddles it."
+  },
+  {
+   "bone": "ArmBTip{S}",
+   "parent": "ArmBMid{S}",
+   "mirror": true,
+   "box": {
+    "x": [
+     -0.8,
+     0.1
+    ],
+    "y": [
+     -0.3,
+     0.18
+    ],
+    "z": [
+     -0.1,
+     0.8
+    ]
+   },
+   "pivot": [
+    -0.135,
+    0.159,
+    0.152
+   ],
+   "feather": 0.045,
+   "take_from": [
+    "ArmBMid{S}"
+   ],
+   "reason": "The card's casts show the arm tips flashing into view (M1, E); the tips lead the sting and trail last in the float. Pivot on the centreline at 2/3 of the length (0.16 height, an edge loop)."
+  },
+  {
+   "bone": "Rim{S}",
+   "parent": "Body",
+   "mirror": true,
+   "box": {
+    "x": [
+     -0.8,
+     -0.2
+    ],
+    "y": [
+     0.33,
+     0.66
+    ],
+    "z": [
+     -0.8,
+     0.8
+    ]
+   },
+   "pivot": [
+    -0.2,
+    0.52,
+    0.0
+   ],
+   "feather": 0.08,
+   "take_from": [
+    "Body"
+   ],
+   "reason": "Card rig note: flex the bell via two radial controls. The pulsing float (motion kind medusa) is the jelly's travel and its expression: the rim curls in to contract and flares to relax. Rim{S} is the left/right control; the rim band, knobs and the 64-strand marginal fringe (0.41-0.50 height) move with it."
+  },
+  {
+   "bone": "RimFront",
+   "parent": "Body",
+   "box": {
+    "x": [
+     -0.25,
+     0.25
+    ],
+    "y": [
+     0.33,
+     0.66
+    ],
+    "z": [
+     -0.8,
+     -0.2
+    ]
+   },
+   "pivot": [
+    0.0,
+    0.52,
+    -0.2
+   ],
+   "feather": 0.08,
+   "take_from": [
+    "Body"
+   ],
+   "reason": "Second radial control (front/back pair) so the rim stays round under contraction instead of folding like a taco; also tilts the front sensory knobs toward a target (expression rule: the jelly attends by inclining its front rim). Overlaps Rim{S} by 0.05 so the seams blend."
+  },
+  {
+   "bone": "RimBack",
+   "parent": "Body",
+   "box": {
+    "x": [
+     -0.25,
+     0.25
+    ],
+    "y": [
+     0.33,
+     0.66
+    ],
+    "z": [
+     0.2,
+     0.8
+    ]
+   },
+   "pivot": [
+    0.0,
+    0.52,
+    0.2
+   ],
+   "feather": 0.08,
+   "take_from": [
+    "Body"
+   ],
+   "reason": "Back half of the front/back radial control; mirrors RimFront in the pulse."
+  }
+ ],
+ "regions_note": "Region bones only when needed (owner rule 29 Nov): the four oral arms because Tripo's others rig does not separate them (and a real jelly's arms trail and sting independently), the rim because the card asks for radial bell controls and the motion kind is a pulse. Everything else (dome, clover core, crown, manubrium) is rigid on Body. Budget: 18 bones + 7 sockets = 25 of 26.",
+ "sockets": {
+  "CastOrigin": {
+   "parent": "Body",
+   "at": "frac",
+   "frac": [
+    0.0,
+    0.38,
+    0.0
+   ],
+   "note": "Release origin just below the manubrium on the centre line; stings aim out through the gaps between the four arms."
+  },
+  "ArmTipFL": {
+   "parent": "ArmFTipL",
+   "at": "extreme",
+   "bone": "ArmFTipL",
+   "axis": "-y",
+   "optional": true,
+   "note": "tip of the front-left oral arm (sting tip)"
+  },
+  "ArmTipFR": {
+   "parent": "ArmFTipR",
+   "at": "extreme",
+   "bone": "ArmFTipR",
+   "axis": "-y",
+   "optional": true,
+   "note": "tip of the front-right oral arm (sting tip)"
+  },
+  "RimFX": {
+   "parent": "Body",
+   "at": "frac",
+   "frac": [
+    0.0,
+    0.55,
+    0.0
+   ],
+   "note": "centre of the rim ring: rim shimmer, bubble-pop ring; the marginal fringe hangs from this ring"
+  },
+  "PortraitAim": {
+   "parent": "Body",
+   "at": "frac",
+   "frac": [
+    0.0,
+    0.72,
+    -0.35
+   ],
+   "note": "front of the bell (clover core / front sensory knobs)"
+  },
+  "Label": {
+   "parent": "Root",
+   "at": "above_top",
+   "clearance_studs": 0.6
+  },
+  "GroundFX": {
+   "parent": "Root",
+   "at": "floor_centre"
+  }
+ },
+ "pose": {
+  "controller": "src/shared/Pets/BodyPlanPose.luau",
+  "kind": "medusa",
+  "drives": [
+   "Body",
+   "ArmFL",
+   "ArmFMidL",
+   "ArmFTipL",
+   "ArmFR",
+   "ArmFMidR",
+   "ArmFTipR",
+   "ArmBL",
+   "ArmBMidL",
+   "ArmBTipL",
+   "ArmBR",
+   "ArmBMidR",
+   "ArmBTipR",
+   "RimL",
+   "RimR",
+   "RimFront",
+   "RimBack"
+  ],
+  "pulse": "One pulse cycle: contract (the four rim quadrants curl in, Body rises, the four oral arms draw toward the centre line and swing back) then relax (rim flares slightly past rest, Body sinks, the arms drift outward with lag down each chain and a small phase offset between arms). Travel shortens the cycle and tilts Body into the direction of travel while all four arms trail; turns bank Body and swing every arm out of the turn.",
+  "defaults": {
+   "float_studs": 0.6,
+   "cycle_idle_s": 1.7,
+   "cycle_travel_s": 1.05,
+   "rim_contract_deg": 16,
+   "rim_flare_deg": 6,
+   "pulse_rise": 0.1,
+   "arm_trail_deg": 14,
+   "arm_lag": 0.6,
+   "travel_tilt_deg": 12,
+   "turn_bank_deg": 12,
+   "turn_arm_swing_deg": 16,
+   "hover": true,
+   "springs": {
+    "ArmF{S}": 10,
+    "ArmFMid{S}": 8,
+    "ArmFTip{S}": 6,
+    "ArmB{S}": 10,
+    "ArmBMid{S}": 8,
+    "ArmBTip{S}": 6,
+    "Rim{S}": 20,
+    "RimFront": 20,
+    "RimBack": 20
+   }
+  }
+ },
+ "extremes": [
+  {
+   "name": "pulse contract",
+   "pose": {
+    "Rim{S}": [
+     0,
+     0,
+     18
+    ],
+    "RimFront": [
+     -18,
+     0,
+     0
+    ],
+    "RimBack": [
+     18,
+     0,
+     0
+    ],
+    "ArmF{S}": [
+     18.0,
+     0,
+     0
+    ],
+    "ArmB{S}": [
+     18.0,
+     0,
+     0
+    ],
+    "ArmFMid{S}": [
+     14.0,
+     0,
+     0
+    ],
+    "ArmBMid{S}": [
+     14.0,
+     0,
+     0
+    ],
+    "ArmFTip{S}": [
+     12.0,
+     0,
+     0
+    ],
+    "ArmBTip{S}": [
+     12.0,
+     0,
+     0
+    ]
+   },
+   "note": "contract = rim curls down: Rim{S} +roll, RimFront -pitch, RimBack +pitch (measured sign)"
+  },
+  {
+   "name": "pulse flare (relax)",
+   "pose": {
+    "Rim{S}": [
+     0,
+     0,
+     -8
+    ],
+    "RimFront": [
+     8,
+     0,
+     0
+    ],
+    "RimBack": [
+     -8,
+     0,
+     0
+    ],
+    "ArmF{S}": [
+     -10.0,
+     0,
+     0
+    ],
+    "ArmB{S}": [
+     -10.0,
+     0,
+     0
+    ],
+    "ArmFMid{S}": [
+     -8.0,
+     0,
+     0
+    ],
+    "ArmBMid{S}": [
+     -8.0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "trail (fast travel)",
+   "pose": {
+    "Body": [
+     -14,
+     0,
+     0
+    ],
+    "ArmF{S}": [
+     35.0,
+     0,
+     0
+    ],
+    "ArmB{S}": [
+     35.0,
+     0,
+     0
+    ],
+    "ArmFMid{S}": [
+     25.0,
+     0,
+     0
+    ],
+    "ArmBMid{S}": [
+     25.0,
+     0,
+     0
+    ],
+    "ArmFTip{S}": [
+     20.0,
+     0,
+     0
+    ],
+    "ArmBTip{S}": [
+     20.0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "sting reach forward (M1 windup to strike)",
+   "pose": {
+    "ArmFL": [
+     -40,
+     0,
+     -8
+    ],
+    "ArmFMidL": [
+     -28,
+     0,
+     0
+    ],
+    "ArmFTipL": [
+     -22,
+     0,
+     0
+    ],
+    "Body": [
+     10,
+     0,
+     0
+    ]
+   },
+   "note": "forward = negative pitch; a 90-degree total curl is the reach limit before the braided ribbons fold (120 degrees gave 44 flipped tris)"
+  },
+  {
+   "name": "arms spread (E/Q outward sting)",
+   "pose": {
+    "ArmF{S}": [
+     -17.5,
+     0,
+     -35
+    ],
+    "ArmB{S}": [
+     17.5,
+     0,
+     -35
+    ],
+    "ArmFMid{S}": [
+     -9.0,
+     0,
+     -18
+    ],
+    "ArmBMid{S}": [
+     9.0,
+     0,
+     -18
+    ],
+    "ArmFTip{S}": [
+     -6.0,
+     0,
+     -12
+    ],
+    "ArmBTip{S}": [
+     6.0,
+     0,
+     -12
+    ]
+   },
+   "note": "outward = negative roll for L (measured: positive roll swings the left arm inward into the right)"
+  },
+  {
+   "name": "turn bank",
+   "pose": {
+    "Body": [
+     0,
+     0,
+     14
+    ],
+    "ArmF{S}": [
+     -6.0,
+     18,
+     -12
+    ],
+    "ArmB{S}": [
+     6.0,
+     18,
+     -12
+    ],
+    "ArmFMid{S}": [
+     0.0,
+     10,
+     0
+    ],
+    "ArmBMid{S}": [
+     0.0,
+     10,
+     0
+    ]
+   }
+  }
+ ],
+ "measured_v1_braided": {
+  "pilot": "S53 Clearbell",
+  "date": "2026-11-29",
+  "tripo_rig_model": "01a22901-9786-7063-966e-591d8510f2ef",
+  "blender_front": "+X",
+  "convert": {
+   "sides_ok": true,
+   "rest_error_studs": 0.0,
+   "surface_drift": 0.0,
+   "unweighted": 0,
+   "bones": 13,
+   "sockets": 9,
+   "total": 22,
+   "side_checks": [
+    {
+     "bone": "ArmL",
+     "joint_x": -0.202,
+     "weighted_centroid_x": -0.433
+    },
+    {
+     "bone": "ArmR",
+     "joint_x": 0.202,
+     "weighted_centroid_x": 0.434
+    },
+    {
+     "bone": "ArmMidL",
+     "joint_x": -0.476,
+     "weighted_centroid_x": -0.598
+    },
+    {
+     "bone": "ArmMidR",
+     "joint_x": 0.476,
+     "weighted_centroid_x": 0.605
+    },
+    {
+     "bone": "ArmTipL",
+     "joint_x": -0.619,
+     "weighted_centroid_x": -0.575
+    },
+    {
+     "bone": "ArmTipR",
+     "joint_x": 0.619,
+     "weighted_centroid_x": 0.563
+    },
+    {
+     "bone": "RimL",
+     "joint_x": -0.476,
+     "weighted_centroid_x": -0.888
+    },
+    {
+     "bone": "RimR",
+     "joint_x": 0.476,
+     "weighted_centroid_x": 0.897
+    }
+   ],
+   "mirror_pairs": "Arm, ArmMid, ArmTip, Rim: dx=dy=dz=0 (mirror_pivots)"
+  },
+  "deform_gate": "p99 stretch <= 1.7 and <= 2% edges beyond +-50%",
+  "extremes": {
+   "pulse contract": {
+    "p99": 1.641,
+    "pct50": 1.917,
+    "flipped": 0
+   },
+   "pulse flare (relax)": {
+    "p99": 1.124,
+    "pct50": 0.0,
+    "flipped": 0
+   },
+   "trail (fast travel)": {
+    "p99": 1.381,
+    "pct50": 0.842,
+    "flipped": 2
+   },
+   "sting reach forward (M1 windup to strike)": {
+    "p99": 1.105,
+    "pct50": 0.215,
+    "flipped": 27
+   },
+   "arms spread (E/Q outward sting)": {
+    "p99": 1.299,
+    "pct50": 0.667,
+    "flipped": 19
+   },
+   "turn bank": {
+    "p99": 1.146,
+    "pct50": 0.149,
+    "flipped": 1
+   }
+  },
+  "casts": {
+   "S53BellDrop windup": {
+    "p99": 1.351,
+    "pct50": 0.724,
+    "flipped": 0
+   },
+   "S53BellDrop follow": {
+    "p99": 1.467,
+    "pct50": 1.118,
+    "flipped": 15
+   },
+   "S53GlassrainBank windup": {
+    "p99": 1.328,
+    "pct50": 0.842,
+    "flipped": 12
+   },
+   "S53GlassrainBank follow": {
+    "p99": 1.521,
+    "pct50": 1.171,
+    "flipped": 0
+   },
+   "S53Anneal windup": {
+    "p99": 1.607,
+    "pct50": 1.618,
+    "flipped": 0
+   },
+   "S53Anneal follow": {
+    "p99": 1.387,
+    "pct50": 1.114,
+    "flipped": 12
+   },
+   "S53ViscosityFall windup": {
+    "p99": 1.331,
+    "pct50": 0.715,
+    "flipped": 2
+   },
+   "S53ViscosityFall follow": {
+    "p99": 1.36,
+    "pct50": 0.592,
+    "flipped": 13
+   },
+   "S53RainKiln windup": {
+    "p99": 1.571,
+    "pct50": 1.561,
+    "flipped": 1
+   },
+   "S53RainKiln follow": {
+    "p99": 1.238,
+    "pct50": 0.592,
+    "flipped": 6
+   }
+  },
+  "lessons": [
+   "Tripo others FBX faces Blender +X.",
+   "Rim pivots at 0.62 height folded the underbell (122 flips); at 0.52 with feather 0.08 the contract pose has 0 flips.",
+   "Measured pose signs: RimFront -pitch / RimBack +pitch / Rim{S} +roll = contract; Arm{S} +pitch = back, -roll = outward (L).",
+   "Arm curls beyond ~90 degrees total fold the braided ribbons (flips), keep sting reach within that."
+  ],
+  "note": "Superseded: measured on the rejected Tripo braided-arm mesh (two arm chains). v2 measurements follow the rebuild conversion."
+ },
+ "measured": {
+  "pilot": "S53 Clearbell (owner-approved Blender rebuild)",
+  "date": "2026-11-29",
+  "blender_front": "+X",
+  "convert": {
+   "sides_ok": true,
+   "rest_error_studs": 0.0,
+   "unweighted": 0,
+   "bones": 18,
+   "sockets": 7,
+   "total": 25,
+   "regions": {
+    "ArmFL": [
+     990,
+     28
+    ],
+    "ArmFR": [
+     990,
+     28
+    ],
+    "ArmFMidL": [
+     534,
+     226
+    ],
+    "ArmFMidR": [
+     534,
+     226
+    ],
+    "ArmFTipL": [
+     239,
+     75
+    ],
+    "ArmFTipR": [
+     239,
+     75
+    ],
+    "ArmBL": [
+     991,
+     28
+    ],
+    "ArmBR": [
+     991,
+     28
+    ],
+    "ArmBMidL": [
+     534,
+     226
+    ],
+    "ArmBMidR": [
+     534,
+     226
+    ],
+    "ArmBTipL": [
+     239,
+     75
+    ],
+    "ArmBTipR": [
+     239,
+     75
+    ],
+    "RimL": [
+     594,
+     377
+    ],
+    "RimR": [
+     593,
+     367
+    ],
+    "RimFront": [
+     310,
+     319
+    ],
+    "RimBack": [
+     284,
+     201
+    ]
+   }
+  },
+  "deform_gate": "p99 stretch <= 1.7 and <= 2% edges beyond +-50%",
+  "extremes": {
+   "pulse contract": {
+    "p99": 1.602,
+    "pct50": 1.685,
+    "flipped": 9
+   },
+   "pulse flare (relax)": {
+    "p99": 1.11,
+    "pct50": 0.053,
+    "flipped": 0
+   },
+   "trail (fast travel)": {
+    "p99": 1.327,
+    "pct50": 0.812,
+    "flipped": 61
+   },
+   "sting reach forward (M1 windup to strike)": {
+    "p99": 1.055,
+    "pct50": 0.286,
+    "flipped": 4
+   },
+   "arms spread (E/Q outward sting)": {
+    "p99": 1.32,
+    "pct50": 0.656,
+    "flipped": 0
+   },
+   "turn bank": {
+    "p99": 1.103,
+    "pct50": 0.084,
+    "flipped": 0
+   }
+  },
+  "casts": {
+   "S53BellDrop windup": {
+    "p99": 1.314,
+    "pct50": 0.793,
+    "flipped": 41
+   },
+   "S53BellDrop follow": {
+    "p99": 1.509,
+    "pct50": 1.277,
+    "flipped": 23
+   },
+   "S53GlassrainBank windup": {
+    "p99": 1.336,
+    "pct50": 0.709,
+    "flipped": 0
+   },
+   "S53GlassrainBank follow": {
+    "p99": 1.498,
+    "pct50": 1.003,
+    "flipped": 0
+   },
+   "S53Anneal windup": {
+    "p99": 1.575,
+    "pct50": 1.35,
+    "flipped": 0
+   },
+   "S53Anneal follow": {
+    "p99": 1.377,
+    "pct50": 1.094,
+    "flipped": 1
+   },
+   "S53ViscosityFall windup": {
+    "p99": 1.289,
+    "pct50": 0.728,
+    "flipped": 35
+   },
+   "S53ViscosityFall follow": {
+    "p99": 1.369,
+    "pct50": 0.625,
+    "flipped": 28
+   },
+   "S53RainKiln windup": {
+    "p99": 1.549,
+    "pct50": 1.388,
+    "flipped": 10
+   },
+   "S53RainKiln follow": {
+    "p99": 1.294,
+    "pct50": 0.743,
+    "flipped": 2
+   },
+   "idle accent": {
+    "p99": 1.168,
+    "pct50": 0.053,
+    "flipped": 0
+   },
+   "recovery": {
+    "p99": 1.111,
+    "pct50": 0.046,
+    "flipped": 0
+   }
+  },
+  "play": "private Play 29 Nov: play_gate PASS, all 18 bones move, casts slots 3/4/5 released (1, 2 not picked by the autonomous picker)"
+ }
+}

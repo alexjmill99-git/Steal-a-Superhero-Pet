@@ -6,6 +6,8 @@
 
 ## The decision that holds the game together
 
+**Fresh** is the [40:58 fresh-account playthrough](../GameReferenceFresh.mp4). Start with the [World 1 progression guide, chart and boss ladder](17-fresh-world-one-progression.md) for the opening without the +5K claim, six distinct boss clears, seven rebirths and the seventh boss encounter. The first two clears precede paid boosts. The [recording checklist](16-recording-checklist.md) reflects the tests this footage settles.
+
 At **A 02:48**, the player has a Rookie Pack beside a home portal. Returning produces three cards. The player equips the newly drawn Brawler and puts their starter Puncher on a cash holder. At **A 10:19**, the same player has three packs and crosses into the snow instead. At **A 11:36**, all three are lost. The arena exit offers two visible destinations with different consequences. That decision gives meaning to carrying capacity, boss difficulty, movement speed, and home income.
 
 There is another consequential choice at home. At **08:14–08:15**, Equip Best pulls Frostbite off its holder for combat. Base income falls from **$109/s to $71/s**, exactly Frostbite’s advertised rate. A card can change both what the player does in a fight and what the player gives up to do it. Build and playtest these two decisions together before using the number of zones or cards as a measure of completeness.
@@ -25,11 +27,13 @@ There is another consequential choice at home. At **08:14–08:15**, Equip Best 
 | What does the tutorial teach, and what could bring players back together? | [09 · First session, social play and return](09-onboarding-social-and-return.md) |
 | What should a first playable build demonstrate, and which rules need another capture? | [10 · Build sequence and open questions](10-build-sequence.md) |
 | What can the recording establish about sound? | [11 · Audio evidence](11-audio.md) |
+| What feedback does each pickup, gain, refusal, milestone and menu action produce, and how should ours look, move and sound? | [Feedback effects catalog](build/phases/15-feedback-effects-catalog.md) |
 | What do higher-tier benches cost, how fast do they train, and what do the Power purchase buttons actually open? | [12 · Second recording, time log and native offer details](12-second-recording.md) |
 | What appears on Exit, how do the two forecast figures relate, and how should a return be credited? | [13 · Exit and offline income](13-exit-and-offline-income.md) |
 | How do superhero pets change combat and the home plot? | [14 · Pet footage and confirmed project direction](14-superhero-pets.md) |
 | Can duplicates earn separately, what does fusion consume, and which move unlocks at Level 3? | [15 · Manual placement, successful evolutions and move unlocks](15-duplicate-placement-and-evolution.md) |
 | What should I record next in the superhero game? | [16 · Prioritized recording checklist](16-recording-checklist.md) |
+| How does a fresh player progress through the World 1 bosses, farm for rematches and prestige? | [17 · Full-session progression](17-fresh-world-one-progression.md) · [Opening](17a-fresh-opening.md) · [Middle](17b-fresh-middle.md) · [Late](17c-fresh-late.md) |
 | Where are the build rules, content, release sequence and verification cases? | [Production specification](build/README.md) |
 
 ## How to read the evidence

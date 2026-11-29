@@ -1,0 +1,30 @@
+{
+  "Rig": {
+    "hash": "71149dad298386dee919fd4a3d771f1746e4fd28d9f81cbaecccd0a2adf7d21d",
+    "file": "D:\\Roblox\\SuperheroPets\\pet-forge\\S04\\tripo\\textured-1129\\tripo-rig\\Zipjack-game-rig.glb",
+    "operation": "operations/c872297f-4e44-4aa6-97f2-384b2756fe72",
+    "at": "2026-11-29T21:38:10.234Z",
+    "assetId": "93007976112355"
+  },
+  "Color": {
+    "hash": "b213e150e88a691031ef38b52948a527471cc41ad5fa2c763ad1a068ffe61cd6",
+    "file": "D:/Roblox/SuperheroPets/pet-forge/S04/tripo/textured-1129/stud-finish/Zipjack-BaseColor.png",
+    "operation": "operations/f6878385-0411-4e42-8be7-d7e08e1248fa",
+    "at": "2026-11-29T21:38:28.229Z",
+    "assetId": "127460710122321"
+  },
+  "Normal": {
+    "hash": "cd090161b0e27a14533cdc01e6ed980d7d1a9be3da6f862a108334bdfdc516c8",
+    "file": "D:/Roblox/SuperheroPets/pet-forge/S04/tripo/textured-1129/stud-finish/Zipjack-Normal.png",
+    "operation": "operations/4b7a871d-a26a-4ed3-a8ff-318bf468e387",
+    "at": "2026-11-29T21:38:33.456Z",
+    "assetId": "91275796812205"
+  },
+  "Roughness": {
+    "hash": "e2b38bec873645fcca8b21618883c9c75b84182f5296f95a8a326a05c8d2e58c",
+    "file": "D:/Roblox/SuperheroPets/pet-forge/S04/tripo/textured-1129/stud-finish/Zipjack-Roughness.png",
+    "operation": "operations/2f7abdf9-90b0-4f43-9afa-a98a837dfd9f",
+    "at": "2026-11-29T21:38:35.482Z",
+    "assetId": "123113538057182"
+  }
+}

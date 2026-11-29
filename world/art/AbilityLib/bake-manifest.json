@@ -1,0 +1,3375 @@
+{
+ "systems": {
+  "Energy/ArcCrawl": {
+   "system": "/Game/AbilityLib/Energy/NS_ArcCrawl",
+   "engine": "5.8.4-58902052+++UE5+Release-5.8",
+   "version": 2,
+   "seed": 3921,
+   "take": "D:\\Roblox\\SuperheroPets\\ability\\p4-niagara\\takes\\t05",
+   "duration": 0.8,
+   "layout": "volume",
+   "frames": 64,
+   "view": "side",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "view_width": 200.0,
+   "loop": 0.8,
+   "use": "Lightning crawling on a weapon, a ring or a wall; loops (FlipbookMode Loop, 80 frames per second).",
+   "emitters": [
+    {
+     "name": "Arcs",
+     "pass": "core",
+     "render": "ribbon",
+     "sim": "CPU",
+     "material": "ribbonhard",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "ArcGlow",
+     "pass": "emissive",
+     "render": "ribbon",
+     "sim": "CPU",
+     "material": "ribbon",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "ArcInk",
+     "pass": "dark",
+     "render": "ribbon",
+     "sim": "CPU",
+     "material": "ribbonhard",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "Band",
+     "pass": "emissive",
+     "render": "sprite",
+     "sim": "CPU",
+     "material": "soft",
+     "lit": false,
+     "mesh": null
+    }
+   ],
+   "capture": {
+    "ortho": 200.0,
+    "ss": 2,
+    "rendered": [
+     256,
+     256
+    ],
+    "tick": 0.004166666666666667
+   },
+   "passes": {
+    "core": {
+     "files": [
+      "Energy_ArcCrawl_core.png"
+     ],
+     "grid": 8,
+     "cellSize": 128,
+     "frames": 64,
+     "framesPerSheet": 64,
+     "lifetime": 0.8,
+     "sha256": [
+      "cd5aa264b82360e01a47bcbbe93b18bf91578a835b40e25526de0cc1597baaa9"
+     ]
+    },
+    "emissive": {
+     "files": [
+      "Energy_ArcCrawl_emissive.png"
+     ],
+     "grid": 8,
+     "cellSize": 128,
+     "frames": 64,
+     "framesPerSheet": 64,
+     "lifetime": 0.8,
+     "sha256": [
+      "644d02d0681050cb56c8e56adfe8ae309669990bd75e876da5070e57aad0c814"
+     ]
+    },
+    "dark": {
+     "files": [
+      "Energy_ArcCrawl_dark.png"
+     ],
+     "grid": 8,
+     "cellSize": 128,
+     "frames": 64,
+     "framesPerSheet": 64,
+     "lifetime": 0.8,
+     "sha256": [
+      "00822654d14210157e80762ca788552d081743c4e7cb0f4cbe210bfd7ab9be79"
+     ]
+    }
+   },
+   "checks": {
+    "first_peak_last": [
+     0,
+     41,
+     63
+    ],
+    "core": {
+     "max_opaque_px": 173,
+     "max_visible_px": 408,
+     "max_edge_alpha": 0.0,
+     "distinct_frames": 9
+    },
+    "emissive": {
+     "max_opaque_px": 302,
+     "max_visible_px": 1000,
+     "max_edge_alpha": 0.0,
+     "distinct_frames": 64
+    },
+    "dark": {
+     "max_opaque_px": 333,
+     "max_visible_px": 582,
+     "max_edge_alpha": 0.0,
+     "distinct_frames": 9
+    }
+   },
+   "review": "D:\\Roblox\\SuperheroPets\\ability\\p4-niagara\\sheets\\review\\Energy_ArcCrawl.png"
+  },
+  "Energy/BeamStrip": {
+   "system": "/Game/AbilityLib/Energy/NS_BeamStrip",
+   "engine": "5.8.4-58902052+++UE5+Release-5.8",
+   "version": 2,
+   "seed": 4125,
+   "take": "D:\\Roblox\\SuperheroPets\\ability\\p4-niagara\\takes\\t05",
+   "duration": 0.05,
+   "layout": "strip",
+   "frames": 1,
+   "view": "side",
+   "pivot": [
+    0.0,
+    0.5
+   ],
+   "view_width": 200.0,
+   "loop": null,
+   "use": "Beam body texture: Roblox Beam, TextureMode Wrap, TextureSpeed 1-3, core narrower, dark wider.",
+   "emitters": [
+    {
+     "name": "Core",
+     "pass": "core",
+     "render": "ribbon",
+     "sim": "CPU",
+     "material": "ribbon",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "Strands",
+     "pass": "emissive",
+     "render": "ribbon",
+     "sim": "CPU",
+     "material": "ribbon",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "Body",
+     "pass": "emissive",
+     "render": "ribbon",
+     "sim": "CPU",
+     "material": "ribbon",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "EdgeInk",
+     "pass": "dark",
+     "render": "ribbon",
+     "sim": "CPU",
+     "material": "ribbonhard",
+     "lit": false,
+     "mesh": null
+    }
+   ],
+   "capture": {
+    "ortho": 400.0,
+    "ss": 2,
+    "rendered": [
+     2048,
+     512
+    ],
+    "tick": 0.004166666666666667
+   },
+   "passes": {
+    "core": {
+     "files": [
+      "Energy_BeamStrip_core.png"
+     ],
+     "size": [
+      256,
+      1024
+     ],
+     "frames": 1,
+     "orientation": "beam axis along V (image vertical)",
+     "sha256": [
+      "72a66b4c1274aa05331a98d2934d13c7422f446b0f6b30bbdd3b500dba70beab"
+     ]
+    },
+    "emissive": {
+     "files": [
+      "Energy_BeamStrip_emissive.png"
+     ],
+     "size": [
+      256,
+      1024
+     ],
+     "frames": 1,
+     "orientation": "beam axis along V (image vertical)",
+     "sha256": [
+      "f238edf19c5734615f36291194f18266f25d2ac57665f4e9aca6724dc857f294"
+     ]
+    },
+    "dark": {
+     "files": [
+      "Energy_BeamStrip_dark.png"
+     ],
+     "size": [
+      256,
+      1024
+     ],
+     "frames": 1,
+     "orientation": "beam axis along V (image vertical)",
+     "sha256": [
+      "d46e79f81eb0c436fb2fa0211345a93302d40fb4ac55c89e371593f2a0da41b7"
+     ]
+    }
+   },
+   "checks": {
+    "first_peak_last": [
+     0,
+     0,
+     0
+    ],
+    "core": {
+     "max_opaque_px": 13015,
+     "max_visible_px": 27083,
+     "max_edge_alpha": null,
+     "distinct_frames": 1
+    },
+    "emissive": {
+     "max_opaque_px": 48759,
+     "max_visible_px": 89532,
+     "max_edge_alpha": null,
+     "distinct_frames": 1
+    },
+    "dark": {
+     "max_opaque_px": 11246,
+     "max_visible_px": 14079,
+     "max_edge_alpha": null,
+     "distinct_frames": 1
+    }
+   },
+   "review": "D:\\Roblox\\SuperheroPets\\ability\\p4-niagara\\sheets\\review\\Energy_BeamStrip.png"
+  },
+  "Energy/BoltStrike": {
+   "system": "/Game/AbilityLib/Energy/NS_BoltStrike",
+   "engine": "5.8.4-58902052+++UE5+Release-5.8",
+   "version": 2,
+   "seed": 3613,
+   "take": "D:\\Roblox\\SuperheroPets\\ability\\p4-niagara\\takes\\t05",
+   "duration": 0.55,
+   "layout": "volume",
+   "frames": 64,
+   "view": "side",
+   "pivot": [
+    0.5,
+    0.9
+   ],
+   "view_width": 200.0,
+   "loop": null,
+   "use": "PILLAR bolt from the sky (Sevenbell F, Q ring of bolts); scale to 40 studs tall, plant on the floor.",
+   "emitters": [
+    {
+     "name": "Trunk",
+     "pass": "core",
+     "render": "ribbon",
+     "sim": "CPU",
+     "material": "ribbonhard",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "Glow",
+     "pass": "emissive",
+     "render": "ribbon",
+     "sim": "CPU",
+     "material": "ribbon",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "Ink",
+     "pass": "dark",
+     "render": "ribbon",
+     "sim": "CPU",
+     "material": "ribbonhard",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "GroundFlash",
+     "pass": "core",
+     "render": "sprite",
+     "sim": "CPU",
+     "material": "soft",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "GroundGlow",
+     "pass": "emissive",
+     "render": "sprite",
+     "sim": "CPU",
+     "material": "glow",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "Sparks",
+     "pass": "emissive",
+     "render": "sprite",
+     "sim": "GPU",
+     "material": "streak",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "Scorch",
+     "pass": "dark",
+     "render": "sprite",
+     "sim": "GPU",
+     "material": "smoke",
+     "lit": true,
+     "mesh": null
+    }
+   ],
+   "capture": {
+    "ortho": 200.0,
+    "ss": 2,
+    "rendered": [
+     256,
+     256
+    ],
+    "tick": 0.004166666666666667
+   },
+   "passes": {
+    "core": {
+     "files": [
+      "Energy_BoltStrike_core.png"
+     ],
+     "grid": 8,
+     "cellSize": 128,
+     "frames": 64,
+     "framesPerSheet": 64,
+     "lifetime": 0.55,
+     "sha256": [
+      "e810e037b444a40572f014afc4846a4f3f442e04731fa9ef27706c30bba9be8b"
+     ]
+    },
+    "emissive": {
+     "files": [
+      "Energy_BoltStrike_emissive.png"
+     ],
+     "grid": 8,
+     "cellSize": 128,
+     "frames": 64,
+     "framesPerSheet": 64,
+     "lifetime": 0.55,
+     "sha256": [
+      "4d40c801a5815747e8b03358f5ec1204aab3dc4eb088b09c0aa684d97a5e4595"
+     ]
+    },
+    "dark": {
+     "files": [
+      "Energy_BoltStrike_dark.png"
+     ],
+     "grid": 8,
+     "cellSize": 128,
+     "frames": 64,
+     "framesPerSheet": 64,
+     "lifetime": 0.55,
+     "sha256": [
+      "1e47df7b63f5196119e669f0e3795f2007108fa53b5b1cbd5a63275690811286"
+     ]
+    }
+   },
+   "checks": {
+    "first_peak_last": [
+     0,
+     29,
+     61
+    ],
+    "core": {
+     "max_opaque_px": 497,
+     "max_visible_px": 1231,
+     "max_edge_alpha": 0.131,
+     "distinct_frames": 40
+    },
+    "emissive": {
+     "max_opaque_px": 933,
+     "max_visible_px": 2525,
+     "max_edge_alpha": 0.347,
+     "distinct_frames": 64
+    },
+    "dark": {
+     "max_opaque_px": 732,
+     "max_visible_px": 1078,
+     "max_edge_alpha": 0.0,
+     "distinct_frames": 62
+    }
+   },
+   "review": "D:\\Roblox\\SuperheroPets\\ability\\p4-niagara\\sheets\\review\\Energy_BoltStrike.png"
+  },
+  "Energy/BoltStrip": {
+   "system": "/Game/AbilityLib/Energy/NS_BoltStrip",
+   "engine": "5.8.4-58902052+++UE5+Release-5.8",
+   "version": 2,
+   "seed": 4227,
+   "take": "D:\\Roblox\\SuperheroPets\\ability\\p4-niagara\\takes\\t05",
+   "duration": 0.2,
+   "layout": "strip",
+   "frames": 4,
+   "view": "side",
+   "pivot": [
+    0.0,
+    0.5
+   ],
+   "view_width": 200.0,
+   "loop": null,
+   "use": "Lightning beam (CHAIN arcs, Sevenbell M1 crawl, cages): swap the four variants at 20 Hz on a Beam.",
+   "emitters": [
+    {
+     "name": "Bolt",
+     "pass": "core",
+     "render": "ribbon",
+     "sim": "CPU",
+     "material": "ribbonhard",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "BoltGlow",
+     "pass": "emissive",
+     "render": "ribbon",
+     "sim": "CPU",
+     "material": "ribbon",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "BoltInk",
+     "pass": "dark",
+     "render": "ribbon",
+     "sim": "CPU",
+     "material": "ribbonhard",
+     "lit": false,
+     "mesh": null
+    }
+   ],
+   "capture": {
+    "ortho": 400.0,
+    "ss": 2,
+    "rendered": [
+     2048,
+     512
+    ],
+    "tick": 0.004166666666666667
+   },
+   "passes": {
+    "core": {
+     "files": [
+      "Energy_BoltStrip_core_1.png",
+      "Energy_BoltStrip_core_2.png",
+      "Energy_BoltStrip_core_3.png",
+      "Energy_BoltStrip_core_4.png"
+     ],
+     "size": [
+      256,
+      1024
+     ],
+     "frames": 4,
+     "orientation": "beam axis along V (image vertical)",
+     "sha256": [
+      "8a33c11de629021815a8085ffec700d3440bafdc4baaf5443fef6a460199adbd",
+      "88d76fd15f31702f1db0fdf23b1014e26bd341c54524b6f6835de2896f7d3f40",
+      "76568050ba5be19bc39dd21b1333b21367777f008105eadcf39d86ded02c87ee",
+      "3638b5a737bc03057f65e268408bdee0622850adade0225ac57a84bee9883789"
+     ]
+    },
+    "emissive": {
+     "files": [
+      "Energy_BoltStrip_emissive_1.png",
+      "Energy_BoltStrip_emissive_2.png",
+      "Energy_BoltStrip_emissive_3.png",
+      "Energy_BoltStrip_emissive_4.png"
+     ],
+     "size": [
+      256,
+      1024
+     ],
+     "frames": 4,
+     "orientation": "beam axis along V (image vertical)",
+     "sha256": [
+      "3edecba62a0104463a0ead0009d3dee7c40e3b1d271c833f7c2a7baae5d74aec",
+      "4972419233d0eda8bb69f7fbc9a583e17f418f95564e5c1718be06f4f15bae3a",
+      "d1c783d6543b9cd9510b5b6129bf2bd2a1a749de2ec2f55352d3e6ffbb3d5c48",
+      "a2872742e3b04b0abcd3ff38645e9cccaadffbb510da17cb61dd4ca146c9cbf9"
+     ]
+    },
+    "dark": {
+     "files": [
+      "Energy_BoltStrip_dark_1.png",
+      "Energy_BoltStrip_dark_2.png",
+      "Energy_BoltStrip_dark_3.png",
+      "Energy_BoltStrip_dark_4.png"
+     ],
+     "size": [
+      256,
+      1024
+     ],
+     "frames": 4,
+     "orientation": "beam axis along V (image vertical)",
+     "sha256": [
+      "f781a455b24acab2c77926e4c23b3ca3aec3f8091de8a208aa18a60a4d0ece80",
+      "fa1878ab6a1d92a08c34acef72d8150042ae42f63914609b345c02f92bcd4f03",
+      "456d47a0eb1f1c3c747b1e2cb67dec95e6ec97fb9f995e86ce30f09dae6e798d",
+      "f604896795a1ba72b552fef707308bcceeec5e007f9c069d673cdd3e71fc6c1a"
+     ]
+    }
+   },
+   "checks": {
+    "first_peak_last": [
+     0,
+     0,
+     3
+    ],
+    "core": {
+     "max_opaque_px": 17967,
+     "max_visible_px": 21726,
+     "max_edge_alpha": null,
+     "distinct_frames": 4
+    },
+    "emissive": {
+     "max_opaque_px": 21415,
+     "max_visible_px": 56195,
+     "max_edge_alpha": null,
+     "distinct_frames": 4
+    },
+    "dark": {
+     "max_opaque_px": 34554,
+     "max_visible_px": 41441,
+     "max_edge_alpha": null,
+     "distinct_frames": 4
+    }
+   },
+   "review": "D:\\Roblox\\SuperheroPets\\ability\\p4-niagara\\sheets\\review\\Energy_BoltStrip.png"
+  },
+  "Energy/ChargeOrb": {
+   "system": "/Game/AbilityLib/Energy/NS_ChargeOrb",
+   "engine": "5.8.4-58902052+++UE5+Release-5.8",
+   "version": 2,
+   "seed": 3203,
+   "take": "D:\\Roblox\\SuperheroPets\\ability\\p4-niagara\\takes\\t05",
+   "duration": 1.0,
+   "layout": "volume",
+   "frames": 64,
+   "view": "side",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "view_width": 200.0,
+   "loop": 1.0,
+   "use": "CHARGE wind-up held on the socket; loops (FlipbookMode Loop, 64 frames per second).",
+   "emitters": [
+    {
+     "name": "Core",
+     "pass": "core",
+     "render": "sprite",
+     "sim": "CPU",
+     "material": "soft",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "Shell",
+     "pass": "emissive",
+     "render": "sprite",
+     "sim": "CPU",
+     "material": "glow",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "Motes",
+     "pass": "emissive",
+     "render": "sprite",
+     "sim": "GPU",
+     "material": "streak",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "Swirl",
+     "pass": "emissive",
+     "render": "sprite",
+     "sim": "CPU",
+     "material": "ringthin",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "Rim",
+     "pass": "dark",
+     "render": "sprite",
+     "sim": "CPU",
+     "material": "ringthin",
+     "lit": false,
+     "mesh": null
+    }
+   ],
+   "capture": {
+    "ortho": 200.0,
+    "ss": 2,
+    "rendered": [
+     256,
+     256
+    ],
+    "tick": 0.004166666666666667
+   },
+   "passes": {
+    "core": {
+     "files": [
+      "Energy_ChargeOrb_core.png"
+     ],
+     "grid": 8,
+     "cellSize": 128,
+     "frames": 64,
+     "framesPerSheet": 64,
+     "lifetime": 1.0,
+     "sha256": [
+      "23d56c12b024fc8471b3e4b04d34108f390c687ceb4169036c4820bdb64c8c76"
+     ]
+    },
+    "emissive": {
+     "files": [
+      "Energy_ChargeOrb_emissive.png"
+     ],
+     "grid": 8,
+     "cellSize": 128,
+     "frames": 64,
+     "framesPerSheet": 64,
+     "lifetime": 1.0,
+     "sha256": [
+      "188848eb0889439189e600013f0b254abfddd6a94725faa56c503e83fe9df491"
+     ]
+    },
+    "dark": {
+     "files": [
+      "Energy_ChargeOrb_dark.png"
+     ],
+     "grid": 8,
+     "cellSize": 128,
+     "frames": 64,
+     "framesPerSheet": 64,
+     "lifetime": 1.0,
+     "sha256": [
+      "67a973a5dfecb8ff0cca895181649731e5528893cf7a922abb8566a6b4cfa7d9"
+     ]
+    }
+   },
+   "checks": {
+    "first_peak_last": [
+     0,
+     37,
+     63
+    ],
+    "core": {
+     "max_opaque_px": 164,
+     "max_visible_px": 524,
+     "max_edge_alpha": 0.0,
+     "distinct_frames": 30
+    },
+    "emissive": {
+     "max_opaque_px": 637,
+     "max_visible_px": 2263,
+     "max_edge_alpha": 0.0,
+     "distinct_frames": 64
+    },
+    "dark": {
+     "max_opaque_px": 177,
+     "max_visible_px": 938,
+     "max_edge_alpha": 0.0,
+     "distinct_frames": 33
+    }
+   },
+   "review": "D:\\Roblox\\SuperheroPets\\ability\\p4-niagara\\sheets\\review\\Energy_ChargeOrb.png"
+  },
+  "Energy/EnergyImpact": {
+   "system": "/Game/AbilityLib/Energy/NS_EnergyImpact",
+   "engine": "5.8.4-58902052+++UE5+Release-5.8",
+   "version": 2,
+   "seed": 3511,
+   "take": "D:\\Roblox\\SuperheroPets\\ability\\p4-niagara\\takes\\t06",
+   "duration": 0.65,
+   "layout": "volume",
+   "frames": 64,
+   "view": "side",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "view_width": 240.0,
+   "loop": null,
+   "use": "Contact burst for energy hits (beam ends, bolt strikes, blasts); plant at each confirmed hit.",
+   "emitters": [
+    {
+     "name": "Core",
+     "pass": "core",
+     "render": "sprite",
+     "sim": "CPU",
+     "material": "star",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "Glow",
+     "pass": "emissive",
+     "render": "sprite",
+     "sim": "CPU",
+     "material": "glow",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "Ring",
+     "pass": "emissive",
+     "render": "sprite",
+     "sim": "CPU",
+     "material": "ring",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "Sparks",
+     "pass": "emissive",
+     "render": "sprite",
+     "sim": "GPU",
+     "material": "streak",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "Soot",
+     "pass": "dark",
+     "render": "sprite",
+     "sim": "GPU",
+     "material": "smoke",
+     "lit": true,
+     "mesh": null
+    },
+    {
+     "name": "Outline",
+     "pass": "dark",
+     "render": "sprite",
+     "sim": "CPU",
+     "material": "ringthin",
+     "lit": false,
+     "mesh": null
+    }
+   ],
+   "capture": {
+    "ortho": 240.0,
+    "ss": 2,
+    "rendered": [
+     256,
+     256
+    ],
+    "tick": 0.004166666666666667
+   },
+   "passes": {
+    "core": {
+     "files": [
+      "Energy_EnergyImpact_core.png"
+     ],
+     "grid": 8,
+     "cellSize": 128,
+     "frames": 64,
+     "framesPerSheet": 64,
+     "lifetime": 0.65,
+     "sha256": [
+      "f603987a38c3ba8acffb1e1c6827cbfcc5a94917f6d3b3e649b699d10151f528"
+     ]
+    },
+    "emissive": {
+     "files": [
+      "Energy_EnergyImpact_emissive.png"
+     ],
+     "grid": 8,
+     "cellSize": 128,
+     "frames": 64,
+     "framesPerSheet": 64,
+     "lifetime": 0.65,
+     "sha256": [
+      "2ad00c5a260e0c260872c8a2d4697b786870a55333b6c20d44a5676ad4207298"
+     ]
+    },
+    "dark": {
+     "files": [
+      "Energy_EnergyImpact_dark.png"
+     ],
+     "grid": 8,
+     "cellSize": 128,
+     "frames": 64,
+     "framesPerSheet": 64,
+     "lifetime": 0.65,
+     "sha256": [
+      "eec61a2e702c827a41d4a47e5320704687dc18bbd2259ed176a423107fa93437"
+     ]
+    }
+   },
+   "checks": {
+    "first_peak_last": [
+     0,
+     21,
+     57
+    ],
+    "core": {
+     "max_opaque_px": 352,
+     "max_visible_px": 972,
+     "max_edge_alpha": 0.0,
+     "distinct_frames": 20
+    },
+    "emissive": {
+     "max_opaque_px": 1442,
+     "max_visible_px": 3849,
+     "max_edge_alpha": 0.178,
+     "distinct_frames": 52
+    },
+    "dark": {
+     "max_opaque_px": 564,
+     "max_visible_px": 1511,
+     "max_edge_alpha": 0.0,
+     "distinct_frames": 59
+    }
+   },
+   "review": "D:\\Roblox\\SuperheroPets\\ability\\p4-niagara\\sheets\\review\\Energy_EnergyImpact.png"
+  },
+  "Energy/EnergyMotes": {
+   "system": "/Game/AbilityLib/Energy/NS_EnergyMotes",
+   "engine": "5.8.4-58902052+++UE5+Release-5.8",
+   "version": 2,
+   "seed": 4023,
+   "take": "D:\\Roblox\\SuperheroPets\\ability\\p4-niagara\\takes\\t05",
+   "duration": 1.6,
+   "layout": "volume",
+   "frames": 64,
+   "view": "side",
+   "pivot": [
+    0.5,
+    0.7
+   ],
+   "view_width": 200.0,
+   "loop": null,
+   "use": "Tail motes after any energy move; outlives the release (law 6).",
+   "emitters": [
+    {
+     "name": "Motes",
+     "pass": "emissive",
+     "render": "sprite",
+     "sim": "GPU",
+     "material": "soft",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "Glints",
+     "pass": "core",
+     "render": "sprite",
+     "sim": "GPU",
+     "material": "star",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "Haze",
+     "pass": "dark",
+     "render": "sprite",
+     "sim": "CPU",
+     "material": "smoke",
+     "lit": true,
+     "mesh": null
+    }
+   ],
+   "capture": {
+    "ortho": 200.0,
+    "ss": 2,
+    "rendered": [
+     256,
+     256
+    ],
+    "tick": 0.004166666666666667
+   },
+   "passes": {
+    "core": {
+     "files": [
+      "Energy_EnergyMotes_core.png"
+     ],
+     "grid": 8,
+     "cellSize": 128,
+     "frames": 64,
+     "framesPerSheet": 64,
+     "lifetime": 1.6,
+     "sha256": [
+      "991d8ce1708f3d4c340f7881eebbbcc5428c2326a9d1daf9247250b3825f8f3b"
+     ]
+    },
+    "emissive": {
+     "files": [
+      "Energy_EnergyMotes_emissive.png"
+     ],
+     "grid": 8,
+     "cellSize": 128,
+     "frames": 64,
+     "framesPerSheet": 64,
+     "lifetime": 1.6,
+     "sha256": [
+      "398df29a157ef91aacc54059cfeae10c0c1ea96a37510c97e8a8f1aa14cd1996"
+     ]
+    },
+    "dark": {
+     "files": [
+      "Energy_EnergyMotes_dark.png"
+     ],
+     "grid": 8,
+     "cellSize": 128,
+     "frames": 64,
+     "framesPerSheet": 64,
+     "lifetime": 1.6,
+     "sha256": [
+      "8cb34a5ff660fad1378baf19ce6a91d0f6427cbab395471d95d8b0524a2ee871"
+     ]
+    }
+   },
+   "checks": {
+    "first_peak_last": [
+     0,
+     12,
+     53
+    ],
+    "core": {
+     "max_opaque_px": 55,
+     "max_visible_px": 148,
+     "max_edge_alpha": 0.0,
+     "distinct_frames": 39
+    },
+    "emissive": {
+     "max_opaque_px": 18,
+     "max_visible_px": 175,
+     "max_edge_alpha": 0.055,
+     "distinct_frames": 62
+    },
+    "dark": {
+     "max_opaque_px": 412,
+     "max_visible_px": 776,
+     "max_edge_alpha": 0.0,
+     "distinct_frames": 57
+    }
+   },
+   "review": "D:\\Roblox\\SuperheroPets\\ability\\p4-niagara\\sheets\\review\\Energy_EnergyMotes.png"
+  },
+  "Energy/HelixStrip": {
+   "system": "/Game/AbilityLib/Energy/NS_HelixStrip",
+   "engine": "5.8.4-58902052+++UE5+Release-5.8",
+   "version": 2,
+   "seed": 4431,
+   "take": "D:\\Roblox\\SuperheroPets\\ability\\p4-niagara\\takes\\t05",
+   "duration": 0.05,
+   "layout": "strip",
+   "frames": 1,
+   "view": "side",
+   "pivot": [
+    0.0,
+    0.5
+   ],
+   "view_width": 200.0,
+   "loop": null,
+   "use": "Helix trail (Sevenbell E hammer throw, spiral beams); the near strand is brighter.",
+   "emitters": [
+    {
+     "name": "Strand",
+     "pass": "core",
+     "render": "ribbon",
+     "sim": "CPU",
+     "material": "ribbonhard",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "StrandGlow",
+     "pass": "emissive",
+     "render": "ribbon",
+     "sim": "CPU",
+     "material": "ribbon",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "StrandInk",
+     "pass": "dark",
+     "render": "ribbon",
+     "sim": "CPU",
+     "material": "ribbonhard",
+     "lit": false,
+     "mesh": null
+    }
+   ],
+   "capture": {
+    "ortho": 400.0,
+    "ss": 2,
+    "rendered": [
+     2048,
+     512
+    ],
+    "tick": 0.004166666666666667
+   },
+   "passes": {
+    "core": {
+     "files": [
+      "Energy_HelixStrip_core.png"
+     ],
+     "size": [
+      256,
+      1024
+     ],
+     "frames": 1,
+     "orientation": "beam axis along V (image vertical)",
+     "sha256": [
+      "1bfc7244d886c9116e48802c0b5113a5ee8401730b7a7caec27f8d2c17d2a116"
+     ]
+    },
+    "emissive": {
+     "files": [
+      "Energy_HelixStrip_emissive.png"
+     ],
+     "size": [
+      256,
+      1024
+     ],
+     "frames": 1,
+     "orientation": "beam axis along V (image vertical)",
+     "sha256": [
+      "1755dd7cca1b64adcc5626b2670af956f8337553a32499e0e75e0f7b1c347143"
+     ]
+    },
+    "dark": {
+     "files": [
+      "Energy_HelixStrip_dark.png"
+     ],
+     "size": [
+      256,
+      1024
+     ],
+     "frames": 1,
+     "orientation": "beam axis along V (image vertical)",
+     "sha256": [
+      "cceb6a32fd0f76cd9c8352c4a32da10ca456ff3be2e96379e22c1f0ce1e9acc7"
+     ]
+    }
+   },
+   "checks": {
+    "first_peak_last": [
+     0,
+     0,
+     0
+    ],
+    "core": {
+     "max_opaque_px": 16021,
+     "max_visible_px": 25781,
+     "max_edge_alpha": null,
+     "distinct_frames": 1
+    },
+    "emissive": {
+     "max_opaque_px": 15571,
+     "max_visible_px": 66114,
+     "max_edge_alpha": null,
+     "distinct_frames": 1
+    },
+    "dark": {
+     "max_opaque_px": 19357,
+     "max_visible_px": 45239,
+     "max_edge_alpha": null,
+     "distinct_frames": 1
+    }
+   },
+   "review": "D:\\Roblox\\SuperheroPets\\ability\\p4-niagara\\sheets\\review\\Energy_HelixStrip.png"
+  },
+  "Energy/MuzzleFlare": {
+   "system": "/Game/AbilityLib/Energy/NS_MuzzleFlare",
+   "engine": "5.8.4-58902052+++UE5+Release-5.8",
+   "version": 2,
+   "seed": 3819,
+   "take": "D:\\Roblox\\SuperheroPets\\ability\\p4-niagara\\takes\\t05",
+   "duration": 0.4,
+   "layout": "hero",
+   "frames": 16,
+   "view": "side",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "view_width": 200.0,
+   "loop": null,
+   "use": "Flash at both ends of a BEAM and at a projectile launch; 0.4 s.",
+   "emitters": [
+    {
+     "name": "Star",
+     "pass": "core",
+     "render": "sprite",
+     "sim": "CPU",
+     "material": "star",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "Streak",
+     "pass": "core",
+     "render": "sprite",
+     "sim": "CPU",
+     "material": "soft",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "Glow",
+     "pass": "emissive",
+     "render": "sprite",
+     "sim": "CPU",
+     "material": "glow",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "Ring",
+     "pass": "emissive",
+     "render": "sprite",
+     "sim": "CPU",
+     "material": "ringthin",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "Sparks",
+     "pass": "emissive",
+     "render": "sprite",
+     "sim": "GPU",
+     "material": "streak",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "Shadow",
+     "pass": "dark",
+     "render": "sprite",
+     "sim": "CPU",
+     "material": "ringthin",
+     "lit": false,
+     "mesh": null
+    }
+   ],
+   "capture": {
+    "ortho": 200.0,
+    "ss": 2,
+    "rendered": [
+     512,
+     512
+    ],
+    "tick": 0.004166666666666667
+   },
+   "passes": {
+    "core": {
+     "files": [
+      "Energy_MuzzleFlare_core.png"
+     ],
+     "grid": 4,
+     "cellSize": 256,
+     "frames": 16,
+     "framesPerSheet": 16,
+     "lifetime": 0.4,
+     "sha256": [
+      "5df1bdf88b5eb7311c307f5afb0a50f8649c47c59d4ec2678f4653aebf72ba2a"
+     ]
+    },
+    "emissive": {
+     "files": [
+      "Energy_MuzzleFlare_emissive.png"
+     ],
+     "grid": 4,
+     "cellSize": 256,
+     "frames": 16,
+     "framesPerSheet": 16,
+     "lifetime": 0.4,
+     "sha256": [
+      "926cda48d64caad49d25abee68209ad87e5bffd151d8e98d25dba0a9f450860a"
+     ]
+    },
+    "dark": {
+     "files": [
+      "Energy_MuzzleFlare_dark.png"
+     ],
+     "grid": 4,
+     "cellSize": 256,
+     "frames": 16,
+     "framesPerSheet": 16,
+     "lifetime": 0.4,
+     "sha256": [
+      "181ad1e0c5d06d35e0f1446e1aa745b18985b612a7fb84bfad2f6f79a74d0ff1"
+     ]
+    }
+   },
+   "checks": {
+    "first_peak_last": [
+     0,
+     4,
+     12
+    ],
+    "core": {
+     "max_opaque_px": 2270,
+     "max_visible_px": 6290,
+     "max_edge_alpha": 0.0,
+     "distinct_frames": 10
+    },
+    "emissive": {
+     "max_opaque_px": 2940,
+     "max_visible_px": 10536,
+     "max_edge_alpha": 0.0,
+     "distinct_frames": 14
+    },
+    "dark": {
+     "max_opaque_px": 429,
+     "max_visible_px": 2798,
+     "max_edge_alpha": 0.0,
+     "distinct_frames": 13
+    }
+   },
+   "review": "D:\\Roblox\\SuperheroPets\\ability\\p4-niagara\\sheets\\review\\Energy_MuzzleFlare.png"
+  },
+  "Energy/PlasmaShell": {
+   "system": "/Game/AbilityLib/Energy/NS_PlasmaShell",
+   "engine": "5.8.4-58902052+++UE5+Release-5.8",
+   "version": 2,
+   "seed": 3307,
+   "take": "D:\\Roblox\\SuperheroPets\\ability\\p4-niagara\\takes\\t05",
+   "duration": 0.8,
+   "layout": "hero",
+   "frames": 32,
+   "view": "side",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "view_width": 200.0,
+   "loop": null,
+   "use": "NOVA and resonant burst body (Echowing E: nested shells; tint violet). Sphere of nested shells.",
+   "emitters": [
+    {
+     "name": "Shell",
+     "pass": "emissive",
+     "render": "sprite",
+     "sim": "GPU",
+     "material": "soft",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "InnerShell",
+     "pass": "emissive",
+     "render": "sprite",
+     "sim": "GPU",
+     "material": "soft",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "WhiteRim",
+     "pass": "core",
+     "render": "sprite",
+     "sim": "GPU",
+     "material": "soft",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "Flash",
+     "pass": "core",
+     "render": "sprite",
+     "sim": "CPU",
+     "material": "soft",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "InnerSmoke",
+     "pass": "dark",
+     "render": "sprite",
+     "sim": "GPU",
+     "material": "smoke",
+     "lit": true,
+     "mesh": null
+    },
+    {
+     "name": "Outline",
+     "pass": "dark",
+     "render": "sprite",
+     "sim": "CPU",
+     "material": "ringthin",
+     "lit": false,
+     "mesh": null
+    }
+   ],
+   "capture": {
+    "ortho": 200.0,
+    "ss": 2,
+    "rendered": [
+     512,
+     512
+    ],
+    "tick": 0.004166666666666667
+   },
+   "passes": {
+    "core": {
+     "files": [
+      "Energy_PlasmaShell_core_1.png",
+      "Energy_PlasmaShell_core_2.png"
+     ],
+     "grid": 4,
+     "cellSize": 256,
+     "frames": 32,
+     "framesPerSheet": 16,
+     "lifetime": 0.8,
+     "sha256": [
+      "a32339bf89c541e80115bfd55cc6477f3dabd44db20bb4409a98d29c3f40d2cf",
+      "e2dd8cc91cc1a56ff51ef99be9ec859d391a0a799946ac5e44cb2a56cd3b6da3"
+     ]
+    },
+    "emissive": {
+     "files": [
+      "Energy_PlasmaShell_emissive_1.png",
+      "Energy_PlasmaShell_emissive_2.png"
+     ],
+     "grid": 4,
+     "cellSize": 256,
+     "frames": 32,
+     "framesPerSheet": 16,
+     "lifetime": 0.8,
+     "sha256": [
+      "f6594f64c12acf3e36d7ea63f9d23ed4d661673ab87f8e9330f4e243e5e79d5a",
+      "cd20e51c3dd634a48f038d096b3a7c958530d99e5cb510733d28b3d32d4882a7"
+     ]
+    },
+    "dark": {
+     "files": [
+      "Energy_PlasmaShell_dark_1.png",
+      "Energy_PlasmaShell_dark_2.png"
+     ],
+     "grid": 4,
+     "cellSize": 256,
+     "frames": 32,
+     "framesPerSheet": 16,
+     "lifetime": 0.8,
+     "sha256": [
+      "73298f8cbbc35a4fe4048eaa466ceac32a8ae7d5a7e95c167216d2ececf1adbc",
+      "44eab7b9ae456e9d5a62b6d3f960b3e689c1bed83a880f9ddfd445d2f7aeb297"
+     ]
+    }
+   },
+   "checks": {
+    "first_peak_last": [
+     0,
+     8,
+     26
+    ],
+    "core": {
+     "max_opaque_px": 4235,
+     "max_visible_px": 11707,
+     "max_edge_alpha": 0.0,
+     "distinct_frames": 18
+    },
+    "emissive": {
+     "max_opaque_px": 6321,
+     "max_visible_px": 20525,
+     "max_edge_alpha": 0.0,
+     "distinct_frames": 26
+    },
+    "dark": {
+     "max_opaque_px": 1789,
+     "max_visible_px": 9827,
+     "max_edge_alpha": 0.0,
+     "distinct_frames": 28
+    }
+   },
+   "review": "D:\\Roblox\\SuperheroPets\\ability\\p4-niagara\\sheets\\review\\Energy_PlasmaShell.png"
+  },
+  "Energy/RingPulse": {
+   "system": "/Game/AbilityLib/Energy/NS_RingPulse",
+   "engine": "5.8.4-58902052+++UE5+Release-5.8",
+   "version": 2,
+   "seed": 3409,
+   "take": "D:\\Roblox\\SuperheroPets\\ability\\p4-niagara\\takes\\t06",
+   "duration": 0.85,
+   "layout": "volume",
+   "frames": 64,
+   "view": "side",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "view_width": 230.0,
+   "loop": null,
+   "use": "Sonic rings (Echowing M1 clap, E inhale and Q scream) and bell tolls (Sevenbell); face the camera or lay flat.",
+   "emitters": [
+    {
+     "name": "Ring1",
+     "pass": "emissive",
+     "render": "sprite",
+     "sim": "CPU",
+     "material": "ring",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "Ring2",
+     "pass": "emissive",
+     "render": "sprite",
+     "sim": "CPU",
+     "material": "ring",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "Ring3",
+     "pass": "emissive",
+     "render": "sprite",
+     "sim": "CPU",
+     "material": "ringthin",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "Ring4",
+     "pass": "emissive",
+     "render": "sprite",
+     "sim": "CPU",
+     "material": "ringthin",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "Lip1",
+     "pass": "core",
+     "render": "sprite",
+     "sim": "CPU",
+     "material": "ringthin",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "Lip2",
+     "pass": "core",
+     "render": "sprite",
+     "sim": "CPU",
+     "material": "ringthin",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "Shadow1",
+     "pass": "dark",
+     "render": "sprite",
+     "sim": "CPU",
+     "material": "ringthin",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "Shadow2",
+     "pass": "dark",
+     "render": "sprite",
+     "sim": "CPU",
+     "material": "ringthin",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "Motes",
+     "pass": "emissive",
+     "render": "sprite",
+     "sim": "GPU",
+     "material": "soft",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "Burst",
+     "pass": "core",
+     "render": "sprite",
+     "sim": "CPU",
+     "material": "soft",
+     "lit": false,
+     "mesh": null
+    }
+   ],
+   "capture": {
+    "ortho": 230.0,
+    "ss": 2,
+    "rendered": [
+     256,
+     256
+    ],
+    "tick": 0.004166666666666667
+   },
+   "passes": {
+    "core": {
+     "files": [
+      "Energy_RingPulse_core.png"
+     ],
+     "grid": 8,
+     "cellSize": 128,
+     "frames": 64,
+     "framesPerSheet": 64,
+     "lifetime": 0.85,
+     "sha256": [
+      "36d58a9db89dd1626f842c487b090daff2e2743750032f176acd5259ba823907"
+     ]
+    },
+    "emissive": {
+     "files": [
+      "Energy_RingPulse_emissive.png"
+     ],
+     "grid": 8,
+     "cellSize": 128,
+     "frames": 64,
+     "framesPerSheet": 64,
+     "lifetime": 0.85,
+     "sha256": [
+      "57b9b3ca65f8c0e2f4e32f5a6041c361a559e7ca32c2c17c81946c5ddc70c662"
+     ]
+    },
+    "dark": {
+     "files": [
+      "Energy_RingPulse_dark.png"
+     ],
+     "grid": 8,
+     "cellSize": 128,
+     "frames": 64,
+     "framesPerSheet": 64,
+     "lifetime": 0.85,
+     "sha256": [
+      "bb32b5b1b3fcea0d71490c1ec2b170a4673d01238042d5dfa747f654487d99c4"
+     ]
+    }
+   },
+   "checks": {
+    "first_peak_last": [
+     0,
+     22,
+     55
+    ],
+    "core": {
+     "max_opaque_px": 302,
+     "max_visible_px": 1463,
+     "max_edge_alpha": 0.0,
+     "distinct_frames": 39
+    },
+    "emissive": {
+     "max_opaque_px": 2586,
+     "max_visible_px": 5078,
+     "max_edge_alpha": 0.03,
+     "distinct_frames": 58
+    },
+    "dark": {
+     "max_opaque_px": 154,
+     "max_visible_px": 1179,
+     "max_edge_alpha": 0.0,
+     "distinct_frames": 44
+    }
+   },
+   "review": "D:\\Roblox\\SuperheroPets\\ability\\p4-niagara\\sheets\\review\\Energy_RingPulse.png"
+  },
+  "Energy/RingTunnelStrip": {
+   "system": "/Game/AbilityLib/Energy/NS_RingTunnelStrip",
+   "engine": "5.8.4-58902052+++UE5+Release-5.8",
+   "version": 2,
+   "seed": 4329,
+   "take": "D:\\Roblox\\SuperheroPets\\ability\\p4-niagara\\takes\\t05",
+   "duration": 0.0625,
+   "layout": "strip",
+   "frames": 1,
+   "view": "side",
+   "pivot": [
+    0.0,
+    0.5
+   ],
+   "view_width": 200.0,
+   "loop": null,
+   "use": "Tunnel of rings along a beam (Echowing F Needle note); scroll with TextureSpeed.",
+   "emitters": [
+    {
+     "name": "Rings",
+     "pass": "emissive",
+     "render": "sprite",
+     "sim": "CPU",
+     "material": "ring",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "Lips",
+     "pass": "core",
+     "render": "sprite",
+     "sim": "CPU",
+     "material": "ringthin",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "Shadow",
+     "pass": "dark",
+     "render": "sprite",
+     "sim": "CPU",
+     "material": "ringthin",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "Needle",
+     "pass": "core",
+     "render": "ribbon",
+     "sim": "CPU",
+     "material": "ribbon",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "Haze",
+     "pass": "emissive",
+     "render": "ribbon",
+     "sim": "CPU",
+     "material": "ribbon",
+     "lit": false,
+     "mesh": null
+    }
+   ],
+   "capture": {
+    "ortho": 400.0,
+    "ss": 2,
+    "rendered": [
+     2048,
+     512
+    ],
+    "tick": 0.004166666666666667
+   },
+   "passes": {
+    "core": {
+     "files": [
+      "Energy_RingTunnelStrip_core.png"
+     ],
+     "size": [
+      256,
+      1024
+     ],
+     "frames": 1,
+     "orientation": "beam axis along V (image vertical)",
+     "sha256": [
+      "552f66937dabc268860663defcacb985477348882732658feb237996401cf819"
+     ]
+    },
+    "emissive": {
+     "files": [
+      "Energy_RingTunnelStrip_emissive.png"
+     ],
+     "size": [
+      256,
+      1024
+     ],
+     "frames": 1,
+     "orientation": "beam axis along V (image vertical)",
+     "sha256": [
+      "03cb85995e0ab230a12895611a610b4f7a9ceb97da3e91388e7c0cc736613b1d"
+     ]
+    },
+    "dark": {
+     "files": [
+      "Energy_RingTunnelStrip_dark.png"
+     ],
+     "size": [
+      256,
+      1024
+     ],
+     "frames": 1,
+     "orientation": "beam axis along V (image vertical)",
+     "sha256": [
+      "827fbfa578ca8de8790b35ed6ee0c15d6f4d2431a6e4c887d6b88d4dfa76830b"
+     ]
+    }
+   },
+   "checks": {
+    "first_peak_last": [
+     0,
+     0,
+     0
+    ],
+    "core": {
+     "max_opaque_px": 8174,
+     "max_visible_px": 21405,
+     "max_edge_alpha": null,
+     "distinct_frames": 1
+    },
+    "emissive": {
+     "max_opaque_px": 30656,
+     "max_visible_px": 88448,
+     "max_edge_alpha": null,
+     "distinct_frames": 1
+    },
+    "dark": {
+     "max_opaque_px": 4094,
+     "max_visible_px": 18637,
+     "max_edge_alpha": null,
+     "distinct_frames": 1
+    }
+   },
+   "review": "D:\\Roblox\\SuperheroPets\\ability\\p4-niagara\\sheets\\review\\Energy_RingTunnelStrip.png"
+  },
+  "Energy/SparkShower": {
+   "system": "/Game/AbilityLib/Energy/NS_SparkShower",
+   "engine": "5.8.4-58902052+++UE5+Release-5.8",
+   "version": 2,
+   "seed": 3717,
+   "take": "D:\\Roblox\\SuperheroPets\\ability\\p4-niagara\\takes\\t06",
+   "duration": 0.9,
+   "layout": "volume",
+   "frames": 64,
+   "view": "side",
+   "pivot": [
+    0.5,
+    0.7
+   ],
+   "view_width": 250.0,
+   "loop": null,
+   "use": "Spark fountain at a struck weapon, an arc landing or a crit; scatter several per hit.",
+   "emitters": [
+    {
+     "name": "Sparks",
+     "pass": "emissive",
+     "render": "sprite",
+     "sim": "GPU",
+     "material": "streak",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "Heads",
+     "pass": "core",
+     "render": "sprite",
+     "sim": "GPU",
+     "material": "soft",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "Pop",
+     "pass": "core",
+     "render": "sprite",
+     "sim": "CPU",
+     "material": "star",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "Puff",
+     "pass": "dark",
+     "render": "sprite",
+     "sim": "CPU",
+     "material": "smoke",
+     "lit": true,
+     "mesh": null
+    }
+   ],
+   "capture": {
+    "ortho": 250.0,
+    "ss": 2,
+    "rendered": [
+     256,
+     256
+    ],
+    "tick": 0.004166666666666667
+   },
+   "passes": {
+    "core": {
+     "files": [
+      "Energy_SparkShower_core.png"
+     ],
+     "grid": 8,
+     "cellSize": 128,
+     "frames": 64,
+     "framesPerSheet": 64,
+     "lifetime": 0.9,
+     "sha256": [
+      "4d2dffa9adf838bce4c4573f5cf87cf70c5ef37e8163418a97a1b06ce3c05293"
+     ]
+    },
+    "emissive": {
+     "files": [
+      "Energy_SparkShower_emissive.png"
+     ],
+     "grid": 8,
+     "cellSize": 128,
+     "frames": 64,
+     "framesPerSheet": 64,
+     "lifetime": 0.9,
+     "sha256": [
+      "0b7b6c5b358ef010207e1f3c57b9cf2d3cc76d1dd3b5af16255340fcd0134a33"
+     ]
+    },
+    "dark": {
+     "files": [
+      "Energy_SparkShower_dark.png"
+     ],
+     "grid": 8,
+     "cellSize": 128,
+     "frames": 64,
+     "framesPerSheet": 64,
+     "lifetime": 0.9,
+     "sha256": [
+      "9974a276a929d036b5560fb7cea9af095c32f47a36301e90913ab3d75bcbddc4"
+     ]
+    }
+   },
+   "checks": {
+    "first_peak_last": [
+     0,
+     16,
+     45
+    ],
+    "core": {
+     "max_opaque_px": 131,
+     "max_visible_px": 302,
+     "max_edge_alpha": 0.0,
+     "distinct_frames": 35
+    },
+    "emissive": {
+     "max_opaque_px": 55,
+     "max_visible_px": 404,
+     "max_edge_alpha": 0.243,
+     "distinct_frames": 59
+    },
+    "dark": {
+     "max_opaque_px": 113,
+     "max_visible_px": 194,
+     "max_edge_alpha": 0.0,
+     "distinct_frames": 41
+    }
+   },
+   "review": "D:\\Roblox\\SuperheroPets\\ability\\p4-niagara\\sheets\\review\\Energy_SparkShower.png"
+  },
+  "Energy/Starburst": {
+   "system": "/Game/AbilityLib/Energy/NS_Starburst",
+   "engine": "5.8.4-58902052+++UE5+Release-5.8",
+   "version": 2,
+   "seed": 3101,
+   "take": "D:\\Roblox\\SuperheroPets\\ability\\p4-niagara\\takes\\t06",
+   "duration": 0.6,
+   "layout": "hero",
+   "frames": 32,
+   "view": "side",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "view_width": 250.0,
+   "loop": null,
+   "use": "Release flash and contact peak for E, R and Q; both ends of a beam (Fresh 38:30).",
+   "emitters": [
+    {
+     "name": "Flash",
+     "pass": "core",
+     "render": "sprite",
+     "sim": "CPU",
+     "material": "star",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "HotDot",
+     "pass": "core",
+     "render": "sprite",
+     "sim": "CPU",
+     "material": "soft",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "Glow",
+     "pass": "emissive",
+     "render": "sprite",
+     "sim": "CPU",
+     "material": "glow",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "Rays",
+     "pass": "emissive",
+     "render": "sprite",
+     "sim": "GPU",
+     "material": "streak",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "Sparks",
+     "pass": "emissive",
+     "render": "sprite",
+     "sim": "GPU",
+     "material": "streak",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "Outline",
+     "pass": "dark",
+     "render": "sprite",
+     "sim": "CPU",
+     "material": "ringthin",
+     "lit": false,
+     "mesh": null
+    }
+   ],
+   "capture": {
+    "ortho": 250.0,
+    "ss": 2,
+    "rendered": [
+     512,
+     512
+    ],
+    "tick": 0.004166666666666667
+   },
+   "passes": {
+    "core": {
+     "files": [
+      "Energy_Starburst_core_1.png",
+      "Energy_Starburst_core_2.png"
+     ],
+     "grid": 4,
+     "cellSize": 256,
+     "frames": 32,
+     "framesPerSheet": 16,
+     "lifetime": 0.6,
+     "sha256": [
+      "4d612144959182d175a4d8bad0373006aeb7a3b74373f90e43ed6c74b36f5033",
+      "db3e05ccd5b6d87fcc47e1ee6d3fd5a68edb59c80560fb3616af9257814807a4"
+     ]
+    },
+    "emissive": {
+     "files": [
+      "Energy_Starburst_emissive_1.png",
+      "Energy_Starburst_emissive_2.png"
+     ],
+     "grid": 4,
+     "cellSize": 256,
+     "frames": 32,
+     "framesPerSheet": 16,
+     "lifetime": 0.6,
+     "sha256": [
+      "15300bf0fcf2eea2511c2a1d48ea58962c851039be526021cf3b0961a89527ef",
+      "a0c4efd83d1152c23f4961d9f04bce157cce72f7af710733bcacd96b9d82a7c6"
+     ]
+    },
+    "dark": {
+     "files": [
+      "Energy_Starburst_dark_1.png",
+      "Energy_Starburst_dark_2.png"
+     ],
+     "grid": 4,
+     "cellSize": 256,
+     "frames": 32,
+     "framesPerSheet": 16,
+     "lifetime": 0.6,
+     "sha256": [
+      "56ee52a805e1a4fc116a880c5dd1465f17bb4f1336ca05d48c58c479863de48a",
+      "1474a57d25dfe89dfd0e81762e1dd88a406b9cf90161d34170cb9bdc8304be9d"
+     ]
+    }
+   },
+   "checks": {
+    "first_peak_last": [
+     0,
+     6,
+     24
+    ],
+    "core": {
+     "max_opaque_px": 2524,
+     "max_visible_px": 7000,
+     "max_edge_alpha": 0.0,
+     "distinct_frames": 20
+    },
+    "emissive": {
+     "max_opaque_px": 4014,
+     "max_visible_px": 10801,
+     "max_edge_alpha": 0.264,
+     "distinct_frames": 31
+    },
+    "dark": {
+     "max_opaque_px": 582,
+     "max_visible_px": 3042,
+     "max_edge_alpha": 0.0,
+     "distinct_frames": 23
+    }
+   },
+   "review": "D:\\Roblox\\SuperheroPets\\ability\\p4-niagara\\sheets\\review\\Energy_Starburst.png"
+  },
+  "Impact/BrickBurst": {
+   "system": "/Game/AbilityLib/Impact/NS_BrickBurst",
+   "engine": "5.8.4-58902052+++UE5+Release-5.8",
+   "version": 2,
+   "seed": 1511,
+   "take": "D:\\Roblox\\SuperheroPets\\ability\\p4-niagara\\takes\\t08",
+   "duration": 1.2,
+   "layout": "volume",
+   "frames": 64,
+   "view": "side",
+   "pivot": [
+    0.5,
+    0.7857
+   ],
+   "view_width": 280.0,
+   "loop": null,
+   "use": "Brick debris burst at E, R and Q impacts (6/14/30 pieces); tint the dark pass with the floor colour.",
+   "emitters": [
+    {
+     "name": "Bricks",
+     "pass": "dark",
+     "render": "mesh",
+     "sim": "GPU",
+     "material": "brick",
+     "lit": true,
+     "mesh": "SM_StudBrick"
+    },
+    {
+     "name": "Plates",
+     "pass": "dark",
+     "render": "mesh",
+     "sim": "GPU",
+     "material": "brick",
+     "lit": true,
+     "mesh": "SM_StudSlab"
+    },
+    {
+     "name": "Rubble",
+     "pass": "dark",
+     "render": "mesh",
+     "sim": "GPU",
+     "material": "brick",
+     "lit": true,
+     "mesh": "SM_Rubble"
+    },
+    {
+     "name": "Kick",
+     "pass": "dark",
+     "render": "sprite",
+     "sim": "GPU",
+     "material": "smoke",
+     "lit": true,
+     "mesh": null
+    },
+    {
+     "name": "HotChips",
+     "pass": "emissive",
+     "render": "sprite",
+     "sim": "GPU",
+     "material": "streak",
+     "lit": false,
+     "mesh": null
+    }
+   ],
+   "capture": {
+    "ortho": 280.0,
+    "ss": 2,
+    "rendered": [
+     256,
+     256
+    ],
+    "tick": 0.004166666666666667
+   },
+   "passes": {
+    "emissive": {
+     "files": [
+      "Impact_BrickBurst_emissive.png"
+     ],
+     "grid": 8,
+     "cellSize": 128,
+     "frames": 64,
+     "framesPerSheet": 64,
+     "lifetime": 1.2,
+     "sha256": [
+      "d30865cb6fa4bf952c051dc6f804542a3af227579edd4ef3bc3064ff18b0370a"
+     ]
+    },
+    "dark": {
+     "files": [
+      "Impact_BrickBurst_dark.png"
+     ],
+     "grid": 8,
+     "cellSize": 128,
+     "frames": 64,
+     "framesPerSheet": 64,
+     "lifetime": 1.2,
+     "sha256": [
+      "a442cb0890f5289f580621543ee629d93574b6c1036aee510c682673f90cf14d"
+     ]
+    }
+   },
+   "checks": {
+    "first_peak_last": [
+     0,
+     27,
+     60
+    ],
+    "emissive": {
+     "max_opaque_px": 61,
+     "max_visible_px": 200,
+     "max_edge_alpha": 0.053,
+     "distinct_frames": 29
+    },
+    "dark": {
+     "max_opaque_px": 1701,
+     "max_visible_px": 2072,
+     "max_edge_alpha": 0.0,
+     "distinct_frames": 64
+    }
+   },
+   "review": "D:\\Roblox\\SuperheroPets\\ability\\p4-niagara\\sheets\\review\\Impact_BrickBurst.png"
+  },
+  "Impact/CraterRim": {
+   "system": "/Game/AbilityLib/Impact/NS_CraterRim",
+   "engine": "5.8.4-58902052+++UE5+Release-5.8",
+   "version": 2,
+   "seed": 1819,
+   "take": "D:\\Roblox\\SuperheroPets\\ability\\p4-niagara\\takes\\t06",
+   "duration": 2.0,
+   "layout": "volume",
+   "frames": 64,
+   "view": "top",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "view_width": 260.0,
+   "loop": null,
+   "use": "METEOR, LEAP and Q crater rim; lies flat, the print outlives the burst.",
+   "emitters": [
+    {
+     "name": "Rim",
+     "pass": "dark",
+     "render": "mesh",
+     "sim": "GPU",
+     "material": "brick",
+     "lit": true,
+     "mesh": "SM_Rubble"
+    },
+    {
+     "name": "Bricks",
+     "pass": "dark",
+     "render": "mesh",
+     "sim": "GPU",
+     "material": "brick",
+     "lit": true,
+     "mesh": "SM_StudBrick"
+    },
+    {
+     "name": "Dust",
+     "pass": "dark",
+     "render": "sprite",
+     "sim": "GPU",
+     "material": "smoke",
+     "lit": true,
+     "mesh": null
+    },
+    {
+     "name": "Floor",
+     "pass": "dark",
+     "render": "sprite",
+     "sim": "CPU",
+     "material": "glow",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "HotCracks",
+     "pass": "emissive",
+     "render": "sprite",
+     "sim": "GPU",
+     "material": "streak",
+     "lit": false,
+     "mesh": null
+    }
+   ],
+   "capture": {
+    "ortho": 260.0,
+    "ss": 2,
+    "rendered": [
+     256,
+     256
+    ],
+    "tick": 0.004166666666666667
+   },
+   "passes": {
+    "emissive": {
+     "files": [
+      "Impact_CraterRim_emissive.png"
+     ],
+     "grid": 8,
+     "cellSize": 128,
+     "frames": 64,
+     "framesPerSheet": 64,
+     "lifetime": 2.0,
+     "sha256": [
+      "4c516c904e0d8b812da01839e55fbc8bf10528528000a8206c76bc174c19612a"
+     ]
+    },
+    "dark": {
+     "files": [
+      "Impact_CraterRim_dark.png"
+     ],
+     "grid": 8,
+     "cellSize": 128,
+     "frames": 64,
+     "framesPerSheet": 64,
+     "lifetime": 2.0,
+     "sha256": [
+      "49da729d7e978c45da901fdb5e20eb432729bcee80754c328dc8e5c05dcab515"
+     ]
+    }
+   },
+   "checks": {
+    "first_peak_last": [
+     0,
+     18,
+     62
+    ],
+    "emissive": {
+     "max_opaque_px": 68,
+     "max_visible_px": 279,
+     "max_edge_alpha": 0.0,
+     "distinct_frames": 35
+    },
+    "dark": {
+     "max_opaque_px": 4119,
+     "max_visible_px": 5834,
+     "max_edge_alpha": 0.0,
+     "distinct_frames": 64
+    }
+   },
+   "review": "D:\\Roblox\\SuperheroPets\\ability\\p4-niagara\\sheets\\review\\Impact_CraterRim.png"
+  },
+  "Impact/DustColumn": {
+   "system": "/Game/AbilityLib/Impact/NS_DustColumn",
+   "engine": "5.8.4-58902052+++UE5+Release-5.8",
+   "version": 2,
+   "seed": 1921,
+   "take": "D:\\Roblox\\SuperheroPets\\ability\\p4-niagara\\takes\\t05",
+   "duration": 1.6,
+   "layout": "volume",
+   "frames": 64,
+   "view": "side",
+   "pivot": [
+    0.5,
+    0.9
+   ],
+   "view_width": 200.0,
+   "loop": null,
+   "use": "PILLAR or launch column of rubble (Haildrum F); scale to 20 studs tall.",
+   "emitters": [
+    {
+     "name": "Column",
+     "pass": "dark",
+     "render": "sprite",
+     "sim": "GPU",
+     "material": "smoke",
+     "lit": true,
+     "mesh": null
+    },
+    {
+     "name": "Rubble",
+     "pass": "dark",
+     "render": "mesh",
+     "sim": "GPU",
+     "material": "brick",
+     "lit": true,
+     "mesh": "SM_Rubble"
+    },
+    {
+     "name": "Streaks",
+     "pass": "emissive",
+     "render": "sprite",
+     "sim": "GPU",
+     "material": "streak",
+     "lit": false,
+     "mesh": null
+    }
+   ],
+   "capture": {
+    "ortho": 200.0,
+    "ss": 2,
+    "rendered": [
+     256,
+     256
+    ],
+    "tick": 0.004166666666666667
+   },
+   "passes": {
+    "emissive": {
+     "files": [
+      "Impact_DustColumn_emissive.png"
+     ],
+     "grid": 8,
+     "cellSize": 128,
+     "frames": 64,
+     "framesPerSheet": 64,
+     "lifetime": 1.6,
+     "sha256": [
+      "1fe9584b452168ef47b751dc4c47c8317215769851fc23495d3b49f3fad8810b"
+     ]
+    },
+    "dark": {
+     "files": [
+      "Impact_DustColumn_dark.png"
+     ],
+     "grid": 8,
+     "cellSize": 128,
+     "frames": 64,
+     "framesPerSheet": 64,
+     "lifetime": 1.6,
+     "sha256": [
+      "dc2573677574fc135df7f90861d9dede643497b4ac01896642552eba4c04973c"
+     ]
+    }
+   },
+   "checks": {
+    "first_peak_last": [
+     0,
+     28,
+     61
+    ],
+    "emissive": {
+     "max_opaque_px": 57,
+     "max_visible_px": 243,
+     "max_edge_alpha": 0.002,
+     "distinct_frames": 29
+    },
+    "dark": {
+     "max_opaque_px": 1760,
+     "max_visible_px": 2215,
+     "max_edge_alpha": 0.0,
+     "distinct_frames": 64
+    }
+   },
+   "review": "D:\\Roblox\\SuperheroPets\\ability\\p4-niagara\\sheets\\review\\Impact_DustColumn.png"
+  },
+  "Impact/DustSkirt": {
+   "system": "/Game/AbilityLib/Impact/NS_DustSkirt",
+   "engine": "5.8.4-58902052+++UE5+Release-5.8",
+   "version": 2,
+   "seed": 1409,
+   "take": "D:\\Roblox\\SuperheroPets\\ability\\p4-niagara\\takes\\t05",
+   "duration": 1.4,
+   "layout": "volume",
+   "frames": 64,
+   "view": "side",
+   "pivot": [
+    0.5,
+    0.9
+   ],
+   "view_width": 200.0,
+   "loop": null,
+   "use": "Dust skirt under any landing, slam or heavy step; the dark layer on bright floors.",
+   "emitters": [
+    {
+     "name": "Roll",
+     "pass": "dark",
+     "render": "sprite",
+     "sim": "GPU",
+     "material": "smoke",
+     "lit": true,
+     "mesh": null
+    },
+    {
+     "name": "Billow",
+     "pass": "dark",
+     "render": "sprite",
+     "sim": "CPU",
+     "material": "smoke",
+     "lit": true,
+     "mesh": null
+    },
+    {
+     "name": "Grit",
+     "pass": "emissive",
+     "render": "sprite",
+     "sim": "GPU",
+     "material": "streak",
+     "lit": false,
+     "mesh": null
+    }
+   ],
+   "capture": {
+    "ortho": 200.0,
+    "ss": 2,
+    "rendered": [
+     256,
+     256
+    ],
+    "tick": 0.004166666666666667
+   },
+   "passes": {
+    "emissive": {
+     "files": [
+      "Impact_DustSkirt_emissive.png"
+     ],
+     "grid": 8,
+     "cellSize": 128,
+     "frames": 64,
+     "framesPerSheet": 64,
+     "lifetime": 1.4,
+     "sha256": [
+      "be2c2ed5f5b03ce87526c273f3b295ce52baf64ee874e7685bbc974c5a854b96"
+     ]
+    },
+    "dark": {
+     "files": [
+      "Impact_DustSkirt_dark.png"
+     ],
+     "grid": 8,
+     "cellSize": 128,
+     "frames": 64,
+     "framesPerSheet": 64,
+     "lifetime": 1.4,
+     "sha256": [
+      "1a304f6d7b742f50f3845a3f0205de52aeb27190fb09f319a72fd653603823a5"
+     ]
+    }
+   },
+   "checks": {
+    "first_peak_last": [
+     0,
+     31,
+     61
+    ],
+    "emissive": {
+     "max_opaque_px": 12,
+     "max_visible_px": 73,
+     "max_edge_alpha": 0.042,
+     "distinct_frames": 23
+    },
+    "dark": {
+     "max_opaque_px": 2157,
+     "max_visible_px": 2911,
+     "max_edge_alpha": 0.0,
+     "distinct_frames": 64
+    }
+   },
+   "review": "D:\\Roblox\\SuperheroPets\\ability\\p4-niagara\\sheets\\review\\Impact_DustSkirt.png"
+  },
+  "Impact/FissureLine": {
+   "system": "/Game/AbilityLib/Impact/NS_FissureLine",
+   "engine": "5.8.4-58902052+++UE5+Release-5.8",
+   "version": 2,
+   "seed": 1717,
+   "take": "D:\\Roblox\\SuperheroPets\\ability\\p4-niagara\\takes\\t05",
+   "duration": 1.25,
+   "layout": "volume",
+   "frames": 64,
+   "view": "top",
+   "pivot": [
+    0.5,
+    0.94
+   ],
+   "view_width": 200.0,
+   "loop": null,
+   "use": "Lay flat along a FISSURE or crack lane (Haildrum M1 and E); the line runs from the pivot toward +V up the cell.",
+   "emitters": [
+    {
+     "name": "Crack",
+     "pass": "emissive",
+     "render": "sprite",
+     "sim": "GPU",
+     "material": "streak",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "Pops",
+     "pass": "dark",
+     "render": "sprite",
+     "sim": "GPU",
+     "material": "smoke",
+     "lit": true,
+     "mesh": null
+    },
+    {
+     "name": "Chips",
+     "pass": "dark",
+     "render": "sprite",
+     "sim": "GPU",
+     "material": "shard",
+     "lit": false,
+     "mesh": null
+    }
+   ],
+   "capture": {
+    "ortho": 200.0,
+    "ss": 2,
+    "rendered": [
+     256,
+     256
+    ],
+    "tick": 0.004166666666666667
+   },
+   "passes": {
+    "emissive": {
+     "files": [
+      "Impact_FissureLine_emissive.png"
+     ],
+     "grid": 8,
+     "cellSize": 128,
+     "frames": 64,
+     "framesPerSheet": 64,
+     "lifetime": 1.25,
+     "sha256": [
+      "4640fe76a2d080bcfe27415fc64b0057236346a612ea5a922a38a1a4291752de"
+     ]
+    },
+    "dark": {
+     "files": [
+      "Impact_FissureLine_dark.png"
+     ],
+     "grid": 8,
+     "cellSize": 128,
+     "frames": 64,
+     "framesPerSheet": 64,
+     "lifetime": 1.25,
+     "sha256": [
+      "4c8c5cf230a8d52b2c848e790a6ee2a7e787f631aaf3ae328bfc56f569923b4d"
+     ]
+    }
+   },
+   "checks": {
+    "first_peak_last": [
+     1,
+     25,
+     59
+    ],
+    "emissive": {
+     "max_opaque_px": 48,
+     "max_visible_px": 727,
+     "max_edge_alpha": 0.362,
+     "distinct_frames": 51
+    },
+    "dark": {
+     "max_opaque_px": 955,
+     "max_visible_px": 1709,
+     "max_edge_alpha": 0.02,
+     "distinct_frames": 62
+    }
+   },
+   "review": "D:\\Roblox\\SuperheroPets\\ability\\p4-niagara\\sheets\\review\\Impact_FissureLine.png"
+  },
+  "Impact/ImpactFlash": {
+   "system": "/Game/AbilityLib/Impact/NS_ImpactFlash",
+   "engine": "5.8.4-58902052+++UE5+Release-5.8",
+   "version": 2,
+   "seed": 1101,
+   "take": "D:\\Roblox\\SuperheroPets\\ability\\p4-niagara\\takes\\t06",
+   "duration": 0.55,
+   "layout": "hero",
+   "frames": 32,
+   "view": "side",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "view_width": 240.0,
+   "loop": null,
+   "use": "Contact and release accent; plant at each confirmed hit. Bake once, tint warm white or palette.",
+   "emitters": [
+    {
+     "name": "Flash",
+     "pass": "emissive",
+     "render": "sprite",
+     "sim": "CPU",
+     "material": "star",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "Glow",
+     "pass": "emissive",
+     "render": "sprite",
+     "sim": "CPU",
+     "material": "glow",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "ShockRing",
+     "pass": "emissive",
+     "render": "sprite",
+     "sim": "CPU",
+     "material": "ringthin",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "Sparks",
+     "pass": "emissive",
+     "render": "sprite",
+     "sim": "GPU",
+     "material": "streak",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "Chips",
+     "pass": "dark",
+     "render": "sprite",
+     "sim": "GPU",
+     "material": "shard",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "Soot",
+     "pass": "dark",
+     "render": "sprite",
+     "sim": "CPU",
+     "material": "smoke",
+     "lit": true,
+     "mesh": null
+    }
+   ],
+   "capture": {
+    "ortho": 240.0,
+    "ss": 2,
+    "rendered": [
+     512,
+     512
+    ],
+    "tick": 0.004166666666666667
+   },
+   "passes": {
+    "emissive": {
+     "files": [
+      "Impact_ImpactFlash_emissive_1.png",
+      "Impact_ImpactFlash_emissive_2.png"
+     ],
+     "grid": 4,
+     "cellSize": 256,
+     "frames": 32,
+     "framesPerSheet": 16,
+     "lifetime": 0.55,
+     "sha256": [
+      "c953d073040729028d976e8fae01f6b893a1db7916e703321fa471073c70253b",
+      "1a7d706ed25c784328ff8a47cdbcffa15d288fa7a34724c12cae7f2a20b35981"
+     ]
+    },
+    "dark": {
+     "files": [
+      "Impact_ImpactFlash_dark_1.png",
+      "Impact_ImpactFlash_dark_2.png"
+     ],
+     "grid": 4,
+     "cellSize": 256,
+     "frames": 32,
+     "framesPerSheet": 16,
+     "lifetime": 0.55,
+     "sha256": [
+      "8819bbe589cc7b4e17d3594d20f3048445d833e2751d0e24960e2eb51e16c147",
+      "6a361cb2e4ea35bea2e22c029df91421c42a0406a03b1965846c23c929bdae62"
+     ]
+    }
+   },
+   "checks": {
+    "first_peak_last": [
+     0,
+     10,
+     31
+    ],
+    "emissive": {
+     "max_opaque_px": 3817,
+     "max_visible_px": 11153,
+     "max_edge_alpha": 0.023,
+     "distinct_frames": 27
+    },
+    "dark": {
+     "max_opaque_px": 3141,
+     "max_visible_px": 4262,
+     "max_edge_alpha": 0.243,
+     "distinct_frames": 32
+    }
+   },
+   "review": "D:\\Roblox\\SuperheroPets\\ability\\p4-niagara\\sheets\\review\\Impact_ImpactFlash.png"
+  },
+  "Impact/RubbleSpray": {
+   "system": "/Game/AbilityLib/Impact/NS_RubbleSpray",
+   "engine": "5.8.4-58902052+++UE5+Release-5.8",
+   "version": 2,
+   "seed": 1613,
+   "take": "D:\\Roblox\\SuperheroPets\\ability\\p4-niagara\\takes\\t08",
+   "duration": 1.0,
+   "layout": "volume",
+   "frames": 64,
+   "view": "side",
+   "pivot": [
+    0.2538,
+    0.8077
+   ],
+   "view_width": 260.0,
+   "loop": null,
+   "use": "Directional debris along FISSURE ridges, RUSH cut lines and Push; orient the particle with the lane.",
+   "emitters": [
+    {
+     "name": "Rubble",
+     "pass": "dark",
+     "render": "mesh",
+     "sim": "GPU",
+     "material": "brick",
+     "lit": true,
+     "mesh": "SM_Rubble"
+    },
+    {
+     "name": "Bricks",
+     "pass": "dark",
+     "render": "mesh",
+     "sim": "GPU",
+     "material": "brick",
+     "lit": true,
+     "mesh": "SM_StudBrick"
+    },
+    {
+     "name": "Trail",
+     "pass": "dark",
+     "render": "sprite",
+     "sim": "GPU",
+     "material": "smoke",
+     "lit": true,
+     "mesh": null
+    },
+    {
+     "name": "Grit",
+     "pass": "emissive",
+     "render": "sprite",
+     "sim": "GPU",
+     "material": "streak",
+     "lit": false,
+     "mesh": null
+    }
+   ],
+   "capture": {
+    "ortho": 260.0,
+    "ss": 2,
+    "rendered": [
+     256,
+     256
+    ],
+    "tick": 0.004166666666666667
+   },
+   "passes": {
+    "emissive": {
+     "files": [
+      "Impact_RubbleSpray_emissive.png"
+     ],
+     "grid": 8,
+     "cellSize": 128,
+     "frames": 64,
+     "framesPerSheet": 64,
+     "lifetime": 1.0,
+     "sha256": [
+      "8e090c09ea26323e5fbdcd0d31ef7032e99ea17949ecfe552f1dfdcc681b3dff"
+     ]
+    },
+    "dark": {
+     "files": [
+      "Impact_RubbleSpray_dark.png"
+     ],
+     "grid": 8,
+     "cellSize": 128,
+     "frames": 64,
+     "framesPerSheet": 64,
+     "lifetime": 1.0,
+     "sha256": [
+      "5237e198ba411e5b3a147d353f3d6bac49fd74f3f4256507e2b0ef1e1ff7b8ba"
+     ]
+    }
+   },
+   "checks": {
+    "first_peak_last": [
+     0,
+     33,
+     63
+    ],
+    "emissive": {
+     "max_opaque_px": 23,
+     "max_visible_px": 75,
+     "max_edge_alpha": 0.0,
+     "distinct_frames": 29
+    },
+    "dark": {
+     "max_opaque_px": 644,
+     "max_visible_px": 857,
+     "max_edge_alpha": 0.0,
+     "distinct_frames": 64
+    }
+   },
+   "review": "D:\\Roblox\\SuperheroPets\\ability\\p4-niagara\\sheets\\review\\Impact_RubbleSpray.png"
+  },
+  "Impact/ShockDome": {
+   "system": "/Game/AbilityLib/Impact/NS_ShockDome",
+   "engine": "5.8.4-58902052+++UE5+Release-5.8",
+   "version": 2,
+   "seed": 1307,
+   "take": "D:\\Roblox\\SuperheroPets\\ability\\p4-niagara\\takes\\t06",
+   "duration": 0.75,
+   "layout": "hero",
+   "frames": 32,
+   "view": "side",
+   "pivot": [
+    0.5,
+    0.7353
+   ],
+   "view_width": 340.0,
+   "loop": null,
+   "use": "Burst dome for NOVA, CHARGE release and STAMP impacts; also a sonic shell (Echowing E) when tinted.",
+   "emitters": [
+    {
+     "name": "Shell",
+     "pass": "emissive",
+     "render": "sprite",
+     "sim": "GPU",
+     "material": "soft",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "AfterShell",
+     "pass": "emissive",
+     "render": "sprite",
+     "sim": "GPU",
+     "material": "soft",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "BaseFlash",
+     "pass": "emissive",
+     "render": "sprite",
+     "sim": "CPU",
+     "material": "glow",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "Skirt",
+     "pass": "dark",
+     "render": "sprite",
+     "sim": "GPU",
+     "material": "smoke",
+     "lit": true,
+     "mesh": null
+    }
+   ],
+   "capture": {
+    "ortho": 340.0,
+    "ss": 2,
+    "rendered": [
+     512,
+     512
+    ],
+    "tick": 0.004166666666666667
+   },
+   "passes": {
+    "emissive": {
+     "files": [
+      "Impact_ShockDome_emissive_1.png",
+      "Impact_ShockDome_emissive_2.png"
+     ],
+     "grid": 4,
+     "cellSize": 256,
+     "frames": 32,
+     "framesPerSheet": 16,
+     "lifetime": 0.75,
+     "sha256": [
+      "a81f89d2b00036c760b8646c995fd2a179fa3b71e0c0f488c2112c0e8afb2647",
+      "f7ecb922d891cf84ec3d2d7cf4e7ca2380cb1990c89dd31d770010977f886571"
+     ]
+    },
+    "dark": {
+     "files": [
+      "Impact_ShockDome_dark_1.png",
+      "Impact_ShockDome_dark_2.png"
+     ],
+     "grid": 4,
+     "cellSize": 256,
+     "frames": 32,
+     "framesPerSheet": 16,
+     "lifetime": 0.75,
+     "sha256": [
+      "db3d6b2619cde49a86111de80e67ce26e0c1c9154d6cc03afb040d3cb7d96c4b",
+      "791b84454b1061c9cb97ac7d7558a7cd30f22b7b9865414857889f56ffe8c73e"
+     ]
+    }
+   },
+   "checks": {
+    "first_peak_last": [
+     0,
+     10,
+     29
+    ],
+    "emissive": {
+     "max_opaque_px": 2275,
+     "max_visible_px": 7571,
+     "max_edge_alpha": 0.0,
+     "distinct_frames": 29
+    },
+    "dark": {
+     "max_opaque_px": 1222,
+     "max_visible_px": 1697,
+     "max_edge_alpha": 0.0,
+     "distinct_frames": 31
+    }
+   },
+   "review": "D:\\Roblox\\SuperheroPets\\ability\\p4-niagara\\sheets\\review\\Impact_ShockDome.png"
+  },
+  "Impact/ShockRingGround": {
+   "system": "/Game/AbilityLib/Impact/NS_ShockRingGround",
+   "engine": "5.8.4-58902052+++UE5+Release-5.8",
+   "version": 2,
+   "seed": 1203,
+   "take": "D:\\Roblox\\SuperheroPets\\ability\\p4-niagara\\takes\\t06",
+   "duration": 0.85,
+   "layout": "volume",
+   "frames": 64,
+   "view": "top",
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "view_width": 230.0,
+   "loop": null,
+   "use": "Lay flat on the floor at a slam or landing. Shockwave ring and dust skirt layer of the spectacle stack.",
+   "emitters": [
+    {
+     "name": "Band",
+     "pass": "emissive",
+     "render": "sprite",
+     "sim": "CPU",
+     "material": "ring",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "AfterRing",
+     "pass": "emissive",
+     "render": "sprite",
+     "sim": "CPU",
+     "material": "ringthin",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "Sparks",
+     "pass": "emissive",
+     "render": "sprite",
+     "sim": "GPU",
+     "material": "streak",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "Dust",
+     "pass": "dark",
+     "render": "sprite",
+     "sim": "GPU",
+     "material": "smoke",
+     "lit": true,
+     "mesh": null
+    }
+   ],
+   "capture": {
+    "ortho": 230.0,
+    "ss": 2,
+    "rendered": [
+     256,
+     256
+    ],
+    "tick": 0.004166666666666667
+   },
+   "passes": {
+    "emissive": {
+     "files": [
+      "Impact_ShockRingGround_emissive.png"
+     ],
+     "grid": 8,
+     "cellSize": 128,
+     "frames": 64,
+     "framesPerSheet": 64,
+     "lifetime": 0.85,
+     "sha256": [
+      "53da6d925b5bcd47819b5c87b1132eeb1e3bb4fc7ce9975b06053289d55d4a7d"
+     ]
+    },
+    "dark": {
+     "files": [
+      "Impact_ShockRingGround_dark.png"
+     ],
+     "grid": 8,
+     "cellSize": 128,
+     "frames": 64,
+     "framesPerSheet": 64,
+     "lifetime": 0.85,
+     "sha256": [
+      "4e26bcfd4bc419842163d085ed1ad00fbaaab2e70e3f54169901efdf35564ff4"
+     ]
+    }
+   },
+   "checks": {
+    "first_peak_last": [
+     0,
+     26,
+     63
+    ],
+    "emissive": {
+     "max_opaque_px": 1914,
+     "max_visible_px": 3492,
+     "max_edge_alpha": 0.322,
+     "distinct_frames": 52
+    },
+    "dark": {
+     "max_opaque_px": 2136,
+     "max_visible_px": 4036,
+     "max_edge_alpha": 0.0,
+     "distinct_frames": 63
+    }
+   },
+   "review": "D:\\Roblox\\SuperheroPets\\ability\\p4-niagara\\sheets\\review\\Impact_ShockRingGround.png"
+  },
+  "Impact/SkidDust": {
+   "system": "/Game/AbilityLib/Impact/NS_SkidDust",
+   "engine": "5.8.4-58902052+++UE5+Release-5.8",
+   "version": 2,
+   "seed": 2129,
+   "take": "D:\\Roblox\\SuperheroPets\\ability\\p4-niagara\\takes\\t06",
+   "duration": 0.95,
+   "layout": "volume",
+   "frames": 64,
+   "view": "side",
+   "pivot": [
+    0.1667,
+    0.8333
+   ],
+   "view_width": 240.0,
+   "loop": null,
+   "use": "Push skid under each displaced mob and under a dashing caster; orient with the motion.",
+   "emitters": [
+    {
+     "name": "Skid",
+     "pass": "dark",
+     "render": "sprite",
+     "sim": "GPU",
+     "material": "smoke",
+     "lit": true,
+     "mesh": null
+    },
+    {
+     "name": "Pebbles",
+     "pass": "dark",
+     "render": "sprite",
+     "sim": "GPU",
+     "material": "shard",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "Streak",
+     "pass": "emissive",
+     "render": "sprite",
+     "sim": "GPU",
+     "material": "streak",
+     "lit": false,
+     "mesh": null
+    }
+   ],
+   "capture": {
+    "ortho": 240.0,
+    "ss": 2,
+    "rendered": [
+     256,
+     256
+    ],
+    "tick": 0.004166666666666667
+   },
+   "passes": {
+    "emissive": {
+     "files": [
+      "Impact_SkidDust_emissive.png"
+     ],
+     "grid": 8,
+     "cellSize": 128,
+     "frames": 64,
+     "framesPerSheet": 64,
+     "lifetime": 0.95,
+     "sha256": [
+      "6c93c49be4af39956c2e2dd4338ea4e1c7b2255b8a270247e0cc60fdc8a15b6e"
+     ]
+    },
+    "dark": {
+     "files": [
+      "Impact_SkidDust_dark.png"
+     ],
+     "grid": 8,
+     "cellSize": 128,
+     "frames": 64,
+     "framesPerSheet": 64,
+     "lifetime": 0.95,
+     "sha256": [
+      "9524fa6b46796ab97254cd70d5db31bab632e8e587dbfecdc5fe419ef953d9a5"
+     ]
+    }
+   },
+   "checks": {
+    "first_peak_last": [
+     1,
+     30,
+     63
+    ],
+    "emissive": {
+     "max_opaque_px": 20,
+     "max_visible_px": 123,
+     "max_edge_alpha": 0.0,
+     "distinct_frames": 45
+    },
+    "dark": {
+     "max_opaque_px": 628,
+     "max_visible_px": 861,
+     "max_edge_alpha": 0.25,
+     "distinct_frames": 64
+    }
+   },
+   "review": "D:\\Roblox\\SuperheroPets\\ability\\p4-niagara\\sheets\\review\\Impact_SkidDust.png"
+  },
+  "Impact/SmokeLinger": {
+   "system": "/Game/AbilityLib/Impact/NS_SmokeLinger",
+   "engine": "5.8.4-58902052+++UE5+Release-5.8",
+   "version": 2,
+   "seed": 2231,
+   "take": "D:\\Roblox\\SuperheroPets\\ability\\p4-niagara\\takes\\t05",
+   "duration": 2.0,
+   "layout": "volume",
+   "frames": 64,
+   "view": "side",
+   "pivot": [
+    0.5,
+    0.9
+   ],
+   "view_width": 200.0,
+   "loop": null,
+   "use": "Lingering tail over a crater, scorch or burn field; fades in 2 s.",
+   "emitters": [
+    {
+     "name": "Smoke",
+     "pass": "dark",
+     "render": "sprite",
+     "sim": "GPU",
+     "material": "smoke",
+     "lit": true,
+     "mesh": null
+    },
+    {
+     "name": "Embers",
+     "pass": "emissive",
+     "render": "sprite",
+     "sim": "GPU",
+     "material": "soft",
+     "lit": false,
+     "mesh": null
+    }
+   ],
+   "capture": {
+    "ortho": 200.0,
+    "ss": 2,
+    "rendered": [
+     256,
+     256
+    ],
+    "tick": 0.004166666666666667
+   },
+   "passes": {
+    "emissive": {
+     "files": [
+      "Impact_SmokeLinger_emissive.png"
+     ],
+     "grid": 8,
+     "cellSize": 128,
+     "frames": 64,
+     "framesPerSheet": 64,
+     "lifetime": 2.0,
+     "sha256": [
+      "f8fb8acceb1a2a4129b5e4a0c28231b62764857fa23d65226e0bd4b8554cf3d9"
+     ]
+    },
+    "dark": {
+     "files": [
+      "Impact_SmokeLinger_dark.png"
+     ],
+     "grid": 8,
+     "cellSize": 128,
+     "frames": 64,
+     "framesPerSheet": 64,
+     "lifetime": 2.0,
+     "sha256": [
+      "eee848208a92040b3ebd39cd5194581bf8362284f5b8a656f14dc88e94e7459e"
+     ]
+    }
+   },
+   "checks": {
+    "first_peak_last": [
+     1,
+     30,
+     63
+    ],
+    "emissive": {
+     "max_opaque_px": 43,
+     "max_visible_px": 162,
+     "max_edge_alpha": 0.0,
+     "distinct_frames": 58
+    },
+    "dark": {
+     "max_opaque_px": 2407,
+     "max_visible_px": 3092,
+     "max_edge_alpha": 0.0,
+     "distinct_frames": 64
+    }
+   },
+   "review": "D:\\Roblox\\SuperheroPets\\ability\\p4-niagara\\sheets\\review\\Impact_SmokeLinger.png"
+  },
+  "Impact/SpeedCone": {
+   "system": "/Game/AbilityLib/Impact/NS_SpeedCone",
+   "engine": "5.8.4-58902052+++UE5+Release-5.8",
+   "version": 2,
+   "seed": 2023,
+   "take": "D:\\Roblox\\SuperheroPets\\ability\\p4-niagara\\takes\\t05",
+   "duration": 0.55,
+   "layout": "volume",
+   "frames": 64,
+   "view": "side",
+   "pivot": [
+    0.05,
+    0.5
+   ],
+   "view_width": 200.0,
+   "loop": null,
+   "use": "Speed lines behind a dash, a thrown object or a lane release; orient along the motion.",
+   "emitters": [
+    {
+     "name": "Lines",
+     "pass": "emissive",
+     "render": "ribbon",
+     "sim": "CPU",
+     "material": "ribbon",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "DarkLines",
+     "pass": "dark",
+     "render": "ribbon",
+     "sim": "CPU",
+     "material": "ribbonhard",
+     "lit": false,
+     "mesh": null
+    },
+    {
+     "name": "Puff",
+     "pass": "emissive",
+     "render": "sprite",
+     "sim": "CPU",
+     "material": "glow",
+     "lit": false,
+     "mesh": null
+    }
+   ],
+   "capture": {
+    "ortho": 200.0,
+    "ss": 2,
+    "rendered": [
+     256,
+     256
+    ],
+    "tick": 0.004166666666666667
+   },
+   "passes": {
+    "emissive": {
+     "files": [
+      "Impact_SpeedCone_emissive.png"
+     ],
+     "grid": 8,
+     "cellSize": 128,
+     "frames": 64,
+     "framesPerSheet": 64,
+     "lifetime": 0.55,
+     "sha256": [
+      "2fd3c18cf1cb81ccd5fdd93e02c402fcc0468880a8f29978b76fe5964ebd9a7c"
+     ]
+    },
+    "dark": {
+     "files": [
+      "Impact_SpeedCone_dark.png"
+     ],
+     "grid": 8,
+     "cellSize": 128,
+     "frames": 64,
+     "framesPerSheet": 64,
+     "lifetime": 0.55,
+     "sha256": [
+      "ebc282b22dc682366341d55915e35f3848daa34a72ec9653e70434a9977d175d"
+     ]
+    }
+   },
+   "checks": {
+    "first_peak_last": [
+     0,
+     33,
+     49
+    ],
+    "emissive": {
+     "max_opaque_px": 439,
+     "max_visible_px": 1000,
+     "max_edge_alpha": 0.878,
+     "distinct_frames": 51
+    },
+    "dark": {
+     "max_opaque_px": 189,
+     "max_visible_px": 500,
+     "max_edge_alpha": 0.851,
+     "distinct_frames": 45
+    }
+   },
+   "review": "D:\\Roblox\\SuperheroPets\\ability\\p4-niagara\\sheets\\review\\Impact_SpeedCone.png"
+  }
+ }
+}

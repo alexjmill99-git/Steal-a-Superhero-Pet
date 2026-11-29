@@ -1,0 +1,38 @@
+{
+ "id": "S11",
+ "name": "Fogglass",
+ "pipeline": "template-pilot-hopper-kit7",
+ "template": "hopper",
+ "settings": "tools/pet_forge/batch/settings/S11.json",
+ "status": "integrated in the main place (rig v215, controller fix v219); verified in main-place Play 29 Nov",
+ "note": "Per-pet results (approved kit attempt, Tripo task and model ids, rig paths, asset ids) are filled in as each stage passes. Paid Tripo calls are in S11-receipts.json.",
+ "approved_attempt": 1,
+ "views": "D:/Roblox/SuperheroPets/pet-forge/S11/kit/attempts/1/views",
+ "tripo_task": "01a228d4-e09e-7b95-8acf-5ac35280d501",
+ "tripo_model": "01a228d5-5392-74ef-9b3b-90e36498ac14",
+ "quad_master": "D:/Roblox/SuperheroPets/pet-forge/S11/tripo/mesh-1/Fogglass-P2-Quad.fbx",
+ "rig_task": "01a228da-c7e4-776a-822b-e3c6e2227b51",
+ "rig_model": "01a228db-13e9-7122-9059-771c0d4fc6f8",
+ "texture_model": "01a228d9-d6ed-761f-9068-9f342d524f16",
+ "game_rig": "D:/Roblox/SuperheroPets/pet-forge/S11/tripo/game-rig-2",
+ "play_gate": "PASS (D:/Roblox/SuperheroPets/pet-forge/S11/play/play-gate.json)",
+ "review_package": "D:/Roblox/SuperheroPets/pet-forge/S11/READY-FOR-REVIEW.md",
+ "credits_spent": 130,
+ "game_rig_note": "re-converted 29 Nov with checkout convert_rig.py (Torso Core anchor); Play review used game-rig-1, same mapping and weights",
+ "cloud": {
+  "place": 80629123213061,
+  "version": 215,
+  "rig": "ReplicatedStorage.FogglassRig",
+  "checkout_rig": "world/art/Pilots/FogglassRig.rbxmx",
+  "assets": {
+   "rig_model": "126822983485818",
+   "mesh": "112455913968737",
+   "color": "81538684943311",
+   "normal": "91700940340931",
+   "roughness": "73658580757794"
+  },
+  "build": "D:/Roblox/SuperheroPets/pet-forge/S11/s8/cloud_build.luau (LoadAsset, ScaleTo 5.77, turn -90 deg Y, sockets and Torso Core at the reviewed frames)",
+  "private_check": "bones match the reviewed rig within 1e-4 studs; poses identical; private Play follower spawns and animates",
+  "play_check": "v219: spawns from FogglassRig, textured, idle Head/Jaw/Cheek and travel hop animate"
+ }
+}

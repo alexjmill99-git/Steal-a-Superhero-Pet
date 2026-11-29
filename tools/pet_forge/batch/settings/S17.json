@@ -1,0 +1,864 @@
+{
+ "id": "S17",
+ "name": "Breakwater",
+ "extends": "tools/pet_forge/species/S17.json",
+ "template_pilot": {
+  "template": "pinniped",
+  "worker": "claude-pilot-pinniped-1129",
+  "brief": "reference-analysis/build/production/template-pilot-handoff.md",
+  "budget_credits": 150,
+  "fallback_topology": "aquatic (one rig retry only, after the coordinator reviews rig-retry.md)"
+ },
+ "topology": "quadruped",
+ "bodyplan": "bodyplans/pinniped.json",
+ "work": "D:/Roblox/SuperheroPets/pet-forge/S17/tripo",
+ "game": {
+  "fit_axis": "z",
+  "studs_per_unit": 12.0,
+  "fit_studs": 12.0,
+  "fit_note": "Owner size-by-species rule (29 Nov, AGENTS.md; pet-atlas README#size-by-species): a walrus is a large animal, 2-3x the 5.5-stud avatar on its longest axis. Fitted to 12.0 studs long (10.96 x 9.43 x 12.0 w x h x l), 2.2x the avatar on length and 1.7x its height; the lower end of the large band, leaving rhino/bear room above. Before: 7.0 studs long (6.39 x 5.50 x 7.00), level with the avatar. The 'third to half of real size' guide gives about 5 studs for a 3 m walrus at 0.31 m per stud, which contradicts the band; the band and the README's own walrus example govern.",
+  "palette": {
+   "hide": "6e5444",
+   "hide_dark": "4b3a30",
+   "whisker_pad": "e8d6c4",
+   "tusk": "f4efe4",
+   "tusk_band": "6fc7b0",
+   "sea_glass": "9fd6dc",
+   "eye": "2a211c"
+  },
+  "palette_note": "Card material: cool umber hide, pale whisker pads, porcelain tusks with sea-green protective bands at the roots. Colours come from Tripo's base colour; names only."
+ },
+ "studs": {
+  "basecolor": "D:/Roblox/SuperheroPets/pet-forge/S17/tripo/textured-1/fbx-negy/tripo_convert_01a228dc-c4cf-7ba0-a6e4-5429b64c9806.fbm/tripo_rgb_01a228da-92a5-7e75-92b0-ec565b8ccd9f.jpg",
+  "surface": "D:/Roblox/SuperheroPets/pet-forge/S17/tripo/textured-1/surface-for-bake.npz",
+  "out": "D:/Roblox/SuperheroPets/pet-forge/S17/tripo/textured-1/stud-finish",
+  "fit_axis_blender": 1,
+  "fit_studs": 12.0,
+  "front": "low_y",
+  "colour": [
+   [
+    "r",
+    ">",
+    95
+   ],
+   [
+    "r",
+    ">",
+    "g",
+    1.6
+   ],
+   [
+    "g",
+    "<",
+    100
+   ],
+   [
+    "b",
+    "<",
+    75
+   ]
+  ],
+  "colour_note": "umber hide (about 132,60,36), not the pale whisker pads, porcelain tusks, sea-green bands, dark eyes and mouth or the pink tongue",
+  "smooth": [
+   {
+    "front": [
+     -0.01,
+     0.3
+    ],
+    "up": [
+     0.5,
+     1.01
+    ]
+   },
+   {
+    "up": [
+     -0.01,
+     0.17
+    ]
+   }
+  ],
+  "smooth_note": "head and face (brow, whisker pads, tusk roots) and the four flippers on the floor stay smooth; hide courses of the neck, shoulders, back, flanks and chest get studs"
+ },
+ "rig": {
+  "blender_front": "-Y",
+  "source_fbx": "D:/Roblox/SuperheroPets/pet-forge/S17/tripo/textured-1/fbx-negy/tripo_convert_01a228dc-c4cf-7ba0-a6e4-5429b64c9806.fbx",
+  "source_model_id": "01a228db-3f19-76f7-95cd-ea373a566016",
+  "tripo_rigged": "D:/Roblox/SuperheroPets/pet-forge/S17/tripo/textured-1/tripo-rig/Breakwater-tripo-rigged.fbx",
+  "studs_per_unit": 12.0,
+  "maps": {
+   "Color": "D:/Roblox/SuperheroPets/pet-forge/S17/tripo/textured-1/stud-finish/Breakwater-BaseColor.png",
+   "Normal": "D:/Roblox/SuperheroPets/pet-forge/S17/tripo/textured-1/stud-finish/Breakwater-Normal.png",
+   "Roughness": "D:/Roblox/SuperheroPets/pet-forge/S17/tripo/textured-1/stud-finish/Breakwater-Roughness.png"
+  },
+  "rig_name": "BreakwaterRig",
+  "local_content": "SuperheroPetTemplatePilots",
+  "sockets": {
+   "CastOrigin": {
+    "parent": "Head",
+    "at": "frac",
+    "frac": [
+     0,
+     0.55,
+     -0.5
+    ],
+    "note": "Card rig note: shield origin centred in front of both tusks (tusks span y 0.38-0.72 at z -0.44, measured from the texture). M1 Tusk brace panes, F Battering pane and Q Pressure dome start here."
+   },
+   "Chest": {
+    "parent": "Body",
+    "at": "frac",
+    "frac": [
+     0,
+     0.45,
+     -0.46
+    ],
+    "note": "Front of the chest below the tusk tips: E Bubble burst forms small here and swells; level 5 dome swells from the chest."
+   },
+   "TuskTipL": {
+    "parent": "Head",
+    "at": "frac",
+    "frac": [
+     -0.073,
+     0.382,
+     -0.439
+    ],
+    "note": "Left tusk tip (L = -X), measured from tusk texels. Card: both tips must clear the floor when leaning forward."
+   },
+   "TuskTipR": {
+    "parent": "Head",
+    "at": "frac",
+    "frac": [
+     0.073,
+     0.382,
+     -0.439
+    ],
+    "note": "Right tusk tip."
+   },
+   "GroundFX": {
+    "parent": "Body",
+    "at": "floor_centre",
+    "note": "Shove dust and the R Containment lift ring."
+   },
+   "PortraitAim": {
+    "parent": "Head",
+    "at": "centroid",
+    "bone": "Head",
+    "note": "Card and collection portrait aim"
+   },
+   "Label": {
+    "parent": "Body",
+    "at": "above_top",
+    "clearance_studs": 0.6,
+    "note": "Clears the raised head"
+   }
+  },
+  "region_bones_note": "No region bones: the species card's independent neck and jaw ('Neck and jaw articulate independently') and the expression rule's opening grin are both covered by Tripo's own neck (bone_3) and jaw (Head_1) bones, mapped by the pinniped template to Neck and Jaw. The Jaw box region drafted before the rig was dropped.",
+  "measured_landmarks": {
+   "tusk_tips_frac": [
+    [
+     -0.073,
+     0.382,
+     -0.439
+    ],
+    [
+     0.073,
+     0.382,
+     -0.439
+    ]
+   ],
+   "tusk_band_centres_frac": [
+    [
+     -0.098,
+     0.724,
+     -0.433
+    ],
+    [
+     0.095,
+     0.722,
+     -0.434
+    ]
+   ],
+   "tusk_tip_gap_studs": 0.93,
+   "source": "surface-for-bake.npz + Tripo base colour, game frame fractions"
+  },
+  "body_bone": "tripo::0_Left_Limb_0",
+  "body_bone_note": "Body pivots at the spine root above the hips (y 0.41, z +0.17) instead of Tripo's floor-level Root, so the galumph's chest rock pivots over the belly, not the floor.",
+  "tripo_rig_model_id": "01a228e2-38b7-775d-8445-5aa5d68f879a"
+ },
+ "motion": {
+  "kind": "pinniped",
+  "rig": "BreakwaterRig",
+  "lead_joint": "Neck",
+  "note": "S5 29 Nov on the real Tripo quadruped rig (claude-pilot-pinniped-1129). Galumph locomotion; casts drafted by the rebuild on the current ExtendedRosterCombatMoves server clock (delay = windup) for the ability overhaul (claude-ability-coordinator-1128) to keep or replace per #1456.",
+  "springs": {
+   "Front{S}": 22,
+   "FrontLower{S}": 20,
+   "FrontFlipper{S}": 18,
+   "Hind{S}": 20,
+   "HindLower{S}": 18,
+   "HindFlipper{S}": 16,
+   "Neck": 14,
+   "Head": 18,
+   "Jaw": 24,
+   "default": 18
+  },
+  "cycle": {
+   "idle_s": 0.95,
+   "travel_s": 0.85
+  },
+  "breath": {
+   "amp": 0.069,
+   "period_s": 2.8
+  },
+  "bob": {
+   "travel": 0.206
+  },
+  "galumph": {
+   "body_wave_deg": 6,
+   "contacts": [
+    [
+     -4.234,
+     0.189
+    ],
+    [
+     0.6,
+     -0.84
+    ]
+   ],
+   "contacts_note": "Body-joint offsets (studs, {dz, dy}) of the shoulder FrontL and hip HindL joints in convert-report.json at fit 12.0",
+   "surge": 0.429,
+   "head_level": 0.7,
+   "pivot_yaw_deg": 12,
+   "neck_breath_deg": 1.5,
+   "jaw_breath_deg": 3,
+   "fore": {
+    "swing_deg": 22,
+    "lower_flex_deg": -24,
+    "flipper_flex_deg": -18,
+    "press_deg": 10,
+    "splay_deg": 6
+   },
+   "hind": {
+    "swing_deg": 14,
+    "lower_flex_deg": 18,
+    "flipper_flex_deg": -14,
+    "push_deg": 12
+   }
+  },
+  "secondary": [
+   {
+    "bone": "TailBase",
+    "angles": [
+     0,
+     0,
+     8
+    ],
+    "source": "step"
+   },
+   {
+    "bone": "Head",
+    "angles": [
+     2,
+     0,
+     0
+    ],
+    "source": "listen"
+   },
+   {
+    "bone": "HindFlipper{S}",
+    "angles": [
+     0,
+     0,
+     -6
+    ],
+    "source": "idle"
+   }
+  ],
+  "turn": {
+   "style": "flipper_pivot",
+   "full_rate": 3,
+   "lean_deg": 5,
+   "head_lead_deg": 14,
+   "tail_counter_deg": 8
+  },
+  "idle_accent": {
+   "name": "bark",
+   "period_s": 7,
+   "delay_s": 3.5,
+   "duration_s": 0.9,
+   "pose": {
+    "Jaw": [
+     -26,
+     0,
+     0
+    ],
+    "Neck": [
+     8,
+     0,
+     0
+    ],
+    "Head": [
+     6,
+     0,
+     0
+    ],
+    "FrontFlipper{S}": [
+     0,
+     0,
+     -8
+    ]
+   }
+  },
+  "recovery": {
+   "body_drop": -0.429,
+   "breath_amp": 0.051,
+   "breath_period_s": 3.0,
+   "pose": {
+    "Body": [
+     -4,
+     0,
+     0
+    ],
+    "Neck": [
+     -18,
+     0,
+     0
+    ],
+    "Head": [
+     -8,
+     0,
+     0
+    ],
+    "Front{S}": [
+     16,
+     -18,
+     -22
+    ],
+    "FrontLower{S}": [
+     -10,
+     0,
+     0
+    ],
+    "Hind{S}": [
+     -8,
+     0,
+     0
+    ],
+    "TailBase": [
+     10,
+     0,
+     0
+    ]
+   },
+   "note": "Belly flop: chin down, foreflippers splayed flat, breathing slow. body_drop is negative (a 0.25-stud lift) because the splayed flipper pose already lowers the chest; measured mesh floor clearance kept at or above -0.05 studs."
+  },
+  "casts": {
+   "S17TuskBrace": {
+    "slot": 1,
+    "lead": "Neck",
+    "socket": "CastOrigin",
+    "timing": {
+     "clock": "server",
+     "delay_s": 0.18,
+     "beats": 3,
+     "note": "three shoves; each rears back then drives the tusks forward and down as the pane leaves CastOrigin; bark on each"
+    },
+    "windup": {
+     "Body": [
+      6,
+      0,
+      0
+     ],
+     "Neck": [
+      12,
+      0,
+      0
+     ],
+     "Head": [
+      8,
+      0,
+      0
+     ],
+     "Front{S}": [
+      -10,
+      0,
+      0
+     ],
+     "Jaw": [
+      -8,
+      0,
+      0
+     ]
+    },
+    "follow": {
+     "Body": [
+      -7,
+      0,
+      0
+     ],
+     "Neck": [
+      -18,
+      0,
+      0
+     ],
+     "Head": [
+      -12,
+      0,
+      0
+     ],
+     "FrontLower{S}": [
+      -12,
+      0,
+      0
+     ],
+     "FrontFlipper{S}": [
+      8,
+      0,
+      0
+     ],
+     "Jaw": [
+      -18,
+      0,
+      0
+     ]
+    },
+    "body": {
+     "windup": [
+      0.0,
+      0.257,
+      0.429
+     ],
+     "follow": [
+      0.0,
+      0.309,
+      -1.029
+     ]
+    }
+   },
+   "S17BreakwaterRing": {
+    "slot": 2,
+    "lead": "Body",
+    "socket": "Chest",
+    "timing": {
+     "clock": "server",
+     "delay_s": 0.34,
+     "note": "rises tall with flippers cradling the bubble at the chest, then flings them wide as it swells; roar at the push"
+    },
+    "windup": {
+     "Body": [
+      10,
+      0,
+      0
+     ],
+     "Neck": [
+      18,
+      0,
+      0
+     ],
+     "Head": [
+      10,
+      0,
+      0
+     ],
+     "Front{S}": [
+      -14,
+      -20,
+      -18
+     ],
+     "FrontLower{S}": [
+      8,
+      0,
+      0
+     ],
+     "Jaw": [
+      -6,
+      0,
+      0
+     ]
+    },
+    "follow": {
+     "Body": [
+      4,
+      0,
+      0
+     ],
+     "Neck": [
+      -6,
+      0,
+      0
+     ],
+     "Head": [
+      -4,
+      0,
+      0
+     ],
+     "Front{S}": [
+      10,
+      -35,
+      -30
+     ],
+     "FrontFlipper{S}": [
+      0,
+      0,
+      -14
+     ],
+     "Jaw": [
+      -22,
+      0,
+      0
+     ]
+    },
+    "body": {
+     "windup": [
+      0.0,
+      0.686,
+      0.171
+     ],
+     "follow": [
+      0.0,
+      0.343,
+      -0.257
+     ]
+    }
+   },
+   "S17Floodgate": {
+    "slot": 3,
+    "lead": "FrontL",
+    "socket": "CastOrigin",
+    "timing": {
+     "clock": "server",
+     "delay_s": 0.28,
+     "note": "rears onto the hind flippers with both foreflippers raised, then slaps them down with the slab. Interim: one slap, because the current move is a single sweep with no server beats; the Phase 4 Battering pane kit (three hammers, far/middle/near) adds beats, and castWeights repeats the recoil/push per beat."
+    },
+    "windup": {
+     "Body": [
+      14,
+      0,
+      0
+     ],
+     "Neck": [
+      12,
+      0,
+      0
+     ],
+     "Head": [
+      4,
+      0,
+      0
+     ],
+     "Front{S}": [
+      30,
+      0,
+      0
+     ],
+     "FrontLower{S}": [
+      -20,
+      0,
+      0
+     ],
+     "Hind{S}": [
+      -6,
+      0,
+      0
+     ]
+    },
+    "follow": {
+     "Body": [
+      -10,
+      0,
+      0
+     ],
+     "Neck": [
+      -20,
+      0,
+      0
+     ],
+     "Head": [
+      -10,
+      0,
+      0
+     ],
+     "Front{S}": [
+      -6,
+      0,
+      0
+     ],
+     "FrontFlipper{S}": [
+      14,
+      0,
+      0
+     ],
+     "Jaw": [
+      -8,
+      0,
+      0
+     ]
+    },
+    "body": {
+     "windup": [
+      0.0,
+      1.029,
+      0.343
+     ],
+     "follow": [
+      0.0,
+      0.429,
+      -0.514
+     ]
+    }
+   },
+   "S17SurgeTank": {
+    "slot": 4,
+    "lead": "Head",
+    "socket": "CastOrigin",
+    "timing": {
+     "clock": "server",
+     "delay_s": 0.38,
+     "note": "crouches and draws both flippers in as if closing the sphere, then sweeps head and flippers up as it lifts the pack; flippers clench on the squeeze and open as the reach decays for the drop (ability coordinator note 29 Nov)"
+    },
+    "windup": {
+     "Body": [
+      -4,
+      0,
+      0
+     ],
+     "Neck": [
+      -10,
+      0,
+      0
+     ],
+     "Front{S}": [
+      0,
+      25,
+      20
+     ],
+     "FrontLower{S}": [
+      0,
+      0,
+      15
+     ],
+     "Hind{S}": [
+      6,
+      0,
+      0
+     ]
+    },
+    "follow": {
+     "Body": [
+      6,
+      0,
+      0
+     ],
+     "Neck": [
+      22,
+      0,
+      0
+     ],
+     "Head": [
+      16,
+      0,
+      0
+     ],
+     "Front{S}": [
+      24,
+      10,
+      -10
+     ],
+     "Jaw": [
+      -12,
+      0,
+      0
+     ],
+     "FrontFlipper{S}": [
+      -20,
+      0,
+      12
+     ]
+    },
+    "body": {
+     "windup": [
+      0.0,
+      0.429,
+      0.0
+     ],
+     "follow": [
+      0.0,
+      0.514,
+      0.0
+     ]
+    }
+   },
+   "S17HarborMouth": {
+    "slot": 5,
+    "lead": "Body",
+    "socket": "CastOrigin",
+    "timing": {
+     "clock": "server",
+     "delay_s": 0.46,
+     "note": "huge rear-up and inhale with jaw wide and flippers spread as the dome closes, then crushes down with both flippers swinging in"
+    },
+    "windup": {
+     "Body": [
+      16,
+      0,
+      0
+     ],
+     "Neck": [
+      24,
+      0,
+      0
+     ],
+     "Head": [
+      18,
+      0,
+      0
+     ],
+     "Jaw": [
+      -26,
+      0,
+      0
+     ],
+     "Front{S}": [
+      20,
+      -30,
+      -30
+     ],
+     "Hind{S}": [
+      -10,
+      0,
+      0
+     ],
+     "TailBase": [
+      10,
+      0,
+      0
+     ]
+    },
+    "follow": {
+     "Body": [
+      -10,
+      0,
+      0
+     ],
+     "Neck": [
+      -24,
+      0,
+      0
+     ],
+     "Head": [
+      -16,
+      0,
+      0
+     ],
+     "Front{S}": [
+      -10,
+      20,
+      24
+     ],
+     "FrontFlipper{S}": [
+      16,
+      0,
+      0
+     ],
+     "Jaw": [
+      -10,
+      0,
+      0
+     ]
+    },
+    "body": {
+     "windup": [
+      0.0,
+      1.2,
+      0.343
+     ],
+     "follow": [
+      0.0,
+      0.549,
+      -0.6
+     ]
+    }
+   }
+  },
+  "casts_status": "INTERIM performances, approved as interim by claude-ability-coordinator-1128 on 29 Nov; the overhaul re-keys or replaces them when S17 migrates in Phase 4 (Tusk brace, Bubble burst, Battering pane, Containment, Pressure dome).",
+  "scale_note": "Refit 29 Nov from 7.0 to 12.0 studs: every position value (breath, bob, contacts, surge, recovery, cast body offsets) scaled by 12/7; cycles slowed from 0.80/0.70 s to 0.95/0.85 s so the mass reads (README: larger animals move with slower strokes)."
+ },
+ "casts": [
+  "S17TuskBrace",
+  "S17BreakwaterRing",
+  "S17Floodgate",
+  "S17SurgeTank",
+  "S17HarborMouth"
+ ],
+ "casts_source": "reference-analysis/build/production/pet-ability-overhaul/roster-3-energy-and-blasts.md (S17 Breakwater: M1 Tusk brace, E Bubble burst, F Battering pane, R Containment, Q Pressure dome); move ids from pet-atlas/designs.json",
+ "kit": {
+  "source_note": "Template pilot 29 Nov. Image 1 is the S17 holo card front cropped to the walrus. Images 2-3 are the owner-approved PetReference3 Mesa Ram gameplay frames (1:09 and 1:14) used for Prismhorn kit 7: they show a studded-toy four-legged body with overlapping coat courses.",
+  "pack_render": "D:/Roblox/SuperheroPets/pet-forge/S17/kit/pack-render.png",
+  "pack_render_source": {
+   "file": "D:/Roblox/SuperheroPets/holo-cards/fronts/S17.png",
+   "crop_xywh": [
+    70,
+    300,
+    630,
+    425
+   ]
+  },
+  "construction": [
+   {
+    "path": "D:/Roblox/SuperheroPets/pet-forge/Prismhorn-reference-only-prompt/02-mesa-ram-quarter.jpg",
+    "borrow": "the depth between the brow, eye and muzzle and how a heavy toy animal carries its weight over its limbs",
+    "timestamp": "PetReference3 1:09"
+   },
+   {
+    "path": "D:/Roblox/SuperheroPets/pet-forge/Prismhorn-reference-only-prompt/03-mesa-ram-flank.jpg",
+    "borrow": "the way broad overlapping coat courses step down the flank and change its outline",
+    "timestamp": "PetReference3 1:14"
+   }
+  ],
+  "identity": "Breakwater, a heavy umber walrus that shapes invisible force fields with its tusks",
+  "identity_borrow": "the cool umber hide, the pale bristled whisker pads, the long porcelain tusks, the blunt brow and the confident open-mouthed grin",
+  "form": "Stand Breakwater propped up and alert, not lying flat: the chest and head lifted high on two straight foreflippers, the heavy body sloping down to the rear. Attach one broad foreflipper at each side of the chest and plant both flat on the ground, angled outward, ahead of the chest. Turn both hind flippers forward and outward under the hips the way a walrus does on land, and plant each one flat on the ground in its own rear quadrant, so the four flippers stand in four separate corners. Leave a clear gap between each foreflipper and the chest, between each hind flipper and the belly, and between the left and right flippers in the front and back views. Give the flippers a visible wrist bend and wide flat fingered paddles. Add a short tail stub between the hind flippers. Set the head on a thick, short neck with broad seal-like shoulders. Hang two long porcelain tusks straight down from the upper jaw in front of the chest, parallel with a clear gap between them, the tips ending well above the ground and slightly forward of the chest with daylight behind them.",
+  "construction_text": "Build the hide from broad overlapping umber courses that step down the neck, shoulders, back and flanks in heavy rolls, each lower edge lifted slightly so a thin darker seam shows beneath it. Keep the belly, the flippers and the face as smoother planes. Ring each tusk root with a sea-green protective band with a visible thickness where it leaves the lip. Give each flipper thick rounded edges and shallow grooves between its fingers, so it reads as a solid paddle with depth rather than a flat card.",
+  "expression": "Give Breakwater the pack's bold, confident expression. Seat small dark eyes high on the head under a blunt, angled brow ridge, each with a visible upper lid edge. Give it two large pale bristled whisker pads that bulge forward ahead of the eyes, with a small dark nose on top, and a mouth under the pads opened wide in a grin with a visible lower jaw and tongue, the tusks rooted at the corners of the upper jaw. In profile, the brow, the eye socket, the whisker pads and the open lower jaw should break the contour. Keep the expression legible in single-color clay.",
+  "lead": "whisker pads",
+  "baseline": "flipper baseline",
+  "lowest": "flippers",
+  "landmarks": [
+   "the tusk tips",
+   "the sea-green tusk bands",
+   "the eye",
+   "the whisker pads",
+   "the hind flipper tips"
+  ],
+  "margins": [
+   "the top of the head",
+   "the whisker pads and tusks",
+   "the foreflipper tips",
+   "the hind flipper tips"
+  ],
+  "detail": "Show the thickness of the hide courses, the tusk bands and the flipper edges.",
+  "anatomy_checks": [
+   "two foreflippers planted ahead of the chest and two hind flippers turned forward under the hips, four separate ground contacts",
+   "two parallel tusks with a clear gap between them, tips above the ground with daylight behind",
+   "sea-green bands at both tusk roots",
+   "short tail stub between the hind flippers",
+   "gap between each flipper and the body in front and back views"
+  ],
+  "size_studs": [
+   2.9,
+   2.8,
+   3.4
+  ],
+  "size_note": "designs.json card size (width x height x length).",
+  "symmetric": true,
+  "expected_large_components": {},
+  "generator": "Codex CLI image_generation (owner ChatGPT allowance) via generate_sheets.py"
+ },
+ "placement": {
+  "roster": "S17 Breakwater (new BreakwaterRig)",
+  "pack": "Legendary collection",
+  "drop": "Apprentice pool per world-one-pet-drops.md",
+  "shop": "per pack",
+  "card_portrait": "existing S17 holo card art (4:5 and 2:3 via shared card renderer)",
+  "note": "No native model; the Tripo body is the first."
+ }
+}

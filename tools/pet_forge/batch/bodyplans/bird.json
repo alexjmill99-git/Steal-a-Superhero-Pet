@@ -1,0 +1,499 @@
+{
+ "topology": "bird",
+ "tripo_topology": "avian",
+ "status": "measured-pending-review",
+ "status_note": "Measured on S13 Haildrum's second Tripo avian rig (29 Nov, model 01a22909-69f2-7316-8d48-120c85fada90, kit attempt 6 with half-spread raised wings): D:/Roblox/SuperheroPets/pet-forge/S13/tripo/textured-1129b/tripo-rig/skeleton.json. Status stays draft until the coordinator reviews it and the pet passes Play review. The first rig (four-legged mesh, S13 FAIL) is recorded under findings.",
+ "pilot": "S13 Haildrum (claude-pilot-bird-1129)",
+ "extends_format": "avian.json",
+ "reference_rigs": [],
+ "frame": "Model pivot on the floor (Root), +Y up, rig faces -Z.",
+ "sides": {
+  "L": "-X",
+  "R": "+X",
+  "note": "New templates use L = -X, the creature's anatomical left (template-pilot-handoff.md step 6; same as avian)."
+ },
+ "findings": {
+  "neck_head": "Second rig: NeckMid = Head_1 (pivot y .63), Head = Head_2..4 (pivot y .67, includes the beak). The two pivots are close, so most of a deep peck's arc comes from Body (pivot at the Root hub on the floor) plus NeckMid; Head carries the snap and blur. First rig: Spine_1 = NeckMid (y .47), Head_0 = Head, Head_1 + bone_9 = a free crest bone.",
+  "tail": "Second rig: bone_14 > Tail_0 (tail base y .26 z .15) plus the 0_Left_Limb_0 hub with lateral feather bones; all map to TailFan. First rig: 0_Right_Limb_0..2.",
+  "legs": "Second rig: one 5-bone chain per side, no branching; segments by position give Leg = first three bones (to the ankle, y .05), Foot = ankle and toe. First rig (four legs): chains off pelvis hubs with 4-toe hubs.",
+  "front_axis": "S13's Tripo FBX front is Blender +X (with or without fbx_preset); set rig.blender_front per species from the beak direction.",
+  "dry_run_29nov": "convert_rig.py on S13's rig with this template: sides ok True, rest error 0.0, unweighted 0; mapping NeckMid=Spine_1, Head=Head_0+bone_8, Crest=Head_1+bone_9, TailFan=0_Right_Limb_0..2, Leg/Foot per side (both legs of the four-legged mesh merged). deform_check (p99 / % edges past 50% / flipped): stride 1.18/0.29/0, deep peck 1.27/0.24/4, wind-up with crest 1.18/0.06/2 (pass); flap up 5.35/5.72/149, flap down 3.76/4.74/73, recovery fold 1.87/2.15/115 (FAIL: box-region wings on a lowered wing tear at the shoulder). Conclusion: draw birds with wings half-spread and raised clear of the body so Tripo avian builds wing chains; keep the Wing/Wrist regions only as a fallback with small flap angles. Files: D:/Roblox/SuperheroPets/pet-forge/S13/study/convert-dryrun/.",
+  "mesh1_four_legs": "Tripo avian on a standing bird with lowered wings gives NO shoulder wing chain: the upper wings are weighted to Spine_0/Spine_1 and the hanging lower panels to pelvis hub bones that pivot at the hip centre (S13: 0_Left_Limb_2, bone_37). Flight therefore needs Wing{S}/Wrist{S} region bones (below). S02's bat with spread wings did get wing chains, so a bird drawn with wings spread may avoid the regions; the kit pose decides. (first rig, lowered wings)",
+  "raised_wings": "Second rig (wings half-spread and raised clear of the body): Tripo avian builds a 4-bone wing chain per side from the shoulder (y .50, absx .05) to the tip (absx .5), a 5-bone leg per side (thigh y .32 -> shank -> shank -> ankle y .05 -> toe), a 2-bone tail (bone_14 > Tail_0) plus lateral tail-feather bones under a hub (0_Left_Limb_0), and a short neck: Head_0 chest hub (y .43, parent of both wings) > Head_1 neck (y .63) > Head_2 head (y .67) > Head_3 > Head_4 beak. No crest bone: the crest needs a region box. Kit rule for every bird: draw the wings half-spread and raised, feet side by side."
+ },
+ "bones": {
+  "Root": {
+   "parent": "",
+   "synthetic": true,
+   "note": "Floor pivot; sockets Feet, GroundFX and Label hang here."
+  },
+  "Body": {
+   "parent": "Root",
+   "note": "Tripo Root (hips, pivot on the floor) and Head_0 (chest hub, despite its name), plus the breast bone bone_26."
+  },
+  "NeckMid": {
+   "parent": "Body",
+   "note": "Ability coordinator 29 Nov: two-joint neck for the deep peck (F) and the peck roll (E). Second rig: Tripo Head_1 (pivot y .63)."
+  },
+  "Head": {
+   "parent": "NeckMid",
+   "note": "#1456: separate bone that blurs at drumming frequency (Q), hinged at the neck base. Second rig: Head_2..4 (beak included)."
+  },
+  "WingL": {
+   "parent": "Body",
+   "side": "L"
+  },
+  "WingR": {
+   "parent": "Body",
+   "side": "R"
+  },
+  "WristL": {
+   "parent": "WingL",
+   "side": "L"
+  },
+  "WristR": {
+   "parent": "WingR",
+   "side": "R"
+  },
+  "LegL": {
+   "parent": "Body",
+   "side": "L",
+   "note": "Thigh and shank to the ankle."
+  },
+  "LegR": {
+   "parent": "Body",
+   "side": "R"
+  },
+  "FootL": {
+   "parent": "LegL",
+   "side": "L",
+   "note": "Ankle, foot and toes."
+  },
+  "FootR": {
+   "parent": "LegR",
+   "side": "R"
+  },
+  "TailFan": {
+   "parent": "Body",
+   "note": "Ability coordinator 29 Nov: pivot at the tail base so the fan presses down as a brace on every peck. Whole Tripo tail chain plus the lateral tail-feather hub."
+  }
+ },
+ "tripo_map": {
+  "note": "Rule format as avian.json; checked in order; map by position only. Measured on S13's second rig.",
+  "rules": [
+   {
+    "bone": "Wing{S}",
+    "within": "Body",
+    "where": {
+     "absx": [
+      0.03,
+      0.5
+     ],
+     "y": [
+      0.3,
+      1.0
+     ],
+     "leaf_absx": [
+      0.35,
+      0.55
+     ]
+    },
+    "segments": [
+     [
+      "Wing{S}",
+      0.5
+     ],
+     [
+      "Wrist{S}",
+      1.0
+     ]
+    ],
+    "note": "S13: bone_6 > 7 > 8 > 9 (L) and Spine_0 > Spine_1 > bone_12 > 13 (R) off the chest hub; no branching, so the outer half of the chain is Wrist."
+   },
+   {
+    "bone": "NeckMid",
+    "within": "Body",
+    "where": {
+     "absx": [
+      0,
+      0.05
+     ],
+     "y": [
+      0.56,
+      0.7
+     ],
+     "leaf_max_y": [
+      0.7,
+      1.05
+     ]
+    },
+    "note": "S13: Head_1 (y .63). Plain rule (a segments chain would make off-path children skip later rules). leaf_max_y >= .7 (S13's second rig has no crest bone; its head chain tops out at y .77)."
+   },
+   {
+    "bone": "Head",
+    "within": "NeckMid",
+    "where": {
+     "absx": [
+      0,
+      0.05
+     ],
+     "y": [
+      0.62,
+      0.85
+     ]
+    },
+    "note": "S13: Head_2 (y .67) with Head_3/Head_4 (beak)."
+   },
+   {
+    "bone": "TailFan",
+    "within": "Body",
+    "where": {
+     "absx": [
+      0,
+      0.05
+     ],
+     "y": [
+      0.12,
+      0.4
+     ],
+     "leaf_max_z": [
+      0.3,
+      0.6
+     ]
+    },
+    "note": "S13: bone_14 (y .26 z .15, tip z .52) and the 0_Left_Limb_0 hub (lateral tail feathers, tips z .42)."
+   },
+   {
+    "bone": "Leg{S}",
+    "within": "Body",
+    "where": {
+     "absx": [
+      0.05,
+      0.3
+     ],
+     "y": [
+      0,
+      0.4
+     ],
+     "leaf_min_y": [
+      -0.05,
+      0.06
+     ]
+    },
+    "segments": [
+     [
+      "Leg{S}",
+      0.5
+     ],
+     [
+      "Foot{S}",
+      1.0
+     ]
+    ],
+    "note": "S13: bone_16..20 (L) and 0_Right_Limb_0..4 (R): thigh y .32, shank, shank, ankle y .05, toe."
+   }
+  ]
+ },
+ "regions": [],
+ "regions_note": "Species region bones go in settings rig.regions with a reason. S13 adds Crest (no Tripo crest bone on the second rig). Fallback if a bird is drawn with lowered wings: Wing{S}/Wrist{S} shoulder-pivot regions (first-rig boxes: Wing x [-.5,-.23] y [.1,.64] z [-.22,.36] pivot [-.2,.6,-.05]; Wrist x [-.5,-.25] y [.07,.36] z [-.05,.4] pivot [-.3,.36,.1]) failed the flap deform gate (p99 5.35), so redraw the kit instead.",
+ "sockets": {
+  "BeakTip": {
+   "parent": "Head",
+   "at": "extreme",
+   "bone": "Head",
+   "axis": "-z",
+   "note": "#1456: every peck leaves the bill tip."
+  },
+  "CastOrigin": {
+   "parent": "Head",
+   "at": "extreme",
+   "bone": "Head",
+   "axis": "-z"
+  },
+  "PortraitAim": {
+   "parent": "Head",
+   "at": "centroid",
+   "bone": "Head"
+  },
+  "Label": {
+   "parent": "Root",
+   "at": "above_top",
+   "clearance_studs": 0.6
+  },
+  "GroundFX": {
+   "parent": "Root",
+   "at": "floor_centre"
+  },
+  "Feet": {
+   "parent": "Root",
+   "at": "floor_centre",
+   "note": "#1456: between the feet."
+  }
+ },
+ "pose": {
+  "controller": "src/shared/Pets/BodyPlanPose.luau",
+  "kind": "bird",
+  "drives": [
+   "Body",
+   "NeckMid",
+   "Head",
+   "WingL",
+   "WingR",
+   "WristL",
+   "WristR",
+   "LegL",
+   "LegR",
+   "FootL",
+   "FootR",
+   "TailFan"
+  ],
+  "modes": "PetController's travel signal is a smoothed moving/stopped flag with no speed, so the kind keeps a timer: a short move walks with a bird head-bob, sustained travel (takeoff_after_s) takes off into the avian flap with legs tucked and the tail as rudder, and stopping glides down and lands (land_s). A cast forces the ground pose, since every Haildrum cast is a peck. NeckMid carries the slow arc, Head the fast peck and blur.",
+  "flap": "As avian: wing roll about local Z, sweep about Y, wrist lags by wrist_lag radians; L yaw +, roll -, R mirrors.",
+  "walk": "Alternating legs: Leg pitch swings by stride_deg (positive = foot forward), Foot counter-pitches to keep the toes flat and curls on the swing; Body bobs per step; the head holds in space and snaps forward each step.",
+  "signs": "Positive pitch lifts a forward-pointing part (beak up) and swings a downward part forward (leg); for TailFan (pointing back) positive pitch lowers the tip, i.e. braces.",
+  "defaults": {
+   "cycle_idle_s": 0.9,
+   "cycle_travel_s": 0.44,
+   "takeoff_after_s": 0.9,
+   "takeoff_s": 0.35,
+   "land_s": 0.5,
+   "hover_height": 1.2,
+   "stride_deg": 28,
+   "foot_counter": 0.8,
+   "foot_curl_deg": -25,
+   "head_bob_deg": 9,
+   "tail_brace_deg": 12,
+   "tail_fan_steer_deg": 10,
+   "tuck_leg_deg": -45,
+   "tuck_foot_deg": -40,
+   "perch_wing": [
+    0,
+    8,
+    6
+   ],
+   "lift_deg": 9,
+   "lift_amp_deg": 42,
+   "sweep_deg": 12,
+   "sweep_amp_deg": 7,
+   "wrist_fold_deg": 17,
+   "wrist_amp_deg": 13,
+   "wrist_lag": 0.88,
+   "bob": 0.08,
+   "turn_lean_deg": 10,
+   "turn_head_lead_deg": 18
+  },
+  "drives_note": "make_profiles.py adds species region bones (S13: Crest) to drives."
+ },
+ "extremes": [
+  {
+   "name": "flap up (legs tucked)",
+   "pose": {
+    "Wing{S}": [
+     0,
+     19,
+     -51
+    ],
+    "Wrist{S}": [
+     0,
+     30,
+     -11
+    ],
+    "Leg{S}": [
+     -45,
+     0,
+     0
+    ],
+    "Foot{S}": [
+     -40,
+     0,
+     0
+    ],
+    "TailFan": [
+     -10,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "flap down",
+   "pose": {
+    "Wing{S}": [
+     0,
+     5,
+     33
+    ],
+    "Wrist{S}": [
+     0,
+     4,
+     7
+    ],
+    "Leg{S}": [
+     -45,
+     0,
+     0
+    ],
+    "Foot{S}": [
+     -40,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "stride",
+   "pose": {
+    "LegL": [
+     28,
+     0,
+     0
+    ],
+    "FootL": [
+     -22,
+     0,
+     0
+    ],
+    "LegR": [
+     -28,
+     0,
+     0
+    ],
+    "FootR": [
+     22,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "deep peck (Sounding bore)",
+   "pose": {
+    "Body": [
+     -15,
+     0,
+     0
+    ],
+    "NeckMid": [
+     -35,
+     0,
+     0
+    ],
+    "Head": [
+     -40,
+     0,
+     0
+    ],
+    "TailFan": [
+     12,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "wind-up (peck back)",
+   "pose": {
+    "Body": [
+     8,
+     0,
+     0
+    ],
+    "NeckMid": [
+     25,
+     0,
+     0
+    ],
+    "Head": [
+     20,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "fold (recovery)",
+   "pose": {
+    "Wing{S}": [
+     0,
+     20,
+     -5
+    ],
+    "Wrist{S}": [
+     0,
+     40,
+     0
+    ],
+    "Head": [
+     -16,
+     0,
+     0
+    ],
+    "TailFan": [
+     15,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "crest flare (fourth beat, region bone if present)",
+   "pose": {
+    "Crest": [
+     -25,
+     0,
+     0
+    ],
+    "Head": [
+     10,
+     0,
+     0
+    ]
+   }
+  }
+ ],
+ "measured": {
+  "pilot": "S13 Haildrum",
+  "rig": "01a22909-69f2-7316-8d48-120c85fada90",
+  "date": "2026-11-29",
+  "convert": "sides ok True, rest error 0.0 studs, surface drift 0.0, unweighted 0",
+  "deform": {
+   "flap up (legs tucked)": {
+    "p99": 1.644,
+    "edges_beyond_50pct": 1.865,
+    "flipped": 25
+   },
+   "flap down": {
+    "p99": 1.458,
+    "edges_beyond_50pct": 0.989,
+    "flipped": 10
+   },
+   "stride": {
+    "p99": 1.113,
+    "edges_beyond_50pct": 0.029,
+    "flipped": 0
+   },
+   "deep peck (Sounding bore)": {
+    "p99": 1.185,
+    "edges_beyond_50pct": 0.225,
+    "flipped": 7
+   },
+   "wind-up (peck back)": {
+    "p99": 1.11,
+    "edges_beyond_50pct": 0.013,
+    "flipped": 0
+   },
+   "fold (recovery)": {
+    "p99": 1.205,
+    "edges_beyond_50pct": 0.163,
+    "flipped": 1
+   },
+   "crest flare (fourth beat, region bone if present)": {
+    "p99": 1.036,
+    "edges_beyond_50pct": 0.113,
+    "flipped": 3
+   }
+  },
+  "gate": "p99 <= 1.7 and <= 2% edges past 50%: all poses pass; tightest flap up 1.64 / 1.86%",
+  "files": "D:/Roblox/SuperheroPets/pet-forge/S13/tripo/textured-1129b/tripo-rig"
+ }
+}

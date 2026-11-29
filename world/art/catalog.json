@@ -1,0 +1,1822 @@
+{
+  "AuraLensStall": {
+    "atlas": "MarketPaint",
+    "center": [
+      -0.0,
+      7.915,
+      -0.5
+    ],
+    "size": [
+      17.3,
+      15.83,
+      10.46
+    ],
+    "triangles": 1938
+  },
+  "AvenueLantern": {
+    "atlas": "LodgePaint",
+    "center": [
+      -0.625,
+      4.9192,
+      -0.59208
+    ],
+    "size": [
+      3.51,
+      9.83839,
+      3.44416
+    ],
+    "triangles": 1050
+  },
+  "BasinSunGate": {
+    "atlas": "CourtPaint",
+    "center": [
+      -0.0,
+      21.76854,
+      -0.005
+    ],
+    "size": [
+      37.3,
+      43.53708,
+      8.56
+    ],
+    "triangles": 3900
+  },
+  "BlockBroadleaf": {
+    "atlas": "BlockTerrain",
+    "center": [
+      -0.075,
+      8.5,
+      0.1625
+    ],
+    "size": [
+      14.85,
+      17.0,
+      11.335
+    ],
+    "triangles": 920
+  },
+  "BlockFir": {
+    "atlas": "BlockTerrain",
+    "center": [
+      -0.0,
+      9.0,
+      0.0
+    ],
+    "size": [
+      12.0,
+      18.0,
+      12.0
+    ],
+    "triangles": 1104
+  },
+  "BlockPalm": {
+    "atlas": "BlockTerrain",
+    "center": [
+      -2.52869,
+      7.885,
+      -0.06532
+    ],
+    "size": [
+      14.07798,
+      15.77,
+      15.23347
+    ],
+    "triangles": 724
+  },
+  "BrickAuraShop": {
+    "atlas": "BlockShops",
+    "center": [
+      -0.0,
+      5.07,
+      -1.11
+    ],
+    "size": [
+      19.8,
+      10.14,
+      15.08
+    ],
+    "triangles": 2280
+  },
+  "BrickBasinGate": {
+    "atlas": "BlockGates",
+    "center": [
+      -0.0,
+      23.0,
+      0.0
+    ],
+    "size": [
+      51.6,
+      46.0,
+      9.0
+    ],
+    "triangles": 3088
+  },
+  "BrickGroveGate": {
+    "atlas": "BlockGates",
+    "center": [
+      -0.0,
+      21.0,
+      0.0
+    ],
+    "size": [
+      51.6,
+      42.0,
+      9.0
+    ],
+    "triangles": 2904
+  },
+  "BrickOverlookGate": {
+    "atlas": "BlockGates",
+    "center": [
+      -0.0,
+      26.5,
+      0.0
+    ],
+    "size": [
+      51.6,
+      53.0,
+      9.0
+    ],
+    "triangles": 3136
+  },
+  "BrickPotionShop": {
+    "atlas": "BlockShops",
+    "center": [
+      -0.0,
+      8.3,
+      -1.11
+    ],
+    "size": [
+      19.936,
+      16.6,
+      15.08
+    ],
+    "triangles": 3698
+  },
+  "BrickRimeGate": {
+    "atlas": "BlockGates",
+    "center": [
+      -0.0,
+      24.5,
+      0.0
+    ],
+    "size": [
+      51.6,
+      49.0,
+      9.0
+    ],
+    "triangles": 3088
+  },
+  "BrickTrailShop": {
+    "atlas": "BlockShops",
+    "center": [
+      -0.0,
+      5.07,
+      -1.11
+    ],
+    "size": [
+      19.8,
+      10.14,
+      15.08
+    ],
+    "triangles": 2336
+  },
+  "BrickYardEntrance": {
+    "atlas": "BlockGates",
+    "center": [
+      -0.0,
+      20.5,
+      0.0
+    ],
+    "size": [
+      60.8,
+      41.0,
+      9.0
+    ],
+    "triangles": 2752
+  },
+  "BulwarkBanner": {
+    "atlas": "BulwarkPaint",
+    "center": [
+      -0.0,
+      6.57462,
+      0.55
+    ],
+    "size": [
+      6.99128,
+      12.24923,
+      1.74
+    ],
+    "triangles": 212
+  },
+  "BulwarkBarricade": {
+    "atlas": "BulwarkPaint",
+    "center": [
+      -0.0,
+      1.39137,
+      0.0
+    ],
+    "size": [
+      8.4,
+      3.06415,
+      3.84532
+    ],
+    "triangles": 180
+  },
+  "BulwarkBrazier": {
+    "atlas": "BulwarkPaint",
+    "center": [
+      -0.0,
+      2.515,
+      0.0
+    ],
+    "size": [
+      3.4,
+      5.03,
+      3.5
+    ],
+    "triangles": 148
+  },
+  "BulwarkGate": {
+    "atlas": "BulwarkPaint",
+    "center": [
+      -0.0,
+      33.4,
+      -0.04
+    ],
+    "size": [
+      52.34035,
+      66.8,
+      9.08
+    ],
+    "triangles": 2240
+  },
+  "BulwarkGorgeRidge": {
+    "atlas": "BulwarkPaint",
+    "center": [
+      0.06366,
+      16.225,
+      0.21569
+    ],
+    "size": [
+      32.58495,
+      32.45,
+      16.6961
+    ],
+    "triangles": 768
+  },
+  "BulwarkKeep": {
+    "atlas": "BulwarkPaint",
+    "center": [
+      -0.0,
+      27.85,
+      -0.10648
+    ],
+    "size": [
+      41.57407,
+      55.7,
+      15.78703
+    ],
+    "triangles": 2616
+  },
+  "BulwarkParapetRidge": {
+    "atlas": "BulwarkPaint",
+    "center": [
+      -0.0,
+      8.075,
+      0.37
+    ],
+    "size": [
+      32.4,
+      16.15,
+      10.34
+    ],
+    "triangles": 844
+  },
+  "BulwarkPier": {
+    "atlas": "BulwarkPaint",
+    "center": [
+      -0.0,
+      10.7,
+      1.86116
+    ],
+    "size": [
+      7.6,
+      21.4,
+      14.07769
+    ],
+    "triangles": 324
+  },
+  "BulwarkShieldRack": {
+    "atlas": "BulwarkPaint",
+    "center": [
+      -0.0,
+      4.27652,
+      0.3
+    ],
+    "size": [
+      8.0,
+      8.65066,
+      2.83928
+    ],
+    "triangles": 300
+  },
+  "BulwarkStandard": {
+    "atlas": "BulwarkPaint",
+    "center": [
+      -0.0,
+      9.5,
+      0.0
+    ],
+    "size": [
+      6.38042,
+      19.0,
+      4.4
+    ],
+    "triangles": 264
+  },
+  "BulwarkTalus": {
+    "atlas": "BulwarkPaint",
+    "center": [
+      0.04602,
+      2.04116,
+      -0.7383
+    ],
+    "size": [
+      7.74972,
+      4.08233,
+      7.30353
+    ],
+    "triangles": 72
+  },
+  "BulwarkTower": {
+    "atlas": "BulwarkPaint",
+    "center": [
+      -0.0,
+      17.615,
+      -1.65
+    ],
+    "size": [
+      12.4,
+      35.23,
+      15.7
+    ],
+    "triangles": 1404
+  },
+  "BulwarkViaduct": {
+    "atlas": "BulwarkPaint",
+    "center": [
+      -0.0,
+      21.975,
+      0.0
+    ],
+    "size": [
+      49.6,
+      43.95,
+      11.6
+    ],
+    "triangles": 1544
+  },
+  "BulwarkWallRidge": {
+    "atlas": "BulwarkPaint",
+    "center": [
+      -0.0,
+      16.175,
+      0.6
+    ],
+    "size": [
+      32.4,
+      32.35,
+      12.48
+    ],
+    "triangles": 1076
+  },
+  "ChargeStation": {
+    "atlas": "HubPaint",
+    "center": [
+      -0.0,
+      1.42655,
+      0.0
+    ],
+    "size": [
+      6.6,
+      2.8531,
+      5.7
+    ],
+    "triangles": 4584
+  },
+  "Charger": {
+    "atlas": "EncounterPaint",
+    "center": [
+      -0.0,
+      2.45,
+      -0.16781
+    ],
+    "size": [
+      3.64703,
+      4.9,
+      1.65571
+    ],
+    "triangles": 1030
+  },
+  "CinderBandedPier": {
+    "atlas": "CinderPaint",
+    "center": [
+      -0.0,
+      12.2,
+      0.0
+    ],
+    "size": [
+      7.2,
+      24.4,
+      7.2
+    ],
+    "triangles": 1232
+  },
+  "CinderBasaltTalus": {
+    "atlas": "CinderPaint",
+    "center": [
+      0.3,
+      2.35,
+      0.275
+    ],
+    "size": [
+      7.8,
+      4.7,
+      4.65
+    ],
+    "triangles": 388
+  },
+  "CinderBattlement": {
+    "atlas": "CinderPaint",
+    "center": [
+      0.05,
+      16.0,
+      -0.195
+    ],
+    "size": [
+      32.22,
+      32.0,
+      14.11
+    ],
+    "triangles": 3703
+  },
+  "CinderExhaustStack": {
+    "atlas": "CinderPaint",
+    "center": [
+      -0.0,
+      33.625,
+      0.0
+    ],
+    "size": [
+      10.8,
+      67.25,
+      10.8
+    ],
+    "triangles": 1600
+  },
+  "CinderForgeGate": {
+    "atlas": "CinderPaint",
+    "center": [
+      -0.0,
+      30.65,
+      0.0
+    ],
+    "size": [
+      51.6,
+      61.3,
+      9.4
+    ],
+    "triangles": 5176
+  },
+  "CinderFurnaceStack": {
+    "atlas": "CinderPaint",
+    "center": [
+      -0.0,
+      29.775,
+      0.0
+    ],
+    "size": [
+      24.2,
+      59.55,
+      14.2
+    ],
+    "triangles": 2968
+  },
+  "CinderLavaFall": {
+    "atlas": "CinderPaint",
+    "center": [
+      -0.0,
+      22.14,
+      0.105
+    ],
+    "size": [
+      16.12,
+      44.28,
+      11.91
+    ],
+    "triangles": 1424
+  },
+  "CinderSeamBattlement": {
+    "atlas": "CinderPaint",
+    "center": [
+      0.05,
+      16.0,
+      -0.195
+    ],
+    "size": [
+      32.22,
+      32.0,
+      13.91
+    ],
+    "triangles": 4052
+  },
+  "CinderSlagCart": {
+    "atlas": "CinderPaint",
+    "center": [
+      -0.0,
+      2.065,
+      0.0
+    ],
+    "size": [
+      9.0,
+      4.13,
+      3.8
+    ],
+    "triangles": 876
+  },
+  "CinderVentHousing": {
+    "atlas": "CinderPaint",
+    "center": [
+      -0.0,
+      3.65,
+      -0.06
+    ],
+    "size": [
+      8.28,
+      7.3,
+      6.22
+    ],
+    "triangles": 528
+  },
+  "ConductorCabinet": {
+    "atlas": "ConductorPaint",
+    "center": [
+      -0.0,
+      3.48,
+      0.0
+    ],
+    "size": [
+      6.4,
+      6.96,
+      3.4
+    ],
+    "triangles": 592
+  },
+  "ConductorCoil": {
+    "atlas": "ConductorPaint",
+    "center": [
+      -0.0,
+      4.3,
+      0.0
+    ],
+    "size": [
+      4.98895,
+      8.6,
+      4.98895
+    ],
+    "triangles": 424
+  },
+  "ConductorColumn": {
+    "atlas": "ConductorPaint",
+    "center": [
+      -0.0,
+      13.7,
+      0.0
+    ],
+    "size": [
+      7.0,
+      27.4,
+      7.0
+    ],
+    "triangles": 280
+  },
+  "ConductorCrown": {
+    "atlas": "ConductorPaint",
+    "center": [
+      -0.0,
+      28.3,
+      0.0
+    ],
+    "size": [
+      16.0,
+      56.6,
+      16.0
+    ],
+    "triangles": 1916
+  },
+  "ConductorGate": {
+    "atlas": "ConductorPaint",
+    "center": [
+      -0.0,
+      34.1,
+      0.0
+    ],
+    "size": [
+      51.6,
+      68.2,
+      9.0
+    ],
+    "triangles": 1544
+  },
+  "ConductorMast": {
+    "atlas": "ConductorPaint",
+    "center": [
+      -0.0,
+      16.0,
+      0.0
+    ],
+    "size": [
+      7.6717,
+      32.0,
+      4.6
+    ],
+    "triangles": 840
+  },
+  "ConductorPeakRidge": {
+    "atlas": "ConductorPaint",
+    "center": [
+      0.01751,
+      30.225,
+      0.98754
+    ],
+    "size": [
+      32.37704,
+      60.45,
+      18.54165
+    ],
+    "triangles": 2064
+  },
+  "ConductorRelayShield": {
+    "atlas": "ConductorPaint",
+    "center": [
+      -0.0,
+      5.80237,
+      -0.025
+    ],
+    "size": [
+      17.66375,
+      11.60473,
+      3.65
+    ],
+    "triangles": 416
+  },
+  "ConductorRidge": {
+    "atlas": "ConductorPaint",
+    "center": [
+      0.04265,
+      16.0,
+      0.23435
+    ],
+    "size": [
+      32.42311,
+      32.0,
+      14.38699
+    ],
+    "triangles": 1040
+  },
+  "ConductorScreeRidge": {
+    "atlas": "ConductorPaint",
+    "center": [
+      0.01626,
+      16.0,
+      0.46029
+    ],
+    "size": [
+      32.47668,
+      32.0,
+      14.83327
+    ],
+    "triangles": 880
+  },
+  "ConductorTalus": {
+    "atlas": "ConductorPaint",
+    "center": [
+      0.05,
+      2.0,
+      0.2
+    ],
+    "size": [
+      7.3,
+      4.0,
+      4.6
+    ],
+    "triangles": 124
+  },
+  "DeadliftPlatform": {
+    "atlas": "StrengthTraining",
+    "center": [
+      -0.0,
+      1.21176,
+      0.0
+    ],
+    "size": [
+      9.7,
+      2.42353,
+      6.0
+    ],
+    "triangles": 5268
+  },
+  "DispatchCoffer": {
+    "atlas": "CourtPaint",
+    "center": [
+      -0.0,
+      2.62,
+      -0.174
+    ],
+    "size": [
+      7.92,
+      5.24,
+      5.648
+    ],
+    "triangles": 3040
+  },
+  "DuneSalvager": {
+    "atlas": "EncounterPaint",
+    "center": [
+      -0.09596,
+      2.675,
+      -0.02999
+    ],
+    "size": [
+      4.2704,
+      5.35,
+      2.08722
+    ],
+    "triangles": 1120
+  },
+  "EchowingBat": {
+    "atlas": "HubPaint",
+    "center": [
+      -0.00042,
+      1.29,
+      -0.11785
+    ],
+    "size": [
+      4.19779,
+      2.58,
+      1.3457
+    ],
+    "triangles": 3856
+  },
+  "EchowingPackShowcase": {
+    "atlas": "MarketPaint",
+    "center": [
+      -0.0,
+      4.165,
+      0.0
+    ],
+    "size": [
+      5.91,
+      8.33,
+      4.4
+    ],
+    "triangles": 704
+  },
+  "EmberSurveyTent": {
+    "atlas": "BiomePaint",
+    "center": [
+      -0.01561,
+      3.19,
+      0.0
+    ],
+    "size": [
+      12.43568,
+      6.38,
+      12.51896
+    ],
+    "triangles": 584
+  },
+  "ExpeditionDepartureArch": {
+    "atlas": "MarketPaint",
+    "center": [
+      -0.0,
+      15.145,
+      0.0
+    ],
+    "size": [
+      44.36,
+      30.29,
+      8.75
+    ],
+    "triangles": 1072
+  },
+  "GlacialQuartz": {
+    "atlas": "BiomePaint",
+    "center": [
+      -0.06602,
+      3.7,
+      -0.02073
+    ],
+    "size": [
+      5.56756,
+      7.4,
+      4.24311
+    ],
+    "triangles": 268
+  },
+  "GlacierSurveyTent": {
+    "atlas": "BiomePaint",
+    "center": [
+      -0.01561,
+      3.19,
+      0.0
+    ],
+    "size": [
+      12.43568,
+      6.38,
+      12.51896
+    ],
+    "triangles": 584
+  },
+  "GrassRidge": {
+    "atlas": "BiomePaint",
+    "center": [
+      -0.80284,
+      10.15252,
+      -0.30532
+    ],
+    "size": [
+      32.40416,
+      20.30504,
+      15.53146
+    ],
+    "triangles": 448
+  },
+  "GroveBattlement": {
+    "atlas": "BlockTerrain",
+    "center": [
+      -0.0,
+      16.0,
+      0.0
+    ],
+    "size": [
+      32.0,
+      32.0,
+      14.0
+    ],
+    "triangles": 1476
+  },
+  "GroveSeedGate": {
+    "atlas": "CourtPaint",
+    "center": [
+      -0.0,
+      20.96116,
+      0.0
+    ],
+    "size": [
+      37.3,
+      41.92233,
+      8.55
+    ],
+    "triangles": 3720
+  },
+  "IceBattlement": {
+    "atlas": "BlockTerrain",
+    "center": [
+      -0.0,
+      16.0,
+      -0.055
+    ],
+    "size": [
+      32.0,
+      32.0,
+      14.11
+    ],
+    "triangles": 1684
+  },
+  "LodgeRoof": {
+    "atlas": "LodgePaint",
+    "center": [
+      -0.0,
+      8.49388,
+      0.4
+    ],
+    "size": [
+      17.02,
+      3.82664,
+      9.26
+    ],
+    "triangles": 552
+  },
+  "MeridianAmethystCluster": {
+    "atlas": "MeridianPaint",
+    "center": [
+      -0.14361,
+      4.0969,
+      -0.03266
+    ],
+    "size": [
+      6.78356,
+      8.1938,
+      5.43358
+    ],
+    "triangles": 352
+  },
+  "MeridianAmethystSpire": {
+    "atlas": "MeridianPaint",
+    "center": [
+      -0.06932,
+      7.88647,
+      -0.095
+    ],
+    "size": [
+      9.97577,
+      15.77294,
+      8.35834
+    ],
+    "triangles": 396
+  },
+  "MeridianArmillary": {
+    "atlas": "MeridianPaint",
+    "center": [
+      -0.0,
+      7.14375,
+      0.0
+    ],
+    "size": [
+      7.6,
+      14.2875,
+      7.6
+    ],
+    "triangles": 1180
+  },
+  "MeridianButteRidge": {
+    "atlas": "MeridianPaint",
+    "center": [
+      -0.0,
+      27.4,
+      0.0
+    ],
+    "size": [
+      18.7,
+      54.8,
+      16.7
+    ],
+    "triangles": 418
+  },
+  "MeridianCourtPylon": {
+    "atlas": "MeridianPaint",
+    "center": [
+      -0.0,
+      14.9,
+      0.0
+    ],
+    "size": [
+      7.5,
+      29.8,
+      7.5
+    ],
+    "triangles": 326
+  },
+  "MeridianMesaRidge": {
+    "atlas": "MeridianPaint",
+    "center": [
+      0.0,
+      15.8,
+      -1.125
+    ],
+    "size": [
+      32.7,
+      31.6,
+      16.95
+    ],
+    "triangles": 628
+  },
+  "MeridianObservatoryGate": {
+    "atlas": "MeridianPaint",
+    "center": [
+      -0.0,
+      35.4,
+      0.0
+    ],
+    "size": [
+      51.2,
+      70.8,
+      10.3
+    ],
+    "triangles": 1552
+  },
+  "MeridianOrreryRing": {
+    "atlas": "MeridianPaint",
+    "center": [
+      -0.0,
+      0.0,
+      0.0
+    ],
+    "size": [
+      22.56785,
+      5.29452,
+      20.8
+    ],
+    "triangles": 840
+  },
+  "MeridianOrreryTower": {
+    "atlas": "MeridianPaint",
+    "center": [
+      -0.0,
+      32.6,
+      0.0
+    ],
+    "size": [
+      18.7,
+      65.2,
+      18.7
+    ],
+    "triangles": 1140
+  },
+  "MeridianShardRock": {
+    "atlas": "MeridianPaint",
+    "center": [
+      -0.07718,
+      -2.07236,
+      -0.1012
+    ],
+    "size": [
+      14.43114,
+      20.25529,
+      13.43089
+    ],
+    "triangles": 268
+  },
+  "MeridianTelescopeDome": {
+    "atlas": "MeridianPaint",
+    "center": [
+      -0.0,
+      5.98125,
+      0.0
+    ],
+    "size": [
+      12.6,
+      11.9625,
+      12.6
+    ],
+    "triangles": 752
+  },
+  "MesaBattlement": {
+    "atlas": "BlockTerrain",
+    "center": [
+      -0.0,
+      16.0,
+      0.0
+    ],
+    "size": [
+      32.07,
+      32.0,
+      14.08
+    ],
+    "triangles": 1676
+  },
+  "MossTalus": {
+    "atlas": "BiomePaint",
+    "center": [
+      -0.12668,
+      2.08579,
+      0.09273
+    ],
+    "size": [
+      8.40538,
+      4.17158,
+      6.4816
+    ],
+    "triangles": 316
+  },
+  "PenGatePost": {
+    "atlas": "LodgePaint",
+    "center": [
+      -0.0,
+      1.805,
+      0.0
+    ],
+    "size": [
+      1.4,
+      3.61,
+      1.4164
+    ],
+    "triangles": 420
+  },
+  "PenPost": {
+    "atlas": "LodgePaint",
+    "center": [
+      -0.0,
+      1.625,
+      0.0
+    ],
+    "size": [
+      1.2,
+      3.25,
+      1.2
+    ],
+    "triangles": 300
+  },
+  "PenRail": {
+    "atlas": "LodgePaint",
+    "center": [
+      -0.0,
+      1.585,
+      -0.0685
+    ],
+    "size": [
+      12.0,
+      1.6,
+      0.697
+    ],
+    "triangles": 472
+  },
+  "PotionFlaskStall": {
+    "atlas": "MarketPaint",
+    "center": [
+      -0.0,
+      7.684,
+      -0.50608
+    ],
+    "size": [
+      17.42,
+      15.368,
+      10.32784
+    ],
+    "triangles": 2972
+  },
+  "PrismhornPackShowcase": {
+    "atlas": "MarketPaint",
+    "center": [
+      -0.0,
+      4.165,
+      0.0
+    ],
+    "size": [
+      5.91,
+      8.33,
+      4.4
+    ],
+    "triangles": 804
+  },
+  "PrismhornRam": {
+    "atlas": "HubPaint",
+    "center": [
+      -0.0,
+      1.58543,
+      -0.07624
+    ],
+    "size": [
+      2.45555,
+      3.17085,
+      3.3096
+    ],
+    "triangles": 6980
+  },
+  "Pusher": {
+    "atlas": "EncounterPaint",
+    "center": [
+      -0.0,
+      2.45,
+      -0.16781
+    ],
+    "size": [
+      3.64703,
+      4.9,
+      1.65571
+    ],
+    "triangles": 1036
+  },
+  "ReclaimBarrierGate": {
+    "atlas": "ReclaimPaint",
+    "center": [
+      -0.0,
+      30.5,
+      0.0
+    ],
+    "size": [
+      51.6,
+      61.0,
+      9.4
+    ],
+    "triangles": 5540
+  },
+  "ReclaimBattlement": {
+    "atlas": "ReclaimPaint",
+    "center": [
+      -0.025,
+      16.0,
+      0.85
+    ],
+    "size": [
+      32.25,
+      32.0,
+      12.7
+    ],
+    "triangles": 4570
+  },
+  "ReclaimColumn": {
+    "atlas": "ReclaimPaint",
+    "center": [
+      -0.0,
+      12.4,
+      0.0
+    ],
+    "size": [
+      7.4,
+      24.8,
+      7.4
+    ],
+    "triangles": 1192
+  },
+  "ReclaimDrumStack": {
+    "atlas": "ReclaimPaint",
+    "center": [
+      -1.6,
+      3.17704,
+      0.78296
+    ],
+    "size": [
+      9.4,
+      6.38593,
+      5.76593
+    ],
+    "triangles": 1236
+  },
+  "ReclaimFilterTank": {
+    "atlas": "ReclaimPaint",
+    "center": [
+      -0.0,
+      8.7,
+      -0.75787
+    ],
+    "size": [
+      10.4,
+      17.4,
+      11.91575
+    ],
+    "triangles": 588
+  },
+  "ReclaimLampPost": {
+    "atlas": "ReclaimPaint",
+    "center": [
+      -0.0,
+      8.125,
+      -1.275
+    ],
+    "size": [
+      2.2,
+      16.25,
+      4.75
+    ],
+    "triangles": 572
+  },
+  "ReclaimPipeGantry": {
+    "atlas": "ReclaimPaint",
+    "center": [
+      -0.0,
+      13.025,
+      0.0
+    ],
+    "size": [
+      228.60001,
+      26.05,
+      4.6
+    ],
+    "triangles": 2004
+  },
+  "ReclaimPipeRack": {
+    "atlas": "ReclaimPaint",
+    "center": [
+      -0.0,
+      4.83,
+      0.0
+    ],
+    "size": [
+      24.8,
+      9.66,
+      4.5
+    ],
+    "triangles": 608
+  },
+  "ReclaimPurgeTower": {
+    "atlas": "ReclaimPaint",
+    "center": [
+      -0.0,
+      31.6,
+      0.0
+    ],
+    "size": [
+      15.0,
+      63.2,
+      15.0
+    ],
+    "triangles": 2964
+  },
+  "ReclaimScrapHeap": {
+    "atlas": "ReclaimPaint",
+    "center": [
+      0.15,
+      2.41,
+      0.025
+    ],
+    "size": [
+      8.9,
+      4.82,
+      5.75
+    ],
+    "triangles": 548
+  },
+  "ReclaimStackBattlement": {
+    "atlas": "ReclaimPaint",
+    "center": [
+      -0.0,
+      16.8,
+      1.16
+    ],
+    "size": [
+      32.2,
+      33.6,
+      12.32
+    ],
+    "triangles": 2134
+  },
+  "ReclaimSump": {
+    "atlas": "ReclaimPaint",
+    "center": [
+      -0.0,
+      1.15,
+      0.85
+    ],
+    "size": [
+      16.0,
+      2.3,
+      10.7
+    ],
+    "triangles": 740
+  },
+  "RelayMarshal": {
+    "atlas": "EncounterPaint",
+    "center": [
+      0.10678,
+      4.65,
+      -0.07281
+    ],
+    "size": [
+      6.85365,
+      9.3,
+      3.42683
+    ],
+    "triangles": 1426
+  },
+  "RelayScout": {
+    "atlas": "EncounterPaint",
+    "center": [
+      -0.20708,
+      2.6,
+      -0.04314
+    ],
+    "size": [
+      3.84248,
+      5.2,
+      2.03053
+    ],
+    "triangles": 1020
+  },
+  "ResidentLodge": {
+    "atlas": "LodgePaint",
+    "center": [
+      -1.16705,
+      5.34,
+      -1.6975
+    ],
+    "size": [
+      19.69591,
+      10.68,
+      13.785
+    ],
+    "triangles": 4860
+  },
+  "RibbonleafTree": {
+    "atlas": "BiomePaint",
+    "center": [
+      0.02355,
+      8.75,
+      -0.04222
+    ],
+    "size": [
+      16.41701,
+      17.5,
+      10.94918
+    ],
+    "triangles": 374
+  },
+  "RimeAcolyte": {
+    "atlas": "EncounterPaint",
+    "center": [
+      -0.06823,
+      2.81,
+      -0.01551
+    ],
+    "size": [
+      3.78389,
+      5.62,
+      2.12766
+    ],
+    "triangles": 964
+  },
+  "RimeAstronomer": {
+    "atlas": "EncounterPaint",
+    "center": [
+      0.18081,
+      5.5,
+      -0.02957
+    ],
+    "size": [
+      10.45386,
+      11.0,
+      4.05699
+    ],
+    "triangles": 1910
+  },
+  "RimeRidge": {
+    "atlas": "BiomePaint",
+    "center": [
+      -0.80284,
+      10.15252,
+      -0.30532
+    ],
+    "size": [
+      32.40416,
+      20.30504,
+      15.53146
+    ],
+    "triangles": 432
+  },
+  "RimeSignalGate": {
+    "atlas": "CourtPaint",
+    "center": [
+      -0.0,
+      23.48394,
+      0.0
+    ],
+    "size": [
+      37.3,
+      46.96788,
+      8.55
+    ],
+    "triangles": 3660
+  },
+  "SandFanPalm": {
+    "atlas": "BiomePaint",
+    "center": [
+      -2.50612,
+      7.9633,
+      0.43524
+    ],
+    "size": [
+      15.58777,
+      15.9266,
+      14.25178
+    ],
+    "triangles": 826
+  },
+  "SandstoneRidge": {
+    "atlas": "BiomePaint",
+    "center": [
+      -0.80284,
+      10.15252,
+      -0.30532
+    ],
+    "size": [
+      32.40416,
+      20.30504,
+      15.53146
+    ],
+    "triangles": 584
+  },
+  "SealAscensionGate": {
+    "atlas": "SealPaint",
+    "center": [
+      -0.0,
+      43.4,
+      0.0
+    ],
+    "size": [
+      52.0,
+      86.8,
+      10.3
+    ],
+    "triangles": 2952
+  },
+  "SealAscensionSeal": {
+    "atlas": "SealPaint",
+    "center": [
+      -0.0,
+      27.2,
+      -0.925
+    ],
+    "size": [
+      28.8,
+      54.4,
+      2.65
+    ],
+    "triangles": 1040
+  },
+  "SealBanner": {
+    "atlas": "SealPaint",
+    "center": [
+      -0.0,
+      -5.925,
+      -0.055
+    ],
+    "size": [
+      6.64,
+      12.15,
+      0.75
+    ],
+    "triangles": 268
+  },
+  "SealBrazier": {
+    "atlas": "SealPaint",
+    "center": [
+      -0.0,
+      3.6,
+      0.0
+    ],
+    "size": [
+      4.66507,
+      7.2,
+      4.66507
+    ],
+    "triangles": 172
+  },
+  "SealCloudBank": {
+    "atlas": "SealPaint",
+    "center": [
+      -0.87952,
+      7.5,
+      0.86032
+    ],
+    "size": [
+      42.83586,
+      21.0,
+      23.86339
+    ],
+    "triangles": 684
+  },
+  "SealCloudRaft": {
+    "atlas": "SealPaint",
+    "center": [
+      0.00043,
+      1.0,
+      0.42238
+    ],
+    "size": [
+      51.28149,
+      10.0,
+      32.49475
+    ],
+    "triangles": 380
+  },
+  "SealFloatingTemple": {
+    "atlas": "SealPaint",
+    "center": [
+      -0.06047,
+      3.89833,
+      0.2255
+    ],
+    "size": [
+      17.12094,
+      26.79665,
+      15.65316
+    ],
+    "triangles": 1576
+  },
+  "SealSanctumColumn": {
+    "atlas": "SealPaint",
+    "center": [
+      -0.0,
+      10.55,
+      0.0
+    ],
+    "size": [
+      3.9,
+      21.1,
+      3.9
+    ],
+    "triangles": 200
+  },
+  "SealSealSpire": {
+    "atlas": "SealPaint",
+    "center": [
+      -0.0,
+      21.82572,
+      0.0
+    ],
+    "size": [
+      6.4,
+      43.65144,
+      6.4
+    ],
+    "triangles": 2352
+  },
+  "SealSpireLandmark": {
+    "atlas": "SealPaint",
+    "center": [
+      -0.0,
+      86.5,
+      0.0
+    ],
+    "size": [
+      36.3,
+      173.0,
+      36.3
+    ],
+    "triangles": 3188
+  },
+  "SealTerraceRidge": {
+    "atlas": "SealPaint",
+    "center": [
+      -0.0,
+      -10.5,
+      0.0
+    ],
+    "size": [
+      25.0,
+      21.0,
+      21.0
+    ],
+    "triangles": 544
+  },
+  "ShelterBadge": {
+    "atlas": "HubPaint",
+    "center": [
+      -0.0,
+      1.49607,
+      -0.08606
+    ],
+    "size": [
+      3.10207,
+      2.74392,
+      0.47212
+    ],
+    "triangles": 1256
+  },
+  "SnowFir": {
+    "atlas": "BiomePaint",
+    "center": [
+      0.19436,
+      8.8025,
+      0.09427
+    ],
+    "size": [
+      13.3462,
+      17.605,
+      12.6316
+    ],
+    "triangles": 260
+  },
+  "SnowTalus": {
+    "atlas": "BiomePaint",
+    "center": [
+      -0.12668,
+      2.08579,
+      0.09273
+    ],
+    "size": [
+      8.40538,
+      4.17158,
+      6.4816
+    ],
+    "triangles": 340
+  },
+  "SpringbackPangolin": {
+    "atlas": "HubPaint",
+    "center": [
+      -0.0,
+      1.2076,
+      -0.14191
+    ],
+    "size": [
+      2.16996,
+      2.41519,
+      3.73267
+    ],
+    "triangles": 5132
+  },
+  "SunTalus": {
+    "atlas": "BiomePaint",
+    "center": [
+      -0.12668,
+      2.08579,
+      0.09273
+    ],
+    "size": [
+      8.40538,
+      4.17158,
+      6.4816
+    ],
+    "triangles": 384
+  },
+  "SunwellRegent": {
+    "atlas": "EncounterPaint",
+    "center": [
+      -0.01933,
+      5.0,
+      -0.04833
+    ],
+    "size": [
+      7.22975,
+      10.0,
+      3.36357
+    ],
+    "triangles": 1846
+  },
+  "Sweeper": {
+    "atlas": "EncounterPaint",
+    "center": [
+      0.15662,
+      2.45,
+      -0.16781
+    ],
+    "size": [
+      3.96027,
+      4.9,
+      1.65571
+    ],
+    "triangles": 1048
+  },
+  "TrailRibbonStall": {
+    "atlas": "MarketPaint",
+    "center": [
+      -0.0,
+      7.5475,
+      -0.50298
+    ],
+    "size": [
+      17.42,
+      15.095,
+      10.33403
+    ],
+    "triangles": 2688
+  },
+  "TransitGate": {
+    "atlas": "CourtPaint",
+    "center": [
+      -0.0,
+      5.03827,
+      0.0
+    ],
+    "size": [
+      7.66,
+      10.07655,
+      4.0
+    ],
+    "triangles": 2960
+  },
+  "YardBattlement": {
+    "atlas": "BlockTerrain",
+    "center": [
+      -0.0,
+      16.0,
+      0.0
+    ],
+    "size": [
+      32.0,
+      32.0,
+      14.0
+    ],
+    "triangles": 1332
+  },
+  "YardCustodian": {
+    "atlas": "EncounterPaint",
+    "center": [
+      0.225,
+      4.25,
+      -0.73546
+    ],
+    "size": [
+      6.21007,
+      8.5,
+      3.62314
+    ],
+    "triangles": 1800
+  },
+  "YardGaugeGate": {
+    "atlas": "CourtPaint",
+    "center": [
+      -0.0,
+      17.8,
+      -0.1425
+    ],
+    "size": [
+      37.3,
+      35.6,
+      8.835
+    ],
+    "triangles": 3692
+  }
+}

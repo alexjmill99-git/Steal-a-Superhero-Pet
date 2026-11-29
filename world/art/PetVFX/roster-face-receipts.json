@@ -1,0 +1,386 @@
+{
+  "F01": {
+    "assetId": "132536000200374",
+    "moderation": "Approved",
+    "operation": "operations/e4aa2e66-68f5-4bbe-b9d0-9e856158494d",
+    "sha256": "4141849ba7fa1cc9e0b8cb802d44a714806234ef4e0d4b6adba5610506469c1d"
+  },
+  "L01": {
+    "assetId": "89309328970446",
+    "moderation": "Approved",
+    "operation": "operations/4e0eb0d3-fd61-4ba1-8a2a-ba9a546b3e65",
+    "sha256": "4e8f60e6e9da9ae2d27189cbe085766bffddadaef7fbc6b871abe367e9caa157"
+  },
+  "L02": {
+    "assetId": "78839206716376",
+    "moderation": "Approved",
+    "operation": "operations/f069c2dc-c71a-4d09-9bd7-1918b5abc9b7",
+    "sha256": "5f927ba31002a4e4220096856d1157824bcef5937a33b4ebfdb6fba17be0984b"
+  },
+  "L03": {
+    "assetId": "121108573164873",
+    "moderation": "Approved",
+    "operation": "operations/0cbbb789-02a6-40bb-84e0-d36a4ef0eeb4",
+    "sha256": "8613fffb3b2feebb5c8d553bcc8fae0d40e3bd1f545a1886b983e91ec98d29dc"
+  },
+  "L04": {
+    "assetId": "117050141905378",
+    "moderation": "Approved",
+    "operation": "operations/edb4f67e-cd34-4555-a3ef-9ed7d70c31b8",
+    "sha256": "8d9257393a404bcfe6af74065e0604d986e63e21a68504b6f84133a570f71e59"
+  },
+  "L05": {
+    "assetId": "115066491871607",
+    "moderation": "Approved",
+    "operation": "operations/124801d8-eda6-46dc-8de3-cd608811f84e",
+    "sha256": "8b114604f21dabdc79a9c6caa9d30387337d56502727f115df9b4bda3081b97e"
+  },
+  "L06": {
+    "assetId": "78918739471602",
+    "moderation": "Approved",
+    "operation": "operations/da8234b3-b1ad-4984-b5d6-d53c6fe06331",
+    "sha256": "e4c33e585c395aad1741dcb790d43144ff60395fd85a8b9cb3fe10f9bbdf5913"
+  },
+  "L07": {
+    "assetId": "105415799971719",
+    "moderation": "Approved",
+    "operation": "operations/24d380c8-c79f-4334-9626-d227d4d5fea9",
+    "sha256": "f3edce6764a3fece8992d7eae07f7533dfb1598cea832d44292d062da6c2c9bc"
+  },
+  "L08": {
+    "assetId": "125129047805224",
+    "moderation": "Approved",
+    "operation": "operations/9459ae7d-7cee-4a65-a161-36cc08f32f9b",
+    "sha256": "9053caea8a9f93b36d9c01571d4a6d842e6879fa0fa13f33749568e5c9113ed4"
+  },
+  "L09": {
+    "assetId": "111222688762631",
+    "moderation": "Approved",
+    "operation": "operations/61d5e2f8-1250-4820-bcd0-6680bf3968a5",
+    "sha256": "2bfe528ba8c909ad10ea164892dee6c3b12a96ca9f6cd0676e365eea51fcc1b4"
+  },
+  "L10": {
+    "assetId": "99502411582723",
+    "moderation": "Approved",
+    "operation": "operations/976aa838-dbb9-4696-94a9-cf8bf194c9d7",
+    "sha256": "b40aeb640d7ade3f0b0a974bfa4bfb7746aa4384f1c516622ab8c84e7724b2fc"
+  },
+  "L11": {
+    "assetId": "74726144681989",
+    "moderation": "Approved",
+    "operation": "operations/7a19b7c4-dfca-4625-9ba7-46711bb488c9",
+    "sha256": "25d67ebcd23d9e8ed46db70be7de412ca28e4fea96563120b2f2a3fe49ed42c2"
+  },
+  "L12": {
+    "assetId": "115692159897029",
+    "moderation": "Approved",
+    "operation": "operations/1bf8d0ba-8c9a-4589-9f82-3341d0b5beb4",
+    "sha256": "afe752ff736a2d208b7e598017e8574fef419e067545ae04016be6dacc3d8993"
+  },
+  "L13": {
+    "assetId": "107678639447000",
+    "moderation": "Approved",
+    "operation": "operations/999eb7ce-c40f-4665-91fd-7c0787f0bad0",
+    "sha256": "98a3004054342df2b8132a9843ca5e85aae6d54cfb89527fdaee07064a30c301"
+  },
+  "L14": {
+    "assetId": "70627556813442",
+    "moderation": "Approved",
+    "operation": "operations/dc330769-fdb3-485b-9425-0b245e8137b7",
+    "sha256": "7683c8d91e2684df8843d1b47ab51da192add8382c4501c117718cee794841fc"
+  },
+  "L15": {
+    "assetId": "73025366718958",
+    "moderation": "Approved",
+    "operation": "operations/3ec1400a-9404-4b62-a447-bd7877ac33de",
+    "sha256": "a89db56f5dee8108a2c2dd77e52ae305978ca40565d5d7a8bc94a20517b13857"
+  },
+  "L16": {
+    "assetId": "115522048838644",
+    "moderation": "Approved",
+    "operation": "operations/bd37b11c-b499-4385-b12e-94b0e72b8a3e",
+    "sha256": "2756fcfdb472d031a2d5b76bd2d2278538c53e917bc1f6013ddfe1fe1265787e"
+  },
+  "L17": {
+    "assetId": "108666725425664",
+    "moderation": "Approved",
+    "operation": "operations/1045a836-45e7-4d41-b78c-51c83487f61d",
+    "sha256": "092448a1d9e8f4d6c70183dc20bcbafbf9bcfcc25e62cc6a9bb8f2cc7f0202a7"
+  },
+  "L18": {
+    "assetId": "119392385877498",
+    "moderation": "Approved",
+    "operation": "operations/9f48c5c6-1a40-4933-b83a-34a66caa06d6",
+    "sha256": "3d616754632820f5f8cd02c9ab1d46b7a81a026979ce90ac69a8e169f1d524e8"
+  },
+  "S14": {
+    "assetId": "103295903413858",
+    "moderation": "Approved",
+    "operation": "operations/607b6d83-c0ad-4f8c-8e9c-56ea43193908",
+    "sha256": "13010b95dd98e662f4cdcb73ec06b1e943ae56145058f9c95d923707112c3f23"
+  },
+  "S15": {
+    "assetId": "89162056378818",
+    "moderation": "Approved",
+    "operation": "operations/5dc469e6-b7b9-4840-8b2c-abf91e911fda",
+    "sha256": "a43c421871a153ea2824ce20e3a9761a4f7c19e1185c3133d55a9dc1267cbe06"
+  },
+  "S16": {
+    "assetId": "134772212014324",
+    "moderation": "Approved",
+    "operation": "operations/15b26bb5-d35a-440a-a753-02a87f2fdf29",
+    "sha256": "8911fe465f94ee69b968ae05f3d7103d97841905db1bb0c2789061163ac43c20"
+  },
+  "S17": {
+    "assetId": "130738727793943",
+    "moderation": "Approved",
+    "operation": "operations/d5130b7d-6f00-410f-af79-5da492547f6c",
+    "sha256": "b3489a5a35c6da1cf62ffe40f338b6d8ab054e00aa68465f17ad24c543002022"
+  },
+  "S18": {
+    "assetId": "134748779966794",
+    "moderation": "Approved",
+    "operation": "operations/30ce2d6e-ff75-402f-8c2a-caacaa7526a6",
+    "sha256": "b1d2d5a88840126619a09eab2768f4589f8549a4a73d7c36f6fc9226d840f110"
+  },
+  "S19": {
+    "assetId": "136644203001987",
+    "moderation": "Approved",
+    "operation": "operations/10d204bf-890c-4798-a4ff-b22a78a4d124",
+    "sha256": "fca6c55c0205179ca3d0e669999ecfba776b3cd362aa2e71d1b29617ac642ca2"
+  },
+  "S20": {
+    "assetId": "84456912607487",
+    "moderation": "Approved",
+    "operation": "operations/c3befc6d-a62a-4f16-aec1-b3414acb06b0",
+    "sha256": "51f6f6b8f3f8fa71269df2835c00256fbc964ff51d9d83b30d92e852dd5350f3"
+  },
+  "S21": {
+    "assetId": "83290314760321",
+    "moderation": "Approved",
+    "operation": "operations/f63fdf1f-5fe0-4cf3-8f1c-615ea3972753",
+    "sha256": "920d9906aa624344d37c5e2611178e34235ce8b8e4958fbc90216ad29c854ba1"
+  },
+  "S22": {
+    "assetId": "115147446356122",
+    "moderation": "Approved",
+    "operation": "operations/b98861d5-046e-476e-88db-ac5cc0e98bf7",
+    "sha256": "bfe08db24f1ede888887efee4cb7814096e34a430cf631805d054e6cea30b7a1"
+  },
+  "S23": {
+    "assetId": "135528958379327",
+    "moderation": "Approved",
+    "operation": "operations/4a985283-1993-4fad-ae15-790364cd3b6f",
+    "sha256": "e44f5e3c2eeafbaa270a8f48d698f76a50795e182eb8266b0878987a1741fca5"
+  },
+  "S24": {
+    "assetId": "135176893106859",
+    "moderation": "Approved",
+    "operation": "operations/92e95af6-ce6c-494b-928f-cd8714b92d02",
+    "sha256": "89ae4813d5bb08c262b0e6dc2814105bd76da71a7f996819a038b49893d5610e"
+  },
+  "S25": {
+    "assetId": "90199470048988",
+    "moderation": "Approved",
+    "operation": "operations/36675fd5-e1a7-46e5-b015-e60370b054f1",
+    "sha256": "0f80f10d0dc046cfce11864c9a3992eec7a8560141c4e989c216173de4432ef2"
+  },
+  "S26": {
+    "assetId": "83028658660812",
+    "moderation": "Approved",
+    "operation": "operations/6c0dc355-3623-4c08-b672-f72c490b52cd",
+    "sha256": "ca1b3a22cde254773b4d116d2f5c7c5c2ac39b723554e6df12ce2a643a2a11fa"
+  },
+  "S27": {
+    "assetId": "88748553498122",
+    "moderation": "Approved",
+    "operation": "operations/034169be-17fd-4de6-acfa-9ad57e30bee4",
+    "sha256": "5bb8778725cb2cdb48b0228417b32711c1092ee3558f10114953a54c7d8fa14f"
+  },
+  "S28": {
+    "assetId": "123163531447140",
+    "moderation": "Approved",
+    "operation": "operations/b3f0307f-6633-49cc-b29c-f317911e8f0b",
+    "sha256": "eceefe9c1864a01902a207f031332810217a09282484a5e780a54f5b81f0d3f5"
+  },
+  "S29": {
+    "assetId": "105343141469003",
+    "moderation": "Approved",
+    "operation": "operations/cdfe4a65-52eb-42b9-ac6e-4641a04b7285",
+    "sha256": "eecf07250a941a857479e2823b6d10f8b0c5c6e9846f4c1dc9b751cd951a25c5"
+  },
+  "S30": {
+    "assetId": "129012628685060",
+    "moderation": "Approved",
+    "operation": "operations/81b30762-e52e-4509-ba8f-5c6960cf0731",
+    "sha256": "273617d60fdfb14fb06dc02e1c7f6c001f0cc4846a26e30cf7471325336ab139"
+  },
+  "S31": {
+    "assetId": "81424417406652",
+    "moderation": "Approved",
+    "operation": "operations/f89a0db4-a62c-4776-85f6-cdb9637d0431",
+    "sha256": "c1be7ab6b5eb107ff31714dee95214ecdd0483eaf6bd67481b8a4eb2d197a68c"
+  },
+  "S32": {
+    "assetId": "97430669640214",
+    "moderation": "Approved",
+    "operation": "operations/7f6b94be-f486-4915-abbc-376dd9b26f5d",
+    "sha256": "d6e2b2902c007b312decc5273cd074172942c62f34b21162694529abe2e134ee"
+  },
+  "S33": {
+    "assetId": "126958170288488",
+    "moderation": "Approved",
+    "operation": "operations/d5883edd-a99b-4f59-9e64-76a7511830b2",
+    "sha256": "716ae50326d66c5162772249f21a93c5713f18e59779f93c7012dd1f895f5b6b"
+  },
+  "S34": {
+    "assetId": "74302216686408",
+    "moderation": "Approved",
+    "operation": "operations/eb2da29c-d1eb-4cd8-bb1d-9b3dd86518ea",
+    "sha256": "5d6534cfab86a84a11f2fc461c5d2952b56b1b3b774105383605c1d9b0b1f73d"
+  },
+  "S35": {
+    "assetId": "75369140472766",
+    "moderation": "Approved",
+    "operation": "operations/9f0a5a54-249a-421e-891a-7a0c00126e29",
+    "sha256": "efd806482b5adec82f032f78a79efece837111cf7b3f233ee01e3d17123999ad"
+  },
+  "S36": {
+    "assetId": "75684732900026",
+    "moderation": "Approved",
+    "operation": "operations/69baf640-cc54-4f79-b6c0-eebf74cb314b",
+    "sha256": "a1bdb5255e05d6dc2eea661849e1e5f1a4d185892c41c58a12f773e16d464bf6"
+  },
+  "S37": {
+    "assetId": "96896991304369",
+    "moderation": "Approved",
+    "operation": "operations/c6e91fca-d6ff-4e41-8f19-0d7f91ad46ad",
+    "sha256": "8416a0168c7e7a016cec7ef0fddf1825b0d9861f3efd2a1a64d3bb50fc98f526"
+  },
+  "S38": {
+    "assetId": "120368049553507",
+    "moderation": "Approved",
+    "operation": "operations/a3fcc3d1-b036-4aa6-ab70-bde1d9f32396",
+    "sha256": "0cfbb41a95072317c6b68135d56e25954f7d67c4803e8c0dee8ec94bdf3a955d"
+  },
+  "S39": {
+    "assetId": "83428982225995",
+    "moderation": "Approved",
+    "operation": "operations/84c7558b-45aa-4970-8744-e7dc7f859fa0",
+    "sha256": "553137f8247e2689ee1fd7557e526ef30323bcf9134cb9bf6cabb157fc0be205"
+  },
+  "S40": {
+    "assetId": "114369696075577",
+    "moderation": "Approved",
+    "operation": "operations/6af05826-dd57-46bb-b609-613552678f7a",
+    "sha256": "51d0f7179a192f3d7172a4690312c1a415cef21648097ec934af0dfc291f300c"
+  },
+  "S41": {
+    "assetId": "73559241945875",
+    "moderation": "Approved",
+    "operation": "operations/ab0d0ffb-ffc6-40c3-9f2b-1ee10f8fa90a",
+    "sha256": "5fec5a4039ae824140d7baa120259720f47eeafacad69ed7a3c5ad35f3922869"
+  },
+  "S42": {
+    "assetId": "138859247535528",
+    "moderation": "Approved",
+    "operation": "operations/5c58e260-ca57-47b1-8a05-92ed62b9a5d9",
+    "sha256": "4b17ea72337d0ec0ad8004158af02d996dccc58c791939d27f6c1b486c226f23"
+  },
+  "S43": {
+    "assetId": "97131519238004",
+    "moderation": "Approved",
+    "operation": "operations/79f37ce4-4aeb-47f0-81e6-a3803c44f18e",
+    "sha256": "83356edc8d7b190c652113c35db201f0c82d74be97ecdf12e88f932163ba0e31"
+  },
+  "S44": {
+    "assetId": "123239372684312",
+    "moderation": "Approved",
+    "operation": "operations/a2028a32-f437-41cb-8bea-08ecef605ddf",
+    "sha256": "dca7878ef02b0fc0138a660db36e62cf1c82d974dfad94509659d06e3d59d3c5"
+  },
+  "S45": {
+    "assetId": "140706538849867",
+    "moderation": "Approved",
+    "operation": "operations/df72ed38-eda7-46ec-9550-2fbb6a84e339",
+    "sha256": "138d2e50e82920a31caf5bb995828a96a95ea1eb809d23cba995592f315270dc"
+  },
+  "S46": {
+    "assetId": "92006105827601",
+    "moderation": "Approved",
+    "operation": "operations/d0c989c0-b2dd-4c6a-83ca-2b4baff72e04",
+    "sha256": "d8e2f140873e2c10b7ae0bcadcf52d4406587f8b751fb028cc3255cb981a3f10"
+  },
+  "S47": {
+    "assetId": "111673506416252",
+    "moderation": "Approved",
+    "operation": "operations/abd804e2-2e44-441f-ae17-143f6d4eaf4f",
+    "sha256": "76caaaf731906d045cb4d2d14ad0c286daf1e137efec42c18f7b73dd767785e6"
+  },
+  "S48": {
+    "assetId": "78978150981281",
+    "moderation": "Approved",
+    "operation": "operations/b8d5a7c6-eab2-4c1c-8ddf-326141cafb43",
+    "sha256": "27faddadae5c33b4e38f85067eb62ebec724bbe0b15dd9195ec5bddc35b38c57"
+  },
+  "S49": {
+    "assetId": "96885944573469",
+    "moderation": "Approved",
+    "operation": "operations/3c55ec26-f8b9-442c-be74-e24aece13fc0",
+    "sha256": "97a0a1534192bbebc763a3d5b7f2b8b169de0f3fb95ab4c9b53d3eee50422023"
+  },
+  "S50": {
+    "assetId": "80491285307394",
+    "moderation": "Approved",
+    "operation": "operations/1b27e393-0524-47a4-8062-48dcc36acf8e",
+    "sha256": "5349e4009a601ecda698e44ae0a93b477d909d13c685a39245770f1e9e5f8027"
+  },
+  "S51": {
+    "assetId": "106483506119322",
+    "moderation": "Approved",
+    "operation": "operations/7f7243d9-8586-43eb-9b56-e2a667b0a4d1",
+    "sha256": "9129b0fb472aaead270abf72ebbd599392b0b21ab2663e9a4be489c233287132"
+  },
+  "S52": {
+    "assetId": "108585390942799",
+    "moderation": "Approved",
+    "operation": "operations/cc6ff90e-e07c-4e36-9af7-c4fc87678a53",
+    "sha256": "61fbe7cfe154073a61eabb0cef1bb48a0f383832ec72c64240bcaa580a6352fc"
+  },
+  "S53": {
+    "assetId": "83109397171674",
+    "moderation": "Approved",
+    "operation": "operations/6da33ed2-722d-4429-a31d-092f76412ec4",
+    "sha256": "cdf9647c36a3ab2b8e6a3ace3bebc96b10ec84669cf949331145e7474cf8f944"
+  },
+  "S54": {
+    "assetId": "120240477680011",
+    "moderation": "Approved",
+    "operation": "operations/5f7ebf77-2ac1-40ce-a073-6b92ddf7b8c0",
+    "sha256": "b7f5f5d9a6b01ef560b7906901060143c552bda531f99037080f73fa63d6b0f2"
+  },
+  "S55": {
+    "assetId": "106036440484531",
+    "moderation": "Approved",
+    "operation": "operations/1183c50c-9f67-47b3-8973-0811b0aa8313",
+    "sha256": "216bc5bd46bb99451fca9e2abade4c3277b1ab154414a23d20265d937e9c434f"
+  },
+  "S56": {
+    "assetId": "78766168612069",
+    "moderation": "Approved",
+    "operation": "operations/bece9edb-5bd8-480e-9d35-e4fdc47e1b67",
+    "sha256": "5d499bddcee3596aba07bdfd8943aca5ca650e8b2414f81fd9e3979ef3b763ea"
+  },
+  "S57": {
+    "assetId": "132578891385256",
+    "moderation": "Approved",
+    "operation": "operations/e423d6e4-a408-4e3f-a2ae-6891934fd882",
+    "sha256": "f87bb7b58a3175d4b216fed9e290da95098042812afa4d5d9bbd7735dcbf915e"
+  },
+  "S58": {
+    "assetId": "114778027596812",
+    "moderation": "Approved",
+    "operation": "operations/04de513c-1e4a-4002-944a-22f305bc6223",
+    "sha256": "38490255458620c32fb4e1401283de8eebc24a20e13de58eec2fdd6bce3803b5"
+  }
+}

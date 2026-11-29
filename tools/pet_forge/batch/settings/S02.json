@@ -1,0 +1,66 @@
+{
+ "id": "S02", "name": "Echowing", "extends": "tools/pet_forge/species/S02.json",
+ "topology": "avian", "bodyplan": "bodyplans/avian.json",
+ "work": "D:/Roblox/SuperheroPets/pet-forge/S02/tripo/k7-pass2-textured-1128",
+ "game": {"fit_axis": "x", "studs_per_unit": 5.8, "palette": {"body": "navy", "membrane": "teal", "trim": "gold", "ear lining": "cyan"}, "palette_note": "Colours come from Tripo's base colour; names only."},
+ "studs": {
+  "basecolor": "D:/Roblox/SuperheroPets/pet-forge/S02/tripo/k7-pass2-textured-1128/fbx/Echowing-K7-P2-Quad-textured-1128.fbm/Echowing-K7-P2-Quad-textured-1128_basecolor.jpg",
+  "surface": "D:/Roblox/SuperheroPets/pet-forge/S02/tripo/k7-pass2-textured-1128/surface-for-bake.npz",
+  "out": "D:/Roblox/SuperheroPets/pet-forge/S02/tripo/k7-pass2-textured-1128/stud-finish",
+  "fit_axis_blender": 0, "fit_studs": 5.8, "front": "low_y",
+  "colour": [["b", ">", 60], ["b", ">", "r", 1.5], ["b", ">", "g", 1.25], ["g", "<", 110]],
+  "colour_note": "navy body, not teal membrane, gold trim or cyan ear lining",
+  "studded": [{"absx": [0, 0.17], "up": [0.16, 0.56]}],
+  "studded_note": "torso only; wings, head, face and feet stay smooth"
+ },
+ "rig": {
+  "source_fbx": "D:/Roblox/SuperheroPets/pet-forge/S02/tripo/k7-pass2-textured-1128/fbx/Echowing-K7-P2-Quad-textured-1128.fbx",
+  "tripo_rigged": "D:/Roblox/SuperheroPets/pet-forge/S02/tripo/k7-pass2-textured-1128/tripo-rig/Echowing-tripo-rigged.fbx",
+  "blender_front": "-Y", "studs_per_unit": 5.8, "rig_name": "EchowingRig", "local_content": "SuperheroPetBatchPilot",
+  "maps": {"Color": "D:/Roblox/SuperheroPets/pet-forge/S02/tripo/k7-pass2-textured-1128/stud-finish/Echowing-BaseColor.png",
+           "Normal": "D:/Roblox/SuperheroPets/pet-forge/S02/tripo/k7-pass2-textured-1128/stud-finish/Echowing-Normal.png",
+           "Roughness": "D:/Roblox/SuperheroPets/pet-forge/S02/tripo/k7-pass2-textured-1128/stud-finish/Echowing-Roughness.png"},
+  "anchors": [
+   {"bone": "EarL", "name": "Receiver fold", "socket": "ReceiverL"}, {"bone": "EarR", "name": "Receiver fold", "socket": "ReceiverR"},
+   {"bone": "WristL", "name": "Wingtip", "at": "extreme", "axis": "-x"}, {"bone": "WristR", "name": "Wingtip", "at": "extreme", "axis": "+x"}
+  ],
+  "game_template_joints": "D:/Roblox/SuperheroPets/pet-forge/batch-pilot/EchowingRig.json"
+ },
+ "motion": {
+  "kind": "avian", "lead_joint": "WingL",
+  "cycle": {"idle_s": 0.72, "travel_s": 0.58},
+  "breath": {"amp": 0, "period_s": 2.4}, "bob": {"idle": 0.12, "travel": 0.10},
+  "flap": {"lift_deg": 9, "lift_amp_deg": 42, "sweep_deg": 12, "sweep_amp_deg": 7, "wrist_fold_deg": 17, "wrist_amp_deg": 13, "wrist_lag": 0.88, "travel_pitch_deg": -12},
+  "secondary": [
+   {"bone": "Ear{S}", "angles": [-2.1, -9, -4.1], "source": "listen"},
+   {"bone": "Ear{S}", "angles": [2.5, 11, 5.1], "source": "travel"}
+  ],
+  "turn": {"style": "bank", "full_rate": 3, "lean_deg": 14, "head_lead_deg": 10, "wing_bank_deg": 10},
+  "idle_accent": {"name": "echo ping", "period_s": 5.5, "delay_s": 2.5, "duration_s": 0.7, "pose": {"Ear{S}": [0, -25, -10], "Head": [0, 0, 8]}},
+  "recovery": {"body_drop": 0.16, "breath_amp": 0.022, "breath_period_s": 2.5, "pose": {"Head": [-16, 0, 0], "Wing{S}": [0, 32, -7], "Wrist{S}": [0, 58, 0]}},
+  "casts": {
+   "EchoSweep": {"slot": 1, "lead": "WingL", "socket": "CastOrigin", "timing": {"clock": "server", "beats": 3, "note": "left crescent, right crescent, two-wing clap"},
+    "windup": {"WingL": [0, 30, -35], "WingR": [0, 10, -10], "Ear{S}": [5.3, 23, 10.6], "Body": [17, 0, 0]},
+    "follow": {"Wing{S}": [0, -35, 25], "Wrist{S}": [0, -20, 0], "Head": [12, 0, 0], "Ear{S}": [-4.4, -19, -8.7], "Body": [-18, 0, 0]},
+    "body": {"windup": [0, -0.13, 0.18], "follow": [0, 0.11, -0.33]}},
+   "ResonantBurst": {"slot": 2, "lead": "Head", "socket": "CastOrigin", "timing": {"clock": "server", "note": "rises and inhales, then screams straight down"},
+    "windup": {"Body": [20, 0, 0], "Wing{S}": [0, 0, -40], "Head": [25, 0, 0], "Ear{S}": [0, 15, 6]},
+    "follow": {"Head": [-55, 0, 0], "Body": [-30, 0, 0], "Wing{S}": [0, 25, 30], "Ear{S}": [0, -25, -10]},
+    "body": {"windup": [0, 0.6, 0.1], "follow": [0, 0.3, -0.1]}},
+   "NeedleNote": {"slot": 3, "lead": "Head", "socket": "CastOrigin", "timing": {"clock": "server", "note": "hair-thin beam swells into a ring tunnel for 0.8 s"},
+    "windup": {"Head": [-6, 0, 0], "Ear{S}": [0, -20, 0], "Wing{S}": [0, 25, -10]},
+    "follow": {"Head": [8, 0, 0], "Wing{S}": [0, 35, -5], "Wrist{S}": [0, 30, 0], "Ear{S}": [0, -28, -6]},
+    "body": {"windup": [0, -0.05, 0.05], "follow": [0, 0, 0.2]}},
+   "EchoFan": {"slot": 4, "lead": "Wrist{S}", "socket": "CastOrigin", "timing": {"clock": "server", "note": "five blades fly out in a half circle and curve home"},
+    "windup": {"Wing{S}": [0, -40, 10], "Wrist{S}": [0, -35, 0], "Body": [10, 0, 0]},
+    "follow": {"Wing{S}": [0, 45, -15], "Wrist{S}": [0, -25, 0], "Body": [-8, 0, 0], "Head": [6, 0, 0]},
+    "body": {"windup": [0, -0.1, 0.1], "follow": [0, 0.15, -0.15]}},
+   "OverdriveChorus": {"slot": 5, "lead": "Body", "socket": "CastOrigin", "timing": {"clock": "server", "beats": 3, "note": "a spectral bat unfolds behind; three screams"},
+    "windup": {"Body": [-15, 0, 0], "Wing{S}": [0, 20, -50], "Wrist{S}": [0, -30, 0], "Head": [30, 0, 0]},
+    "follow": {"Head": [-20, 0, 0], "Body": [12, 0, 0], "Wing{S}": [0, 0, -35], "Ear{S}": [0, -30, -12]},
+    "body": {"windup": [0, 0.4, 0.3], "follow": [0, 0.1, -0.2]}}
+  }
+ },
+ "casts": ["EchoSweep", "ResonantBurst", "NeedleNote", "EchoFan", "OverdriveChorus"],
+ "placement": {"roster": "Starters S02 (EchowingRig)", "pack": "starter", "drop": "starter choice", "shop": "none", "card_portrait": "existing S02 card art", "note": "Existing starter; the pilot changes the rig only."}
+}

@@ -1,0 +1,118 @@
+{
+  "id": "S41",
+  "name": "Moonphase",
+  "budget_credits": 150,
+  "budget_rule": "Template pilot (owner 29 Nov): 100 mesh, 10 texture, 20 rig, plus 20 only for one rig retry backed by rig-retry.md reviewed by the coordinator. No second mesh or texture.",
+  "spent_credits": 0,
+  "calls": [
+    {
+      "stage": "S2 mesh",
+      "tool": "tripo_multiview_to_model",
+      "task_id": "01a228db-1f6f-7c88-807d-fbf765c25ce9",
+      "idempotency_key": "S41-moonphase-kit3c-p2quad-mesh-1129",
+      "submitted": "2026-11-29T19:49:38Z",
+      "settings": {
+        "family": "smart_mesh",
+        "model_version": "Nexus-v2.0-20260801",
+        "quad": true,
+        "face_limit": 5000,
+        "texture": false
+      },
+      "quote_credits": 100,
+      "charge_credits": null,
+      "charge_note": "owner-approved P2 Quad price; MCP does not report the charge",
+      "status": "success",
+      "model_id": "01a228db-cc40-77eb-9b44-915c8ef7d212"
+    },
+    {
+      "stage": "S4 texture",
+      "tool": "tripo_texture_model",
+      "task_id": "01a228dd-c599-701b-8392-82a98f8397c1",
+      "idempotency_key": "S41-moonphase-kit3c-texture-2k-1129",
+      "submitted": "2026-11-29T19:52:32Z",
+      "source_model_id": "01a228db-cc40-77eb-9b44-915c8ef7d212",
+      "settings": {
+        "texture_quality": "standard (2K)",
+        "delight": true,
+        "texture_alignment": "original_image",
+        "images": "same four uploads and slot mapping as S2"
+      },
+      "quote_credits": 10,
+      "charge_credits": null,
+      "status": "success",
+      "model_id": "01a228de-5359-7bc4-990b-c00c3e358344"
+    },
+    {
+      "stage": "S4 rig",
+      "tool": "tripo_rig_model",
+      "task_id": "01a228e2-95ab-701a-8801-4f45a9ea3ed4",
+      "idempotency_key": "S41-moonphase-textured-rig-aquatic-1129",
+      "submitted": "2026-11-29T19:57:47Z",
+      "source_model_id": "01a228de-5359-7bc4-990b-c00c3e358344",
+      "settings": {
+        "topology": "aquatic",
+        "spec": "tripo"
+      },
+      "quote_credits": 20,
+      "charge_credits": null,
+      "authorised_by": "coordinator Phase 0 done message (bridge #1921)",
+      "status": "success",
+      "model_id": "01a228e2-ebf2-7a79-9b53-9e91399fbb7e"
+    }
+  ],
+  "s2_slot_mapping": {
+    "logged_before_paid_call": "2026-11-29",
+    "rule": "AGENTS.md slot swap: kit right.png (muzzle points left) -> Tripo left; kit left.png (muzzle points right) -> Tripo right",
+    "front": {
+      "file": "D:/Roblox/SuperheroPets/pet-forge/S41/kit/views/front.png",
+      "sha256": "b91208b60bbd6be344bd46b708b6056f4705f2ca9316a03429da8b2409868079",
+      "muzzle": "toward camera"
+    },
+    "tripo_left": {
+      "file": "D:/Roblox/SuperheroPets/pet-forge/S41/kit/views/right.png",
+      "sha256": "72f6721b5067491415bbf46714b0c142528d20bc121b5895907ad0efbac087e9",
+      "muzzle": "points left"
+    },
+    "back": {
+      "file": "D:/Roblox/SuperheroPets/pet-forge/S41/kit/views/back.png",
+      "sha256": "ff537d34499c6d12fd9f89479c1567c21ab1b2d8804691e60a40b53193026b8d",
+      "muzzle": "away from camera"
+    },
+    "tripo_right": {
+      "file": "D:/Roblox/SuperheroPets/pet-forge/S41/kit/views/left.png",
+      "sha256": "0b5bcc4a70e0ac36ff3785ceb0faaf2af5f2489725c6f421a2644c6e3ee2b583",
+      "muzzle": "points right"
+    }
+  },
+  "s2_qa": {
+    "glb": "D:/Roblox/SuperheroPets/pet-forge/S41/tripo/s2-mesh/Moonphase-S2-P2Quad.glb",
+    "report": "D:/Roblox/SuperheroPets/pet-forge/S41/tripo/s2-mesh/qa/silhouette-qa.json",
+    "iou_bbox_fit": {
+      "front": 0.954,
+      "left": 0.768,
+      "back": 0.901,
+      "right": 0.774
+    },
+    "iou_free_fit": {
+      "front": 0.958,
+      "left": 0.869,
+      "right": 0.867,
+      "back": 0.919,
+      "note": "best over x-scale 0.9-1.1, y-scale 0.9-1.1, x-shift; profiles need x-scale 1.04-1.05: the mesh whip tail is ~5% longer than the sheet's, so bbox fit compresses the body"
+    },
+    "gate": "PASS on the brief's reject rule: back IoU 0.901 >= 0.85, no face at the rump (clay back shows dorsal ridge, pelvic fins and tail stub). Profile shortfall is tail length, not a localized blemish, so no Chrome Retry Selection.",
+    "faces_note": "quad P2, face_limit 5000"
+  },
+  "exports": [
+    {
+      "task_id": "01a228de-798e-75ea-8dcf-9d19fbf30cbc",
+      "export_id": "01a228de-910c-7b9e-a263-99ec4d0cf028",
+      "format": "fbx zip 2048",
+      "idempotency_key": "S41-moonphase-textured-fbx-export-1129",
+      "credits": 0
+    }
+  ],
+  "s2_profile_direction_check": "Verified before the paid mesh from the teal-eye position in each view (coordinator #1923): kit left.png muzzle points right, kit right.png muzzle points left. Tripo left <- kit right.png, Tripo right <- kit left.png. The attempt-3 originals were the other way round (cell 2 muzzle left) and were swapped into the accepted kit copy; hashes of the accepted files are in s2_slot_mapping, originals stay in kit/attempts/3/views.",
+  "spent_credits_quoted": 130,
+  "spent_note": "quotes: mesh 100 + texture 10 + rig 20; MCP does not report actual charges"
+}

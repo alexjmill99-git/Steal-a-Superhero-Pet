@@ -1,0 +1,17 @@
+{
+  "EchowingFace": {
+    "hash": "e5faaaa9982b56f2ebd2fa01d17eba79a3174deb657249dde941bc428f870494",
+    "operation": "operations/15ea37e1-1193-462a-bf68-aa6e3cb545ce",
+    "assetId": "132958728515654"
+  },
+  "SpringbackFace": {
+    "hash": "749528985ea2080d3c19b3b807e0cbbf2511986a98b6986fcd1f0aaa50392067",
+    "operation": "operations/74c1074a-44d0-4cea-bec2-4c6fac08b8ff",
+    "assetId": "103400346523844"
+  },
+  "PrismhornFace": {
+    "hash": "f21b65381d23a082c45fa3cae92f0328c2e2c1595aa0db6e2958927a2b7f735a",
+    "operation": "operations/60e3599d-713b-4c7a-8168-0b6dda3dbb2d",
+    "assetId": "73967335709469"
+  }
+}

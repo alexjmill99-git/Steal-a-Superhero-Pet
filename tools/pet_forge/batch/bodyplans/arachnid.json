@@ -1,0 +1,664 @@
+{
+ "topology": "arachnid",
+ "tripo_topology": "octopod",
+ "status": "draft, measured on S25 Stormnet's Tripo octopod rig 29 Nov (sides ok True, rest error 0.0, all extremes within p99 1.7 / 2%); needs the convert_rig weight-rule extension (coordinator review) and S25 Play before 'measured'",
+ "reference_rigs": [
+  "D:/Roblox/SuperheroPets/pet-forge/S25/tripo/k7-textured-1129/tripo-rig/Stormnet-tripo-rigged.fbx"
+ ],
+ "frame": "Model pivot on the floor under the body, +Y up, rig faces -Z.",
+ "sides": {
+  "L": "-X",
+  "R": "+X",
+  "note": "New templates use L = -X, the creature's anatomical left."
+ },
+ "bones": {
+  "Body": {
+   "parent": "",
+   "note": "Cephalothorax; the legs attach here."
+  },
+  "Leg1L": {
+   "parent": "Body",
+   "side": "L",
+   "note": "Front pair, upper (coxa, trochanter, femur)."
+  },
+  "Leg1TipL": {
+   "parent": "Leg1L",
+   "side": "L",
+   "note": "Front pair, lower (patella to tarsus)."
+  },
+  "Leg2L": {
+   "parent": "Body",
+   "side": "L"
+  },
+  "Leg2TipL": {
+   "parent": "Leg2L",
+   "side": "L"
+  },
+  "Leg3L": {
+   "parent": "Body",
+   "side": "L"
+  },
+  "Leg3TipL": {
+   "parent": "Leg3L",
+   "side": "L"
+  },
+  "Leg4L": {
+   "parent": "Body",
+   "side": "L",
+   "note": "Rear pair."
+  },
+  "Leg4TipL": {
+   "parent": "Leg4L",
+   "side": "L"
+  },
+  "Leg1R": {
+   "parent": "Body",
+   "side": "R"
+  },
+  "Leg1TipR": {
+   "parent": "Leg1R",
+   "side": "R"
+  },
+  "Leg2R": {
+   "parent": "Body",
+   "side": "R"
+  },
+  "Leg2TipR": {
+   "parent": "Leg2R",
+   "side": "R"
+  },
+  "Leg3R": {
+   "parent": "Body",
+   "side": "R"
+  },
+  "Leg3TipR": {
+   "parent": "Leg3R",
+   "side": "R"
+  },
+  "Leg4R": {
+   "parent": "Body",
+   "side": "R"
+  },
+  "Leg4TipR": {
+   "parent": "Leg4R",
+   "side": "R"
+  }
+ },
+ "bone_budget": "Body + Head (region) + Abdomen (region) + 16 leg bones = 19, + 4 default sockets = 23 of the 26 per mesh (sockets count); S25 adds ForeTipL/R = 25. Two segments per leg; three would be 27.",
+ "tripo_map": {
+  "note": "Measured on S25 Stormnet's Tripo octopod rig (29 Nov). Tripo octopod head/tail positions are unreliable: the abdomen bone (0_Left_Limb_0) is the ancestor of every leg; four leg chains start at the body centre; the third pair is one bone each (bone_25/26) whose head and tail coincide with the head bones, one of them at x=-0.002 with right-side weights; L and R chains of one pair differ in length (3 vs 4 bones). The bone WEIGHTS partition cleanly, so this template maps by each Tripo bone's weighted centroid (weight_rules; convert_rig extension proposed 29 Nov): legs by azimuth around radial_centre (0 front, 90 side, 180 back), mirrored within 3 deg on S25 (Leg1 38-45, Leg2 71-83, Leg3 108.5-109, Leg4 133-140). Each leg is then split into upper and tip at a measured fraction of its horizontal reach from the root (segments_geometric), so every knee is placed by geometry and all eight legs are symmetric whatever Tripo's chain lengths. Pivots: leg root = leg vertices nearest the radial centre; knee = the ring of leg vertices at the split; Abdomen = its front-most vertices (the waist), since Tripo's abdomen head sits inside the abdomen. Unmatched bones (Root, the waist links) stay on Body.",
+  "radial_centre": [
+   0,
+   0.4,
+   -0.1
+  ],
+  "rules": [],
+  "weight_rules": [
+   {
+    "bone": "Leg1{S}",
+    "where": {
+     "cabsx": [
+      0.095,
+      0.5
+     ],
+     "caz": [
+      20,
+      58
+     ],
+     "cy": [
+      0,
+      0.55
+     ]
+    },
+    "segments_geometric": [
+     [
+      "Leg1{S}",
+      "break"
+     ],
+     [
+      "Leg1Tip{S}",
+      1.0
+     ]
+    ]
+   },
+   {
+    "bone": "Leg2{S}",
+    "where": {
+     "cabsx": [
+      0.095,
+      0.5
+     ],
+     "caz": [
+      60,
+      95
+     ],
+     "cy": [
+      0,
+      0.55
+     ]
+    },
+    "segments_geometric": [
+     [
+      "Leg2{S}",
+      "break"
+     ],
+     [
+      "Leg2Tip{S}",
+      1.0
+     ]
+    ]
+   },
+   {
+    "bone": "Leg3{S}",
+    "where": {
+     "cabsx": [
+      0.095,
+      0.5
+     ],
+     "caz": [
+      96,
+      122
+     ],
+     "cy": [
+      0,
+      0.55
+     ]
+    },
+    "segments_geometric": [
+     [
+      "Leg3{S}",
+      "break"
+     ],
+     [
+      "Leg3Tip{S}",
+      1.0
+     ]
+    ]
+   },
+   {
+    "bone": "Leg4{S}",
+    "where": {
+     "cabsx": [
+      0.095,
+      0.5
+     ],
+     "caz": [
+      123,
+      165
+     ],
+     "cy": [
+      0,
+      0.55
+     ]
+    },
+    "segments_geometric": [
+     [
+      "Leg4{S}",
+      "break"
+     ],
+     [
+      "Leg4Tip{S}",
+      1.0
+     ]
+    ]
+   }
+  ]
+ },
+ "regions": [
+  {
+   "bone": "Head",
+   "parent": "Body",
+   "box": {
+    "x": [
+     -0.17,
+     0.17
+    ],
+    "y": [
+     0.0,
+     0.62
+    ],
+    "z": [
+     -0.6,
+     -0.28
+    ]
+   },
+   "pivot": [
+    0,
+    0.4,
+    -0.28
+   ],
+   "feather": 0.03,
+   "take_from": [
+    "Body"
+   ],
+   "reason": "Tripo's octopod head bone owns the whole cephalothorax, where all eight legs attach. The face (eyes, brows, fangs, pedipalps) must incline and turn on its own for the AGENTS.md expression rule and the head-led casts and turns without tearing the leg roots."
+  },
+  {
+   "bone": "Abdomen",
+   "parent": "Body",
+   "pivot": [
+    0,
+    0.45,
+    0.0
+   ],
+   "feather": 0.09,
+   "take_from": [
+    "Body"
+   ],
+   "reason": "Species card: separate head-thorax and raised abdomen; the rear net flexes at release and the abdomen leads Trip mesh and Canopy snare. Tripo's octopod abdomen bone pivots inside the abdomen (head at 47% height, 18% behind centre) and leaves the abdomen's lower front face merged into Body, so the abdomen is carved by box with its pivot at the measured waist.",
+   "boxes": [
+    {
+     "x": [
+      -0.4,
+      0.4
+     ],
+     "y": [
+      0.36,
+      1.1
+     ],
+     "z": [
+      0.0,
+      0.6
+     ]
+    },
+    {
+     "x": [
+      -0.3,
+      0.3
+     ],
+     "y": [
+      0.6,
+      1.1
+     ],
+     "z": [
+      -0.15,
+      0.0
+     ]
+    }
+   ]
+  }
+ ],
+ "regions_note": "Template-level region bone: Head (Tripo octopod gives none that is face-only; measured on S25, 29 Nov). Species add further region bones in settings rig.regions only when needed, each with a reason.",
+ "sockets": {
+  "CastOrigin": {
+   "parent": "Head",
+   "at": "extreme",
+   "bone": "Head",
+   "axis": "-z",
+   "note": "Default: front of the face, between the forelegs."
+  },
+  "PortraitAim": {
+   "parent": "Head",
+   "at": "centroid",
+   "bone": "Head"
+  },
+  "Label": {
+   "parent": "Body",
+   "at": "above_top",
+   "clearance_studs": 0.6
+  },
+  "GroundFX": {
+   "parent": "Body",
+   "at": "floor_centre"
+  },
+  "ForeTipL": {
+   "parent": "Leg1TipL",
+   "at": "extreme",
+   "bone": "Leg1TipL",
+   "axis": "-y",
+   "optional": true,
+   "note": "Front-leg tip: plucks and hauls."
+  },
+  "ForeTipR": {
+   "parent": "Leg1TipR",
+   "at": "extreme",
+   "bone": "Leg1TipR",
+   "axis": "-y",
+   "optional": true
+  }
+ },
+ "pose": {
+  "controller": "src/shared/Pets/BodyPlanPose.luau",
+  "kind": "octopod",
+  "drives": [
+   "Body",
+   "Head",
+   "Abdomen",
+   "Leg1L",
+   "Leg1TipL",
+   "Leg2L",
+   "Leg2TipL",
+   "Leg3L",
+   "Leg3TipL",
+   "Leg4L",
+   "Leg4TipL",
+   "Leg1R",
+   "Leg1TipR",
+   "Leg2R",
+   "Leg2TipR",
+   "Leg3R",
+   "Leg3TipR",
+   "Leg4R",
+   "Leg4TipR"
+  ],
+  "gait": "Alternating tetrapod: group A (L1 R2 L3 R4) swings while group B (R1 L2 R3 L4) is planted, half a cycle apart, each pair trailing the one ahead by wave_lag. A swinging leg lifts on the upper segment (roll) and tucks its tip; a planted leg pushes back (yaw). Outside legs stride longer in a turn; the abdomen pumps at rest and trails turns.",
+  "defaults": {
+   "cycle_idle_s": 1.6,
+   "cycle_travel_s": 0.62,
+   "stride_deg": 18,
+   "lift_deg": 16,
+   "tip_tuck_deg": 22,
+   "wave_lag": 0.35,
+   "pair_gain": [
+    1.15,
+    1.0,
+    0.95,
+    1.05
+   ],
+   "turn_stride_gain": 0.45,
+   "body_sway_deg": 3,
+   "abdomen_pump_deg": 4,
+   "bob_travel": 0.05,
+   "breath": 0.02,
+   "breath_period_s": 2.8,
+   "turn_lean_deg": 4,
+   "turn_head_lead_deg": 14,
+   "turn_abdomen_trail_deg": 10
+  }
+ },
+ "extremes": [
+  {
+   "name": "stride (group A swing peak x1.2)",
+   "pose": {
+    "Leg1L": [
+     0,
+     -22,
+     -20
+    ],
+    "Leg1TipL": [
+     0,
+     0,
+     28
+    ],
+    "Leg2R": [
+     0,
+     -22,
+     -20
+    ],
+    "Leg2TipR": [
+     0,
+     0,
+     28
+    ],
+    "Leg3L": [
+     0,
+     -22,
+     -20
+    ],
+    "Leg3TipL": [
+     0,
+     0,
+     28
+    ],
+    "Leg4R": [
+     0,
+     -22,
+     -20
+    ],
+    "Leg4TipR": [
+     0,
+     0,
+     28
+    ],
+    "Leg1R": [
+     0,
+     22,
+     0
+    ],
+    "Leg2L": [
+     0,
+     22,
+     0
+    ],
+    "Leg3R": [
+     0,
+     22,
+     0
+    ],
+    "Leg4L": [
+     0,
+     22,
+     0
+    ]
+   }
+  },
+  {
+   "name": "tip tuck (all legs lifted x1.3)",
+   "pose": {
+    "Leg1{S}": [
+     0,
+     0,
+     -21
+    ],
+    "Leg2{S}": [
+     0,
+     0,
+     -21
+    ],
+    "Leg3{S}": [
+     0,
+     0,
+     -21
+    ],
+    "Leg4{S}": [
+     0,
+     0,
+     -21
+    ],
+    "Leg1Tip{S}": [
+     0,
+     0,
+     29
+    ],
+    "Leg2Tip{S}": [
+     0,
+     0,
+     29
+    ],
+    "Leg3Tip{S}": [
+     0,
+     0,
+     29
+    ],
+    "Leg4Tip{S}": [
+     0,
+     0,
+     29
+    ]
+   }
+  },
+  {
+   "name": "rear (Canopy snare wind-up)",
+   "pose": {
+    "Body": [
+     30,
+     0,
+     0
+    ],
+    "Abdomen": [
+     -30,
+     0,
+     0
+    ],
+    "Leg1{S}": [
+     20,
+     -18,
+     -40
+    ],
+    "Leg2{S}": [
+     0,
+     -10,
+     -32
+    ],
+    "Leg3{S}": [
+     0,
+     10,
+     -28
+    ],
+    "Leg4{S}": [
+     -10,
+     20,
+     -20
+    ],
+    "Head": [
+     16,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "haul (Slack line follow-through)",
+   "pose": {
+    "Leg1{S}": [
+     -6,
+     20,
+     12
+    ],
+    "Leg2{S}": [
+     0,
+     12,
+     10
+    ],
+    "Leg3{S}": [
+     0,
+     -10,
+     10
+    ],
+    "Leg4{S}": [
+     4,
+     -16,
+     10
+    ],
+    "Leg1Tip{S}": [
+     0,
+     0,
+     22
+    ],
+    "Leg4Tip{S}": [
+     0,
+     0,
+     22
+    ],
+    "Body": [
+     -12,
+     0,
+     0
+    ],
+    "Abdomen": [
+     16,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "lattice spread (Storm lattice wind-up)",
+   "pose": {
+    "Body": [
+     26,
+     0,
+     0
+    ],
+    "Leg1{S}": [
+     22,
+     -16,
+     -44
+    ],
+    "Leg2{S}": [
+     10,
+     -8,
+     -30
+    ],
+    "Leg1Tip{S}": [
+     0,
+     0,
+     18
+    ],
+    "Abdomen": [
+     16,
+     0,
+     0
+    ],
+    "Head": [
+     12,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "head turn",
+   "pose": {
+    "Head": [
+     -15,
+     25,
+     0
+    ]
+   }
+  },
+  {
+   "name": "abdomen trail and pump",
+   "pose": {
+    "Abdomen": [
+     -20,
+     25,
+     0
+    ]
+   }
+  }
+ ],
+ "measured": {
+  "pilot": "S25 Stormnet",
+  "rig": "D:/Roblox/SuperheroPets/pet-forge/S25/tripo/k7-textured-1129/tripo-rig/Stormnet-tripo-rigged.fbx (task 01a228df-d67b-7c1c-a3d6-f3bd3860e89b)",
+  "convert": {
+   "sides_ok": true,
+   "rest_error_studs": 0.0,
+   "tripo_surface_drift_studs": 0.0,
+   "unweighted": 0,
+   "knee_split_at": "0.575-0.625 of reach (break rule)"
+  },
+  "deform": {
+   "stride": [
+    1.274,
+    0.391
+   ],
+   "tip tuck": [
+    1.273,
+    0.378
+   ],
+   "rear (Canopy snare)": [
+    1.576,
+    1.4
+   ],
+   "haul (Slack line)": [
+    1.369,
+    0.726
+   ],
+   "lattice spread": [
+    1.484,
+    1.035
+   ],
+   "head turn": [
+    1.049,
+    0.217
+   ],
+   "abdomen trail": [
+    1.464,
+    0.917
+   ]
+  },
+  "deform_note": "[p99 stretch, % edges beyond +-50%]; gate p99 1.7 and 2%. Flipped triangles at cast extremes: up to 57/11130 (rear), 46 (abdomen trail).",
+  "abdomen_feather": "0.09 (0.03 gave p99 1.83 on the rear)"
+ }
+}

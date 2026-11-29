@@ -1,0 +1,906 @@
+{
+ "id": "S53",
+ "name": "Clearbell",
+ "extends": "tools/pet_forge/species/S53.json",
+ "template_pilot": {
+  "template": "medusa",
+  "worker": "claude-pilot-medusa-1129",
+  "brief": "reference-analysis/build/production/template-pilot-handoff.md",
+  "budget_credits": 150
+ },
+ "topology": "others",
+ "tripo_topology": "others",
+ "bodyplan": "bodyplans/medusa.json",
+ "deviations": [
+  "S2 profile IoU 0.771 / 0.763 below 0.85 (front 0.957, back 0.945): Tripo hung the four oral-arm bundles in one row across the width behind the bell centre, and built the bell round where the kit profile was oval (kit proportion error 20.5%). Accepted by the coordinator 29 Nov as a recorded pilot deviation; no Chrome retry.",
+  "Owner FAIL 29 Nov on the Tripo braided arms ('this does not look like a jelly fish'). Owner rule: fixed in Blender, no second Tripo mesh. The oral arms and fringe were rebuilt in Blender (blender-rebuild/notes.md): the Tripo bell is unchanged (fingerprint match), four Aurelia-style frilly oral arms hang on the 45-degree diagonals from a central manubrium, and 64 short marginal tentacles fringe the rim. Owner approved the rebuild 29 Nov. Limb check now matches the card (blender-rebuild/limb-check.json). Silhouette IoU against the kit 0.76-0.80 (information only: the kit's arms were the rejected design)."
+ ],
+ "work": "D:/Roblox/SuperheroPets/pet-forge/S53/tripo",
+ "game": {
+  "fit_axis": "y",
+  "studs_per_unit": null,
+  "fit_note": "designs.json card size 2.6 x 2.8 x 2.6 (width x height x length). Fit the visible body (bell crown to oral-arm tips) to 2.8 studs; the card rig note floats the body 0.6 above the ground root, so tips stay clear of the floor.",
+  "fit_studs": 2.8,
+  "float_studs": 0.6,
+  "palette": {
+   "dome": "9fb6e8",
+   "cap": "dfe8fa",
+   "core": "d9c6f2",
+   "arm": "c6cbef",
+   "navy": "1f2a55",
+   "rim": "b7c4f0",
+   "rhopalia": "cdb2ee"
+  }
+ },
+ "studs": {
+  "basecolor": "D:/Roblox/SuperheroPets/pet-forge/S53/tripo/textured-1129/fbx/Clearbell-P2-Quad-textured-1129.fbm/tripo_rgb_01a228ff-5520-7199-9c8e-8a8e9ee9865b.jpg",
+  "surface": "D:/Roblox/SuperheroPets/pet-forge/S53/tripo/textured-1129/surface-for-bake-yfront.npz",
+  "surface_note": "read_surface.py output with positions rotated (x,y,z) -> (y,-x,z) so the front (Blender +X, clover side) is at low Y as bake_studs.py expects. UVs and the source FBX are unchanged.",
+  "out": "D:/Roblox/SuperheroPets/pet-forge/S53/tripo/textured-1129/stud-finish",
+  "fit_axis_blender": 2,
+  "fit_studs": 2.8,
+  "front": "low_y",
+  "studded": [
+   {
+    "up": [
+     0.62,
+     1.0
+    ]
+   }
+  ],
+  "colour": [
+   [
+    "r",
+    "<",
+    "b",
+    0.62
+   ]
+  ],
+  "colour_note": "Measured on the raw delit Tripo texture (triangle-centre samples): dome courses r/b 0.50-0.53 (e.g. 122,171,246 and 127,150,247) pass r < 0.62 b (94% of the upper dome, 56% of the lowest course band); the lavender clover core (163,146,248, r/b 0.66) and rim band (158,139,241, r/b 0.65) fail and stay smooth. Earlier g>1.06r test missed the lowest course (its raw colour is 122,120,222).",
+  "region_note": "Studs only on the bell dome above the rim (up >= 0.6), per AGENTS.md regional studs: dome plate courses studded, rim, knobs, fringe, clover and the four oral-arm bundles smooth.",
+  "rebuild_note": "Not re-baked for the rebuild: the bell (the only studded region) is unchanged, so its stud finish is reused; the new parts stay smooth per the regional stud rule."
+ },
+ "rig": {
+  "blender_front": "+X",
+  "rig_name": "ClearbellRig",
+  "local_content": "SuperheroPetTemplatePilots",
+  "sockets": {},
+  "region_bones": {
+   "Arm{F,B}{S} / Arm{F,B}Mid{S} / Arm{F,B}Tip{S}": "Card: four oral-arm bundles that trail and sting from different sides; owner 29 Nov: they must read as a real jellyfish's four oral arms. Tripo's skeleton does not separate them, so each arm is carved by quadrant with two bends on its centreline (template regions).",
+   "Rim{S}, RimFront, RimBack": "Card rig note: flex the bell via two radial controls (L/R pair and front/back pair) for the pulsing float, which is both the jelly's travel and its expression; RimFront also tilts the front sensory knobs toward a target."
+  },
+  "region_bones_note": "Regions live in the template (bodyplans/medusa.json, each with its reason); nothing else moves on its own: dome, crown and clover core stay rigid on Body.",
+  "blender_front_note": "Tripo FBX faces Blender +X (clover core at +X, oral arms trail toward -X); measured on the mesh and the rig 29 Nov.",
+  "source_fbx": "D:/Roblox/SuperheroPets/pet-forge/S53/blender-rebuild/texture/Clearbell-textured.fbx",
+  "tripo_rigged": "D:/Roblox/SuperheroPets/pet-forge/S53/tripo/rig-1129/S53-rigged.fbx",
+  "tripo_rig_model_id": "01a22901-9786-7063-966e-591d8510f2ef",
+  "studs_per_unit": 2.8,
+  "maps": {
+   "Color": "D:/Roblox/SuperheroPets/pet-forge/S53/blender-rebuild/texture/Clearbell-BaseColor.png",
+   "Normal": "D:/Roblox/SuperheroPets/pet-forge/S53/blender-rebuild/texture/Clearbell-Normal.png",
+   "Roughness": "D:/Roblox/SuperheroPets/pet-forge/S53/blender-rebuild/texture/Clearbell-Roughness.png"
+  },
+  "sockets_note": "All sockets come from bodyplans/medusa.json v2: CastOrigin (below the manubrium), ArmTipFL/FR (front sting tips: M1 Unseen sting, E clones), RimFX (rim shimmer, F Vanish bubble-pop ring), PortraitAim (front of the bell), Label (above the crown), GroundFX (floor under the bell). 18 bones + 7 sockets = 25 of 26.",
+  "mirror_pivots": true,
+  "source_fbx_note": "Owner-approved Blender rebuild (29 Nov). Same bounds and front (+X) as the Tripo mesh, so the Tripo others skin transfers by nearest vertex; the bell takes exactly its old weights."
+ },
+ "motion": {
+  "kind": "medusa",
+  "rig": "ClearbellRig",
+  "lead_joint": "Rim{S}",
+  "lead_note": "Every move starts in the rim: the bell contracts or flares first, the body follows, and the four oral arms answer a beat later down each chain (Arm > ArmMid > ArmTip), each arm slightly out of phase.",
+  "cycle": {
+   "idle_s": 1.7,
+   "travel_s": 1.05
+  },
+  "breath": {
+   "amp": 0.02,
+   "period_s": 3.4
+  },
+  "pulse": {
+   "contract_deg": 18,
+   "flare_deg": 7,
+   "contract_share": 0.35,
+   "front_back_scale": 1.0,
+   "rise": 0.12,
+   "rise_travel": 0.18,
+   "arm_swing_deg": 12,
+   "arm_trail_deg": 6,
+   "arm_trail_travel_deg": 20,
+   "arm_lag": 0.6,
+   "mid_scale": 0.85,
+   "tip_scale": 1.1,
+   "travel_tilt_deg": 12,
+   "tilt_pulse_deg": 3,
+   "arm_in_deg": 6,
+   "arm_out_deg": 5,
+   "arm_phase": [
+    0.0,
+    0.35,
+    0.2,
+    0.55
+   ],
+   "arm_phase_note": "radians added to each arm's lag (FL, FR, BL, BR) so the four curtains never move as one plate"
+  },
+  "springs": {
+   "Body": 14,
+   "ArmF{S}": 10,
+   "ArmFMid{S}": 8,
+   "ArmFTip{S}": 6,
+   "ArmB{S}": 10,
+   "ArmBMid{S}": 8,
+   "ArmBTip{S}": 6,
+   "Rim{S}": 20,
+   "RimFront": 20,
+   "RimBack": 20
+  },
+  "hover": {
+   "studs": 0.6,
+   "note": "designs.json S53 rig note: float 0.6 above the ground root; the floor pivot is the outer arm tips, so the tips hang 0.6 studs clear."
+  },
+  "turn": {
+   "style": "bank",
+   "full_rate": 2.5,
+   "lean_deg": 12,
+   "arm_swing_deg": 16,
+   "arm_yaw_deg": 10,
+   "head_lead_deg": 0
+  },
+  "idle_accent": {
+   "name": "attend (incline the front rim)",
+   "period_s": 6.5,
+   "delay_s": 2.5,
+   "duration_s": 1.2,
+   "pose": {
+    "Body": [
+     -7,
+     0,
+     0
+    ],
+    "RimFront": [
+     -10,
+     0,
+     0
+    ],
+    "RimBack": [
+     6,
+     0,
+     0
+    ],
+    "ArmFTip{S}": [
+     -4.0,
+     0,
+     -8
+    ],
+    "ArmBTip{S}": [
+     4.0,
+     0,
+     -8
+    ]
+   },
+   "note": "Expression rule: with no eyes, Clearbell attends by tipping its bell and front sensory knobs toward what it notices while the arm tips flick out."
+  },
+  "recovery": {
+   "body_drop": 0.0,
+   "breath_amp": 0.03,
+   "breath_period_s": 2.6,
+   "pose": {
+    "Rim{S}": [
+     0,
+     0,
+     -6
+    ],
+    "RimFront": [
+     6,
+     0,
+     0
+    ],
+    "RimBack": [
+     -6,
+     0,
+     0
+    ],
+    "ArmF{S}": [
+     1.0,
+     0,
+     -6
+    ],
+    "ArmB{S}": [
+     7.0,
+     0,
+     -6
+    ],
+    "ArmFMid{S}": [
+     6.0,
+     0,
+     0
+    ],
+    "ArmBMid{S}": [
+     6.0,
+     0,
+     0
+    ],
+    "ArmFTip{S}": [
+     8.0,
+     0,
+     0
+    ],
+    "ArmBTip{S}": [
+     8.0,
+     0,
+     0
+    ],
+    "Body": [
+     3,
+     0,
+     0
+    ]
+   },
+   "note": "Bell relaxes slightly open, arms hang loose and slow; body_drop 0 because the hover hook already rests the tips at the float height (a drop would sink them)."
+  },
+  "secondary": [
+   {
+    "bone": "ArmFTip{S}",
+    "angles": [
+     0,
+     0,
+     -4
+    ],
+    "source": "listen"
+   },
+   {
+    "bone": "ArmBTip{S}",
+    "angles": [
+     0,
+     0,
+     -4
+    ],
+    "source": "listen"
+   }
+  ],
+  "casts": {
+   "S53BellDrop": {
+    "slot": 1,
+    "lead": "ArmF{S}",
+    "socket": "ArmTipFL",
+    "note": "interim (claude-pilot-medusa-1129, 29 Nov): authored for the template pilot so every slot has a distinct physical performance; the ability overhaul replaces it when S53's kit migrates (#1456, claude-ability-coordinator-1128)",
+    "timing": {
+     "clock": "server",
+     "beats": 4,
+     "note": "four stings from different sides: arms cock back and the bell flares, then the arms whip forward through the front gap as the rim snaps shut"
+    },
+    "windup": {
+     "ArmF{S}": [
+      25.0,
+      0,
+      -10
+     ],
+     "ArmB{S}": [
+      35.0,
+      0,
+      -10
+     ],
+     "ArmFMid{S}": [
+      20.0,
+      0,
+      0
+     ],
+     "ArmBMid{S}": [
+      20.0,
+      0,
+      0
+     ],
+     "ArmFTip{S}": [
+      24.0,
+      0,
+      0
+     ],
+     "ArmBTip{S}": [
+      24.0,
+      0,
+      0
+     ],
+     "Rim{S}": [
+      0,
+      0,
+      -8
+     ],
+     "RimFront": [
+      8,
+      0,
+      0
+     ],
+     "RimBack": [
+      -8,
+      0,
+      0
+     ],
+     "Body": [
+      6,
+      0,
+      0
+     ]
+    },
+    "follow": {
+     "ArmF{S}": [
+      -31.0,
+      0,
+      -6
+     ],
+     "ArmB{S}": [
+      -25.0,
+      0,
+      -6
+     ],
+     "ArmFMid{S}": [
+      -20.0,
+      0,
+      0
+     ],
+     "ArmBMid{S}": [
+      -20.0,
+      0,
+      0
+     ],
+     "ArmFTip{S}": [
+      -15.0,
+      0,
+      0
+     ],
+     "ArmBTip{S}": [
+      -15.0,
+      0,
+      0
+     ],
+     "Rim{S}": [
+      0,
+      0,
+      14
+     ],
+     "RimFront": [
+      -12,
+      0,
+      0
+     ],
+     "RimBack": [
+      12,
+      0,
+      0
+     ],
+     "Body": [
+      -8,
+      0,
+      0
+     ]
+    }
+   },
+   "S53GlassrainBank": {
+    "slot": 2,
+    "lead": "Rim{S}",
+    "socket": "RimFX",
+    "note": "interim (claude-pilot-medusa-1129, 29 Nov): authored for the template pilot so every slot has a distinct physical performance; the ability overhaul replaces it when S53's kit migrates (#1456, claude-ability-coordinator-1128)",
+    "timing": {
+     "clock": "server",
+     "beats": 1,
+     "note": "the bell opens wide and the arms spread to the six clone positions, then everything snaps inward to sting"
+    },
+    "windup": {
+     "Rim{S}": [
+      0,
+      0,
+      -12
+     ],
+     "RimFront": [
+      12,
+      0,
+      0
+     ],
+     "RimBack": [
+      -12,
+      0,
+      0
+     ],
+     "ArmF{S}": [
+      -16.0,
+      0,
+      -32
+     ],
+     "ArmB{S}": [
+      16.0,
+      0,
+      -32
+     ],
+     "ArmFMid{S}": [
+      -8.0,
+      0,
+      -16
+     ],
+     "ArmBMid{S}": [
+      8.0,
+      0,
+      -16
+     ],
+     "ArmFTip{S}": [
+      -5.0,
+      0,
+      -10
+     ],
+     "ArmBTip{S}": [
+      5.0,
+      0,
+      -10
+     ],
+     "Body": [
+      0,
+      0,
+      0
+     ]
+    },
+    "follow": {
+     "Rim{S}": [
+      0,
+      0,
+      16
+     ],
+     "RimFront": [
+      -15,
+      0,
+      0
+     ],
+     "RimBack": [
+      15,
+      0,
+      0
+     ],
+     "ArmF{S}": [
+      8.0,
+      0,
+      10
+     ],
+     "ArmB{S}": [
+      8.0,
+      0,
+      10
+     ],
+     "ArmFMid{S}": [
+      6.0,
+      0,
+      6
+     ],
+     "ArmBMid{S}": [
+      6.0,
+      0,
+      6
+     ],
+     "ArmFTip{S}": [
+      8.0,
+      0,
+      4
+     ],
+     "ArmBTip{S}": [
+      8.0,
+      0,
+      4
+     ]
+    }
+   },
+   "S53Anneal": {
+    "slot": 3,
+    "lead": "Rim{S}",
+    "socket": "RimFX",
+    "note": "interim (claude-pilot-medusa-1129, 29 Nov): authored for the template pilot so every slot has a distinct physical performance; the ability overhaul replaces it when S53's kit migrates (#1456, claude-ability-coordinator-1128)",
+    "timing": {
+     "clock": "server",
+     "beats": 1,
+     "note": "squeezes tight like a bubble about to pop, then bursts open (pop and stun) before it blinks away"
+    },
+    "windup": {
+     "Rim{S}": [
+      0,
+      0,
+      18
+     ],
+     "RimFront": [
+      -18,
+      0,
+      0
+     ],
+     "RimBack": [
+      18,
+      0,
+      0
+     ],
+     "ArmF{S}": [
+      10.0,
+      0,
+      8
+     ],
+     "ArmB{S}": [
+      10.0,
+      0,
+      8
+     ],
+     "ArmFMid{S}": [
+      6.0,
+      0,
+      6
+     ],
+     "ArmBMid{S}": [
+      6.0,
+      0,
+      6
+     ],
+     "ArmFTip{S}": [
+      6.0,
+      0,
+      4
+     ],
+     "ArmBTip{S}": [
+      6.0,
+      0,
+      4
+     ],
+     "Body": [
+      0,
+      0,
+      0
+     ]
+    },
+    "follow": {
+     "Rim{S}": [
+      0,
+      0,
+      -14
+     ],
+     "RimFront": [
+      14,
+      0,
+      0
+     ],
+     "RimBack": [
+      -14,
+      0,
+      0
+     ],
+     "ArmF{S}": [
+      -22.0,
+      0,
+      -32
+     ],
+     "ArmB{S}": [
+      10.0,
+      0,
+      -32
+     ],
+     "ArmFMid{S}": [
+      -9.0,
+      0,
+      -18
+     ],
+     "ArmBMid{S}": [
+      9.0,
+      0,
+      -18
+     ],
+     "ArmFTip{S}": [
+      -7.0,
+      0,
+      -14
+     ],
+     "ArmBTip{S}": [
+      7.0,
+      0,
+      -14
+     ]
+    }
+   },
+   "S53ViscosityFall": {
+    "slot": 4,
+    "lead": "Body",
+    "socket": "CastOrigin",
+    "note": "interim (claude-pilot-medusa-1129, 29 Nov): authored for the template pilot so every slot has a distinct physical performance; the ability overhaul replaces it when S53's kit migrates (#1456, claude-ability-coordinator-1128)",
+    "timing": {
+     "clock": "server",
+     "beats": 1,
+     "note": "leans back and gathers its arms, then lunges bell-first and sweeps both arms forward across the fan"
+    },
+    "windup": {
+     "Body": [
+      12,
+      0,
+      0
+     ],
+     "ArmF{S}": [
+      34.0,
+      0,
+      0
+     ],
+     "ArmB{S}": [
+      34.0,
+      0,
+      0
+     ],
+     "ArmFMid{S}": [
+      22.0,
+      0,
+      0
+     ],
+     "ArmBMid{S}": [
+      22.0,
+      0,
+      0
+     ],
+     "ArmFTip{S}": [
+      16.0,
+      0,
+      0
+     ],
+     "ArmBTip{S}": [
+      16.0,
+      0,
+      0
+     ],
+     "RimFront": [
+      8,
+      0,
+      0
+     ]
+    },
+    "follow": {
+     "Body": [
+      -18,
+      0,
+      0
+     ],
+     "ArmF{S}": [
+      -30.0,
+      18,
+      0
+     ],
+     "ArmB{S}": [
+      -30.0,
+      18,
+      0
+     ],
+     "ArmFMid{S}": [
+      -20.0,
+      10,
+      0
+     ],
+     "ArmBMid{S}": [
+      -20.0,
+      10,
+      0
+     ],
+     "ArmFTip{S}": [
+      -16.0,
+      0,
+      0
+     ],
+     "ArmBTip{S}": [
+      -16.0,
+      0,
+      0
+     ],
+     "RimFront": [
+      -12,
+      0,
+      0
+     ],
+     "RimBack": [
+      10,
+      0,
+      0
+     ]
+    }
+   },
+   "S53RainKiln": {
+    "slot": 5,
+    "lead": "ArmF{S}",
+    "socket": "GroundFX",
+    "note": "interim (claude-pilot-medusa-1129, 29 Nov): authored for the template pilot so every slot has a distinct physical performance; the ability overhaul replaces it when S53's kit migrates (#1456, claude-ability-coordinator-1128)",
+    "timing": {
+     "clock": "server",
+     "beats": 1,
+     "note": "hangs with the bell clenched and the arms trailing straight down, then drops: the bell opens like a parachute and the arms whip upward"
+    },
+    "windup": {
+     "Rim{S}": [
+      0,
+      0,
+      16
+     ],
+     "RimFront": [
+      -16,
+      0,
+      0
+     ],
+     "RimBack": [
+      16,
+      0,
+      0
+     ],
+     "ArmF{S}": [
+      22.0,
+      0,
+      4
+     ],
+     "ArmB{S}": [
+      22.0,
+      0,
+      4
+     ],
+     "ArmFMid{S}": [
+      14.0,
+      0,
+      0
+     ],
+     "ArmBMid{S}": [
+      14.0,
+      0,
+      0
+     ],
+     "ArmFTip{S}": [
+      10.0,
+      0,
+      0
+     ],
+     "ArmBTip{S}": [
+      10.0,
+      0,
+      0
+     ],
+     "Body": [
+      -4,
+      0,
+      0
+     ]
+    },
+    "follow": {
+     "Rim{S}": [
+      0,
+      0,
+      -14
+     ],
+     "RimFront": [
+      12,
+      0,
+      0
+     ],
+     "RimBack": [
+      -12,
+      0,
+      0
+     ],
+     "ArmF{S}": [
+      -24.0,
+      0,
+      -24
+     ],
+     "ArmB{S}": [
+      0.0,
+      0,
+      -24
+     ],
+     "ArmFMid{S}": [
+      -14.0,
+      0,
+      -8
+     ],
+     "ArmBMid{S}": [
+      -6.0,
+      0,
+      -8
+     ],
+     "ArmFTip{S}": [
+      -12.0,
+      0,
+      0
+     ],
+     "ArmBTip{S}": [
+      -12.0,
+      0,
+      0
+     ],
+     "Body": [
+      4,
+      0,
+      0
+     ]
+    }
+   }
+  }
+ },
+ "casts": [
+  "S53BellDrop",
+  "S53GlassrainBank",
+  "S53Anneal",
+  "S53ViscosityFall",
+  "S53RainKiln"
+ ],
+ "casts_source": "reference-analysis/build/production/pet-ability-overhaul/roster-2-mind-magic-and-reality.md (S53 Clearbell: M1 Unseen sting, E Now you see me, F Vanish, R Invisible wall, Q Nothing there)",
+ "kit": {
+  "source_note": "Template pilot 29 Nov. Image 1 is the S53 holo card front cropped to the jelly. Images 2-3 are the owner-approved PetReference3 Mesa Ram gameplay frames (1:09 and 1:14) used for Prismhorn kit 7, borrowed only for construction: broad overlapping courses with lifted edges and chunky toy depth.",
+  "pack_render": "D:/Roblox/SuperheroPets/pet-forge/S53/kit/pack-render.png",
+  "pack_render_source": {
+   "file": "D:/Roblox/SuperheroPets/holo-cards/fronts/S53.png",
+   "crop_xywh": [
+    110,
+    215,
+    555,
+    600
+   ]
+  },
+  "construction": [
+   {
+    "path": "D:/Roblox/SuperheroPets/pet-forge/Prismhorn-reference-only-prompt/02-mesa-ram-quarter.jpg",
+    "borrow": "the chunky toy-figure depth between stacked layers and how thick, physical edges break the outline",
+    "timestamp": "PetReference3 1:09"
+   },
+   {
+    "path": "D:/Roblox/SuperheroPets/pet-forge/Prismhorn-reference-only-prompt/03-mesa-ram-flank.jpg",
+    "borrow": "the way broad overlapping courses step down a body, each lower edge lifted over a thin darker seam, changing the outline",
+    "timestamp": "PetReference3 1:14"
+   }
+  ],
+  "identity": "Clearbell, a milky-blue moon jelly that turns invisible between stings",
+  "identity_borrow": "the milky-blue dome, the pale violet four-leaf clover core seen through the bell, the short fringe along the rim, the pale lavender ribbon oral arms and the navy outlines",
+  "form": "Hang Clearbell upright and still, as if floating, with no legs, eyes or face. A single wide domed bell fills the upper 55% of the height; its underside is a shallow concave underbell closed by a thick, firm rim band. From the centre of the underbell a short stalk splits into exactly four clearly separated oral-arm bundles, one in each diagonal quadrant: front-left, front-right, back-left and back-right, leaving a clear open gap between the two front bundles and between the two back bundles. Each bundle is a thick, tapering, frilled ribbon braid that hangs down and flares slightly outward, its tip curling gently backward, so in profile the arms trail behind the bell's leading edge. The bundle tips stay inside the bell's width. Run a short, chunky fringe of tapering tentacle lobes all the way around the rim, each lobe attached to the rim band and no longer than one fifth of the bell height, so the fringe reads as one continuous skirt rather than separate strands.",
+  "construction_text": "Build the dome from broad faceted milky-blue glass plates in three overlapping courses stepping down from the crown to the rim, each lower edge lifted slightly so a thin navy seam shows beneath it. Inside, under the plates, show an opaque pale cap and a raised pale violet four-leaf clover core, as a solid sculpted shape, not a painted pattern. Make the rim band a firm, thick ring with eight shallow notches. Give each oral-arm bundle a twisted, overlapping frill with a thick edge and a navy outline line running down each frill crest.",
+  "expression": "Clearbell has no eyes or mouth. It shows attention through its body: seat a small rounded pale violet sensory knob in each of the eight rim notches, with the two knobs flanking the front gap larger and set slightly forward, so the front of the jelly reads clearly. In profile, the dome courses, the rim band, the forward sensory knobs and the oral-arm bundles must each break the contour. Keep the front readable in single-color clay.",
+  "lead": "the front sensory knobs",
+  "baseline": "arm-tip baseline",
+  "lowest": "oral-arm tips",
+  "landmarks": [
+   "the bell crown",
+   "the rim band",
+   "the sensory knobs",
+   "the oral-arm tips"
+  ],
+  "margins": [
+   "the bell crown",
+   "the rim fringe",
+   "the oral-arm tips"
+  ],
+  "detail": "Show the thickness of the dome plate edges, the rim band and the oral-arm frills.",
+  "anatomy_checks": [
+   "exactly four separated oral-arm bundles in the four diagonal quadrants with an open gap at front and back",
+   "one continuous rim band with a short attached fringe",
+   "eight sensory knobs in the rim notches, the front two larger",
+   "no eyes, mouth, legs or limbs",
+   "bell occupies the upper 55% of the height"
+  ],
+  "size_studs": [
+   2.6,
+   2.8,
+   2.6
+  ],
+  "size_note": "designs.json card size (width x height x length).",
+  "symmetric": true,
+  "symmetry_reason": "left-right mirror symmetric (bilateral front/back cue from the trailing arm tips and the larger front sensory knobs)",
+  "expected_large_components": {},
+  "generator": "Codex CLI image_generation (owner ChatGPT allowance) via generate_sheets.py"
+ },
+ "placement": {
+  "roster": "S53 Clearbell (new ClearbellRig)",
+  "pack": "per designs.json Sovereign collection",
+  "drop": "per world drop tables",
+  "shop": "per pack",
+  "card_portrait": "existing S53 holo card art (4:5 and 2:3 via shared card renderer)",
+  "note": "No earlier body; the Tripo body is the first model."
+ },
+ "casts_note": "Full PetController action ids from designs.json (#2024): M1 S53BellDrop 'Unseen sting', E S53GlassrainBank 'Now you see me', F S53Anneal 'Vanish', R S53ViscosityFall 'Invisible wall', Q S53RainKiln 'Nothing there'.",
+ "gate": {
+  "static_bones": [
+   "Root"
+  ],
+  "note": "Root is the synthetic floor pivot (template bone, synthetic: true); the float and pulse move Body and below."
+ },
+ "rebuild": {
+  "approved": "owner, 29 Nov 2026 ('Approve, continue')",
+  "blend": "D:/Roblox/SuperheroPets/pet-forge/S53/blender-rebuild/Clearbell-rebuild.blend",
+  "notes": "D:/Roblox/SuperheroPets/pet-forge/S53/blender-rebuild/notes.md",
+  "limb_check": "D:/Roblox/SuperheroPets/pet-forge/S53/blender-rebuild/limb-check.json",
+  "texture": "D:/Roblox/SuperheroPets/pet-forge/S53/blender-rebuild/texture (texture_rebuild.py: bell keeps its Tripo texture and baked studs; new arms, crest beads, manubrium and fringe painted into free texels of the original UV map, flat normals, smooth roughness)"
+ }
+}

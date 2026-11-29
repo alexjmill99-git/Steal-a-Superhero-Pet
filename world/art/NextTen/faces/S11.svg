@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="512" height="512">
+  <title>Fogglass Frog face</title>
+  <rect x="24" y="95" width="338" height="790" rx="125" fill="#394C46"/>
+  <rect x="638" y="95" width="338" height="790" rx="125" fill="#394C46"/>
+  <ellipse cx="191" cy="484.5" rx="143" ry="334.5" fill="#E7A441"/>
+  <ellipse cx="809" cy="484.5" rx="143" ry="334.5" fill="#E7A441"/>
+  <ellipse cx="191.5" cy="476" rx="111.5" ry="287" fill="#FFD576"/>
+  <ellipse cx="808.5" cy="476" rx="111.5" ry="287" fill="#FFD576"/>
+  <rect x="84" y="392" width="226" height="250" rx="96" fill="#24282B"/>
+  <rect x="690" y="392" width="226" height="250" rx="96" fill="#24282B"/>
+  <ellipse cx="149" cy="305.5" rx="34" ry="69.5" fill="#FFFCE1"/>
+  <ellipse cx="741" cy="305.5" rx="34" ry="69.5" fill="#FFFCE1"/>
+  <ellipse cx="249" cy="639.5" rx="19" ry="41.5" fill="#CA762D"/>
+  <ellipse cx="837" cy="639.5" rx="19" ry="41.5" fill="#CA762D"/>
+  <polygon points="38,273 108,59 238,30 352,142 331,240 238,149 111,188" fill="#394C46"/>
+  <polygon points="962,273 892,59 762,30 648,142 669,240 762,149 889,188" fill="#394C46"/>
+  <ellipse cx="419.5" cy="785" rx="19.5" ry="44" fill="#394C46"/>
+  <ellipse cx="580.5" cy="785" rx="19.5" ry="44" fill="#394C46"/>
+</svg>

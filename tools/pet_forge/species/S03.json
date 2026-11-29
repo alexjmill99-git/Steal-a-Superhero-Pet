@@ -1,0 +1,37 @@
+{
+  "id": "S03",
+  "name": "Prismhorn",
+  "pipeline": "reference-only-skinned-tripo",
+  "approved_attempt": 7,
+  "views": "D:/Roblox/SuperheroPets/pet-forge/S03/kit/attempts/7/views",
+  "quad_master": "D:/Roblox/SuperheroPets/pet-forge/S03/tripo/reference-only-kit-7/tripo-textured/Prismhorn-A7-Tripo-Textured.fbx",
+  "glb": "D:/Roblox/SuperheroPets/pet-forge/S03/tripo/reference-only-kit-7/private-play/Prismhorn-rig.glb",
+  "mesh_position_face_uv_sha256": "5c4f21f5cc3f84f19fd68944405d269127bf59c18987e1c329e553c99e4e1bf3",
+  "fit_studs": 9.075,
+  "render_vertices": 12603,
+  "triangles": 11036,
+  "model_asset_id": "88457496025286",
+  "mesh_asset_id": "73744048762279",
+  "stud_surface": {
+    "size": 1024,
+    "color": "77203260136214",
+    "normal": "89881972126527",
+    "roughness": "118314803541311"
+  },
+  "pose_controller": "src/client/controllers/PetController.luau",
+  "cast_socket": {
+    "name": "CastOrigin",
+    "parent": "Head",
+    "rest_studs": [
+      0,
+      8.285475,
+      -2.314125
+    ]
+  },
+  "review": "D:/Roblox/SuperheroPets/pet-forge/S03/tripo/reference-only-kit-7/private-play/Prismhorn-private-play.mp4",
+  "cloud": {
+    "place_id": "80629123213061",
+    "saved_version": 194,
+    "integration_request": 332
+  }
+}

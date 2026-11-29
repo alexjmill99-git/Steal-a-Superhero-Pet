@@ -1,0 +1,173 @@
+{
+ "id": "S45",
+ "name": "Starlace",
+ "budget": {
+  "cap_credits": 150,
+  "rule": "template pilot (owner decision 29 Nov): 100 mesh, 10 texture, 20 rig, +20 for one rig retry only after a coordinator-reviewed rig-retry.md",
+  "spent_credits": 130
+ },
+ "calls": [
+  {
+   "stage": "S2 mesh",
+   "tool": "tripo_multiview_to_model",
+   "task_id": "01a228eb-f270-7a1f-b8da-991a35d059a1",
+   "idempotency_key": "S45-k7-1129-mesh-1",
+   "submitted": "2026-11-29T20:08:01Z",
+   "quote_credits": 100,
+   "charge_credits": 100,
+   "charge_note": "P2 Quad quote; account balance 22185 read in Tripo web at 20:15Z, shared by 13 pilots, so a per-call charge could not be isolated",
+   "status": "success",
+   "finished": "2026-11-29T20:09:44Z",
+   "model_id": "01a228ed-8633-780a-a279-cf318363e32b",
+   "outputs": "D:/Roblox/SuperheroPets/pet-forge/S45/tripo/mesh-1/ (S45-k7-mesh1-quad.fbx, S45-k7-mesh1.glb, qa/)",
+   "silhouette_qa": {
+    "front": 0.8889,
+    "left": 0.8063,
+    "back": 0.8076,
+    "right": 0.8001,
+    "back_aspect_error": 0.082,
+    "gate": "FAIL (back < 0.85)",
+    "rump_face": "none"
+   },
+   "free_retry": "Chrome Retry Selection on the pectorals not possible: MCP-generated models do not appear in the Tripo web Assets or 3D Workspace lists (checked 20:15Z). Chrome used only for that check; tab closed."
+  },
+  {
+   "stage": "S4 texture",
+   "tool": "tripo_texture_model",
+   "task_id": "01a228ff-afff-79bf-b4e4-ef932000074f",
+   "idempotency_key": "S45-k7-1129-texture-1",
+   "source_model_id": "01a228ed-8633-780a-a279-cf318363e32b",
+   "settings": {
+    "texture_quality": "standard (2K)",
+    "delight": true,
+    "images": "same uploads and slot mapping as the mesh (front=front.png, left=right.png muzzle LEFT, back=back.png, right=left.png muzzle RIGHT)"
+   },
+   "submitted": "2026-11-29T20:29:35Z",
+   "quote_credits": 10,
+   "charge_credits": 10,
+   "status": "success",
+   "finished": "2026-11-29T20:30:06Z",
+   "model_id": "01a22900-2bbe-74aa-9c42-591273122ba6",
+   "charge_note": "quote; shared account balance cannot isolate per-call charges"
+  },
+  {
+   "stage": "S4 export",
+   "tool": "tripo_export_model",
+   "task_id": "01a22901-9028-7a16-a1fd-703f16e0d5a0",
+   "idempotency_key": "S45-k7-1129-texfbx-1",
+   "export_id": "01a22901-a5e1-7ca5-bbbb-dd113fc4a8ba",
+   "settings": {
+    "format": "fbx",
+    "texture_packaging": "zip",
+    "export_orientation": "-y",
+    "texture_size": 2048
+   },
+   "quote_credits": 0,
+   "charge_credits": 0
+  },
+  {
+   "stage": "S4 rig",
+   "tool": "tripo_rig_model",
+   "task_id": "01a22903-a96b-7b31-baf8-4205029fa531",
+   "idempotency_key": "S45-k7-1129-rig-serpentine-1",
+   "source_model_id": "01a22900-2bbe-74aa-9c42-591273122ba6",
+   "topology": "serpentine",
+   "spec": "tripo (default)",
+   "submitted": "2026-11-29T20:33:55Z",
+   "quote_credits": 20,
+   "charge_credits": 20,
+   "status": "success",
+   "finished": "2026-11-29T20:34:15Z",
+   "model_id": "01a22903-f733-7c3f-8a65-dac2e6a559bf",
+   "charge_note": "quote; shared account balance"
+  },
+  {
+   "stage": "S4 rig export",
+   "tool": "tripo_export_model",
+   "task_id": "01a22904-5ac0-7d81-bab9-f45bf060af43",
+   "idempotency_key": "S45-k7-1129-rigfbx-1",
+   "export_id": "01a22904-7a12-7498-8da1-beecb10e6a32",
+   "settings": {
+    "format": "fbx",
+    "texture_packaging": "zip",
+    "export_orientation": "-y"
+   },
+   "quote_credits": 0,
+   "charge_credits": 0
+  }
+ ],
+ "pre_generation_log": [
+  {
+   "intent": "S45-k7-1129-mesh-1",
+   "logged": "2026-11-29",
+   "kit": "D:/Roblox/SuperheroPets/pet-forge/S45/kit/views (agent_pick attempt 10, profiles swapped back to kit convention)",
+   "slots": {
+    "front": {
+     "file": "front.png",
+     "muzzle": "toward the viewer",
+     "sha256": "54cc13a0f79c008ce502bc6c369562bc84430a133b605a9af397986c2b7f3af1",
+     "bytes": 42700
+    },
+    "left": {
+     "file": "right.png",
+     "muzzle": "points LEFT (measured from mask)",
+     "sha256": "f2ba2a32820c9061a2982ab576688a145c78cb7c49290b8d614afe2d655f1903",
+     "bytes": 84573
+    },
+    "back": {
+     "file": "back.png",
+     "muzzle": "away from the viewer",
+     "sha256": "d52810f7e67b69907cf850ffd7290fc10a0c719796abcf68769ada336ae30e0b",
+     "bytes": 39042
+    },
+    "right": {
+     "file": "left.png",
+     "muzzle": "points RIGHT (measured from mask)",
+     "sha256": "f3f27dd2ba2c2836c462aef17a9cf0c3e428e9645518a20418426c52ddc8d38b",
+     "bytes": 83558
+    }
+   },
+   "settings": {
+    "family": "smart_mesh",
+    "model_version": "Nexus-v2.0-20260801",
+    "quad": true,
+    "face_limit": 5000,
+    "texture": false
+   },
+   "quote_credits": 100
+  }
+ ],
+ "status": "integrated (cloud v222)",
+ "deviations": [
+  {
+   "gate": "S2 back-view IoU",
+   "value": 0.8076,
+   "threshold": 0.85,
+   "cause": "pectoral fins angled below the belly; bbox fit shifts the silhouette",
+   "decision": "owner accepted at 0.808, 29 Nov",
+   "by": "owner via claude-template-pilots-coord-1129"
+  }
+ ],
+ "s8": {
+  "approved": "owner approved integrating the 4-eel pack into 80629123213061 (relayed by claude-template-pilots-coord-1129, bridge #2155, 29 Nov)",
+  "uploads": {
+   "rig_model": "115315269899267",
+   "color": "86700532582416",
+   "normal": "85507804420125",
+   "roughness": "126294281702521",
+   "receipts": "tools/pet_forge/species/S45-batch-receipts.json"
+  },
+  "cloud_build": "D:/Roblox/SuperheroPets/pet-forge/S45/scripts/cloud_build.luau (apply), cloud_read.luau, cloud_rollback.luau",
+  "cloud": {
+   "place": 80629123213061,
+   "request": 562,
+   "saved_version": 222,
+   "note": "version note failed text moderation; save confirmed and reconciled",
+   "verified": "fresh main-place Play: pack equips, hover 1.10, formation and echo"
+  },
+  "checkout": [
+   "world/art/Pilots/StarlacePackRig.rbxmx (from cloud lead dump via scripts/cloud_to_rbxmx.py)",
+   "code.project.json ReplicatedStorage.StarlacePackRig mapping"
+  ]
+ }
+}

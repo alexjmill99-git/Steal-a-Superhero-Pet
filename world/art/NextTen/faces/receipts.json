@@ -1,0 +1,56 @@
+{
+  "creatorGroupId": "4515569",
+  "privacy": "Restricted",
+  "faces": {
+    "S04": {
+      "displayName": "Slipstream Hare",
+      "assetId": "139935545384412",
+      "moderation": "Approved"
+    },
+    "S05": {
+      "displayName": "Mistcloak Skunk",
+      "assetId": "120905949558994",
+      "moderation": "Approved"
+    },
+    "S06": {
+      "displayName": "Tuning Fork Fennec",
+      "assetId": "92882501240456",
+      "moderation": "Approved"
+    },
+    "S07": {
+      "displayName": "Switchstep Gecko",
+      "assetId": "76933027887959",
+      "moderation": "Approved"
+    },
+    "S08": {
+      "displayName": "Rivetclaw Badger",
+      "assetId": "139297402067596",
+      "moderation": "Approved"
+    },
+    "S09": {
+      "displayName": "Frostveil Fox",
+      "assetId": "107550438858718",
+      "moderation": "Approved"
+    },
+    "S10": {
+      "displayName": "Voltquill Porcupine",
+      "assetId": "82573168353868",
+      "moderation": "Approved"
+    },
+    "S11": {
+      "displayName": "Fogglass Frog",
+      "assetId": "138313182958690",
+      "moderation": "Approved"
+    },
+    "S12": {
+      "displayName": "Keelback Turtle",
+      "assetId": "120690566796900",
+      "moderation": "Approved"
+    },
+    "S13": {
+      "displayName": "Haildrum Woodpecker",
+      "assetId": "122402188587539",
+      "moderation": "Approved"
+    }
+  }
+}

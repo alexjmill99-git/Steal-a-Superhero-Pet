@@ -1,0 +1,613 @@
+{
+  "Energy_ArcCrawl_core.png": {
+    "hash": "cd5aa264b82360e01a47bcbbe93b18bf91578a835b40e25526de0cc1597baaa9",
+    "operation": "operations/8f1d93c9-f96d-4e34-b6f1-007140bd9f6d",
+    "system": "Energy/ArcCrawl",
+    "pass": "core",
+    "assetId": "122293056271209"
+  },
+  "Energy_ArcCrawl_emissive.png": {
+    "hash": "644d02d0681050cb56c8e56adfe8ae309669990bd75e876da5070e57aad0c814",
+    "operation": "operations/99645628-4d98-4f64-b1ae-f75dc9a06676",
+    "system": "Energy/ArcCrawl",
+    "pass": "emissive",
+    "assetId": "111390296641060"
+  },
+  "Energy_ArcCrawl_dark.png": {
+    "hash": "00822654d14210157e80762ca788552d081743c4e7cb0f4cbe210bfd7ab9be79",
+    "operation": "operations/bd04abee-dc37-4061-92f2-f2fa34ec17f3",
+    "system": "Energy/ArcCrawl",
+    "pass": "dark",
+    "assetId": "91603592803804"
+  },
+  "Energy_BeamStrip_core.png": {
+    "hash": "72a66b4c1274aa05331a98d2934d13c7422f446b0f6b30bbdd3b500dba70beab",
+    "operation": "operations/e5616057-5071-4145-b440-83ae74458829",
+    "system": "Energy/BeamStrip",
+    "pass": "core",
+    "assetId": "138845325808910"
+  },
+  "Energy_BeamStrip_emissive.png": {
+    "hash": "f238edf19c5734615f36291194f18266f25d2ac57665f4e9aca6724dc857f294",
+    "operation": "operations/ad307154-a4b4-4412-9b95-fbe8e97738d8",
+    "system": "Energy/BeamStrip",
+    "pass": "emissive",
+    "assetId": "132014154807307"
+  },
+  "Energy_BeamStrip_dark.png": {
+    "hash": "d46e79f81eb0c436fb2fa0211345a93302d40fb4ac55c89e371593f2a0da41b7",
+    "operation": "operations/98b32ac1-98b8-4640-bd9d-472d7f0ea6e3",
+    "system": "Energy/BeamStrip",
+    "pass": "dark",
+    "assetId": "72819572681224"
+  },
+  "Energy_BoltStrike_core.png": {
+    "hash": "e810e037b444a40572f014afc4846a4f3f442e04731fa9ef27706c30bba9be8b",
+    "operation": "operations/81ea90e2-8dce-4c8a-bd52-70663263091d",
+    "system": "Energy/BoltStrike",
+    "pass": "core",
+    "assetId": "85219320018342"
+  },
+  "Energy_BoltStrike_emissive.png": {
+    "hash": "4d40c801a5815747e8b03358f5ec1204aab3dc4eb088b09c0aa684d97a5e4595",
+    "operation": "operations/e19a9dfa-053e-4735-9118-9310d7450c66",
+    "system": "Energy/BoltStrike",
+    "pass": "emissive",
+    "assetId": "99269375473462"
+  },
+  "Energy_BoltStrike_dark.png": {
+    "hash": "1e47df7b63f5196119e669f0e3795f2007108fa53b5b1cbd5a63275690811286",
+    "operation": "operations/dfe5631d-7aee-4da7-ae16-dc6d4d1a0d2e",
+    "system": "Energy/BoltStrike",
+    "pass": "dark",
+    "assetId": "94669589480764"
+  },
+  "Energy_BoltStrip_core_1.png": {
+    "hash": "8a33c11de629021815a8085ffec700d3440bafdc4baaf5443fef6a460199adbd",
+    "operation": "operations/80335b52-cf83-4a4e-a6e1-3361e1d48a2a",
+    "system": "Energy/BoltStrip",
+    "pass": "core",
+    "assetId": "104343037690306"
+  },
+  "Energy_BoltStrip_core_2.png": {
+    "hash": "88d76fd15f31702f1db0fdf23b1014e26bd341c54524b6f6835de2896f7d3f40",
+    "operation": "operations/99eec257-8a87-4ded-8f31-cf79a4f54e7c",
+    "system": "Energy/BoltStrip",
+    "pass": "core",
+    "assetId": "135349152901576"
+  },
+  "Energy_BoltStrip_core_3.png": {
+    "hash": "76568050ba5be19bc39dd21b1333b21367777f008105eadcf39d86ded02c87ee",
+    "operation": "operations/f6f157d2-2687-4c36-b335-63e654606f14",
+    "system": "Energy/BoltStrip",
+    "pass": "core",
+    "assetId": "140284708959691"
+  },
+  "Energy_BoltStrip_core_4.png": {
+    "hash": "3638b5a737bc03057f65e268408bdee0622850adade0225ac57a84bee9883789",
+    "operation": "operations/4063f0fd-c65f-4ff1-a9b6-4637e8b191d0",
+    "system": "Energy/BoltStrip",
+    "pass": "core",
+    "assetId": "83206495216305"
+  },
+  "Energy_BoltStrip_emissive_1.png": {
+    "hash": "3edecba62a0104463a0ead0009d3dee7c40e3b1d271c833f7c2a7baae5d74aec",
+    "operation": "operations/c47af8f5-2d52-4372-91c0-dadf49a100ee",
+    "system": "Energy/BoltStrip",
+    "pass": "emissive",
+    "assetId": "111744189146914"
+  },
+  "Energy_BoltStrip_emissive_2.png": {
+    "hash": "4972419233d0eda8bb69f7fbc9a583e17f418f95564e5c1718be06f4f15bae3a",
+    "operation": "operations/6141f441-9e7a-4548-b91c-f63100962911",
+    "system": "Energy/BoltStrip",
+    "pass": "emissive",
+    "assetId": "72966673941357"
+  },
+  "Energy_BoltStrip_emissive_3.png": {
+    "hash": "d1c783d6543b9cd9510b5b6129bf2bd2a1a749de2ec2f55352d3e6ffbb3d5c48",
+    "operation": "operations/f049612d-15f4-401a-82cf-f3f7460b491d",
+    "system": "Energy/BoltStrip",
+    "pass": "emissive",
+    "assetId": "87548678994958"
+  },
+  "Energy_BoltStrip_emissive_4.png": {
+    "hash": "a2872742e3b04b0abcd3ff38645e9cccaadffbb510da17cb61dd4ca146c9cbf9",
+    "operation": "operations/ec4f2cd4-b5fd-438d-9902-34f2657d8334",
+    "system": "Energy/BoltStrip",
+    "pass": "emissive",
+    "assetId": "91110551053453"
+  },
+  "Energy_BoltStrip_dark_1.png": {
+    "hash": "f781a455b24acab2c77926e4c23b3ca3aec3f8091de8a208aa18a60a4d0ece80",
+    "operation": "operations/bc8dff46-7b12-4ce1-b97e-40bbee333ea0",
+    "system": "Energy/BoltStrip",
+    "pass": "dark",
+    "assetId": "125387831383261"
+  },
+  "Energy_BoltStrip_dark_2.png": {
+    "hash": "fa1878ab6a1d92a08c34acef72d8150042ae42f63914609b345c02f92bcd4f03",
+    "operation": "operations/dac4a95e-ed8d-40e8-a905-158dd8ce8430",
+    "system": "Energy/BoltStrip",
+    "pass": "dark",
+    "assetId": "84656878382987"
+  },
+  "Energy_BoltStrip_dark_3.png": {
+    "hash": "456d47a0eb1f1c3c747b1e2cb67dec95e6ec97fb9f995e86ce30f09dae6e798d",
+    "operation": "operations/98323ff7-a52c-47b4-a589-eebee61cc963",
+    "system": "Energy/BoltStrip",
+    "pass": "dark",
+    "assetId": "118533818627309"
+  },
+  "Energy_BoltStrip_dark_4.png": {
+    "hash": "f604896795a1ba72b552fef707308bcceeec5e007f9c069d673cdd3e71fc6c1a",
+    "operation": "operations/aaf23952-44b6-4862-a19b-ba397a40c962",
+    "system": "Energy/BoltStrip",
+    "pass": "dark",
+    "assetId": "70833082375579"
+  },
+  "Energy_ChargeOrb_core.png": {
+    "hash": "23d56c12b024fc8471b3e4b04d34108f390c687ceb4169036c4820bdb64c8c76",
+    "operation": "operations/ea4ba0c4-e15b-41ca-a143-3b63819a0cea",
+    "system": "Energy/ChargeOrb",
+    "pass": "core",
+    "assetId": "87631306993554"
+  },
+  "Energy_ChargeOrb_emissive.png": {
+    "hash": "188848eb0889439189e600013f0b254abfddd6a94725faa56c503e83fe9df491",
+    "operation": "operations/aafe7418-37b7-4779-8ac3-2dd521670ccb",
+    "system": "Energy/ChargeOrb",
+    "pass": "emissive",
+    "assetId": "110816333498774"
+  },
+  "Energy_ChargeOrb_dark.png": {
+    "hash": "67a973a5dfecb8ff0cca895181649731e5528893cf7a922abb8566a6b4cfa7d9",
+    "operation": "operations/9fe240eb-0372-4e99-95f1-7a49a7bdcb52",
+    "system": "Energy/ChargeOrb",
+    "pass": "dark",
+    "assetId": "133064466569103"
+  },
+  "Energy_EnergyImpact_core.png": {
+    "hash": "f603987a38c3ba8acffb1e1c6827cbfcc5a94917f6d3b3e649b699d10151f528",
+    "operation": "operations/4fbbb6fc-8966-4379-8370-c0f6c8e8d433",
+    "system": "Energy/EnergyImpact",
+    "pass": "core",
+    "assetId": "117410539475669"
+  },
+  "Energy_EnergyImpact_emissive.png": {
+    "hash": "2ad00c5a260e0c260872c8a2d4697b786870a55333b6c20d44a5676ad4207298",
+    "operation": "operations/1ec22252-682d-4600-9868-11308b634c67",
+    "system": "Energy/EnergyImpact",
+    "pass": "emissive",
+    "assetId": "133836726761074"
+  },
+  "Energy_EnergyImpact_dark.png": {
+    "hash": "eec61a2e702c827a41d4a47e5320704687dc18bbd2259ed176a423107fa93437",
+    "operation": "operations/69e56a67-bf33-4f97-ab07-b14489b2aac4",
+    "system": "Energy/EnergyImpact",
+    "pass": "dark",
+    "assetId": "116252175123572"
+  },
+  "Energy_EnergyMotes_core.png": {
+    "hash": "991d8ce1708f3d4c340f7881eebbbcc5428c2326a9d1daf9247250b3825f8f3b",
+    "operation": "operations/e2527c61-b17d-4ddd-8a07-0eb561bafaff",
+    "system": "Energy/EnergyMotes",
+    "pass": "core",
+    "assetId": "109334253299305"
+  },
+  "Energy_EnergyMotes_emissive.png": {
+    "hash": "398df29a157ef91aacc54059cfeae10c0c1ea96a37510c97e8a8f1aa14cd1996",
+    "operation": "operations/7b579212-7401-4f56-b80f-5daec32f77d3",
+    "system": "Energy/EnergyMotes",
+    "pass": "emissive",
+    "assetId": "104927566645919"
+  },
+  "Energy_EnergyMotes_dark.png": {
+    "hash": "8cb34a5ff660fad1378baf19ce6a91d0f6427cbab395471d95d8b0524a2ee871",
+    "operation": "operations/08dfc3a9-848c-4f95-97d0-cb86e4f5f6b4",
+    "system": "Energy/EnergyMotes",
+    "pass": "dark",
+    "assetId": "70767510548146"
+  },
+  "Energy_HelixStrip_core.png": {
+    "hash": "1bfc7244d886c9116e48802c0b5113a5ee8401730b7a7caec27f8d2c17d2a116",
+    "operation": "operations/4bd92796-e6fe-4b44-b21a-6eff3f60243d",
+    "system": "Energy/HelixStrip",
+    "pass": "core",
+    "assetId": "86469757320390"
+  },
+  "Energy_HelixStrip_emissive.png": {
+    "hash": "1755dd7cca1b64adcc5626b2670af956f8337553a32499e0e75e0f7b1c347143",
+    "operation": "operations/ed3dcd81-fdef-4fff-a964-7182d956d5dc",
+    "system": "Energy/HelixStrip",
+    "pass": "emissive",
+    "assetId": "83202088167495"
+  },
+  "Energy_HelixStrip_dark.png": {
+    "hash": "cceb6a32fd0f76cd9c8352c4a32da10ca456ff3be2e96379e22c1f0ce1e9acc7",
+    "operation": "operations/f37374eb-a302-4c23-b387-fdf61823d447",
+    "system": "Energy/HelixStrip",
+    "pass": "dark",
+    "assetId": "128797501638889"
+  },
+  "Energy_MuzzleFlare_core.png": {
+    "hash": "5df1bdf88b5eb7311c307f5afb0a50f8649c47c59d4ec2678f4653aebf72ba2a",
+    "operation": "operations/0da28a67-e2bf-4112-871b-4608f1881c50",
+    "system": "Energy/MuzzleFlare",
+    "pass": "core",
+    "assetId": "111341370313296"
+  },
+  "Energy_MuzzleFlare_emissive.png": {
+    "hash": "926cda48d64caad49d25abee68209ad87e5bffd151d8e98d25dba0a9f450860a",
+    "operation": "operations/b7ad1d64-949e-4402-a7b5-52eda8d521a2",
+    "system": "Energy/MuzzleFlare",
+    "pass": "emissive",
+    "assetId": "86709538558778"
+  },
+  "Energy_MuzzleFlare_dark.png": {
+    "hash": "181ad1e0c5d06d35e0f1446e1aa745b18985b612a7fb84bfad2f6f79a74d0ff1",
+    "operation": "operations/f779094e-e1dc-4b4a-85bb-f81709a48d8d",
+    "system": "Energy/MuzzleFlare",
+    "pass": "dark",
+    "assetId": "80372491009801"
+  },
+  "Energy_PlasmaShell_core_1.png": {
+    "hash": "a32339bf89c541e80115bfd55cc6477f3dabd44db20bb4409a98d29c3f40d2cf",
+    "operation": "operations/b1373877-6213-4a7e-910c-e2523c320b9e",
+    "system": "Energy/PlasmaShell",
+    "pass": "core",
+    "assetId": "129703465448319"
+  },
+  "Energy_PlasmaShell_core_2.png": {
+    "hash": "e2dd8cc91cc1a56ff51ef99be9ec859d391a0a799946ac5e44cb2a56cd3b6da3",
+    "operation": "operations/c2346c0a-0f45-499f-b1bc-feb1ae97eb8a",
+    "system": "Energy/PlasmaShell",
+    "pass": "core",
+    "assetId": "118950737231388"
+  },
+  "Energy_PlasmaShell_emissive_1.png": {
+    "hash": "f6594f64c12acf3e36d7ea63f9d23ed4d661673ab87f8e9330f4e243e5e79d5a",
+    "operation": "operations/5f90eac0-0777-496a-be75-44ff7c5a6a7f",
+    "system": "Energy/PlasmaShell",
+    "pass": "emissive",
+    "assetId": "77413431679395"
+  },
+  "Energy_PlasmaShell_emissive_2.png": {
+    "hash": "cd20e51c3dd634a48f038d096b3a7c958530d99e5cb510733d28b3d32d4882a7",
+    "operation": "operations/2f5b2359-0335-4171-9bdc-7de85a852e44",
+    "system": "Energy/PlasmaShell",
+    "pass": "emissive",
+    "assetId": "137258743239985"
+  },
+  "Energy_PlasmaShell_dark_1.png": {
+    "hash": "73298f8cbbc35a4fe4048eaa466ceac32a8ae7d5a7e95c167216d2ececf1adbc",
+    "operation": "operations/52f4db75-9b87-4092-9d3d-284e586595f4",
+    "system": "Energy/PlasmaShell",
+    "pass": "dark",
+    "assetId": "132077652476160"
+  },
+  "Energy_PlasmaShell_dark_2.png": {
+    "hash": "44eab7b9ae456e9d5a62b6d3f960b3e689c1bed83a880f9ddfd445d2f7aeb297",
+    "operation": "operations/4c3ae779-aade-4e4c-894b-7aaa5b2b3595",
+    "system": "Energy/PlasmaShell",
+    "pass": "dark",
+    "assetId": "114219374731688"
+  },
+  "Energy_RingPulse_core.png": {
+    "hash": "36d58a9db89dd1626f842c487b090daff2e2743750032f176acd5259ba823907",
+    "operation": "operations/fe528ed8-344e-4212-9c74-dc50c6a20ca1",
+    "system": "Energy/RingPulse",
+    "pass": "core",
+    "assetId": "90199158857082"
+  },
+  "Energy_RingPulse_emissive.png": {
+    "hash": "57b9b3ca65f8c0e2f4e32f5a6041c361a559e7ca32c2c17c81946c5ddc70c662",
+    "operation": "operations/ba681a0c-4ec1-4f68-bf6b-8c1f733b61ed",
+    "system": "Energy/RingPulse",
+    "pass": "emissive",
+    "assetId": "89611416294568"
+  },
+  "Energy_RingPulse_dark.png": {
+    "hash": "bb32b5b1b3fcea0d71490c1ec2b170a4673d01238042d5dfa747f654487d99c4",
+    "operation": "operations/53102da4-41d8-43c6-87d8-565b2da375c0",
+    "system": "Energy/RingPulse",
+    "pass": "dark",
+    "assetId": "134886044876329"
+  },
+  "Energy_RingTunnelStrip_core.png": {
+    "hash": "552f66937dabc268860663defcacb985477348882732658feb237996401cf819",
+    "operation": "operations/f9689700-bff5-4761-8f02-90cc1a7cbef3",
+    "system": "Energy/RingTunnelStrip",
+    "pass": "core",
+    "assetId": "114690560254026"
+  },
+  "Energy_RingTunnelStrip_emissive.png": {
+    "hash": "03cb85995e0ab230a12895611a610b4f7a9ceb97da3e91388e7c0cc736613b1d",
+    "operation": "operations/91691066-ca78-4a44-8662-2df597a77a36",
+    "system": "Energy/RingTunnelStrip",
+    "pass": "emissive",
+    "assetId": "118827153961733"
+  },
+  "Energy_RingTunnelStrip_dark.png": {
+    "hash": "827fbfa578ca8de8790b35ed6ee0c15d6f4d2431a6e4c887d6b88d4dfa76830b",
+    "operation": "operations/64f6a710-1c28-4959-a6a9-a14912d0fddb",
+    "system": "Energy/RingTunnelStrip",
+    "pass": "dark",
+    "assetId": "103133328704827"
+  },
+  "Energy_SparkShower_core.png": {
+    "hash": "4d2dffa9adf838bce4c4573f5cf87cf70c5ef37e8163418a97a1b06ce3c05293",
+    "operation": "operations/db77f0d7-5ba4-4952-a987-f235eab32586",
+    "system": "Energy/SparkShower",
+    "pass": "core",
+    "assetId": "105746109932623"
+  },
+  "Energy_SparkShower_emissive.png": {
+    "hash": "0b7b6c5b358ef010207e1f3c57b9cf2d3cc76d1dd3b5af16255340fcd0134a33",
+    "operation": "operations/735a2179-2cfb-46fc-846d-01c99149440d",
+    "system": "Energy/SparkShower",
+    "pass": "emissive",
+    "assetId": "101154886585463"
+  },
+  "Energy_SparkShower_dark.png": {
+    "hash": "9974a276a929d036b5560fb7cea9af095c32f47a36301e90913ab3d75bcbddc4",
+    "operation": "operations/4521287f-bbb0-4967-a153-8187fa68180d",
+    "system": "Energy/SparkShower",
+    "pass": "dark",
+    "assetId": "92486112105957"
+  },
+  "Energy_Starburst_core_1.png": {
+    "hash": "4d612144959182d175a4d8bad0373006aeb7a3b74373f90e43ed6c74b36f5033",
+    "operation": "operations/3d28e9be-ce32-4206-81d8-8df5396b7352",
+    "system": "Energy/Starburst",
+    "pass": "core",
+    "assetId": "77337859822627"
+  },
+  "Energy_Starburst_core_2.png": {
+    "hash": "db3e05ccd5b6d87fcc47e1ee6d3fd5a68edb59c80560fb3616af9257814807a4",
+    "operation": "operations/fb4ac065-0b0d-48cf-8074-18e0f836178b",
+    "system": "Energy/Starburst",
+    "pass": "core",
+    "assetId": "80055131837186"
+  },
+  "Energy_Starburst_emissive_1.png": {
+    "hash": "15300bf0fcf2eea2511c2a1d48ea58962c851039be526021cf3b0961a89527ef",
+    "operation": "operations/895bc175-aa6a-403f-84f7-c8e19114b726",
+    "system": "Energy/Starburst",
+    "pass": "emissive",
+    "assetId": "108801938855005"
+  },
+  "Energy_Starburst_emissive_2.png": {
+    "hash": "a0c4efd83d1152c23f4961d9f04bce157cce72f7af710733bcacd96b9d82a7c6",
+    "operation": "operations/e2dbea86-9e6b-4fb1-ab49-da286986105e",
+    "system": "Energy/Starburst",
+    "pass": "emissive",
+    "assetId": "124282436074192"
+  },
+  "Energy_Starburst_dark_1.png": {
+    "hash": "56ee52a805e1a4fc116a880c5dd1465f17bb4f1336ca05d48c58c479863de48a",
+    "operation": "operations/c3b0a237-c721-4b68-b57d-2d50366141ea",
+    "system": "Energy/Starburst",
+    "pass": "dark",
+    "assetId": "132487824394976"
+  },
+  "Energy_Starburst_dark_2.png": {
+    "hash": "1474a57d25dfe89dfd0e81762e1dd88a406b9cf90161d34170cb9bdc8304be9d",
+    "operation": "operations/c5ad5f72-3657-4fdd-b261-2e30ba94753d",
+    "system": "Energy/Starburst",
+    "pass": "dark",
+    "assetId": "82951453568791"
+  },
+  "Impact_BrickBurst_emissive.png": {
+    "hash": "d30865cb6fa4bf952c051dc6f804542a3af227579edd4ef3bc3064ff18b0370a",
+    "operation": "operations/90a84325-bf83-4ef2-a7e6-094c15a42320",
+    "system": "Impact/BrickBurst",
+    "pass": "emissive",
+    "assetId": "86221730628232"
+  },
+  "Impact_BrickBurst_dark.png": {
+    "hash": "a442cb0890f5289f580621543ee629d93574b6c1036aee510c682673f90cf14d",
+    "operation": "operations/d222118a-2b48-43ef-a113-a37f641d4b5c",
+    "system": "Impact/BrickBurst",
+    "pass": "dark",
+    "assetId": "129251416082825"
+  },
+  "Impact_CraterRim_emissive.png": {
+    "hash": "4c516c904e0d8b812da01839e55fbc8bf10528528000a8206c76bc174c19612a",
+    "operation": "operations/b3eac6c1-8af0-42ba-992d-b62c1725a7ae",
+    "system": "Impact/CraterRim",
+    "pass": "emissive",
+    "assetId": "87455330529426"
+  },
+  "Impact_CraterRim_dark.png": {
+    "hash": "49da729d7e978c45da901fdb5e20eb432729bcee80754c328dc8e5c05dcab515",
+    "operation": "operations/35892728-c513-40b4-9adf-07a9dedeab10",
+    "system": "Impact/CraterRim",
+    "pass": "dark",
+    "assetId": "122626471456941"
+  },
+  "Impact_DustColumn_emissive.png": {
+    "hash": "1fe9584b452168ef47b751dc4c47c8317215769851fc23495d3b49f3fad8810b",
+    "operation": "operations/959158dd-a9b3-45e2-b30e-c39c1eab961d",
+    "system": "Impact/DustColumn",
+    "pass": "emissive",
+    "assetId": "138148387766218"
+  },
+  "Impact_DustColumn_dark.png": {
+    "hash": "dc2573677574fc135df7f90861d9dede643497b4ac01896642552eba4c04973c",
+    "operation": "operations/de1f5e3f-33d8-4fcc-ae18-9fcffde18c03",
+    "system": "Impact/DustColumn",
+    "pass": "dark",
+    "assetId": "70556066366621"
+  },
+  "Impact_DustSkirt_emissive.png": {
+    "hash": "be2c2ed5f5b03ce87526c273f3b295ce52baf64ee874e7685bbc974c5a854b96",
+    "operation": "operations/a7fd895e-0f94-4121-b8ec-65c6a0144e67",
+    "system": "Impact/DustSkirt",
+    "pass": "emissive",
+    "assetId": "107999708096206"
+  },
+  "Impact_DustSkirt_dark.png": {
+    "hash": "1a304f6d7b742f50f3845a3f0205de52aeb27190fb09f319a72fd653603823a5",
+    "operation": "operations/03064f9f-b097-451d-b518-bf7ea26593c9",
+    "system": "Impact/DustSkirt",
+    "pass": "dark",
+    "assetId": "99652289123858"
+  },
+  "Impact_FissureLine_emissive.png": {
+    "hash": "4640fe76a2d080bcfe27415fc64b0057236346a612ea5a922a38a1a4291752de",
+    "operation": "operations/15eb36d6-d5dc-485e-8c3f-991d1876d666",
+    "system": "Impact/FissureLine",
+    "pass": "emissive",
+    "assetId": "101991110792992"
+  },
+  "Impact_FissureLine_dark.png": {
+    "hash": "4c8c5cf230a8d52b2c848e790a6ee2a7e787f631aaf3ae328bfc56f569923b4d",
+    "operation": "operations/cceb79ab-cc09-419e-9b42-47e6d3cfb5f0",
+    "system": "Impact/FissureLine",
+    "pass": "dark",
+    "assetId": "129104054933155"
+  },
+  "Impact_ImpactFlash_emissive_1.png": {
+    "hash": "c953d073040729028d976e8fae01f6b893a1db7916e703321fa471073c70253b",
+    "operation": "operations/e93c6b05-b4cf-4651-ab60-210471ff5a7d",
+    "system": "Impact/ImpactFlash",
+    "pass": "emissive",
+    "assetId": "95245867162005"
+  },
+  "Impact_ImpactFlash_emissive_2.png": {
+    "hash": "1a7d706ed25c784328ff8a47cdbcffa15d288fa7a34724c12cae7f2a20b35981",
+    "operation": "operations/e23d9ea7-92aa-4bd7-8576-f8ea58ccfa59",
+    "system": "Impact/ImpactFlash",
+    "pass": "emissive",
+    "assetId": "73250156491353"
+  },
+  "Impact_ImpactFlash_dark_1.png": {
+    "hash": "8819bbe589cc7b4e17d3594d20f3048445d833e2751d0e24960e2eb51e16c147",
+    "operation": "operations/643c1038-0f12-4c07-857f-cb47996e616e",
+    "system": "Impact/ImpactFlash",
+    "pass": "dark",
+    "assetId": "104475941031355"
+  },
+  "Impact_ImpactFlash_dark_2.png": {
+    "hash": "6a361cb2e4ea35bea2e22c029df91421c42a0406a03b1965846c23c929bdae62",
+    "operation": "operations/1291c6f0-f29e-4b02-a537-1228d110c022",
+    "system": "Impact/ImpactFlash",
+    "pass": "dark",
+    "assetId": "127662629893481"
+  },
+  "Impact_RubbleSpray_emissive.png": {
+    "hash": "8e090c09ea26323e5fbdcd0d31ef7032e99ea17949ecfe552f1dfdcc681b3dff",
+    "operation": "operations/7a2e9c29-2cb0-4a05-a01f-2910facfa580",
+    "system": "Impact/RubbleSpray",
+    "pass": "emissive",
+    "assetId": "132271495862574"
+  },
+  "Impact_RubbleSpray_dark.png": {
+    "hash": "5237e198ba411e5b3a147d353f3d6bac49fd74f3f4256507e2b0ef1e1ff7b8ba",
+    "operation": "operations/73922b6d-ba53-4436-bb70-e7cd22a5e8d8",
+    "system": "Impact/RubbleSpray",
+    "pass": "dark",
+    "assetId": "115343636237526"
+  },
+  "Impact_ShockDome_emissive_1.png": {
+    "hash": "a81f89d2b00036c760b8646c995fd2a179fa3b71e0c0f488c2112c0e8afb2647",
+    "operation": "operations/ccdb9eed-9ab3-4747-a276-71ab3b44877a",
+    "system": "Impact/ShockDome",
+    "pass": "emissive",
+    "assetId": "103890171004325"
+  },
+  "Impact_ShockDome_emissive_2.png": {
+    "hash": "f7ecb922d891cf84ec3d2d7cf4e7ca2380cb1990c89dd31d770010977f886571",
+    "operation": "operations/65046d6d-1470-431c-afbb-f60a91b8dcf2",
+    "system": "Impact/ShockDome",
+    "pass": "emissive",
+    "assetId": "126293718441263"
+  },
+  "Impact_ShockDome_dark_1.png": {
+    "hash": "db3d6b2619cde49a86111de80e67ce26e0c1c9154d6cc03afb040d3cb7d96c4b",
+    "operation": "operations/e7b80d5e-400e-4279-b34e-dd3135a40ad8",
+    "system": "Impact/ShockDome",
+    "pass": "dark",
+    "assetId": "115299307599310"
+  },
+  "Impact_ShockDome_dark_2.png": {
+    "hash": "791b84454b1061c9cb97ac7d7558a7cd30f22b7b9865414857889f56ffe8c73e",
+    "operation": "operations/a0536e37-40d3-448c-bb92-bf4e43b5f482",
+    "system": "Impact/ShockDome",
+    "pass": "dark",
+    "assetId": "85108852078501"
+  },
+  "Impact_ShockRingGround_emissive.png": {
+    "hash": "53da6d925b5bcd47819b5c87b1132eeb1e3bb4fc7ce9975b06053289d55d4a7d",
+    "operation": "operations/6974a096-6e83-4871-8e8b-81911b4f6ee4",
+    "system": "Impact/ShockRingGround",
+    "pass": "emissive",
+    "assetId": "85748787482969"
+  },
+  "Impact_ShockRingGround_dark.png": {
+    "hash": "4e26bcfd4bc419842163d085ed1ad00fbaaab2e70e3f54169901efdf35564ff4",
+    "operation": "operations/65d2745e-f44e-4f68-a000-294bafed7f07",
+    "system": "Impact/ShockRingGround",
+    "pass": "dark",
+    "assetId": "98929365972446"
+  },
+  "Impact_SkidDust_emissive.png": {
+    "hash": "6c93c49be4af39956c2e2dd4338ea4e1c7b2255b8a270247e0cc60fdc8a15b6e",
+    "operation": "operations/40ab5e92-c6e6-4ebc-becd-4d825c49c4ef",
+    "system": "Impact/SkidDust",
+    "pass": "emissive",
+    "assetId": "139938532183298"
+  },
+  "Impact_SkidDust_dark.png": {
+    "hash": "9524fa6b46796ab97254cd70d5db31bab632e8e587dbfecdc5fe419ef953d9a5",
+    "operation": "operations/01880a19-19fd-4de8-a857-dd69565d1f63",
+    "system": "Impact/SkidDust",
+    "pass": "dark",
+    "assetId": "97703137807886"
+  },
+  "Impact_SmokeLinger_emissive.png": {
+    "hash": "f8fb8acceb1a2a4129b5e4a0c28231b62764857fa23d65226e0bd4b8554cf3d9",
+    "operation": "operations/29daa9e5-ef1d-4d13-b609-74929fa9b748",
+    "system": "Impact/SmokeLinger",
+    "pass": "emissive",
+    "assetId": "90049560163275"
+  },
+  "Impact_SmokeLinger_dark.png": {
+    "hash": "eee848208a92040b3ebd39cd5194581bf8362284f5b8a656f14dc88e94e7459e",
+    "operation": "operations/ce2aac3b-ec4c-499d-a959-ce2295e56f1e",
+    "system": "Impact/SmokeLinger",
+    "pass": "dark",
+    "assetId": "71573877968492"
+  },
+  "Impact_SpeedCone_emissive.png": {
+    "hash": "2fd3c18cf1cb81ccd5fdd93e02c402fcc0468880a8f29978b76fe5964ebd9a7c",
+    "operation": "operations/f48ad0b5-6175-4d8c-b82d-c6e245ca3fdc",
+    "system": "Impact/SpeedCone",
+    "pass": "emissive",
+    "assetId": "70404138724342"
+  },
+  "Impact_SpeedCone_dark.png": {
+    "hash": "ebc282b22dc682366341d55915e35f3848daa34a72ec9653e70434a9977d175d",
+    "operation": "operations/e3e3afc8-c47c-49ed-b8fb-13e2fc24ebee",
+    "system": "Impact/SpeedCone",
+    "pass": "dark",
+    "assetId": "114249674391471"
+  },
+  "Impact_SpeedCone_emissive_up.png": {
+    "hash": "4d212487b9d7f3cfb3589e29d5123ed6e875838f52b1f1559a16a1009c839d80",
+    "operation": "operations/30a0abf0-e055-49ca-847e-a878d8d73ae4",
+    "system": "Impact/SpeedCone",
+    "pass": "emissive_up",
+    "assetId": "119430521681137",
+    "unused": "superseded 2026-11-29: VelocityParallel plays the ordinary SpeedCone sheets; not in AbilityLibrary.luau"
+  },
+  "Impact_SpeedCone_dark_up.png": {
+    "hash": "745bac8de8f39fccc71045d7937cce1f7a75259543bba97322bd5b107b4af0b6",
+    "operation": "operations/5f7d31db-1792-49ae-8c07-ce5e3e357522",
+    "system": "Impact/SpeedCone",
+    "pass": "dark_up",
+    "assetId": "132796994057212",
+    "unused": "superseded 2026-11-29: VelocityParallel plays the ordinary SpeedCone sheets; not in AbilityLibrary.luau"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "Rig": {
+    "hash": "05321537c5d77a3f2d2202bc0e1c3b86048b3b86e22ed96258f6e5188b3c885e",
+    "file": "D:\\Roblox\\SuperheroPets\\pet-forge\\S41\\tripo\\s4-rig\\game\\Moonphase-game-rig.glb",
+    "operation": "operations/5bd82405-cb05-4877-8238-38dfad727cbd",
+    "at": "2026-11-29T21:38:26.854Z",
+    "assetId": "75518307566197"
+  },
+  "Color": {
+    "hash": "05a5037f95f43e5ad84ff58cf551112ec05d383914f32387032a6f28c0f6133e",
+    "file": "D:/Roblox/SuperheroPets/pet-forge/S41/tripo/s4-textured/stud-finish/Moonphase-BaseColor.png",
+    "operation": "operations/f0001cc5-6412-44ab-a438-dfa22848fc83",
+    "at": "2026-11-29T21:38:53.473Z",
+    "assetId": "133821019967831"
+  },
+  "Normal": {
+    "hash": "7997f9999f4287c3cb219e0601dbd6755390722ee0505cbf8f759017a1955f03",
+    "file": "D:/Roblox/SuperheroPets/pet-forge/S41/tripo/s4-textured/stud-finish/Moonphase-Normal.png",
+    "operation": "operations/97b85a96-ba8c-4e87-aa2f-a39a21b8784b",
+    "at": "2026-11-29T21:38:58.819Z",
+    "assetId": "80121008738877"
+  },
+  "Roughness": {
+    "hash": "f319af2d77bc9fa1bd5c61fdc7b539a8b3c42c9e497796a86cbfdbf86f537b3d",
+    "file": "D:/Roblox/SuperheroPets/pet-forge/S41/tripo/s4-textured/stud-finish/Moonphase-Roughness.png",
+    "operation": "operations/4db74d83-fc8f-44e2-bbdb-1a73db46292a",
+    "at": "2026-11-29T21:39:00.925Z",
+    "assetId": "136672411565630"
+  }
+}

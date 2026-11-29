@@ -1,0 +1,506 @@
+{
+ "topology": "quadruped_jointed",
+ "tripo_topology": "quadruped",
+ "status": "draft (rules measured on S01's Tripo rig 29 Nov; pilot S04 pending)",
+ "reference_rigs": [
+  "D:/Roblox/SuperheroPets/pet-forge/S01/tripo/k7-pass2-textured-1128/tripo-rig/Springback-tripo-rigged.fbx"
+ ],
+ "frame": "Model pivot on the floor under the body, +Y up, rig faces -Z.",
+ "sides": {
+  "L": "-X",
+  "R": "+X",
+  "note": "New templates use L = -X, the creature's anatomical left (quadruped v1 keeps its legacy L = +X)."
+ },
+ "bones": {
+  "Body": {
+   "parent": ""
+  },
+  "Head": {
+   "parent": "Body"
+  },
+  "FrontL": {
+   "parent": "Body",
+   "side": "L"
+  },
+  "FrontLowerL": {
+   "parent": "FrontL",
+   "side": "L"
+  },
+  "FrontPawL": {
+   "parent": "FrontLowerL",
+   "side": "L"
+  },
+  "HindL": {
+   "parent": "Body",
+   "side": "L"
+  },
+  "HindLowerL": {
+   "parent": "HindL",
+   "side": "L"
+  },
+  "HindPawL": {
+   "parent": "HindLowerL",
+   "side": "L"
+  },
+  "FrontR": {
+   "parent": "Body",
+   "side": "R"
+  },
+  "FrontLowerR": {
+   "parent": "FrontR",
+   "side": "R"
+  },
+  "FrontPawR": {
+   "parent": "FrontLowerR",
+   "side": "R"
+  },
+  "HindR": {
+   "parent": "Body",
+   "side": "R"
+  },
+  "HindLowerR": {
+   "parent": "HindR",
+   "side": "R"
+  },
+  "HindPawR": {
+   "parent": "HindLowerR",
+   "side": "R"
+  },
+  "TailBase": {
+   "parent": "Body",
+   "optional": true
+  },
+  "TailArc": {
+   "parent": "TailBase",
+   "optional": true
+  },
+  "TailTip": {
+   "parent": "TailArc",
+   "optional": true
+  }
+ },
+ "tripo_map": {
+  "note": "Tripo names are generic (bone_N) and its Left/Right labels are not trusted. Rules match by position in game-frame fractions of the mesh bounds: x in [-0.5,0.5], y in [0,1] from the floor, z in [-0.5,0.5] with the front at -0.5. A bone matching a rule starts that game bone; descendants inherit until another rule matches inside it. leaf_min_y is the lowest joint in the bone's subtree. Leaf bone tails can point below the floor, so floor bounds on leaf_min_y start at -1 (measured on the S01 Tripo quadruped rig, 28 Nov). Tripo quadruped limbs are 4-bone chains (shoulder/hip, elbow/stifle, wrist/hock, toe): segments by chain fraction put the upper limb on {L}{S}, the forearm or shank on {L}Lower{S} and wrist+toe on {L}Paw{S}. A duplicate toe branch at a joint (S01 hind left: bone_28/bone_30 at the hock) follows its on-path sibling (branch_inherit: sibling). Tripo's 'Head_*' chain on S01 is the tail and 'Spine_1' is the head; names are ignored.",
+  "rules": [
+   {
+    "bone": "Front{S}",
+    "within": "Body",
+    "where": {
+     "z": [
+      -0.5,
+      0.0
+     ],
+     "leaf_min_y": [
+      -1,
+      0.15
+     ],
+     "y": [
+      0,
+      0.75
+     ],
+     "absx": [
+      0.02,
+      0.5
+     ]
+    },
+    "segments": [
+     [
+      "Front{S}",
+      0.25
+     ],
+     [
+      "FrontLower{S}",
+      0.5
+     ],
+     [
+      "FrontPaw{S}",
+      1.0
+     ]
+    ],
+    "branch_inherit": "sibling"
+   },
+   {
+    "bone": "Hind{S}",
+    "within": "Body",
+    "where": {
+     "z": [
+      0.0,
+      0.5
+     ],
+     "leaf_min_y": [
+      -1,
+      0.15
+     ],
+     "y": [
+      0,
+      0.75
+     ],
+     "absx": [
+      0.02,
+      0.5
+     ]
+    },
+    "segments": [
+     [
+      "Hind{S}",
+      0.25
+     ],
+     [
+      "HindLower{S}",
+      0.5
+     ],
+     [
+      "HindPaw{S}",
+      1.0
+     ]
+    ],
+    "branch_inherit": "sibling"
+   },
+   {
+    "bone": "Head",
+    "within": "Body",
+    "where": {
+     "z": [
+      -0.5,
+      -0.12
+     ],
+     "y": [
+      0.35,
+      1.0
+     ],
+     "absx": [
+      0,
+      0.12
+     ],
+     "leaf_min_y": [
+      0.2,
+      1
+     ]
+    }
+   },
+   {
+    "bone": "Tail",
+    "within": "Body",
+    "where": {
+     "z": [
+      0.12,
+      0.5
+     ],
+     "absx": [
+      0,
+      0.2
+     ],
+     "leaf_min_y": [
+      0.15,
+      1
+     ]
+    },
+    "segments": [
+     [
+      "TailBase",
+      0.34
+     ],
+     [
+      "TailArc",
+      0.67
+     ],
+     [
+      "TailTip",
+      1.0
+     ]
+    ]
+   }
+  ]
+ },
+ "regions": [],
+ "regions_note": "Template-level region bones: none. Species add them in settings rig.regions only when needed (owner decision 29 Nov), each with a reason.",
+ "sockets": {
+  "CastOrigin": {
+   "parent": "Head",
+   "at": "extreme",
+   "bone": "Head",
+   "axis": "-z",
+   "note": "Default: front of the muzzle. Settings override, e.g. Springback's tail tip."
+  },
+  "PortraitAim": {
+   "parent": "Head",
+   "at": "centroid",
+   "bone": "Head"
+  },
+  "Label": {
+   "parent": "Body",
+   "at": "above_top",
+   "clearance_studs": 0.6
+  },
+  "GroundFX": {
+   "parent": "Body",
+   "at": "floor_centre"
+  },
+  "FrontFootL": {
+   "parent": "FrontPawL",
+   "at": "extreme",
+   "bone": "FrontPawL",
+   "axis": "-y",
+   "optional": true,
+   "note": "Floor contact under the left forepaw: floor strikes, hoof sockets (S50 FrontHoofL)."
+  },
+  "FrontFootR": {
+   "parent": "FrontPawR",
+   "at": "extreme",
+   "bone": "FrontPawR",
+   "axis": "-y",
+   "optional": true,
+   "note": "Floor contact under the right forepaw."
+  }
+ },
+ "pose": {
+  "controller": "src/shared/Pets/BodyPlanPose.luau",
+  "kind": "quadruped_jointed",
+  "drives": [
+   "Body",
+   "Head",
+   "FrontL",
+   "FrontLowerL",
+   "FrontPawL",
+   "FrontR",
+   "FrontLowerR",
+   "FrontPawR",
+   "HindL",
+   "HindLowerL",
+   "HindPawL",
+   "HindR",
+   "HindLowerR",
+   "HindPawR",
+   "TailBase",
+   "TailArc",
+   "TailTip"
+  ],
+  "gait": "Diagonal pairs (FrontL with HindR) on the upper segments, as quadruped. While a foot swings forward its lower segment folds and the paw curls; at the end of stance the paw rolls off the toe.",
+  "defaults": {
+   "cycle_idle_s": 0.72,
+   "cycle_travel_s": 0.58,
+   "front_swing_deg": 24,
+   "hind_swing_deg": 22,
+   "bob_travel": 0.065,
+   "breath": 0.025,
+   "breath_period_s": 2.4,
+   "turn_lean_deg": 6,
+   "turn_head_lead_deg": 12,
+   "front_lower_flex_deg": -38,
+   "front_paw_flex_deg": -30,
+   "front_toe_off_deg": 14,
+   "hind_lower_flex_deg": 34,
+   "hind_paw_flex_deg": -26,
+   "hind_toe_off_deg": 16,
+   "springs": {
+    "Front{S}": 26,
+    "FrontLower{S}": 24,
+    "FrontPaw{S}": 22,
+    "Hind{S}": 26,
+    "HindLower{S}": 24,
+    "HindPaw{S}": 22
+   }
+  }
+ },
+ "extremes": [
+  {
+   "name": "stride",
+   "pose": {
+    "FrontL": [
+     30,
+     0,
+     0
+    ],
+    "FrontLowerL": [
+     -38,
+     0,
+     0
+    ],
+    "FrontPawL": [
+     -30,
+     0,
+     0
+    ],
+    "HindL": [
+     -30,
+     0,
+     0
+    ],
+    "HindPawL": [
+     16,
+     0,
+     0
+    ],
+    "FrontR": [
+     -30,
+     0,
+     0
+    ],
+    "FrontPawR": [
+     14,
+     0,
+     0
+    ],
+    "HindR": [
+     30,
+     0,
+     0
+    ],
+    "HindLowerR": [
+     34,
+     0,
+     0
+    ],
+    "HindPawR": [
+     -26,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "tuck (cast windup)",
+   "pose": {
+    "Front{S}": [
+     -50,
+     0,
+     0
+    ],
+    "FrontLower{S}": [
+     -30,
+     0,
+     0
+    ],
+    "FrontPaw{S}": [
+     -15,
+     0,
+     0
+    ],
+    "Hind{S}": [
+     50,
+     0,
+     0
+    ],
+    "HindLower{S}": [
+     25,
+     0,
+     0
+    ],
+    "HindPaw{S}": [
+     -15,
+     0,
+     0
+    ],
+    "Head": [
+     -38,
+     0,
+     0
+    ],
+    "TailBase": [
+     -45,
+     0,
+     0
+    ],
+    "TailArc": [
+     -40,
+     0,
+     0
+    ],
+    "TailTip": [
+     -30,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "lower fold (swing peak x1.2)",
+   "pose": {
+    "FrontLower{S}": [
+     -45,
+     0,
+     0
+    ],
+    "FrontPaw{S}": [
+     -30,
+     0,
+     0
+    ],
+    "HindLower{S}": [
+     40,
+     0,
+     0
+    ],
+    "HindPaw{S}": [
+     -30,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "rear (hind push, fore reach)",
+   "pose": {
+    "Front{S}": [
+     45,
+     0,
+     0
+    ],
+    "FrontLower{S}": [
+     -30,
+     0,
+     0
+    ],
+    "Hind{S}": [
+     -25,
+     0,
+     0
+    ],
+    "HindLower{S}": [
+     20,
+     0,
+     0
+    ],
+    "HindPaw{S}": [
+     30,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "tail whip",
+   "pose": {
+    "TailBase": [
+     0,
+     -54,
+     0
+    ],
+    "TailArc": [
+     0,
+     -30,
+     38
+    ],
+    "TailTip": [
+     0,
+     0,
+     62
+    ]
+   }
+  },
+  {
+   "name": "head turn",
+   "pose": {
+    "Head": [
+     -20,
+     25,
+     0
+    ]
+   }
+  }
+ ],
+ "measured": {
+  "on": "S01 Springback Tripo quadruped rig (k7-pass2-textured-1128), free re-conversion 29 Nov 2026",
+  "pilot": "S04 Zipjack (pending)"
+ }
+}

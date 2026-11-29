@@ -1,0 +1,117 @@
+{
+  "L02": {
+    "hash": "64b35e4c306d7535df4142ee5fa60a9621800107bb41e040da97c61a8055b72c",
+    "operation": "operations/2cd4a06b-d67f-4a67-a8bb-1a4431d6a8a0",
+    "assetId": "88431328604537"
+  },
+  "L06": {
+    "hash": "78a780ae67ed262715967ae7d8eec0e410aeb12ea54c47d5da3df81cf4b0f9c6",
+    "operation": "operations/9df31540-1a76-4e7c-bac9-d60db3a35ea7",
+    "assetId": "125266603557608"
+  },
+  "L07": {
+    "hash": "a09a270f16872ed4e681f204548c66ede9dc499c56b166ce2f40ac9a0f653c03",
+    "operation": "operations/8e00dd20-79af-4902-8d2a-2779902768b9",
+    "assetId": "97764742318379"
+  },
+  "L08": {
+    "hash": "663151b4a43d503323595c5abf7dda4688428f6d3e715e7a01538cc2ebfb6570",
+    "operation": "operations/6d82abe0-7c97-44f1-ad38-60457dd7211e",
+    "assetId": "134134399187112"
+  },
+  "L09": {
+    "hash": "d9deb3fea321d4bf479071820c5e5d0d895644e2b34a7d6c782b9b59262fa10e",
+    "operation": "operations/f4cf97fa-ac65-4be5-9209-b62bbc9e0165",
+    "assetId": "116664468972790"
+  },
+  "L10": {
+    "hash": "c156a8565785a173e1c14ae28330dba0ed5471cf3268f9bd3ed06507d816242d",
+    "operation": "operations/f0e09e7a-4876-4f2d-a4d7-cfd1736bb03c",
+    "assetId": "131083625353173"
+  },
+  "L11": {
+    "hash": "95140a399ac130e0191aa618b663ac996d68143dd0329f104b6ffe3f451f29f3",
+    "operation": "operations/08e85320-924d-483a-8506-24decde7b9bd",
+    "assetId": "108802843517806"
+  },
+  "L12": {
+    "hash": "b070a1831bbeb268e5c3b076cdeb3b8e3e58937407f98129ae80b0f8d9ff7d9b",
+    "operation": "operations/98bed85c-1a8e-4332-a562-d5ff4e4abec6",
+    "assetId": "101583067008478"
+  },
+  "L14": {
+    "hash": "619a2cf6788fb6b98605fe66ff54baf9e1d0f6d22ae3400b559f009e585351ae",
+    "operation": "operations/d39359b1-e9bb-4508-a66a-9d4d814bca25",
+    "assetId": "139945880747820"
+  },
+  "L15": {
+    "hash": "1f3c06538cdf9ed24c5a13e6e9a880a40752f3a2fad7051a156b32419d4c80ab",
+    "operation": "operations/e97d386a-b14e-44ac-9a4c-80209798dd2d",
+    "assetId": "136653662596028"
+  },
+  "L16": {
+    "hash": "02437049f37a725dc603cc81fa985dd6849cc0d23dfe1ec55f3792a29ab62c78",
+    "operation": "operations/c3dba88b-a844-420b-8ad1-7b2bc508ef4e",
+    "assetId": "133159376444588"
+  },
+  "Tempests": {
+    "hash": "14f662127f83a08a7da08b358467bacd1bab19106e64bd5d510073b087d34edf",
+    "operation": "operations/d1a72566-c736-4ce1-916e-f81c01982fe3",
+    "assetId": "100350428803121"
+  },
+  "Court": {
+    "hash": "febbb6a2a62eff54662c4f42443432af1c4af4cb6ccd54e990f4f179efc76bd2",
+    "operation": "operations/300ece01-0d7f-43d8-a490-86c83b905979",
+    "assetId": "81901170719260"
+  },
+  "Polar": {
+    "hash": "4cf84773e48034a447fe3e1f18a231767137e5a0a221160bbe60571f4686d079",
+    "operation": "operations/b16c22c1-425f-49c4-b6db-70a7ac21dee4",
+    "assetId": "140361470836275"
+  },
+  "Sunfoil": {
+    "hash": "6fca7b663ca28e28666e283b0c397b07741bed56e3162d0fea4b6dd863df4bb1",
+    "operation": "operations/96ea1c5b-afc7-4418-8221-0d6694d06218",
+    "assetId": "94704976326133"
+  },
+  "F01": {
+    "hash": "253f66a9c985cba5de31621ce00acc13834642c8dc890d995066adc8736807f4",
+    "operation": "operations/b65be15d-58a5-4b95-9dc8-e563b2584819",
+    "assetId": "103705548398638"
+  },
+  "L01": {
+    "hash": "29156af0f2511046a6720128dfd26e4ba2f21af5b1f7c651285077ebe73fcd63",
+    "operation": "operations/597dc7f8-309f-41a3-895c-376c9f7b560f",
+    "assetId": "137199137788475"
+  },
+  "L03": {
+    "hash": "3b21ba11bfadc1b0626f3b26cae987511c877ca017bca49ad6f77daa2c20980e",
+    "operation": "operations/48957908-8d7b-4b0a-841c-b70ad3b0c9fe",
+    "assetId": "86137210470481"
+  },
+  "L04": {
+    "hash": "e4d5df928d0791b7119193e38ab9fd578ce395af11cbdc09a2dec70cff664774",
+    "operation": "operations/f9644284-84fe-4a6b-a910-6b1f15a8a545",
+    "assetId": "114399977569515"
+  },
+  "L05": {
+    "hash": "13c73b5785f3650485791f6dff1a19329e3931216b9727427a8e169a0672ba8d",
+    "operation": "operations/768e6136-5d89-4529-b490-b9593856f3e3",
+    "assetId": "80824065494474"
+  },
+  "L13": {
+    "hash": "82924d05c23eead252487960ca8204c307e42e35174523815d5f48d810114643",
+    "operation": "operations/402cc006-5917-4425-8b90-b562cb10ea2a",
+    "assetId": "118137404988716"
+  },
+  "L17": {
+    "hash": "ca705372346b78c6cece88b67689ba2d9c09ad4908d2cd0806757b7a6a5819ac",
+    "operation": "operations/800ee1b1-2e0c-4815-8b0c-befb22ddc42f",
+    "assetId": "104424006622118"
+  },
+  "L18": {
+    "hash": "db69e0587433ac98ac61b32ee0a0f8151635d6654671e91a4fe7a45304c79658",
+    "operation": "operations/62d8dbb0-10bc-40ec-81e3-976aa532250e",
+    "assetId": "122041384235006"
+  }
+}

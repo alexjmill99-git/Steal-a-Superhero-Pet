@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="512" height="512">
+  <title>Frostveil Fox face</title>
+  <polygon points="15,400 145,286 273,165 382,239 455,363 400,608 290,742 158,700 30,785 83,626" fill="#F6F0DF"/>
+  <polygon points="985,400 855,286 727,165 618,239 545,363 600,608 710,742 842,700 970,785 917,626" fill="#F6F0DF"/>
+  <polygon points="111,348 211,322 414,383 451,521 373,709 256,721 157,593" fill="#13243A"/>
+  <polygon points="889,348 789,322 586,383 549,521 627,709 744,721 843,593" fill="#13243A"/>
+  <polygon points="164,404 232,391 391,451 402,561 338,651 247,648 181,555" fill="#DAFBFF"/>
+  <polygon points="836,404 768,391 609,451 598,561 662,651 753,648 819,555" fill="#DAFBFF"/>
+  <ellipse cx="302.5" cy="531" rx="59.5" ry="126" fill="#4AD9EF"/>
+  <ellipse cx="697.5" cy="531" rx="59.5" ry="126" fill="#4AD9EF"/>
+  <ellipse cx="299" cy="530" rx="29" ry="108" fill="#101D36"/>
+  <ellipse cx="701" cy="530" rx="29" ry="108" fill="#101D36"/>
+  <ellipse cx="287" cy="474.5" rx="12" ry="29.5" fill="#FFFFFF"/>
+  <ellipse cx="693" cy="474.5" rx="12" ry="29.5" fill="#FFFFFF"/>
+  <polygon points="483,110 500,49 523,110 501,189" fill="#BCEAFF"/>
+  <polygon points="98,706 179,749 125,801 67,784" fill="#BCEAFF"/>
+  <polygon points="902,706 821,749 875,801 933,784" fill="#BCEAFF"/>
+</svg>

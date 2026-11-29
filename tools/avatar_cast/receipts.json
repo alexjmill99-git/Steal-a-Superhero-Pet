@@ -1,0 +1,62 @@
+{
+  "caf77ef3d512fe918f2a4299cfdf5db29cf92dc511be5cfe24a199e3be522765": {
+    "name": "AvatarCast_E",
+    "operation": "operations/8caba3e2-f7c0-4154-8e2e-1e5bdedb6fca",
+    "uploaded": "2026-11-29T21:47:28.328Z",
+    "assetId": "120029679623043"
+  },
+  "0a56ad1026afec3222044020499a97ca2db3e0f50acf2def5b097129fa6a4625": {
+    "name": "AvatarCast_E_Upper",
+    "operation": "operations/92e3196a-5332-454a-832a-8aa9845ec876",
+    "uploaded": "2026-11-29T21:47:30.435Z",
+    "assetId": "123832947157500"
+  },
+  "7cbf8c19d7d11e11e240b47269d7c62efbd29bc9862df269e605976d9dec88e5": {
+    "name": "AvatarCast_F",
+    "operation": "operations/4ea04608-7b15-4f96-a217-6f213f5d570e",
+    "uploaded": "2026-11-29T21:47:32.428Z",
+    "assetId": "109890288646846"
+  },
+  "70174c374d3cf3652d59636698436ed2024f1c1e13220f46a0b398cf7cd367dd": {
+    "name": "AvatarCast_F_Upper",
+    "operation": "operations/04d20665-9ac8-4262-9790-77fe1cb48de8",
+    "uploaded": "2026-11-29T21:47:34.398Z",
+    "assetId": "79296582175381"
+  },
+  "ffa6b04566c0865cca98d63ffe204fed2ce39aad15b3b6f11931d499c3a6dfc4": {
+    "name": "AvatarCast_MB1",
+    "operation": "operations/af031a20-00bc-403c-8b9d-631bdde2ee87",
+    "uploaded": "2026-11-29T21:47:37.968Z",
+    "assetId": "78124219584714"
+  },
+  "b7e2107c3500a0cf39138f4bd66c12444fe4ea0df09f9dbfa55dc35954b1ca4b": {
+    "name": "AvatarCast_MB1_Upper",
+    "operation": "operations/da94a8d6-396a-40cd-8225-4a007d81c00e",
+    "uploaded": "2026-11-29T21:47:39.935Z",
+    "assetId": "73853277050192"
+  },
+  "d2927298bbbbbd37a97dfcd3d9cf14801ef61c86e74fb6b2953e95984da2cdfb": {
+    "name": "AvatarCast_Q",
+    "operation": "operations/f717f950-4b4c-4da9-a0d0-c3ecf93f0b09",
+    "uploaded": "2026-11-29T21:47:41.966Z",
+    "assetId": "83145618514033"
+  },
+  "60cb5701617dab23c1c9345a149027aa3b17bcebcbafadf88188dbde4c530f5e": {
+    "name": "AvatarCast_Q_Upper",
+    "operation": "operations/4b4a994d-fc68-43a9-9fab-4d100375e720",
+    "uploaded": "2026-11-29T21:47:43.938Z",
+    "assetId": "99978310376494"
+  },
+  "ea6799a36b26da6fac48f8ea7c78988a335f9d83ee93e50329973f9b3a1b5c98": {
+    "name": "AvatarCast_R",
+    "operation": "operations/e6bbe44b-a2e8-4d55-aba2-6abd0bbad83b",
+    "uploaded": "2026-11-29T21:47:45.916Z",
+    "assetId": "95500989689523"
+  },
+  "86c21478be5e09d4df88688c7843b70bb2e0e9fe64507915ab3426080f791dc8": {
+    "name": "AvatarCast_R_Upper",
+    "operation": "operations/094d2992-4427-42a5-bdc8-917124dd40e8",
+    "uploaded": "2026-11-29T21:47:47.890Z",
+    "assetId": "131559633782969"
+  }
+}

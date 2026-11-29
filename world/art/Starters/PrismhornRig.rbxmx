@@ -1,0 +1,125 @@
+<roblox version="4">
+  <Item class="Model">
+    <Properties>
+      <string name="Name">PrismhornRig</string>
+      <Ref name="PrimaryPart">SKIN</Ref>
+      <float name="ScaleFactor">9.075</float>
+    </Properties>
+    <Item class="MeshPart" referent="SKIN">
+      <Properties>
+        <string name="Name">Kit7Skin</string>
+        <Vector3 name="size"><X>5.6347455978393555</X><Y>9.07499885559082</Y><Z>8.019869804382324</Z></Vector3>
+        <bool name="Anchored">true</bool>
+        <bool name="CanCollide">false</bool>
+        <bool name="CanTouch">false</bool>
+        <bool name="CanQuery">false</bool>
+        <float name="Transparency">0</float>
+        <bool name="CastShadow">true</bool>
+        <Content name="MeshId"><url>rbxassetid://73744048762279</url></Content>
+        <Vector3 name="InitialSize"><X>0.6209086179733276</X><Y>0.9999998807907104</Y><Z>0.8837321996688843</Z></Vector3>
+        <CoordinateFrame name="PivotOffset"><X>0</X><Y>-4.537499904632568</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+        <bool name="HasSkinnedMesh">true</bool>
+        <bool name="Massless">true</bool>
+        <Color3uint8 name="Color3uint8">4294967295</Color3uint8>
+        <CoordinateFrame name="CFrame"><X>0</X><Y>4.537499904632568</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+      </Properties>
+      <Item class="SurfaceAppearance">
+        <Properties>
+          <string name="Name">ApprovedStudFinish</string>
+          <Content name="ColorMap"><url>rbxassetid://77203260136214</url></Content>
+          <Content name="NormalMap"><url>rbxassetid://89881972126527</url></Content>
+          <Content name="RoughnessMap"><url>rbxassetid://118314803541311</url></Content>
+          <Content name="TexturePack"><url>rbxassetid://126629925077339</url></Content>
+        </Properties>
+      </Item>
+      <Item class="Bone">
+        <Properties>
+          <string name="Name">Body</string>
+          <CoordinateFrame name="CFrame"><X>1.5867232860955482e-8</X><Y>-0.907499372959137</Y><Z>0.1814994513988495</Z><R00>-1</R00><R01>0</R01><R02>-8.742277657347586e-8</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>8.742277657347586e-8</R20><R21>0</R21><R22>-1</R22></CoordinateFrame>
+        </Properties>
+        <Item class="Bone">
+          <Properties>
+            <string name="Name">FrontL</string>
+            <CoordinateFrame name="CFrame"><X>-1.3340250253677368</X><Y>-0.7713747620582581</Y><Z>1.7968331575393677</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>-0.9967540502548218</R11><R12>-0.0805070549249649</R12><R20>0</R20><R21>0.0805070549249649</R21><R22>-0.9967540502548218</R22></CoordinateFrame>
+          </Properties>
+        </Item>
+        <Item class="Bone">
+          <Properties>
+            <string name="Name">FrontR</string>
+            <CoordinateFrame name="CFrame"><X>1.3340250253677368</X><Y>-0.7713747620582581</Y><Z>1.7968331575393677</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>-0.9967540502548218</R11><R12>-0.0805070549249649</R12><R20>0</R20><R21>0.0805070549249649</R21><R22>-0.9967540502548218</R22></CoordinateFrame>
+          </Properties>
+        </Item>
+        <Item class="Bone">
+          <Properties>
+            <string name="Name">Head</string>
+            <CoordinateFrame name="CFrame"><X>1.6120437978744094e-14</X><Y>1.8149995803833008</Y><Z>1.3794000148773193</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>0.8382127285003662</R11><R12>-0.5453433990478516</R12><R20>0</R20><R21>0.5453433990478516</R21><R22>0.8382127285003662</R22></CoordinateFrame>
+          </Properties>
+          <Item class="Bone">
+            <Properties>
+              <string name="Name">CastOrigin</string>
+              <CoordinateFrame name="CFrame"><X>-2.023072056545061e-7</X><Y>2.98964786529541</Y><Z>-0.6134001016616821</Z><R00>-1</R00><R01>0</R01><R02>8.742277657347586e-8</R02><R10>-4.767543515526995e-8</R10><R11>0.8382127285003662</R11><R12>-0.5453433990478516</R12><R20>-7.327888340569189e-8</R20><R21>-0.5453433990478516</R21><R22>-0.8382127285003662</R22></CoordinateFrame>
+            </Properties>
+          </Item>
+        </Item>
+        <Item class="Bone">
+          <Properties>
+            <string name="Name">HindL</string>
+            <CoordinateFrame name="CFrame"><X>-1.3340247869491577</X><Y>-0.7259998321533203</Y><Z>-1.9057698249816895</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>-0.9846335649490356</R11><R12>0.17463308572769165</R12><R20>0</R20><R21>-0.17463308572769165</R21><R22>-0.9846335649490356</R22></CoordinateFrame>
+          </Properties>
+        </Item>
+        <Item class="Bone">
+          <Properties>
+            <string name="Name">HindR</string>
+            <CoordinateFrame name="CFrame"><X>1.3340247869491577</X><Y>-0.7259998321533203</Y><Z>-1.9057698249816895</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>-0.9846335649490356</R11><R12>0.17463308572769165</R12><R20>0</R20><R21>-0.17463308572769165</R21><R22>-0.9846335649490356</R22></CoordinateFrame>
+          </Properties>
+        </Item>
+      </Item>
+    </Item>
+    <Item class="Folder">
+      <Properties>
+        <string name="Name">BlockArt</string>
+      </Properties>
+      <Item class="Folder">
+        <Properties>
+          <string name="Name">Head</string>
+        </Properties>
+        <Item class="Part">
+          <Properties>
+            <string name="Name">Split horn prong</string>
+            <Vector3 name="size"><X>0.07999999821186066</X><Y>0.07999999821186066</Y><Z>0.07999999821186066</Z></Vector3>
+            <bool name="Anchored">true</bool>
+            <bool name="CanCollide">false</bool>
+            <bool name="CanTouch">false</bool>
+            <bool name="CanQuery">false</bool>
+            <float name="Transparency">1</float>
+            <bool name="CastShadow">false</bool>
+            <CoordinateFrame name="CFrame"><X>-2.369999885559082</X><Y>6.659999847412109</Y><Z>-1.2999999523162842</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+          </Properties>
+        </Item>
+        <Item class="Part">
+          <Properties>
+            <string name="Name">Split horn prong</string>
+            <Vector3 name="size"><X>0.07999999821186066</X><Y>0.07999999821186066</Y><Z>0.07999999821186066</Z></Vector3>
+            <bool name="Anchored">true</bool>
+            <bool name="CanCollide">false</bool>
+            <bool name="CanTouch">false</bool>
+            <bool name="CanQuery">false</bool>
+            <float name="Transparency">1</float>
+            <bool name="CastShadow">false</bool>
+            <CoordinateFrame name="CFrame"><X>2.369999885559082</X><Y>6.659999847412109</Y><Z>-1.2999999523162842</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>
+          </Properties>
+        </Item>
+      </Item>
+    </Item>
+    <Item class="AnimationController">
+      <Properties>
+        <string name="Name">AnimationController</string>
+      </Properties>
+      <Item class="Animator">
+        <Properties>
+          <string name="Name">Animator</string>
+        </Properties>
+      </Item>
+    </Item>
+  </Item>
+</roblox>

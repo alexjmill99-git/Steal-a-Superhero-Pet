@@ -1,0 +1,39 @@
+{
+  "id": "S17",
+  "name": "Breakwater",
+  "template": "pinniped",
+  "settings": "tools/pet_forge/batch/settings/S17.json",
+  "views": "D:/Roblox/SuperheroPets/pet-forge/S17/kit/attempts/4/views",
+  "tripo_task": "01a228d7-d813-7411-abd6-6d85c12745d0",
+  "front_axis": "-Y (Tripo FBX export_orientation -y)",
+  "symmetric": true,
+  "fit_axis": "z",
+  "fit_studs": 12.0,
+  "color_source": "tripo_base_color",
+  "palette": {
+    "hide": "6e5444",
+    "hide_dark": "4b3a30",
+    "whisker_pad": "e8d6c4",
+    "tusk": "f4efe4",
+    "tusk_band": "6fc7b0",
+    "sea_glass": "9fd6dc",
+    "eye": "2a211c"
+  },
+  "design_reference": "D:/Roblox/SuperheroPets/holo-cards/fronts/S17.png (no native model)",
+  "status": "integrated (29 Nov 2026): place 80629123213061 saved as version 227 with ReplicatedStorage.BreakwaterRig (12 studs); verified in a fresh main-place Play. Shared code v210-v213 by the coordinator.",
+  "cloud": {
+    "place_id": 80629123213061,
+    "version": 227,
+    "rig": "ReplicatedStorage.BreakwaterRig",
+    "checkout_file": "world/art/Pilots/BreakwaterRig.rbxmx",
+    "assets": {
+      "rig_model": "80221721463130",
+      "mesh": "83429763099971",
+      "color": "123680270472599",
+      "normal": "85665327228934",
+      "roughness": "89044712355020"
+    },
+    "build_script": "D:/Roblox/SuperheroPets/pet-forge/S17/s8/cloud_build.luau",
+    "rollback": "remove ReplicatedStorage.BreakwaterRig (D:/Roblox/SuperheroPets/pet-forge/S17/s8/cloud_rollback.luau); S17 then falls back to its Atlas body"
+  }
+}

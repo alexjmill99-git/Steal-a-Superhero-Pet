@@ -1,0 +1,147 @@
+{
+  "id": "S53",
+  "name": "Clearbell",
+  "budget_credits": 150,
+  "budget_rule": "Template pilot (owner decision 29 Nov): 100 mesh, 10 texture, 20 rig, plus 20 only for one reviewed rig retry. No second mesh or texture.",
+  "spent_credits": 130,
+  "calls": [
+    {
+      "stage": "S2 mesh",
+      "tool": "tripo_multiview_to_model",
+      "task_id": "01a228d8-c9f7-7664-a19f-90be2ee9be03",
+      "idempotency_key": "S53-clearbell-pilot-1129-mesh-1",
+      "submitted": "2026-11-29T19:47:05Z",
+      "settings": {
+        "family": "smart_mesh",
+        "model_version": "Nexus-v2.0-20260801",
+        "quad": true,
+        "face_limit": 5000,
+        "texture": false
+      },
+      "slots": {
+        "front": "front.png",
+        "left": "right.png",
+        "back": "back.png",
+        "right": "left.png"
+      },
+      "quote_credits": 100,
+      "charge_credits": 100,
+      "status": "success",
+      "model_id": "01a228d9-4ac3-7854-b53e-cd259c033844",
+      "finished": "2026-11-29T19:47:38Z",
+      "charge_note": "P2 Quad known price; MCP does not report the account charge (reference estimate)",
+      "output": {
+        "fbx": "D:/Roblox/SuperheroPets/pet-forge/S53/tripo/S53-mesh-1.fbx",
+        "glb": "D:/Roblox/SuperheroPets/pet-forge/S53/tripo/S53-mesh-1.glb",
+        "faces": 6457,
+        "quads": 4379,
+        "vertices": 5580
+      },
+      "qa": {
+        "front": 0.9567,
+        "left": 0.7713,
+        "back": 0.9454,
+        "right": 0.7632,
+        "profile_aspect_error": [
+          0.106,
+          0.097
+        ],
+        "face_at_rump": false,
+        "gate": "profiles below 0.85: awaiting coordinator ruling",
+        "qa_dir": "D:/Roblox/SuperheroPets/pet-forge/S53/qa/mesh-1"
+      }
+    },
+    {
+      "stage": "S4 texture",
+      "tool": "tripo_texture_model",
+      "task_id": "01a228ff-5520-7199-9c8e-8a8e9ee9865b",
+      "idempotency_key": "S53-clearbell-pilot-1129-texture-1",
+      "source_model_id": "01a228d9-4ac3-7854-b53e-cd259c033844",
+      "submitted": "2026-11-29T20:29:11Z",
+      "settings": {
+        "texture_quality": "standard (2K)",
+        "delight": true,
+        "texture_alignment": "original_image"
+      },
+      "slots": {
+        "front": "front.png",
+        "left": "right.png (front points left)",
+        "back": "back.png",
+        "right": "left.png (front points right)"
+      },
+      "active_tasks_before_submit": 0,
+      "quote_credits": 10,
+      "charge_credits": 10,
+      "status": "success",
+      "authority": "owner override of the limb mismatch, relayed by the coordinator 29 Nov",
+      "finished": "2026-11-29T20:29:51Z",
+      "model_id": "01a228ff-f16d-70f5-b3cd-0e766d68fca1",
+      "charge_note": "reference price; MCP does not report the account charge"
+    },
+    {
+      "stage": "S4 export",
+      "tool": "tripo_export_model",
+      "format": "fbx (zip, blender preset)",
+      "task_id": "01a22900-6b0d-7141-972e-f9a2edaaa05b",
+      "idempotency_key": "S53-clearbell-pilot-1129-export-fbx-1",
+      "source_model_id": "01a228ff-f16d-70f5-b3cd-0e766d68fca1",
+      "quote_credits": 0,
+      "charge_credits": 0,
+      "status": "success",
+      "export_id": "01a22900-89e2-77bd-940b-332eb62f5c48",
+      "files": "D:/Roblox/SuperheroPets/pet-forge/S53/tripo/textured-1129/fbx/"
+    },
+    {
+      "stage": "S4 rig",
+      "tool": "tripo_rig_model",
+      "task_id": "01a22900-6c66-7357-9a0a-14902af1aeee",
+      "idempotency_key": "S53-clearbell-pilot-1129-rig-1",
+      "source_model_id": "01a228ff-f16d-70f5-b3cd-0e766d68fca1",
+      "settings": {
+        "topology": "others",
+        "spec": "tripo (default)"
+      },
+      "phase0": "coordinator confirmed done (bridge #1921)",
+      "active_tasks_before_submit": 1,
+      "quote_credits": 20,
+      "charge_credits": 20,
+      "submitted": "2026-11-29T20:30:23Z",
+      "status": "success",
+      "finished": "2026-11-29T20:31:39Z",
+      "model_id": "01a22901-9786-7063-966e-591d8510f2ef",
+      "charge_note": "reference price; MCP does not report the account charge",
+      "files": "D:/Roblox/SuperheroPets/pet-forge/S53/tripo/rig-1129/S53-rigged.fbx"
+    }
+  ],
+  "pre_generation_slot_log": {
+    "logged_at": "2026-11-29T19:47Z",
+    "views_dir": "D:/Roblox/SuperheroPets/pet-forge/S53/kit/attempts/4/views",
+    "rule": "Tripo profile slots are swapped relative to kit names (AGENTS.md). The jelly's 'muzzle' is its front marker: the raised clover core and larger front sensory knobs.",
+    "slots": [
+      {
+        "tripo_slot": "front",
+        "file": "front.png",
+        "front_marker": "toward the viewer (clover centred)",
+        "sha256": "96732c245ccc8f2627bb612ab657acd106a769db0f4ca4967563284ea4938244"
+      },
+      {
+        "tripo_slot": "left",
+        "file": "right.png",
+        "front_marker": "points left",
+        "sha256": "64b4cc9ea6ef328259c3f06655db20d157b476ec249808494d664472359df45e"
+      },
+      {
+        "tripo_slot": "back",
+        "file": "back.png",
+        "front_marker": "away from the viewer (plain dome, no clover)",
+        "sha256": "4f5dd9de02a5e7425d5eab1bd1401d72f6ef9d387c95a946f97af3071403a03a"
+      },
+      {
+        "tripo_slot": "right",
+        "file": "left.png",
+        "front_marker": "points right",
+        "sha256": "cfa871fd34e079e6f30d1220a14f7d08da7d71b489b66e8213175e78ae63ad5a"
+      }
+    ]
+  }
+}

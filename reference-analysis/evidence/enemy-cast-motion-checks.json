@@ -1,0 +1,574 @@
+{
+  "studioPlaceId": "80629123213061",
+  "engine": "Unreal Engine 5.8.4",
+  "localTextureOverride": false,
+  "production": {
+    "families": 38,
+    "groundImages": 40,
+    "crestImages": 38
+  },
+  "fixture": "Each row comes from three Studio-only trials on the ordinary encounter server. A frozen roster actor was released with its next choice forced. For the hit and escape trials, the avatar was placed inside the first locked footprint or outside the sequence. Ring escape trials used the centre. Cancellation reset the actor after warning lock and before impact. The film also includes an ordinary walking dodge.",
+  "playback": {
+    "method": "Native Studio client roster playback, each footprint checked for a drawn 3D head, a separated wake, a loaded upright Niagara crest and a loaded floor print. A loaded source crest was checked during wind-up.",
+    "finished": true,
+    "failures": [],
+    "checked": 102,
+    "loadFailures": []
+  },
+  "capturedCasts": {
+    "spadeFull": {
+      "move": "DuneSalvager.SpadeSweep",
+      "quality": "Full",
+      "firstCast": [
+        {
+          "beat": 0,
+          "hits": 1,
+          "receiptDelayMs": 82
+        }
+      ]
+    },
+    "spadeLow": {
+      "move": "DuneSalvager.SpadeSweep",
+      "quality": "Reduced",
+      "firstCast": [
+        {
+          "beat": 0,
+          "hits": 1,
+          "receiptDelayMs": 50
+        }
+      ]
+    },
+    "gaugeFull": {
+      "move": "YardCustodian.GaugeLane",
+      "quality": "Full",
+      "firstCast": [
+        {
+          "beat": 0,
+          "hits": 1,
+          "receiptDelayMs": 48
+        }
+      ]
+    },
+    "gaugeLow": {
+      "move": "YardCustodian.GaugeLane",
+      "quality": "Reduced",
+      "firstCast": [
+        {
+          "beat": 0,
+          "hits": 1,
+          "receiptDelayMs": 48
+        }
+      ]
+    },
+    "eruptionFull": {
+      "move": "SunwellRegent.ThreeEruptions",
+      "quality": "Full",
+      "firstCast": [
+        {
+          "beat": 0,
+          "hits": 0,
+          "receiptDelayMs": 49
+        },
+        {
+          "beat": 0.18,
+          "hits": 1,
+          "receiptDelayMs": 52
+        },
+        {
+          "beat": 0.36,
+          "hits": 0,
+          "receiptDelayMs": 73
+        }
+      ]
+    },
+    "eruptionLow": {
+      "move": "SunwellRegent.ThreeEruptions",
+      "quality": "Reduced",
+      "firstCast": [
+        {
+          "beat": 0,
+          "hits": 0,
+          "receiptDelayMs": 82
+        },
+        {
+          "beat": 0.18,
+          "hits": 1,
+          "receiptDelayMs": 36
+        },
+        {
+          "beat": 0.36,
+          "hits": 0,
+          "receiptDelayMs": 39
+        }
+      ]
+    },
+    "ringFull": {
+      "move": "MeridianSeer.SteppedOrbit",
+      "quality": "Full",
+      "firstCast": [
+        {
+          "beat": 0,
+          "hits": 0,
+          "receiptDelayMs": 50
+        }
+      ]
+    },
+    "ringLow": {
+      "move": "MeridianSeer.SteppedOrbit",
+      "quality": "Reduced",
+      "firstCast": [
+        {
+          "beat": 0,
+          "hits": 0,
+          "receiptDelayMs": 68
+        }
+      ]
+    },
+    "gaugeDodge": {
+      "move": "YardCustodian.GaugeLane",
+      "quality": "Full",
+      "firstCast": [
+        {
+          "beat": 0,
+          "hits": 0,
+          "receiptDelayMs": 83
+        }
+      ]
+    }
+  },
+  "additionalChecks": {
+    "ringFloorAlphaInsideSafeRadius": [
+      {
+        "inner": 4,
+        "outer": 12,
+        "maxAlphaOf255": 0
+      },
+      {
+        "inner": 6,
+        "outer": 18,
+        "maxAlphaOf255": 0
+      },
+      {
+        "inner": 7,
+        "outer": 17,
+        "maxAlphaOf255": 0
+      }
+    ],
+    "interrupt": "Three Eruptions was reset after its first missed beat. The client received Impact then Canceled. Neither later Impact arrived and zero drawables remained.",
+    "afterTrials": {
+      "activeDrawables": 0,
+      "playingCastSounds": 0
+    }
+  },
+  "moves": [
+    {
+      "move": "BraceWarden.BraceRam",
+      "parts": 1,
+      "windupMs": 850,
+      "insideHits": 1,
+      "escapeHits": 0,
+      "canceled": true
+    },
+    {
+      "move": "BraceWarden.PlateRebound",
+      "parts": 1,
+      "windupMs": 1000,
+      "insideHits": 1,
+      "escapeHits": 0,
+      "canceled": true
+    },
+    {
+      "move": "ButtressColossus.ButtressDrive",
+      "parts": 1,
+      "windupMs": 1000,
+      "insideHits": 1,
+      "escapeHits": 0,
+      "canceled": true
+    },
+    {
+      "move": "ButtressColossus.Counterweight",
+      "parts": 1,
+      "windupMs": 1100,
+      "insideHits": 1,
+      "escapeHits": 0,
+      "canceled": true
+    },
+    {
+      "move": "ButtressColossus.TwinPress",
+      "parts": 2,
+      "windupMs": 1150,
+      "insideHits": 1,
+      "escapeHits": 0,
+      "canceled": true
+    },
+    {
+      "move": "Charger.ShoulderCharge",
+      "parts": 1,
+      "windupMs": 700,
+      "insideHits": 1,
+      "escapeHits": 0,
+      "canceled": true
+    },
+    {
+      "move": "DuneSalvager.ShieldDrop",
+      "parts": 1,
+      "windupMs": 950,
+      "insideHits": 1,
+      "escapeHits": 0,
+      "canceled": true
+    },
+    {
+      "move": "DuneSalvager.SpadeSweep",
+      "parts": 1,
+      "windupMs": 800,
+      "insideHits": 1,
+      "escapeHits": 0,
+      "canceled": true
+    },
+    {
+      "move": "FilterScavenger.CanisterDrop",
+      "parts": 1,
+      "windupMs": 1000,
+      "insideHits": 1,
+      "escapeHits": 0,
+      "canceled": true
+    },
+    {
+      "move": "FilterScavenger.PressureJet",
+      "parts": 1,
+      "windupMs": 800,
+      "insideHits": 1,
+      "escapeHits": 0,
+      "canceled": true
+    },
+    {
+      "move": "FurnaceWarden.FurnaceLane",
+      "parts": 1,
+      "windupMs": 900,
+      "insideHits": 1,
+      "escapeHits": 0,
+      "canceled": true
+    },
+    {
+      "move": "FurnaceWarden.SlagFall",
+      "parts": 1,
+      "windupMs": 1100,
+      "insideHits": 1,
+      "escapeHits": 0,
+      "canceled": true
+    },
+    {
+      "move": "FurnaceWarden.VentBurst",
+      "parts": 1,
+      "windupMs": 1050,
+      "insideHits": 1,
+      "escapeHits": 0,
+      "canceled": true
+    },
+    {
+      "move": "GildedConductor.ConductorLane",
+      "parts": 1,
+      "windupMs": 850,
+      "insideHits": 1,
+      "escapeHits": 0,
+      "canceled": true
+    },
+    {
+      "move": "GildedConductor.CrownDischarge",
+      "parts": 1,
+      "windupMs": 1150,
+      "insideHits": 1,
+      "escapeHits": 0,
+      "canceled": true
+    },
+    {
+      "move": "GildedConductor.GroundBolt",
+      "parts": 1,
+      "windupMs": 950,
+      "insideHits": 1,
+      "escapeHits": 0,
+      "canceled": true
+    },
+    {
+      "move": "MeridianSeer.FallingMarkers",
+      "parts": 2,
+      "windupMs": 1050,
+      "insideHits": 1,
+      "escapeHits": 0,
+      "canceled": true
+    },
+    {
+      "move": "MeridianSeer.MeridianSight",
+      "parts": 1,
+      "windupMs": 850,
+      "insideHits": 1,
+      "escapeHits": 0,
+      "canceled": true
+    },
+    {
+      "move": "MeridianSeer.SteppedOrbit",
+      "parts": 1,
+      "windupMs": 1100,
+      "insideHits": 1,
+      "escapeHits": 0,
+      "canceled": true
+    },
+    {
+      "move": "PurgeOverseer.FilterPurge",
+      "parts": 1,
+      "windupMs": 950,
+      "insideHits": 1,
+      "escapeHits": 0,
+      "canceled": true
+    },
+    {
+      "move": "PurgeOverseer.PressureDome",
+      "parts": 1,
+      "windupMs": 1150,
+      "insideHits": 1,
+      "escapeHits": 0,
+      "canceled": true
+    },
+    {
+      "move": "PurgeOverseer.SettlingCloud",
+      "parts": 1,
+      "windupMs": 1050,
+      "insideHits": 1,
+      "escapeHits": 0,
+      "canceled": true
+    },
+    {
+      "move": "Pusher.ShortJab",
+      "parts": 1,
+      "windupMs": 550,
+      "insideHits": 1,
+      "escapeHits": 0,
+      "canceled": true
+    },
+    {
+      "move": "RelayMarshal.RallyDisc",
+      "parts": 1,
+      "windupMs": 950,
+      "insideHits": 1,
+      "escapeHits": 0,
+      "canceled": true
+    },
+    {
+      "move": "RelayMarshal.SemaphoreLane",
+      "parts": 1,
+      "windupMs": 800,
+      "insideHits": 1,
+      "escapeHits": 0,
+      "canceled": true
+    },
+    {
+      "move": "RelayMarshal.ShutterFlash",
+      "parts": 1,
+      "windupMs": 650,
+      "insideHits": 1,
+      "escapeHits": 0,
+      "canceled": true
+    },
+    {
+      "move": "RelayScout.RodPulse",
+      "parts": 1,
+      "windupMs": 900,
+      "insideHits": 1,
+      "escapeHits": 0,
+      "canceled": true
+    },
+    {
+      "move": "RelayScout.SignalSwing",
+      "parts": 1,
+      "windupMs": 650,
+      "insideHits": 1,
+      "escapeHits": 0,
+      "canceled": true
+    },
+    {
+      "move": "RimeAcolyte.SurveyLunge",
+      "parts": 1,
+      "windupMs": 850,
+      "insideHits": 1,
+      "escapeHits": 0,
+      "canceled": true
+    },
+    {
+      "move": "RimeAcolyte.SurveyMark",
+      "parts": 1,
+      "windupMs": 1000,
+      "insideHits": 1,
+      "escapeHits": 0,
+      "canceled": true
+    },
+    {
+      "move": "RimeAstronomer.LensPulse",
+      "parts": 1,
+      "windupMs": 700,
+      "insideHits": 1,
+      "escapeHits": 0,
+      "canceled": true
+    },
+    {
+      "move": "RimeAstronomer.OrbitCollapse",
+      "parts": 1,
+      "windupMs": 1100,
+      "insideHits": 1,
+      "escapeHits": 0,
+      "canceled": true
+    },
+    {
+      "move": "RimeAstronomer.OrbitLane",
+      "parts": 1,
+      "windupMs": 900,
+      "insideHits": 1,
+      "escapeHits": 0,
+      "canceled": true
+    },
+    {
+      "move": "SealBearer.SealThrust",
+      "parts": 1,
+      "windupMs": 750,
+      "insideHits": 1,
+      "escapeHits": 0,
+      "canceled": true
+    },
+    {
+      "move": "SealBearer.TwinStamps",
+      "parts": 2,
+      "windupMs": 1050,
+      "insideHits": 1,
+      "escapeHits": 0,
+      "canceled": true
+    },
+    {
+      "move": "SightSurveyor.PointerCast",
+      "parts": 1,
+      "windupMs": 800,
+      "insideHits": 1,
+      "escapeHits": 0,
+      "canceled": true
+    },
+    {
+      "move": "SightSurveyor.SurveyRing",
+      "parts": 1,
+      "windupMs": 1050,
+      "insideHits": 1,
+      "escapeHits": 0,
+      "canceled": true
+    },
+    {
+      "move": "SpireSealkeeper.ClosingSeal",
+      "parts": 2,
+      "windupMs": 1100,
+      "insideHits": 1,
+      "escapeHits": 0,
+      "canceled": true
+    },
+    {
+      "move": "SpireSealkeeper.RecedingCrown",
+      "parts": 1,
+      "windupMs": 1150,
+      "insideHits": 1,
+      "escapeHits": 0,
+      "canceled": true
+    },
+    {
+      "move": "SpireSealkeeper.SealCleave",
+      "parts": 1,
+      "windupMs": 900,
+      "insideHits": 1,
+      "escapeHits": 0,
+      "canceled": true
+    },
+    {
+      "move": "SunwellRegent.DialStrike",
+      "parts": 1,
+      "windupMs": 1100,
+      "insideHits": 1,
+      "escapeHits": 0,
+      "canceled": true
+    },
+    {
+      "move": "SunwellRegent.StaffSightline",
+      "parts": 1,
+      "windupMs": 850,
+      "insideHits": 1,
+      "escapeHits": 0,
+      "canceled": true
+    },
+    {
+      "move": "SunwellRegent.ThreeEruptions",
+      "parts": 3,
+      "windupMs": 950,
+      "insideHits": 1,
+      "escapeHits": 0,
+      "canceled": true
+    },
+    {
+      "move": "SurgeLineman.ConductorDash",
+      "parts": 1,
+      "windupMs": 750,
+      "insideHits": 1,
+      "escapeHits": 0,
+      "canceled": true
+    },
+    {
+      "move": "SurgeLineman.GroundContact",
+      "parts": 1,
+      "windupMs": 950,
+      "insideHits": 1,
+      "escapeHits": 0,
+      "canceled": true
+    },
+    {
+      "move": "Sweeper.CloseSweep",
+      "parts": 1,
+      "windupMs": 800,
+      "insideHits": 1,
+      "escapeHits": 0,
+      "canceled": true
+    },
+    {
+      "move": "VentStoker.CinderStamp",
+      "parts": 1,
+      "windupMs": 950,
+      "insideHits": 1,
+      "escapeHits": 0,
+      "canceled": true
+    },
+    {
+      "move": "VentStoker.VentPunch",
+      "parts": 1,
+      "windupMs": 650,
+      "insideHits": 1,
+      "escapeHits": 0,
+      "canceled": true
+    },
+    {
+      "move": "YardCustodian.ArmStrike",
+      "parts": 1,
+      "windupMs": 550,
+      "insideHits": 1,
+      "escapeHits": 0,
+      "canceled": true
+    },
+    {
+      "move": "YardCustodian.GaugeLane",
+      "parts": 1,
+      "windupMs": 950,
+      "insideHits": 1,
+      "escapeHits": 0,
+      "canceled": true
+    },
+    {
+      "move": "YardCustodian.PlateShockwave",
+      "parts": 1,
+      "windupMs": 1150,
+      "insideHits": 1,
+      "escapeHits": 0,
+      "canceled": true
+    }
+  ],
+  "scope": "One desktop Studio client. The last three zones' enemy movesets are project-authored fixtures. Observer, physical-device and published-server visual parity remain open."
+}

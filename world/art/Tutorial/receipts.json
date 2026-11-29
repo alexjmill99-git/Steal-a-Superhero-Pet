@@ -1,0 +1,17 @@
+{
+  "RouteChevron": {
+    "hash": "0502a7b198d6b6d460f03cd54c088ff47679013a95c37fb494cd0b842f3147a5",
+    "operation": "operations/26af8869-001f-4e52-863f-3fa5125cfeac",
+    "assetId": "101260385187113"
+  },
+  "TargetArrow": {
+    "hash": "b021f83acde7176f49ce52aee97ceb79ba2319603da08df7ace3760e7190db73",
+    "operation": "operations/6b10cf63-97a5-4f08-8906-c315a57c9c29",
+    "assetId": "87188351452743"
+  },
+  "ObjectiveCheck": {
+    "hash": "2dae396ef80ad473d9c59480f83dff564f74595ed19e39e07491850c99bd27cc",
+    "operation": "operations/5964c714-ce6f-4fce-b7c9-9b9938bbbc93",
+    "assetId": "137822371808881"
+  }
+}

@@ -1,0 +1,49 @@
+{
+ "id": "S41",
+ "name": "Moonphase",
+ "template": "ray",
+ "settings": "tools/pet_forge/batch/settings/S41.json",
+ "views": "D:/Roblox/SuperheroPets/pet-forge/S41/kit/views",
+ "tripo_task": "01a228db-1f6f-7c88-807d-fbf765c25ce9",
+ "front_axis": null,
+ "symmetric": true,
+ "fit_axis": "x",
+ "fit_studs": 8.4,
+ "color_source": "tripo_base_color",
+ "palette": {
+  "midnight": "1f2a4d",
+  "pearl": "e8eef5",
+  "silver": "b9c3d1",
+  "shoulder_white": "f2f4f8",
+  "eye": "2fc6c9",
+  "mouth": "f08a9a"
+ },
+ "design_reference": "D:/Roblox/SuperheroPets/holo-cards/fronts/S41.png (card art); designs.json S41",
+ "status": "integrated (29 Nov): main place 80629123213061 v228, ReplicatedStorage.MoonphaseRig built from uploaded rig 75518307566197 plus the S41 PetPassiveCatalog anchor row; verified in main-place Play",
+ "mesh_model_id": "01a228db-cc40-77eb-9b44-915c8ef7d212",
+ "textured_model_id": "01a228de-5359-7bc4-990b-c00c3e358344",
+ "quad_master": "D:/Roblox/SuperheroPets/pet-forge/S41/tripo/s4-textured/fbx/tripo_convert_01a228de-798e-75ea-8dcf-9d19fbf30cbc.fbx",
+ "stud_surface_local": "D:/Roblox/SuperheroPets/pet-forge/S41/tripo/s4-textured/stud-finish",
+ "rig_model_id": "01a228e2-ebf2-7a79-9b53-9e91399fbb7e",
+ "game_rig": "D:/Roblox/SuperheroPets/pet-forge/S41/tripo/s4-rig/game/MoonphaseRig.rbxmx",
+ "review": "D:/Roblox/SuperheroPets/pet-forge/S41/review/README.md",
+ "cloud": {
+  "place": 80629123213061,
+  "version": 228,
+  "rig": "ReplicatedStorage.MoonphaseRig",
+  "mesh": "rbxassetid://96620657938416",
+  "uploads": {
+   "rig_model": "75518307566197",
+   "color": "133821019967831",
+   "normal": "80121008738877",
+   "roughness": "136672411565630"
+  },
+  "checkout": [
+   "world/art/Pilots/MoonphaseRig.rbxmx",
+   "code.project.json (MoonphaseRig mapping)",
+   "src/shared/Pets/PetPassiveCatalog.luau (S41 row)"
+  ],
+  "bridge_request": 571,
+  "agent": "claude-pilot-ray-s8b-1129"
+ }
+}

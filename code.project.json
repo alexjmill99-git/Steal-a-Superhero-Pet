@@ -13,6 +13,22 @@
       "$className": "ReplicatedStorage",
       "$ignoreUnknownInstances": true,
       "SuperheroPetProject": { "$className": "Folder" },
+      "WorldOneBalance": { "$path": "reference-analysis/build/pet-atlas/world-one-balance.json" },
+      "EchowingRig": { "$path": "world/art/Echowing/EchowingRig.rbxmx" },
+      "SpringbackRig": { "$path": "world/art/Starters/SpringbackRig.rbxmx" },
+      "PrismhornRig": { "$path": "world/art/Starters/PrismhornRig.rbxmx" },
+      "NextTenPets": { "$path": "world/art/NextTen/NextTenPets.rbxm" },
+      "DeepcallRig": { "$path": "world/art/Pilots/DeepcallRig.rbxmx" },
+      "FogglassRig": { "$path": "world/art/Pilots/FogglassRig.rbxmx" },
+      "LodestarRig": { "$path": "world/art/Pilots/LodestarRig.rbxmx" },
+      "StarlacePackRig": { "$path": "world/art/Pilots/StarlacePackRig.rbxmx" },
+      "StormnetRig": { "$path": "world/art/Pilots/StormnetRig.rbxmx" },
+      "ZipjackRig": { "$path": "world/art/Pilots/ZipjackRig.rbxmx" },
+      "GlassboltRig": { "$path": "world/art/Pilots/GlassboltRig.rbxmx" },
+      "BreakwaterRig": { "$path": "world/art/Pilots/BreakwaterRig.rbxmx" },
+      "HaildrumRig": { "$path": "world/art/Pilots/HaildrumRig.rbxmx" },
+      "MoonphaseRig": { "$path": "world/art/Pilots/MoonphaseRig.rbxmx" },
+      "SwitchstepRig": { "$path": "world/art/Pilots/SwitchstepRig.rbxmx" },
       "Packages": { "$path": "Packages" },
       "Shared": { "$path": "src/shared" }
     },
@@ -21,12 +37,20 @@
       "$ignoreUnknownInstances": true,
       "Server": { "$path": "src/server" }
     },
+    "StarterGui": {
+      "$className": "StarterGui",
+      "$ignoreUnknownInstances": true,
+      "$properties": { "ScreenOrientation": "LandscapeSensor" }
+    },
     "StarterPlayer": {
       "$className": "StarterPlayer",
       "$ignoreUnknownInstances": true,
+      "$properties": { "CharacterWalkSpeed": 30 },
       "StarterPlayerScripts": {
         "$className": "StarterPlayerScripts",
         "$ignoreUnknownInstances": true,
+        "CourtPreview": { "$path": "world/CourtPreview.client.luau" },
+        "PlotFixturePreview": { "$path": "world/PlotFixturePreview.client.luau" },
         "Client": { "$path": "src/client" }
       }
     }

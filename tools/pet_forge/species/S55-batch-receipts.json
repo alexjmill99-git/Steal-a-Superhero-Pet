@@ -1,0 +1,38 @@
+{
+  "Rig": {
+    "hash": "9f3eacbd622d52303abb05fe852b55fb22dd9e44c6bca5fc51273ae66c0ae556",
+    "file": "D:\\Roblox\\SuperheroPets\\pet-forge\\S55\\tripo\\textured-1129\\tripo-rig-cloud\\Lodestar-game-rig.glb",
+    "operation": "operations/10bc8737-1a05-497c-a982-07d40533090b",
+    "at": "2026-11-29T21:59:09.585Z",
+    "assetId": "113255578400486"
+  },
+  "Color": {
+    "hash": "b3e1945f3d3c92263f3259bd734303714a9f0751df0c9b6b4742a5d1879582ec",
+    "file": "D:/Roblox/SuperheroPets/pet-forge/S55/tripo/textured-1129/stud-finish/Lodestar-BaseColor.png",
+    "operation": "operations/0f7c8b95-2e2b-4b32-9612-c4ff411d1da5",
+    "at": "2026-11-29T21:39:14.232Z",
+    "assetId": "96566275172930"
+  },
+  "Normal": {
+    "hash": "0d5262d2982ac1aed5aa5339396f530e32255ff8450cddc625f3d2cf32bfa1a2",
+    "file": "D:/Roblox/SuperheroPets/pet-forge/S55/tripo/textured-1129/stud-finish/Lodestar-Normal.png",
+    "operation": "operations/63093cdd-3ba6-46b3-85ee-808a014d52a2",
+    "at": "2026-11-29T21:39:20.409Z",
+    "assetId": "116482327464878"
+  },
+  "Roughness": {
+    "hash": "01621c77c187d2feb21dab232524ee90f62c2ec6ef1752ea1454e3268651d832",
+    "file": "D:/Roblox/SuperheroPets/pet-forge/S55/tripo/textured-1129/stud-finish/Lodestar-Roughness.png",
+    "operation": "operations/0ec94210-5c6a-42f5-ac84-224cec579dce",
+    "at": "2026-11-29T21:39:22.671Z",
+    "assetId": "113003946330641"
+  },
+  "Rig_superseded_frontX": {
+    "hash": "8b7b4cd787a8fc914971a9f70729e6f9fb54e05e3b7a92032203140a428f2b9c",
+    "file": "D:\\Roblox\\SuperheroPets\\pet-forge\\S55\\tripo\\textured-1129\\tripo-rig\\Lodestar-game-rig.glb",
+    "operation": "operations/0acabc7e-4490-413a-917e-a8e0ff352756",
+    "at": "2026-11-29T21:39:02.717Z",
+    "assetId": "108819756157150",
+    "superseded": "GLB kept Blender +X front, so Roblox imported the mesh with its front on +X; re-exported -Y front (L05 precedent) and re-uploaded as Rig"
+  }
+}

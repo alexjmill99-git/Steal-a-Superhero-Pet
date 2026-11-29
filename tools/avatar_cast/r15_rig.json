@@ -1,0 +1,39 @@
+{
+  "_source": "Players:CreateHumanoidModelFromDescription(HumanoidDescription.new(), R15) in Studio, 29 Nov 2026. Rest pose, HumanoidRootPart at the origin facing -Z. All joint and part rotations are identity.",
+  "hipHeight": 2.19242,
+  "parts": {
+    "HumanoidRootPart": { "size": [2, 2, 1], "position": [0, 0, 0] },
+    "LowerTorso": { "size": [1.99141, 0.40065, 1.004], "position": [0, -0.80003, 0] },
+    "UpperTorso": { "size": [1.94321, 1.69803, 1.004], "position": [0, 0.19998, 0] },
+    "Head": { "size": [1.15898, 1.18201, 1.16064], "position": [0, 1.58601, 0] },
+    "RightUpperArm": { "size": [1.00107, 1.2416, 1.00187], "position": [1.50001, 0.36868, 0] },
+    "RightLowerArm": { "size": [1.00107, 1.11751, 1.00187], "position": [1.50001, -0.22407, 0] },
+    "RightHand": { "size": [0.98427, 0.31577, 1.02827], "position": [1.50001, -0.85005, 0] },
+    "LeftUpperArm": { "size": [1.00107, 1.2416, 1.00187], "position": [-1.50001, 0.36868, 0] },
+    "LeftLowerArm": { "size": [1.00107, 1.11751, 1.00187], "position": [-1.50001, -0.22407, 0] },
+    "LeftHand": { "size": [0.98427, 0.31577, 1.02827], "position": [-1.50001, -0.85005, 0] },
+    "RightUpperLeg": { "size": [0.99284, 1.36293, 0.9727], "position": [0.5, -1.42079, 0] },
+    "RightLowerLeg": { "size": [0.99284, 1.30066, 0.9728], "position": [0.5, -2.20092, 0] },
+    "RightFoot": { "size": [1.00887, 0.31199, 1.00107], "position": [0.5, -2.85002, 0] },
+    "LeftUpperLeg": { "size": [0.99284, 1.36293, 0.9727], "position": [-0.5, -1.42079, 0] },
+    "LeftLowerLeg": { "size": [0.99284, 1.30066, 0.9728], "position": [-0.5, -2.20092, 0] },
+    "LeftFoot": { "size": [1.00887, 0.31199, 1.00107], "position": [-0.5, -2.85002, 0] }
+  },
+  "joints": [
+    { "name": "Root", "part0": "HumanoidRootPart", "part1": "LowerTorso", "c0": [0, -1, 0], "c1": [0, -0.20025, 0] },
+    { "name": "Waist", "part0": "LowerTorso", "part1": "UpperTorso", "c0": [0, 0.2003, 0], "c1": [0, -0.849, 0] },
+    { "name": "Neck", "part0": "UpperTorso", "part1": "Head", "c0": [0, 0.84903, 0], "c1": [0, -0.5758, 0] },
+    { "name": "RightShoulder", "part0": "UpperTorso", "part1": "RightUpperArm", "c0": [0.9716, 0.59751, 0], "c1": [-0.50053, 0.41892, 0] },
+    { "name": "RightElbow", "part0": "RightUpperArm", "part1": "RightLowerArm", "c0": [0, -0.35501, 0], "c1": [0, 0.27471, 0] },
+    { "name": "RightWrist", "part0": "RightLowerArm", "part1": "RightHand", "c0": [0, -0.53217, 0], "c1": [0, 0.13157, 0] },
+    { "name": "LeftShoulder", "part0": "UpperTorso", "part1": "LeftUpperArm", "c0": [-0.9716, 0.59751, 0], "c1": [0.50053, 0.41892, 0] },
+    { "name": "LeftElbow", "part0": "LeftUpperArm", "part1": "LeftLowerArm", "c0": [0, -0.35489, 0], "c1": [0, 0.27482, 0] },
+    { "name": "LeftWrist", "part0": "LeftLowerArm", "part1": "LeftHand", "c0": [0, -0.53217, 0], "c1": [0, 0.13157, 0] },
+    { "name": "RightHip", "part0": "LowerTorso", "part1": "RightUpperLeg", "c0": [0.49785, -0.20025, 0], "c1": [0, 0.47139, 0] },
+    { "name": "RightKnee", "part0": "RightUpperLeg", "part1": "RightLowerLeg", "c0": [0, -0.44917, 0], "c1": [0, 0.41336, 0] },
+    { "name": "RightAnkle", "part0": "RightLowerLeg", "part1": "RightFoot", "c0": [0, -0.59649, 0], "c1": [0, 0.10602, 0] },
+    { "name": "LeftHip", "part0": "LowerTorso", "part1": "LeftUpperLeg", "c0": [-0.49785, -0.20025, 0], "c1": [0, 0.47139, 0] },
+    { "name": "LeftKnee", "part0": "LeftUpperLeg", "part1": "LeftLowerLeg", "c0": [0, -0.44935, 0], "c1": [0, 0.41319, 0] },
+    { "name": "LeftAnkle", "part0": "LeftLowerLeg", "part1": "LeftFoot", "c0": [0, -0.59649, 0], "c1": [0, 0.10602, 0] }
+  ]
+}

@@ -4,6 +4,40 @@
   "tree": {
     "$path": "code.project.json",
     "$ignoreUnknownInstances": true,
+    "Lighting": {
+      "$className": "Lighting",
+      "$ignoreUnknownInstances": true,
+      "$properties": {
+        "Technology": "Unified",
+        "LightingStyle": "Soft",
+        "TimeOfDay": "13:40:00",
+        "GeographicLatitude": 27,
+        "GlobalShadows": true,
+        "ShadowSoftness": 0.27,
+        "Brightness": 2.35,
+        "ExposureCompensation": -0.07,
+        "Ambient": [0.51, 0.52, 0.58],
+        "OutdoorAmbient": [0.63, 0.65, 0.69],
+        "EnvironmentDiffuseScale": 0.26,
+        "EnvironmentSpecularScale": 0.16
+      },
+      "ExpeditionDaylight": {
+        "$className": "Atmosphere",
+        "$properties": { "Density": 0.10, "Offset": 0.10, "Haze": 0.35, "Glare": 0,
+          "Color": [0.93, 0.94, 1], "Decay": [0.73, 0.78, 0.89] }
+      },
+      "GateHighlights": {
+        "$className": "BloomEffect",
+        "$properties": { "Intensity": 0.12, "Size": 13, "Threshold": 1.30 }
+      },
+      "ExpeditionColor": {
+        "$className": "ColorCorrectionEffect",
+        "$properties": { "Brightness": 0.012, "Contrast": 0.025, "Saturation": -0.03, "TintColor": [1,0.988,1] }
+      },
+      "ExpeditionSky": {
+        "$path": "world/ExpeditionSky.rbxmx"
+      }
+    },
     "ServerStorage": {
       "$className": "ServerStorage",
       "$ignoreUnknownInstances": true,
@@ -15,13 +49,24 @@
     "Workspace": {
       "$className": "Workspace",
       "$ignoreUnknownInstances": true,
+      "$properties": {
+        "StreamingEnabled": true,
+        "StreamingMinRadius": 128,
+        "StreamingTargetRadius": 512
+      },
+      "WorldReview": {
+        "$path": "world/WorldReview.rbxmx"
+      },
       "DevelopmentSpawn": {
         "$className": "SpawnLocation",
         "$properties": {
           "Anchored": true,
           "Neutral": true,
           "Duration": 0,
-          "Size": [48, 1, 48]
+          "CanCollide": false,
+          "Transparency": 1,
+          "CFrame": [-25, 0, 89, -0.996195, 0, -0.087156, 0, 1, 0, 0.087156, 0, -0.996195],
+          "Size": [8, 0.4, 8]
         }
       }
     }

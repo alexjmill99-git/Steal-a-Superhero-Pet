@@ -1,0 +1,16 @@
+{
+  "name": "S28IrisGold",
+  "assetType": "Image",
+  "creatorGroup": "4515569",
+  "sha256": "a66f4717f0dfa3d47d1f428c56fd45d070f3191132e7a2bcdc518d05cadd0d60",
+  "operation": "operations/df7a06a0-fecb-4aae-b013-b256f9c65f0e",
+  "textureSize": [
+    256,
+    256
+  ],
+  "sourceDecal": "123163531447140",
+  "pigment": "#FCD524",
+  "source": "Original S28 iris ellipses in tools/build_atlas_pet_faces.py, retaining pupil and catchlight cutouts",
+  "assetId": "90526777416931",
+  "moderationState": "Approved"
+}

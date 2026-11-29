@@ -1,0 +1,30 @@
+{
+  "Rig": {
+    "hash": "4a8f202d1dfc8aaa9eb941fdb4409a27c3e05cf7a0d446f1513a12f4d9febb5b",
+    "file": "D:\\Roblox\\SuperheroPets\\pet-forge\\S45\\tripo\\textured-1129\\tripo-rig\\Starlace-game-rig.glb",
+    "operation": "operations/c6dc69a0-e437-499a-9f63-26d452a2fa13",
+    "at": "2026-11-29T21:37:40.756Z",
+    "assetId": "115315269899267"
+  },
+  "Color": {
+    "hash": "49ab4e3266e28c4cc978e1f87db4579b4e93bfc9acfb00f660308d341c4ccb02",
+    "file": "D:/Roblox/SuperheroPets/pet-forge/S45/tripo/textured-1129/stud-finish/Starlace-BaseColor.png",
+    "operation": "operations/bd7b287c-b1d7-40f9-8078-0d9e4376b7db",
+    "at": "2026-11-29T21:37:47.802Z",
+    "assetId": "86700532582416"
+  },
+  "Normal": {
+    "hash": "c6cbee327b88667398f6919cf08bede3bf7db1e5c0a40b4854b667dcf595dbf8",
+    "file": "D:/Roblox/SuperheroPets/pet-forge/S45/tripo/textured-1129/stud-finish/Starlace-Normal.png",
+    "operation": "operations/872c79e4-569d-402a-a8fb-a7f682002dc3",
+    "at": "2026-11-29T21:37:53.103Z",
+    "assetId": "85507804420125"
+  },
+  "Roughness": {
+    "hash": "13dd40d92ca9f5bce165dab8c5b5bb6df12abf8a461a4b746316a12d20482262",
+    "file": "D:/Roblox/SuperheroPets/pet-forge/S45/tripo/textured-1129/stud-finish/Starlace-Roughness.png",
+    "operation": "operations/afa5a933-6632-46fe-b904-47b2fb23ba6e",
+    "at": "2026-11-29T21:37:55.103Z",
+    "assetId": "126294281702521"
+  }
+}

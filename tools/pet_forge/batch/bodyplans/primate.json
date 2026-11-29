@@ -1,0 +1,520 @@
+{
+ "topology": "primate",
+ "tripo_topology": "biped",
+ "status": "measured on S55's Tripo biped rig 29 Nov (sides ok True, rest error 2.4e-7 studs); pending coordinator review and the S55 owner close-out",
+ "reference_rigs": [
+  "D:/Roblox/SuperheroPets/pet-forge/S55/tripo/textured-1129/tripo-rig/Lodestar-tripo-rigged.fbx"
+ ],
+ "frame": "Model pivot on the floor under the body, +Y up, rig faces -Z.",
+ "sides": {
+  "L": "-X",
+  "R": "+X",
+  "note": "New templates use L = -X, the creature's anatomical left. On S55 Tripo's L_* chain sat at game -X (the creature's left), but labels are not trusted; rules map by position."
+ },
+ "bones": {
+  "Root": {
+   "parent": "",
+   "synthetic": true,
+   "note": "Floor pivot; sockets Label and GroundFX hang here."
+  },
+  "Body": {
+   "parent": "Root",
+   "note": "Pelvis: Tripo's Hip hub, plus Pelvis and Waist."
+  },
+  "Chest": {
+   "parent": "Body",
+   "note": "From Tripo's Spine01 upward: ribcage, clavicles and shoulder fur. Shoulder roll, chest beat, knuckle-walk counter-roll."
+  },
+  "Head": {
+   "parent": "Chest",
+   "note": "From the neck base (Tripo NeckTwist01); face and facial/eye bones."
+  },
+  "ArmL": {
+   "parent": "Chest",
+   "side": "L",
+   "note": "Shoulder joint: Tripo Upperarm (clavicle stays on Chest)."
+  },
+  "ForearmL": {
+   "parent": "ArmL",
+   "side": "L",
+   "note": "Elbow joint: Tripo Forearm and everything below it; the fist is then re-weighted to the HandL region bone (see regions_note)."
+  },
+  "LegL": {
+   "parent": "Body",
+   "side": "L",
+   "note": "Hip joint: Tripo Thigh."
+  },
+  "ShinL": {
+   "parent": "LegL",
+   "side": "L",
+   "note": "Knee joint: Tripo Calf."
+  },
+  "FootL": {
+   "parent": "ShinL",
+   "side": "L",
+   "note": "Ankle joint: Tripo Foot and ToeBase."
+  },
+  "ArmR": {
+   "parent": "Chest",
+   "side": "R"
+  },
+  "ForearmR": {
+   "parent": "ArmR",
+   "side": "R"
+  },
+  "LegR": {
+   "parent": "Body",
+   "side": "R"
+  },
+  "ShinR": {
+   "parent": "LegR",
+   "side": "R"
+  },
+  "FootR": {
+   "parent": "ShinR",
+   "side": "R"
+  }
+ },
+ "tripo_map": {
+  "note": "Measured on the S55 Tripo biped rig (78 bones: Hip hub > Pelvis/Thighs and Waist > Spine01 > Spine02 hub > NeckTwist01/02 > Head > FacialBone/eyes, Clavicle > Upperarm > Forearm > Hand > 5 fingers x 3, plus zero-weight twist and share bones). Body pivots at the Hip hub. Chest starts at Spine01 (y 0.61, z 0.12 on S55). Head starts at the neck base. The arm rule starts at the Upperarm (absx >= 0.15 skips the clavicle, which stays on Chest) and splits its longest path by chain fraction: the Upperarm is Arm, the Forearm and everything below it (Hand, fingers, twists) is Forearm. Tripo's wrist does not separate a knuckle fist: on S55 the L hand bone held 44 vertices (the fist sat on the forearm) and the R hand bone held 515 including forearm fur, with the L wrist joint outside the mesh at x -0.47. So Hand is a mirrored settings region bone around the fist, pivoting at the wrist, taking its weight from Forearm. Legs use side-specific nested rules instead of chain fractions because Tripo's Calf has two equal-length children (Foot>ToeBase and CalfTwist01>02) and the longest path could pick the zero-weight twist chain. Foot excludes the twist chain by leaf_max_z (the twist tail points back to z 0.42).",
+  "rules": [
+   {
+    "bone": "Leg{S}",
+    "within": "Body",
+    "where": {
+     "absx": [
+      0.04,
+      0.32
+     ],
+     "y": [
+      0.3,
+      0.6
+     ],
+     "z": [
+      0.05,
+      0.5
+     ],
+     "leaf_min_y": [
+      -1,
+      0.12
+     ]
+    }
+   },
+   {
+    "bone": "Chest",
+    "within": "Body",
+    "where": {
+     "absx": [
+      0,
+      0.05
+     ],
+     "y": [
+      0.57,
+      0.72
+     ],
+     "z": [
+      -0.05,
+      0.2
+     ]
+    }
+   },
+   {
+    "bone": "ShinL",
+    "within": "LegL",
+    "where": {
+     "y": [
+      0.15,
+      0.42
+     ],
+     "leaf_min_y": [
+      -1,
+      0.12
+     ]
+    }
+   },
+   {
+    "bone": "ShinR",
+    "within": "LegR",
+    "where": {
+     "y": [
+      0.15,
+      0.42
+     ],
+     "leaf_min_y": [
+      -1,
+      0.12
+     ]
+    }
+   },
+   {
+    "bone": "FootL",
+    "within": "ShinL",
+    "where": {
+     "y": [
+      -0.05,
+      0.14
+     ],
+     "leaf_max_z": [
+      -0.5,
+      0.4
+     ]
+    }
+   },
+   {
+    "bone": "FootR",
+    "within": "ShinR",
+    "where": {
+     "y": [
+      -0.05,
+      0.14
+     ],
+     "leaf_max_z": [
+      -0.5,
+      0.4
+     ]
+    }
+   },
+   {
+    "bone": "Head",
+    "within": "Chest",
+    "where": {
+     "absx": [
+      0,
+      0.05
+     ],
+     "y": [
+      0.6,
+      1.0
+     ],
+     "z": [
+      -0.5,
+      -0.04
+     ]
+    }
+   },
+   {
+    "bone": "Arm{S}",
+    "within": "Chest",
+    "where": {
+     "absx": [
+      0.15,
+      0.5
+     ],
+     "y": [
+      0.3,
+      0.85
+     ],
+     "leaf_min_y": [
+      -1,
+      0.2
+     ]
+    },
+    "segments": [
+     [
+      "Arm{S}",
+      0.15
+     ],
+     [
+      "Forearm{S}",
+      1.0
+     ]
+    ]
+   }
+  ]
+ },
+ "regions": [],
+ "regions_note": "No template-level regions: box fractions are species-specific. Every primate needs a Hand{S} settings region (mirror true, parent Forearm{S}, take_from Forearm{S}) boxing the fist below the wrist, because Tripo's biped wrist weights do not separate a knuckle fist; the card's separate wrist, the knuckle roll-off and the knuckle-plane sockets need it. S55: box x [-0.5, -0.2], y [-0.01, 0.105], z [-0.45, -0.05], pivot [-0.36, 0.11, -0.22], feather 0.015 (box top at the knuckle block, not into the overhanging forearm fur; a wider feather raised the wrist stretch). A Jaw region (parent Head) is optional, only where the species' expression or a cast opens the mouth.",
+ "sockets": {
+  "CastOrigin": {
+   "parent": "HandR",
+   "at": "extreme",
+   "bone": "HandR",
+   "axis": "-z",
+   "note": "Default: leading knuckle face of the right fist."
+  },
+  "KnuckleL": {
+   "parent": "HandL",
+   "at": "extreme",
+   "bone": "HandL",
+   "axis": "-y",
+   "optional": true,
+   "note": "Knuckle plane under the left fist (planted anchor)."
+  },
+  "KnuckleR": {
+   "parent": "HandR",
+   "at": "extreme",
+   "bone": "HandR",
+   "axis": "-y",
+   "optional": true,
+   "note": "Knuckle plane under the right fist."
+  },
+  "PortraitAim": {
+   "parent": "Head",
+   "at": "centroid",
+   "bone": "Head"
+  },
+  "Label": {
+   "parent": "Root",
+   "at": "above_top",
+   "clearance_studs": 0.6
+  },
+  "GroundFX": {
+   "parent": "Root",
+   "at": "floor_centre"
+  }
+ },
+ "pose": {
+  "controller": "src/shared/Pets/BodyPlanPose.luau",
+  "kind": "primate",
+  "drives": [
+   "Body",
+   "Chest",
+   "Head",
+   "ArmL",
+   "ForearmL",
+   "HandL",
+   "ArmR",
+   "ForearmR",
+   "HandR",
+   "LegL",
+   "ShinL",
+   "FootL",
+   "LegR",
+   "ShinR",
+   "FootR"
+  ],
+  "gait": "Knuckle-walk, lateral sequence (LH, LF, RH, RF): each fist follows its same-side foot by fore_lag radians. Pelvis yaws and rolls with the hind steps; the chest counter-rolls so the shoulders roll over the planted fist; the head counters the chest roll. A swinging arm circles outward, flexes slightly at the elbow and curls the hand; at the end of stance the fist rolls off the knuckles. A swinging leg folds at the knee and flexes the foot, then pushes off the toes. Pitch > 0 swings a hanging limb forward (toward -Z), flexes the elbow (fist toward the shoulder) and rolls the hand forward over its knuckles; pitch < 0 curls the hand back toward the palm and flexes the knee. Verified in posed renders of the S55 game rig.",
+  "defaults": {
+   "cycle_idle_s": 0.9,
+   "cycle_travel_s": 0.7,
+   "fore_lag": 1.35,
+   "travel_pitch_deg": -6,
+   "pelvis_yaw_deg": 5,
+   "pelvis_roll_deg": 4,
+   "shoulder_roll_deg": 6,
+   "shoulder_yaw_deg": 5,
+   "idle_shift_s": 5.2,
+   "idle_roll_deg": 2.5,
+   "idle_arm_lean_deg": 2,
+   "chest_breath_deg": 1.5,
+   "head_nod_deg": 2,
+   "head_level": 0.7,
+   "arm_swing_deg": 18,
+   "arm_out_deg": -7,
+   "elbow_flex_deg": 16,
+   "hand_curl_deg": -28,
+   "knuckle_roll_deg": 18,
+   "leg_swing_deg": 20,
+   "knee_flex_deg": -30,
+   "foot_flex_deg": 18,
+   "toe_off_deg": -14,
+   "bob_travel": 0.07,
+   "breath": 0.025,
+   "breath_period_s": 2.6,
+   "turn_lean_deg": 5,
+   "turn_head_lead_deg": 12,
+   "turn_chest_lead_deg": 8,
+   "springs": {
+    "Body": 15,
+    "Chest": 15,
+    "Head": 18,
+    "Arm{S}": 24,
+    "Forearm{S}": 24,
+    "Hand{S}": 30,
+    "Leg{S}": 26,
+    "Shin{S}": 26,
+    "Foot{S}": 30
+   }
+  },
+  "cast_limits": "Casts must respect the measured shoulder limits (S55, 29 Nov): both shoulders together <= ~55 deg (90 deg = p99 2.06, fails); one arm alone <= ~100 deg; an overhead two-arm hold uses shoulders 35-40 with elbows 90-95 and Chest pitched back ~18 (fists at head height). Hand curl/roll within ~30 deg. Chest beat: one fist at a time to ChestStar. Full numbers in limits_s55."
+ },
+ "extremes": [
+  {
+   "name": "knuckle stride",
+   "pose": {
+    "ArmL": [
+     18,
+     0,
+     -7
+    ],
+    "ForearmL": [
+     16,
+     0,
+     0
+    ],
+    "HandL": [
+     -28,
+     0,
+     0
+    ],
+    "ArmR": [
+     -18,
+     0,
+     0
+    ],
+    "HandR": [
+     18,
+     0,
+     0
+    ],
+    "LegL": [
+     -20,
+     0,
+     0
+    ],
+    "FootL": [
+     -14,
+     0,
+     0
+    ],
+    "LegR": [
+     20,
+     0,
+     0
+    ],
+    "ShinR": [
+     -30,
+     0,
+     0
+    ],
+    "FootR": [
+     18,
+     0,
+     0
+    ]
+   },
+   "note": "The gait's widest envelope at the default numbers (each term at its peak at once, which the cycle never quite reaches). With 24/18/30 deg it measured p99 1.82 on S55."
+  },
+  {
+   "name": "elbow and wrist fold",
+   "pose": {
+    "ForearmL": [
+     40,
+     0,
+     0
+    ],
+    "HandL": [
+     -40,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "knee fold",
+   "pose": {
+    "LegL": [
+     30,
+     0,
+     0
+    ],
+    "ShinL": [
+     -55,
+     0,
+     0
+    ],
+    "FootL": [
+     25,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "jab reach",
+   "pose": {
+    "Chest": [
+     0,
+     -14,
+     0
+    ],
+    "ArmR": [
+     70,
+     0,
+     0
+    ],
+    "ForearmR": [
+     -10,
+     0,
+     0
+    ],
+    "HandR": [
+     20,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "arms lifted",
+   "pose": {
+    "Chest": [
+     15,
+     0,
+     0
+    ],
+    "Arm{S}": [
+     55,
+     0,
+     -12
+    ],
+    "Forearm{S}": [
+     25,
+     0,
+     0
+    ],
+    "Hand{S}": [
+     -10,
+     0,
+     0
+    ]
+   },
+   "note": "Two-arm lift limit on S55 (deform gate p99 1.7 / 2%): both arms with chest back 15 -> 40 deg 1.52/1.20%, 55 deg 1.64/1.53%, 60 deg (chest 12) 1.77/1.95%, 75 deg 1.90/2.43%, 90 deg 2.06/2.93%. One arm alone stays within the gate to ~100 deg (1.67/1.68%). The broad overlapping shoulder fur courses stretch when both upper arms rise; an overhead two-arm cast (S55 Q Load bearing) must reach up through Chest pitch and Body rear-up rather than shoulder angle, or be accepted as a transient pose in Play."
+  },
+  {
+   "name": "shoulder roll and turn",
+   "pose": {
+    "Body": [
+     0,
+     6,
+     5
+    ],
+    "Chest": [
+     0,
+     16,
+     -8
+    ],
+    "Head": [
+     0,
+     22,
+     6
+    ]
+   }
+  },
+  {
+   "name": "jaw open",
+   "pose": {
+    "Jaw": [
+     -22,
+     0,
+     0
+    ],
+    "Head": [
+     -8,
+     0,
+     0
+    ]
+   }
+  }
+ ],
+ "limits_s55": {
+  "date": "2026-11-29",
+  "rig": "S55 Tripo biped, convert_rig sides ok True, rest 2.4e-7",
+  "two_arm_shoulder_deg": "<= ~55 together (55: 1.64/1.53%; 60: 1.77/1.95%; 90: 2.06/2.93%)",
+  "one_arm_shoulder_deg": "~100 (100: 1.50/1.15% with chest 10, head 20)",
+  "overhead_hold": "both elbows flexed to stand the forearms up: shoulders 50 + elbows 60-120 FAILS (2.19-3.29%); shoulders 35-40 + elbows 90-95 + chest back 18 passes (1.58/1.85%), with head 10 + jaw -22 at shoulders 35 (1.645/1.87%)",
+  "chest_beat": "one fist to ChestStar passes (ArmR 30-45, roll 12-25, ForearmR 100-120: worst 1.50/1.76%), alternating sides",
+  "elbow_one_side": "100 deg alone 1.05/0.59%",
+  "wrist": "Hand region 30 deg alone 1.16/0.66%; keep curl/roll within ~30"
+ }
+}

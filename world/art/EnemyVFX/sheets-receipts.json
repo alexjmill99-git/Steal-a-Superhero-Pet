@@ -1,0 +1,967 @@
+{
+  "AmberCore.png": {
+    "hash": "df6acb253af028c6b6989c068889a2db5fbe1993cc12813655c2dfc954891be1",
+    "operation": "operations/09723419-04e3-4fb0-8a45-9ae1704862a5",
+    "assetId": "89145751121511"
+  },
+  "BandPulse.png": {
+    "hash": "39bad81950fc7449c54a2926022a501ddd9974b6758ed90d3b6c7543101b9702",
+    "operation": "operations/9b795c96-c809-41cc-9fce-855c4eb345d9",
+    "assetId": "83265531059602"
+  },
+  "BandPulseGroundR38.png": {
+    "hash": "b0e9a7997fc4661772ca2eaac801b4075fba541f49c70e7fc1ef65b601d1d63b",
+    "operation": "operations/f7095608-c482-42c6-a048-83ce8c2f5d3b",
+    "assetId": "107164639941823"
+  },
+  "BandPulseGroundR46.png": {
+    "hash": "139c84de824cb23d1a73218d315c734f561aa49d6999f2bfd6f33e5b484af686",
+    "operation": "operations/e5df5aa2-59a0-48e3-9fe4-e882d7f34404",
+    "assetId": "98732819080382"
+  },
+  "BoltDown.png": {
+    "hash": "e264e801722601a0fa2dbc88f301eeba8a4ccc555a7bf4ead98d51c213d3c5f0",
+    "operation": "operations/7b40cb5a-3bcc-49c8-a971-f7f18498d5cd",
+    "assetId": "77643349168958"
+  },
+  "BrassRipple.png": {
+    "hash": "ff806b6f3d0a0902b9dde8f02fd996c025494dd66e650961bf4d87a416e590e7",
+    "operation": "operations/ef9ea5b5-08f2-4c01-bddb-8a00286eb0c2",
+    "assetId": "79108049785053"
+  },
+  "CeramicKnock.png": {
+    "hash": "2e1f1c1aac8b2a8fec379504161cc4354b96870402b2c2aee8a6dfa97f50d480",
+    "operation": "operations/19e33a29-2dc7-4af2-b9de-7c8391d122b7",
+    "assetId": "123169545490630"
+  },
+  "CloudSettle.png": {
+    "hash": "cebc49e873f15d15920435b3adfdd7b7cf424e4d9820ae5b4f6a1cfc9a1819ce",
+    "operation": "operations/f79b9695-662a-49e6-bb95-67e7338cd112",
+    "assetId": "89822861131983"
+  },
+  "CrownDischarge.png": {
+    "hash": "4a143c66a2f0a61a1450ea7286aa29c4ae3bf869d30871f1e0bc0ad84d29938e",
+    "operation": "operations/cd81f995-fd3b-460a-ab15-87ad6ca50338",
+    "assetId": "131962297466186"
+  },
+  "DustRing.png": {
+    "hash": "2d228892323870cc9ea2acaeac1ade680161cd11cc447b42bd3bf082a733ecbe",
+    "operation": "operations/2e632bc5-b8fd-4cc3-a472-241ad3db662b",
+    "assetId": "94033761820176"
+  },
+  "DustTrail.png": {
+    "hash": "9746bbdc6c0117b781189d651d7e0d1d66dc47557ebe80b1d54deffcc43c62e7",
+    "operation": "operations/f89c4961-03ae-411c-912a-23088f6c4532",
+    "assetId": "92964048204454"
+  },
+  "EmberPuff.png": {
+    "hash": "f754586e7bca8529806bdedb82a33a53813b136bd34030c83021596abf73561f",
+    "operation": "operations/31101eeb-723d-4868-bc48-378c05da3eda",
+    "assetId": "93844353643146"
+  },
+  "EmberRing.png": {
+    "hash": "e733fe2d9fada6acf89fa855871d662ed96cb01006fc7fb7f4ba4e071bf8550b",
+    "operation": "operations/e5d55527-c31f-4db3-8c76-eb9100f8d07e",
+    "assetId": "100475311766058"
+  },
+  "FlameSeam.png": {
+    "hash": "84dd0be9a3339a4fda5564faba825b89e5e4d994789be6f17918bb06a3e1a7c0",
+    "operation": "operations/cc1509dd-348b-4f9a-89ce-716783c39e8f",
+    "assetId": "123556725448936"
+  },
+  "FrostLine.png": {
+    "hash": "f01a60e734faa8f76f743637ed9b55397012fb6694f6d7c0cf51b1cc34b390b4",
+    "operation": "operations/80319311-b94d-4db3-a56f-0cb647eee90a",
+    "assetId": "86336740501025"
+  },
+  "GaugeBeam.png": {
+    "hash": "7a1c5e6048e7165f50031ea34992dde0abafa63a07744f66f74520308f49fe50",
+    "operation": "operations/4ed2a77e-d76a-4b18-a8e8-743d3fd3697b",
+    "assetId": "89904097822032"
+  },
+  "GreenJet.png": {
+    "hash": "e03008603f92d5964e935912bac919e8440e8cc2f0f617b8dc6bcdea861117b2",
+    "operation": "operations/bd902dee-5fe4-43d9-99ed-f17da1446e7a",
+    "assetId": "72627625485272"
+  },
+  "GreenRipple.png": {
+    "hash": "ed57636b56e3e8dc0e07419d8ad53b9a6b552ba37d427153435c4ccb62c0c830",
+    "operation": "operations/9cdd3b61-8207-4355-b65a-7a8ddda7856f",
+    "assetId": "136266828612950"
+  },
+  "IceTick.png": {
+    "hash": "8b233c5d231cb8d054dabf1003ad233a80ce06c935e3998c088bd7a3066a5518",
+    "operation": "operations/5e571123-f803-4e0c-b223-efd8b2937d84",
+    "assetId": "86766348731838"
+  },
+  "LampFlash.png": {
+    "hash": "eac8dcc71ad78d1e4bd64fb0e6c198a5015c2258e93fbc2aeedaf61ad7d88f00",
+    "operation": "operations/3fe11b07-f0c3-4b4b-a5fe-6ad0614c1530",
+    "assetId": "107181052402115"
+  },
+  "LightTrace.png": {
+    "hash": "ab252be5a2f8b27622f892ee183c35deeac3ac93291da70f490a1d337411a920",
+    "operation": "operations/4b777900-6c49-4589-a2e0-599cf06d4647",
+    "assetId": "116007615817847"
+  },
+  "LowArc.png": {
+    "hash": "75226d3b1993afe8cad6bd6d878c93261b5e7a2def09a93da5a2b205b0d75b4e",
+    "operation": "operations/0551ea4d-62ea-4563-a228-a6368e6b5456",
+    "assetId": "96575593515772"
+  },
+  "MarkerFall.png": {
+    "hash": "d0e834c6895313c42e14b195ca352c2684da7639ac3144946cc52f6129e6b9b5",
+    "operation": "operations/ed3983c0-0adc-40e0-a346-301a0fb42532",
+    "assetId": "96583236997307"
+  },
+  "OrbitCollapse.png": {
+    "hash": "acf51ee5fd4b612c798e8979bce9bb62fdabd1d06962212e1a0807f2f1b79db8",
+    "operation": "operations/a9a8e3f2-fb67-47de-8b4b-969b648ea2f6",
+    "assetId": "123316364181043"
+  },
+  "OrbitStrike.png": {
+    "hash": "8d0c33daa61dbd759cc9f2114a18b56df50eed96e9a19223e810ce498a57aa60",
+    "operation": "operations/2109c19d-eed5-45f1-88d3-db2d0ab3982f",
+    "assetId": "118173591833473"
+  },
+  "PressSlam.png": {
+    "hash": "68184244ceb29c892e5131aa5a8b65b4991b2076287d13a4276a4937532ed494",
+    "operation": "operations/7382cc66-17a9-4453-b529-f084537ac65b",
+    "assetId": "140171963426223"
+  },
+  "PressureFront.png": {
+    "hash": "972a02a9ca2047d1092927d22332a1826f363fe3e6922996f9b25f10aa9124de",
+    "operation": "operations/20537abf-3151-47d2-9698-5cbd89ee029f",
+    "assetId": "125149932934454"
+  },
+  "SandEruption.png": {
+    "hash": "bd2e7c9486cdb4966c86f769f717cadeaa2f0bf8efe0076eec9b4373f2a32604",
+    "operation": "operations/2e0c395e-69d6-4f10-bcb7-db608408a869",
+    "assetId": "90612734662563"
+  },
+  "SandWake.png": {
+    "hash": "45de5fb43f56276c520a737e93df254639227826c933499ef5b487057435e5c0",
+    "operation": "operations/c64a1219-cf9b-4795-8596-ad260529d3c7",
+    "assetId": "73220349073677"
+  },
+  "SealStamp.png": {
+    "hash": "60ea97a9e3741eb2f307cba9e890a79512a105eba9689ec98a18090141c4904c",
+    "operation": "operations/ee515c5e-7514-4943-8ef8-69546f5a66c5",
+    "assetId": "77368786952822"
+  },
+  "SealSurge.png": {
+    "hash": "3e7ad4b2c58034a7948941e317af63cb57ca6a3ae280b783ff90bad54d2b3a16",
+    "operation": "operations/b3addc0e-134c-4690-9fd3-d8515db55c46",
+    "assetId": "112432476687908"
+  },
+  "ShockRing.png": {
+    "hash": "722fc59ba4ca4847206f094171dc3c0d80eebc1af530a7c8cff36c476612ba33",
+    "operation": "operations/c266ab72-42af-4421-9c20-882b0e4434cc",
+    "assetId": "139424369183192"
+  },
+  "SignalBeam.png": {
+    "hash": "c6b3d2ebca9d4abb0c58815d16f4ccef3217a15260fba8d116301246e374e947",
+    "operation": "operations/5f015af5-ed5d-4b1f-b45f-bc07b9de7e05",
+    "assetId": "92572765344348"
+  },
+  "SlagDrop.png": {
+    "hash": "4fc915a0aa060a65a11096209da7e8eec849683d5d7277dc24820ef1b2e0e1cc",
+    "operation": "operations/912bda23-68c1-42cf-b39b-50d1fa073a5c",
+    "assetId": "91218955637326"
+  },
+  "SparkBeam.png": {
+    "hash": "908fff0a7a7b9ea41133754c12412a4f196688aa612fe40d71c05a4c921485fc",
+    "operation": "operations/877b6bdd-7944-47b7-bc2b-8288f5720303",
+    "assetId": "83212683888246"
+  },
+  "SparkTrail.png": {
+    "hash": "07ba36fa34509f3522eca5bbc58efab7016932b16006f4cd40b6a0a45f96b0ff",
+    "operation": "operations/3a57df97-b329-4149-9ed7-e040ebef7918",
+    "assetId": "131032365759388"
+  },
+  "SpikeCrown.png": {
+    "hash": "bf8628381cb7dd89d85414cb8705d8bb35550917bb89fe1cd60ce7e2e164de25",
+    "operation": "operations/e9296647-c029-4617-ade0-14ce0ccf9ce8",
+    "assetId": "109820790090055"
+  },
+  "ToolArc.png": {
+    "hash": "1765ad2688e4d2bb33e1cdf98254dd516cccdd39a5f9e2cd58a405b81598f00f",
+    "operation": "operations/f83bd14d-70c9-47b0-ae6c-c80102acf625",
+    "assetId": "104311713863049"
+  },
+  "VaporBurst.png": {
+    "hash": "a6e09ce0888a0349db1f1683b667aa1332cc70001b1ca81e3286683cc9fa370e",
+    "operation": "operations/80ec429b-56fc-4ea8-ada2-d366dcb599cb",
+    "assetId": "89568674071496"
+  },
+  "WhitePulse.png": {
+    "hash": "75a08c144814a29ce8aedf655bf0d89503f7394f0f1807f72229eee17509de8f",
+    "operation": "operations/49dfc0e0-bf5b-4b14-b0f4-2c35303eed7e",
+    "assetId": "91819168932889"
+  },
+  "CeramicKnockCrest.png": {
+    "hash": "98f58303881a79f13e5968cd04265238d09d10f08e62c2f996c055fa0d5e380c",
+    "operation": "operations/8b8c18f2-6496-412f-9048-b73d4bffd998",
+    "assetId": "79900586235587"
+  },
+  "DustTrailCrest.png": {
+    "hash": "cb6f01b40d685d0f42e1b2c9896fcb8d6fdfa9f360737a81171d54621b10bd2c",
+    "operation": "operations/10147257-8868-4ffb-9cab-14b436f04e3e",
+    "assetId": "83348481171961"
+  },
+  "GaugeBeamCrest.png": {
+    "hash": "5be3c1f38096da714c35288d14b8f10451b26c0af89a369abd2d5e58645e5a09",
+    "operation": "operations/f2a8ae04-30fa-442d-8296-81fb334398ad",
+    "assetId": "91720288679021"
+  },
+  "GreenRippleCrest.png": {
+    "hash": "2d8e7ea1f881edfd9617045044bf10c3b65fef9499067e467f9113b13c455516",
+    "operation": "operations/84e93bc7-b234-4b0e-93c8-4e3aa38b2b3c",
+    "assetId": "136223434297937"
+  },
+  "LowArcCrest.png": {
+    "hash": "8928f4557f10bf785222d7310e3cf41b79ec819aacac037174fcd49c5a5d0c65",
+    "operation": "operations/479d8abb-f461-42c6-8fe7-594f1e572530",
+    "assetId": "114371911700242"
+  },
+  "ShockRingCrest.png": {
+    "hash": "a8342639eda384ff8f787902239dbc5b2f107410a6a676be1fad4ddb972c2fb6",
+    "operation": "operations/678e12db-9254-4b99-b19a-f377d00d8389",
+    "assetId": "77403553110332"
+  },
+  "ToolArcCrest.png": {
+    "hash": "da573279788cafcf55eea406b36c704fac996e8fe9000fcff4304f2661d08dbe",
+    "operation": "operations/6a7616a5-a4b9-4517-94d3-d4c601b54f2c",
+    "assetId": "129200528033303"
+  },
+  "AmberCoreCrest.png": {
+    "hash": "5be3c1f38096da714c35288d14b8f10451b26c0af89a369abd2d5e58645e5a09",
+    "operation": "operations/89970b34-fd1b-4d96-8da8-c8eccc568911",
+    "assetId": "94135336638602"
+  },
+  "BrassRippleCrest.png": {
+    "hash": "dc495c97606df181ea4f4879d956386165a4fabc315240b81e711efe0642d98f",
+    "operation": "operations/d8bf7539-f7bd-4a45-a208-0c2a8cbc1fd3",
+    "assetId": "114953282458026"
+  },
+  "DustRingCrest.png": {
+    "hash": "cb6f01b40d685d0f42e1b2c9896fcb8d6fdfa9f360737a81171d54621b10bd2c",
+    "operation": "operations/f64fff43-e72c-4012-bcc0-d7fc3c70e358",
+    "assetId": "117727251429044"
+  },
+  "EmberPuffCrest.png": {
+    "hash": "519a572ba3077fa3076d01a90393903659660fdb9e086d9fd200214acd6d121f",
+    "operation": "operations/75a55e60-7c37-4490-8278-7daeb3d32f26",
+    "assetId": "132249707746122"
+  },
+  "EmberRingCrest.png": {
+    "hash": "03264225867b4cc8949a33ae735b4ac34240faa6598b5ab812858b44c352d193",
+    "operation": "operations/ef24fdd9-2d1b-4efd-b8af-f4dfba1624f9",
+    "assetId": "136274898527381"
+  },
+  "FlameSeamCrest.png": {
+    "hash": "4d46fbe66b4a9981b63e3d1e1966e5f7227decb236b9abb674855411d3a5506b",
+    "operation": "operations/5e7a0822-814b-40fe-a8bc-aed8823177ec",
+    "assetId": "86298344403262"
+  },
+  "FrostLineCrest.png": {
+    "hash": "5531df52a04aae3b88917c3ee147e33873ce59466f43be064ac4c93da2ff5179",
+    "operation": "operations/16a2369c-e92c-4f98-8ac8-013630ed98fb",
+    "assetId": "113909282922550"
+  },
+  "IceTickCrest.png": {
+    "hash": "5531df52a04aae3b88917c3ee147e33873ce59466f43be064ac4c93da2ff5179",
+    "operation": "operations/b7a43fd4-53ea-4e75-ba79-9633e5d69435",
+    "assetId": "124554925678664"
+  },
+  "LampFlashCrest.png": {
+    "hash": "5a696659ad1c07edacc8cda362d7685783d1555ff63933d9c38cb6caff878a0a",
+    "operation": "operations/839f3bf5-c130-497b-a209-d235c269cf69",
+    "assetId": "110740391170452"
+  },
+  "OrbitCollapseCrest.png": {
+    "hash": "0e1d61ad0a84697f555065cc0b738a90cedbfb0146841e56ae10fd480d7c4e1d",
+    "operation": "operations/4dc372f6-9601-4f34-bcff-bf42f5c31eac",
+    "assetId": "123585632532456"
+  },
+  "OrbitStrikeCrest.png": {
+    "hash": "0e1d61ad0a84697f555065cc0b738a90cedbfb0146841e56ae10fd480d7c4e1d",
+    "operation": "operations/6fcf5575-c42e-4f8b-bfd9-c8ab23ff5c94",
+    "assetId": "128901565864625"
+  },
+  "SandEruptionCrest.png": {
+    "hash": "b56e83a95a68747ab47c4bd664aaff9e9a5556ae6a71e2a473345eb93c4970fa",
+    "operation": "operations/789b9015-91ee-408d-bdae-de2b1fd635d7",
+    "assetId": "80337740592258"
+  },
+  "SandWakeCrest.png": {
+    "hash": "b56e83a95a68747ab47c4bd664aaff9e9a5556ae6a71e2a473345eb93c4970fa",
+    "operation": "operations/dbbdbc9b-545b-4f22-9592-1237335db067",
+    "assetId": "94654888971109"
+  },
+  "SignalBeamCrest.png": {
+    "hash": "9b1873c015db28f54155a799f216adcc72c3bf1c1a8267842249ca8184b22155",
+    "operation": "operations/61d4612a-c75d-46e2-96c7-80984995dbc4",
+    "assetId": "72789019048125"
+  },
+  "WhitePulseCrest.png": {
+    "hash": "ea225feab1dc147972b6e19147d0bbe8d7b8cd9ab5535f18abe5d5d559e73707",
+    "operation": "operations/1089a345-bc3e-4a70-a7dc-5b003a58dd77",
+    "assetId": "131189180810852"
+  },
+  "BandPulseCrest.png": {
+    "hash": "84af2da77edf39b5dfe89a91c7f5cf90a64408edf0fdf9efc86d0383fab57db9",
+    "operation": "operations/676093d9-c966-4b2d-b9ba-303f6e8c4b19",
+    "assetId": "77616220560418"
+  },
+  "BoltDownCrest.png": {
+    "hash": "779b22b8496b6ee52543d95f03801836cb831a6ef7a56ed62a34fb9d798c4ee6",
+    "operation": "operations/334c97c0-28b7-42df-92ca-42a82fdb1a1b",
+    "assetId": "82395483430232"
+  },
+  "CloudSettleCrest.png": {
+    "hash": "89d37aeb8f16a8a119a11d6cf195a86905f4e324fc0ec49442b3aef345d5b7f8",
+    "operation": "operations/17469072-d79b-49eb-a2f4-176beeaad94a",
+    "assetId": "85838589737188"
+  },
+  "CrownDischargeCrest.png": {
+    "hash": "779b22b8496b6ee52543d95f03801836cb831a6ef7a56ed62a34fb9d798c4ee6",
+    "operation": "operations/b4457088-f4f8-4148-9e88-8c99b621adc2",
+    "assetId": "76310063418185"
+  },
+  "GreenJetCrest.png": {
+    "hash": "ed1b8972dab6c11a64787ef80d5960d09555a7b85bbe27f1e78f1d6df238c07f",
+    "operation": "operations/6551eb9a-61e7-4d15-b6ed-3d4d79a863c5",
+    "assetId": "110708530528686"
+  },
+  "LightTraceCrest.png": {
+    "hash": "631d55c59e6b92c81c78bfcb08385cb9f0129f59569dd22cfdffa7963312cda3",
+    "operation": "operations/5115134c-ee24-459c-9d69-0bd260b73e46",
+    "assetId": "136032998860113"
+  },
+  "MarkerFallCrest.png": {
+    "hash": "ee7cbd46907f8bd894c4561d56838b0c19eee33e837e3001197d355fdaa515a2",
+    "operation": "operations/8dcf6063-2372-48e9-a152-b9344713a3b5",
+    "assetId": "114899453961822"
+  },
+  "PressSlamCrest.png": {
+    "hash": "70559df454f4b06242e0653dec748c1a9f0fe49b82caefb31e22932febdd8023",
+    "operation": "operations/f3134f56-488f-438b-8b4e-ab330c0d15f7",
+    "assetId": "137363626275552"
+  },
+  "PressureFrontCrest.png": {
+    "hash": "42de7a15c1e44c9ce5a5f03a728bd7e542e13b7ba72edb28406efedc7f57a519",
+    "operation": "operations/f0a3bc94-b0d1-47a2-b58d-088afe8e946d",
+    "assetId": "73864632871906"
+  },
+  "SealStampCrest.png": {
+    "hash": "e5349633fc512054172cf2b297218173765c9018968922d9a81768c0e4fff019",
+    "operation": "operations/1806961b-fa05-418d-8d3d-3a0b58f0d164",
+    "assetId": "99380478744973"
+  },
+  "SealSurgeCrest.png": {
+    "hash": "0ba89aa4ad3c7711a7fdf7b39db2054c187f1cd1efb049d87c9b6e3150cd6bf4",
+    "operation": "operations/8f368456-d6a9-4e6d-b527-4be0c7bef654",
+    "assetId": "77516196241503"
+  },
+  "SlagDropCrest.png": {
+    "hash": "77cf2f26445690f4a02496f7b935168287292d93fe9d24ac16dc18732ffc249b",
+    "operation": "operations/c5b87300-210c-4d74-83bf-1ba541719589",
+    "assetId": "91124456034337"
+  },
+  "SparkBeamCrest.png": {
+    "hash": "f6627f5956847c2f231c47f314f85e6f2d7b6a65451e181729cb7a76216733ef",
+    "operation": "operations/384eb668-c39f-4d64-9451-fb4688f5600d",
+    "assetId": "103469781926608"
+  },
+  "SparkTrailCrest.png": {
+    "hash": "f05e8b26810f0ca2d27fe2382bb51ebda1f855d3db3cba1ad5d399a52e12e1d0",
+    "operation": "operations/e09d4b24-78f8-4e80-8b73-344fef54f0a8",
+    "assetId": "133236471272467"
+  },
+  "SpikeCrownCrest.png": {
+    "hash": "3d6ff788d4ad67d96c5c083ef362704ead6fc6fa10a12fab2cbd376a1e6105d1",
+    "operation": "operations/6fe59b31-6bf6-4182-8420-60cfb25c672e",
+    "assetId": "94424541994299"
+  },
+  "VaporBurstCrest.png": {
+    "hash": "b32ed2e1f4080a4f4628ca18868cd420edf6e12bddafac2d80dc071a357f0a81",
+    "operation": "operations/805bae1b-495b-4f07-b78e-65ef8612cf97",
+    "assetId": "124761670049429"
+  },
+  "AmberCoreImpact.png": {
+    "hash": "a99a9a40b7e6db0ae8dfaad522ccc7ab8bd03d7c7f5287527423426eff4d6280",
+    "operation": "operations/9d6d9a7e-a59d-47ca-b8b1-d74ebc68838c",
+    "assetId": "108846375935188"
+  },
+  "BandPulseImpact.png": {
+    "hash": "37de0f12f14cae0ad67e03ef0c5b82d6080ac7c26f066d6f18043390d1186ee1",
+    "operation": "operations/f4228d5b-9e56-45db-9b66-f345498ee8e0",
+    "assetId": "99713836005463"
+  },
+  "BoltDownImpact.png": {
+    "hash": "77a82955c149352c695543c47a132864b2b3b2ac39dc34b9423cbd8ff3f9f628",
+    "operation": "operations/3ac8b359-6d9a-474f-b64b-5175d45866f8",
+    "assetId": "112175904958746"
+  },
+  "BrassRippleImpact.png": {
+    "hash": "c0cef839d6076b593441b18105376c6bcd5af05f5e30173fca94d380e7a3a153",
+    "operation": "operations/11dc7afa-21ef-4f63-9c98-5aca91ce5331",
+    "assetId": "101303059277414"
+  },
+  "CeramicKnockImpact.png": {
+    "hash": "8ccc2d8c10964cea8ea19316e9b47a10e350d116a48bfd374340f57749b6b43c",
+    "operation": "operations/08c92c84-0373-49cd-a755-558eaa9f913b",
+    "assetId": "109091988049250"
+  },
+  "CloudSettleImpact.png": {
+    "hash": "9aa5f5b365bd55c457b3c2e5878a54ee9e887a6c8de51dc656d9f6a4410bb99f",
+    "operation": "operations/b33d53ca-518e-42fb-9b32-de9885e389a9",
+    "assetId": "99354635694549"
+  },
+  "CrownDischargeImpact.png": {
+    "hash": "77a82955c149352c695543c47a132864b2b3b2ac39dc34b9423cbd8ff3f9f628",
+    "operation": "operations/194a047f-75a1-404c-858b-79e404865e61",
+    "assetId": "138687594348280"
+  },
+  "DustRingImpact.png": {
+    "hash": "5bb9b388c7a284ff5ea9f6664f68378dcf0a011ad45dbf2f0258f4cea1816c82",
+    "operation": "operations/7a38503c-4eff-43c3-9c07-444fb8799f9f",
+    "assetId": "74713445436394"
+  },
+  "DustTrailImpact.png": {
+    "hash": "5bb9b388c7a284ff5ea9f6664f68378dcf0a011ad45dbf2f0258f4cea1816c82",
+    "operation": "operations/88706c09-b3d2-45f8-be9b-8548a54681f5",
+    "assetId": "138081137683595"
+  },
+  "EmberPuffImpact.png": {
+    "hash": "e9c53007058e6ee2d63f327472da92db174af6bd74afeab25356675739d9aa01",
+    "operation": "operations/cbf7c18d-fbc3-4770-ae2c-ca1a47958cf4",
+    "assetId": "85629478435017"
+  },
+  "EmberRingImpact.png": {
+    "hash": "10b7e5973f07148e4f51dbf19650ff41a1ed522983827a3d8a41a4fe1a222a39",
+    "operation": "operations/5c204f30-f286-4ded-a2a3-d1609e5359bb",
+    "assetId": "93677839675818"
+  },
+  "FlameSeamImpact.png": {
+    "hash": "2a86a0a25eaa362b45a52857c8f593478e8703624bc4e753e5f9b6888db079b1",
+    "operation": "operations/1aadc6a0-49c7-44ca-b9b2-81ba1efa6888",
+    "assetId": "111734393786033"
+  },
+  "FrostLineImpact.png": {
+    "hash": "1988fe22bfb423cf88c7fc806aa73bdaed6bc7e9254352d2a74eecba21953abf",
+    "operation": "operations/3728f572-0ffa-428f-9be5-2f7bbc16ef45",
+    "assetId": "80621451810014"
+  },
+  "GaugeBeamImpact.png": {
+    "hash": "a99a9a40b7e6db0ae8dfaad522ccc7ab8bd03d7c7f5287527423426eff4d6280",
+    "operation": "operations/adf2b335-80e4-48ca-a292-9e0125d80181",
+    "assetId": "137513167387944"
+  },
+  "GreenJetImpact.png": {
+    "hash": "8698a27d4b5bef85fd02413163deaaa02f8ee1c9c77b58d277b8b5c7da0c06b3",
+    "operation": "operations/259e1b23-8e54-42c2-8302-9ba7638f528a",
+    "assetId": "120833444067985"
+  },
+  "GreenRippleImpact.png": {
+    "hash": "c546207d63f599ded67b8394c173db7e29d25b01969e0a981751e1740a7e92df",
+    "operation": "operations/449d35d9-7c0e-42b6-9595-454014c8c8c2",
+    "assetId": "124218176538678"
+  },
+  "IceTickImpact.png": {
+    "hash": "1988fe22bfb423cf88c7fc806aa73bdaed6bc7e9254352d2a74eecba21953abf",
+    "operation": "operations/d6116f1d-8e31-4535-9762-62ee33e1f8aa",
+    "assetId": "114764996277544"
+  },
+  "LampFlashImpact.png": {
+    "hash": "bf4cf058e7c8d98800f50df44fd869986e832225f682a42b67f6e47a62a56384",
+    "operation": "operations/8a8852bb-041b-4287-ac67-d202cdbfdeaa",
+    "assetId": "137876652290787"
+  },
+  "LightTraceImpact.png": {
+    "hash": "3bf78673d9a0d6fba546878de2a316fec16d662e7fcae9623bbeda71d370d44c",
+    "operation": "operations/f38cab7d-cb9b-4147-9ea4-ff7348cdcc78",
+    "assetId": "138001571957278"
+  },
+  "LowArcImpact.png": {
+    "hash": "3ec10f5b51989f057622e2b7d604f4946957862434c5c0dc45129251e99321cb",
+    "operation": "operations/21b2b3fd-9062-48cb-955c-20321d72503d",
+    "assetId": "115567995180072"
+  },
+  "MarkerFallImpact.png": {
+    "hash": "ac4181f5f3090306dafd50b5dcbef6b46bd9324408ebd0fb33a4d2e7d01cbd9b",
+    "operation": "operations/4dcc63e7-029c-4d68-8b71-bdb8f550fb54",
+    "assetId": "134682150042701"
+  },
+  "OrbitCollapseImpact.png": {
+    "hash": "aeaa26938fad008441ea4766ca67e2f292b9a9147346856a0f40fe8d5b33cdea",
+    "operation": "operations/bc480eb8-67b8-4062-a9f5-d394ac2e3bb8",
+    "assetId": "127155569402919"
+  },
+  "OrbitStrikeImpact.png": {
+    "hash": "aeaa26938fad008441ea4766ca67e2f292b9a9147346856a0f40fe8d5b33cdea",
+    "operation": "operations/c8acea29-9ddb-465f-9bdf-a4c4ccba2d5d",
+    "assetId": "114703110350268"
+  },
+  "PressSlamImpact.png": {
+    "hash": "a10629a715a8c933c2624153c5055888050742aedeede715cac3eff59e006a27",
+    "operation": "operations/8f73d844-c5dd-4c6b-8c78-ea539ebcd5a2",
+    "assetId": "75962346604321"
+  },
+  "PressureFrontImpact.png": {
+    "hash": "fe3b24cd2a023f010d08621d2a490b45e632fb67a513647e118bdb4326896ae8",
+    "operation": "operations/a38cf218-7e5b-454a-9d3e-233a09b943f5",
+    "assetId": "126506307411599"
+  },
+  "SandEruptionImpact.png": {
+    "hash": "dc2ca0560ef0fa79589722c2fa0320236a8c190dcc81062cb08874ca78c2dfa4",
+    "operation": "operations/5060dfcb-3da5-44a8-bece-bddcd11fc287",
+    "assetId": "137576920583431"
+  },
+  "SandWakeImpact.png": {
+    "hash": "dc2ca0560ef0fa79589722c2fa0320236a8c190dcc81062cb08874ca78c2dfa4",
+    "operation": "operations/e867538a-29f5-42c0-be66-c298ffaab837",
+    "assetId": "101839084234940"
+  },
+  "SealStampImpact.png": {
+    "hash": "e9ffbffd0c6f4a27409862a072fe76b0065f3e074856dc5c32a424663fdf8468",
+    "operation": "operations/2bc49f0d-f109-42b4-b462-bf13dec0cf10",
+    "assetId": "86253132691108"
+  },
+  "SealSurgeImpact.png": {
+    "hash": "e2618e5224276179b8fc03d676f9f030c5767ce7f6d4a8380a7380ddb635537b",
+    "operation": "operations/58a717ca-53de-4167-b592-764f001c0f46",
+    "assetId": "105053860203723"
+  },
+  "ShockRingImpact.png": {
+    "hash": "cccc1e6d80770a99aa147bd5ba75c49ba3e4c7fd67e6f6ab8bae9cb188647864",
+    "operation": "operations/c027d4c4-18fa-4ee7-a690-d0b1ba62ba16",
+    "assetId": "98615226484094"
+  },
+  "SignalBeamImpact.png": {
+    "hash": "2f36c4338bdf9f56081267337f0f693caa0b8f80cc2ffa026034fba662b3bc9e",
+    "operation": "operations/660c901f-56ab-456b-91e5-5957e6c92c46",
+    "assetId": "120905115211067"
+  },
+  "SlagDropImpact.png": {
+    "hash": "e01709d799d3dfb1f21da6035d680f23cad9c965f12e2602fb5b59501cb1c189",
+    "operation": "operations/5ed64a85-47b5-4e35-b7df-172970a60631",
+    "assetId": "111680419992083"
+  },
+  "SparkBeamImpact.png": {
+    "hash": "a4f279a725925ba8ddcf59b55f525bc511f55b724c730b911f4adf57eb8e2ae0",
+    "operation": "operations/a4695423-82d0-4285-84a3-af249c5c8333",
+    "assetId": "103426220452147"
+  },
+  "SparkTrailImpact.png": {
+    "hash": "6c60fd79ca47e8c043c05d7a6b5b35ac444d1e3b8b7e9335e8815fe97b6abe5c",
+    "operation": "operations/44bce1f3-5cde-4530-bed4-cf143b5c1df3",
+    "assetId": "117491103608903"
+  },
+  "SpikeCrownImpact.png": {
+    "hash": "8cbd68ed7c6bd5a313e156f24ac1dd57436fca6bd4d900cfd7f33932b0b240a9",
+    "operation": "operations/ff43fa18-48fe-4d8b-a8a1-618d28d6c2d4",
+    "assetId": "109728565616375"
+  },
+  "ToolArcImpact.png": {
+    "hash": "54393cd3b59d68609c87caf55af304b398dda6b46781d32096d758b3bdfcaa9f",
+    "operation": "operations/49a98ca4-4e3c-4fd8-8b8a-a92afda0c9bc",
+    "assetId": "91132994040075"
+  },
+  "VaporBurstImpact.png": {
+    "hash": "0b65c5e473a369c1da858d286b511f38c302a03a4a8cf5dd6fc1ced85cedd36f",
+    "operation": "operations/d53ea93d-3533-4434-8f0e-6b05403be997",
+    "assetId": "79874978406151"
+  },
+  "WhitePulseImpact.png": {
+    "hash": "a88396e75ab16fdce24c207e2f6833356cbf99591dda9187f662ab47874788f3",
+    "operation": "operations/bc61383e-cb5b-42dc-a4df-72004b0164ce",
+    "assetId": "113239188284067"
+  },
+  "BraceRamGround1.png": {
+    "hash": "6cbce4fdc9c0e98e663a615a279159696e69f7308e6abe0660e29efb4f3d917f",
+    "operation": "operations/4f056734-7816-4411-9ab9-08e4bdfc0256",
+    "assetId": "88283567808613"
+  },
+  "BraceRamGround2.png": {
+    "hash": "61619aa0e9dd5dd5bcb3492509bdc1c4dbc3d1020f65731c6008d41c72a3b186",
+    "operation": "operations/ff147b5e-630b-4c26-af6d-c64c2895cb7c",
+    "assetId": "135162275382165"
+  },
+  "BraceRamImpact1.png": {
+    "hash": "ff4ad1d3cd780ecdfb7109918b4ab948be523d232fc87be908ae7844076adc0d",
+    "operation": "operations/0c188f03-0c82-4fba-b834-98f6d8ba6040",
+    "assetId": "138108659036379"
+  },
+  "BraceRamImpact2.png": {
+    "hash": "0209cbe2a12d1faf71e99ceb2b7d3470bb41b864228dc4f1272f56a9f8f7c7a0",
+    "operation": "operations/9c53ddb8-77dc-41ee-807e-5ac931e21bc6",
+    "assetId": "123890031293432"
+  },
+  "BraceRamSource.png": {
+    "hash": "60101c7612afe12ba5c008aa90e4a38cc0770ea0bd0ec52fedfeb32d70d4cd11",
+    "operation": "operations/3ba97c31-954a-435c-a9ee-c6aa3a6d8ea5",
+    "assetId": "139496004288644"
+  },
+  "ButtressDriveGround1.png": {
+    "hash": "b877c5108cfa72808874af965c90822cf37426883eb0ebf259c3f5f1a18cc368",
+    "operation": "operations/fa04e0a2-a17b-444e-99b7-c68c8c64d5f8",
+    "assetId": "97051237176130"
+  },
+  "ButtressDriveGround2.png": {
+    "hash": "0c92132605479f2f748ad177fae48c0cdc0a34b6ed9df0f7f4be928f804ff6f4",
+    "operation": "operations/b7cdfeb8-b731-4fe0-aca5-eef0e22394bc",
+    "assetId": "138651002899952"
+  },
+  "ButtressDriveImpact1.png": {
+    "hash": "eb76994b2f22fcfb8dcaea0ae9c34527176a280a0a5b7eaf263e6100c1e7e274",
+    "operation": "operations/0dbd8f42-1864-40ae-af22-562582fa070b",
+    "assetId": "100356735831566"
+  },
+  "ButtressDriveImpact2.png": {
+    "hash": "21634a7ecc581eb72503d736027fa67b0a6b065a1a3fbfcd41e0ebbed7e55cb7",
+    "operation": "operations/89183c8e-f5c9-4d40-bfca-e27135fb6a0f",
+    "assetId": "105050656620324"
+  },
+  "ButtressDriveSource.png": {
+    "hash": "b71aaa473a06f38bf11354a4a08e6ca2a3b10c7877a2382192068673e9601cb3",
+    "operation": "operations/9e77fa2e-f171-4784-886c-4a1a1162ffb0",
+    "assetId": "113007206892797"
+  },
+  "ClosingSealGround1.png": {
+    "hash": "b79b583d355f83c50ec13aaa06a6a0c1cbf7903e6a99896405aebdd615534144",
+    "operation": "operations/1e0c15e0-4bfd-4805-8905-124c0b26bf5f",
+    "assetId": "127183234206686"
+  },
+  "ClosingSealGround2.png": {
+    "hash": "bf49ccc0430f48277ce3de1432f9930f88b1238812ad679a60cc94d675bf65aa",
+    "operation": "operations/f0bd4c0b-2aaa-4dd9-a359-d8127c890ee8",
+    "assetId": "134150445169047"
+  },
+  "ClosingSealGroundLane1.png": {
+    "hash": "304d86af654feefbe75a7f503de4a2e7e5bdaed95cff3812f09ad5811c6c74e9",
+    "operation": "operations/e9b3bb92-c341-4353-98a6-5d99f15ed35a",
+    "assetId": "130757002659070"
+  },
+  "ClosingSealGroundLane2.png": {
+    "hash": "f0d7c14c31098347201eca4d6e2373cf2766675d247acc55e01d8cfff493b6ef",
+    "operation": "operations/79b18ce2-c6fa-4f67-8c17-52fa66e8e2b2",
+    "assetId": "126650362496478"
+  },
+  "ClosingSealImpact1.png": {
+    "hash": "f9f2757a63f2566a8cb0412b9d6f7defb937c6409f4c3cfa1f5008ff01237520",
+    "operation": "operations/438a7f64-47fa-477d-bb80-f59702a9e8a6",
+    "assetId": "84467150827788"
+  },
+  "ClosingSealImpact2.png": {
+    "hash": "130afef93b7c9f24fe830d9a5c28530bc40ffa1cd862dc58d86a35db3fc3c513",
+    "operation": "operations/ad40ddc4-5050-4017-b5a2-e1ad6c7a5789",
+    "assetId": "129439094518629"
+  },
+  "ClosingSealSource.png": {
+    "hash": "8fc2f9059442f600674c82a20323fcbc1bd4337e446f7869af2f045c80892f0d",
+    "operation": "operations/0fd787cd-b69c-4a64-bf51-9fbc6ff5c030",
+    "assetId": "131023092994648"
+  },
+  "CounterweightGround1.png": {
+    "hash": "f656fe27409a83dd18b4b6da5671c33bdd5c591722d7f23672c7475f7f36d420",
+    "operation": "operations/6bf20a56-a30f-4c29-9ea4-f789b440df52",
+    "assetId": "134104672428305"
+  },
+  "CounterweightGround2.png": {
+    "hash": "84e350f544ebae900f5284fdc5bdc573e25b5b5ed16807066a6fdff7fc77ae56",
+    "operation": "operations/cc3f4c92-0dfe-4328-b105-2557e3232e76",
+    "assetId": "134264041370188"
+  },
+  "CounterweightImpact1.png": {
+    "hash": "137616880085a3fd02c1eb75497f87ad06f74482fb5fbc530ac26ff168197a6b",
+    "operation": "operations/0fa26480-7cce-41d1-9509-08f625424971",
+    "assetId": "113593051566975"
+  },
+  "CounterweightImpact2.png": {
+    "hash": "f69b3f5c787541ede5e91cfa20ecd4920cd11dca2d53f36f776a1fc49c8c4286",
+    "operation": "operations/9d92a1cd-302b-4a20-8c27-9a0cadee0850",
+    "assetId": "111275949525048"
+  },
+  "CounterweightSource.png": {
+    "hash": "e57309dacdc5e2d498996ea751270fb35c657b0f8bd19d35fb6165d55b5dab56",
+    "operation": "operations/34d61372-7032-4ed0-9142-682ceb01b5ed",
+    "assetId": "80162620292857"
+  },
+  "FallingMarkersGround1.png": {
+    "hash": "08fb4a064cd7bba49cfe19a5e6ba4d702949c00638b53f13fd98f899baea5890",
+    "operation": "operations/bafbdbfd-54e3-4174-b81f-e01b9b25bde8",
+    "assetId": "76171615525392"
+  },
+  "FallingMarkersGround2.png": {
+    "hash": "c28b5a1297f4f7b7b6fce6c3f1041e6a90bb90696c27e6bebaa3b10234f30b12",
+    "operation": "operations/2b5a6a69-748f-41ac-87d8-148a55edf831",
+    "assetId": "124778387881629"
+  },
+  "FallingMarkersImpact1.png": {
+    "hash": "459713d835b452668c740593abfa7612bc4d4a71a612b2716326ca52babeb3c0",
+    "operation": "operations/4430f454-319f-4b4a-97e4-0aac133a3108",
+    "assetId": "115757857483539"
+  },
+  "FallingMarkersImpact2.png": {
+    "hash": "d93efbed75529f5aa0b4889c9b686c9580146d07ca92101c6586dbf3fe58408c",
+    "operation": "operations/598837f4-aa4f-4e38-b14d-e134c3c6963a",
+    "assetId": "126339673048490"
+  },
+  "FallingMarkersSource.png": {
+    "hash": "2de3432d515d3d4e0de91e989bc2ae7c5710f95512612c207c2a07898f19b98b",
+    "operation": "operations/84a6714d-7e69-40aa-967b-39bbfdb3dac3",
+    "assetId": "131775735790903"
+  },
+  "MeridianSightGround1.png": {
+    "hash": "805db1e2b893540bc590de1a69455a664a8c0e2a30851cd29c98f0429a1c4b89",
+    "operation": "operations/04891439-cdad-4ef8-b934-a957a02fa20f",
+    "assetId": "134023386500929"
+  },
+  "MeridianSightGround2.png": {
+    "hash": "3bd87d8018cb017e878eff845ce2b6db16801c40b601d48d934793b64f7bc0c4",
+    "operation": "operations/4b384b8e-e715-4f43-bec5-c4aec2467e4d",
+    "assetId": "103115546804111"
+  },
+  "MeridianSightImpact1.png": {
+    "hash": "5b437c25001d153fe52314e7ef5d63a59e567a6f05e17707bfe97be66f8d29da",
+    "operation": "operations/cc41c6e4-2e60-4400-92f6-25ebbc692062",
+    "assetId": "119528294338844"
+  },
+  "MeridianSightImpact2.png": {
+    "hash": "d7ae69d84001d8c460ff915cfb536ba44a6413b64106ede8c3092443138f63ae",
+    "operation": "operations/ae198e3d-1485-470c-80f3-54edf067cc1b",
+    "assetId": "104061968219902"
+  },
+  "MeridianSightSource.png": {
+    "hash": "ca69cef270b7b4883f0cba11b619415c604cf7e55391e79f97a178b2c6275d4e",
+    "operation": "operations/9693783e-b44f-4ac3-8ae6-dc775cd2c1e2",
+    "assetId": "89348296036575"
+  },
+  "PlateReboundGround1.png": {
+    "hash": "3172857f8eeac5e1ccd5a3cba6b3f97a2c1f4a3c678a36628a435b58a98ce14d",
+    "operation": "operations/de1660be-5a05-4a61-90c6-406b51cab6a8",
+    "assetId": "84886617738605"
+  },
+  "PlateReboundGround2.png": {
+    "hash": "6b01a893f8c13e82aad52adb2cc8718808deb1d6f1970d7528c14653c8192a9d",
+    "operation": "operations/9b45e860-50be-4516-a3a6-86f9cf1066a3",
+    "assetId": "82547173412809"
+  },
+  "PlateReboundImpact1.png": {
+    "hash": "a88aac70c7c454d91408d2cda10e0463a5899dd9f6848892e920bf99c411d267",
+    "operation": "operations/7b6c3b89-bb5f-45ca-be02-5b47e2ea64e4",
+    "assetId": "110656934010085"
+  },
+  "PlateReboundImpact2.png": {
+    "hash": "34fea86d1058d3fb03ca9c4d3d253c7ec1e120ddaed60b8fa00f83991b138472",
+    "operation": "operations/5890bbba-cb2a-4f7a-b502-9ab4409be1d1",
+    "assetId": "75853460400015"
+  },
+  "PlateReboundSource.png": {
+    "hash": "5758c107302b83b4dd75c5ca006b0a9e5d9c98efefdd1dd09159e47db430c4b7",
+    "operation": "operations/a7a9917a-ff4e-4cca-bd4e-da486cb5df8c",
+    "assetId": "137043251212231"
+  },
+  "PointerCastGround1.png": {
+    "hash": "06741ec8d200755755a164089212ab964c52e5671d930368b02d32f44c201634",
+    "operation": "operations/79421942-177d-4a39-a7d3-0e192484ac18",
+    "assetId": "116677861175026"
+  },
+  "PointerCastGround2.png": {
+    "hash": "90eafc6b5c29a00657edbc1d946894577a50094a5aa65c021f8afc8286303a9b",
+    "operation": "operations/8e94b34c-8b6a-4b21-b697-99b46a7af4f3",
+    "assetId": "121404551237461"
+  },
+  "PointerCastImpact1.png": {
+    "hash": "3005c7b83bcde6877913588c337eb5da0c3d1d34e3fd623abdbf14cc7332a3ea",
+    "operation": "operations/a52794f3-4fe2-4910-a4fb-b839b8180e55",
+    "assetId": "128429709628238"
+  },
+  "PointerCastImpact2.png": {
+    "hash": "4d6b31d9e3cf08a9484c25c2e29df3b93cfc788d60f1d776c9992e4c523553e4",
+    "operation": "operations/0c07b806-2529-4c50-bfbb-da3395f13975",
+    "assetId": "94819425600773"
+  },
+  "PointerCastSource.png": {
+    "hash": "86c78af1ef3150c3a49cb3f30eaccff67d88e21ba70138255bbc053a0a98b8e6",
+    "operation": "operations/833160d7-6003-4307-a88e-434908bda638",
+    "assetId": "111732051629350"
+  },
+  "RecedingCrownGround1.png": {
+    "hash": "4d6a6cf5214a9883ad793840881081c669b3dc4a3ebcc1115587ab3bddd96a49",
+    "operation": "operations/9338bd10-59f8-429e-831a-82cb0de63403",
+    "assetId": "117398120550925"
+  },
+  "RecedingCrownGround2.png": {
+    "hash": "2543274858414e4b44b9f2212df6ec1e3ffd0e23bf94d98026a999ee967e1f4d",
+    "operation": "operations/f2d68498-5417-45e0-8da4-e8195cf1177a",
+    "assetId": "112085199354171"
+  },
+  "RecedingCrownImpact1.png": {
+    "hash": "b6c7ec7e1dd02a4019ae99636b35ed481b8c054f55e221fa182cd945edd242b6",
+    "operation": "operations/f3d81d4c-fa41-47db-84a9-0544a9302454",
+    "assetId": "138232982394096"
+  },
+  "RecedingCrownImpact2.png": {
+    "hash": "803ce8606143b9c1afa6ad34a412cf77cb6ee71f9218418ca185318cc7f11643",
+    "operation": "operations/454571d3-f3cc-4666-9651-0fc4bbcd6464",
+    "assetId": "113715129438103"
+  },
+  "RecedingCrownSource.png": {
+    "hash": "96a14892b006470c473145f72a9257125efb495f6753a96b3b938045b7e3b8fe",
+    "operation": "operations/d120a09a-645a-4d5f-b937-50119bbe6b1d",
+    "assetId": "102731445453847"
+  },
+  "SealCleaveGround1.png": {
+    "hash": "248016d97c97428a8f40437cdbef422ebc4148db212ce8362f19bd47346e3e9a",
+    "operation": "operations/97b87b9c-a0ec-4281-976b-ebba9f7cfef8",
+    "assetId": "74245496405204"
+  },
+  "SealCleaveGround2.png": {
+    "hash": "270cfdb0c50daef680f0f00d22f41ca5dab42182f6bcd254ff524b53cbf1bb4d",
+    "operation": "operations/19d13bd9-b14f-4c9b-a7c0-bce1c98dac28",
+    "assetId": "114005148450830"
+  },
+  "SealCleaveImpact1.png": {
+    "hash": "efcb21f26fef05e2e37ff5d03813402ffd43a4cc863f4d10677b5bb4e3f58e69",
+    "operation": "operations/5aec705d-8cf5-4c20-8c47-9c1c7b8c1633",
+    "assetId": "78565760989507"
+  },
+  "SealCleaveImpact2.png": {
+    "hash": "f7916ce45c69b14e033376116830e2aa6d21e779dd3e001b353a91758f94cada",
+    "operation": "operations/8a2a1270-4a10-4cf9-a25d-bbf296a6426f",
+    "assetId": "124408286846204"
+  },
+  "SealCleaveSource.png": {
+    "hash": "d3abcc43812b1ad9d6fb29e58cf73ddc2c46b13e88612ad8a58545daa997b3bf",
+    "operation": "operations/bad16493-b40d-485c-820c-f4cbca6c99ff",
+    "assetId": "115409661934506"
+  },
+  "SealThrustGround1.png": {
+    "hash": "a036ee912ac8f39668ce03405bb9c3a08463a6e6ade24cb9cba82404fca7471b",
+    "operation": "operations/5f9ee3dc-5b3d-418f-9eb3-284cac8aea78",
+    "assetId": "136258349304553"
+  },
+  "SealThrustGround2.png": {
+    "hash": "6b8e4b5a50027b380fee032ee947ac4d24425c92063ab93734c8759ce71d5548",
+    "operation": "operations/20c173d5-5b50-4eee-9894-ee6a72322d38",
+    "assetId": "139640817799250"
+  },
+  "SealThrustImpact1.png": {
+    "hash": "ffa5e814bff17056f165d6285008b5f547b3dab67bd7db5307b0eb3c1006217c",
+    "operation": "operations/67c52b82-bd5d-4117-a16c-1c94bc839ccd",
+    "assetId": "132327968174096"
+  },
+  "SealThrustImpact2.png": {
+    "hash": "c7cea9898ab4eeedcffb62d8500552a4f5173d4c3ceb4db94714ef99e48540ea",
+    "operation": "operations/60735894-e24a-45e7-af6c-40e8210c51dc",
+    "assetId": "95988144414512"
+  },
+  "SealThrustSource.png": {
+    "hash": "6df57de1d95b727fdde697f444158a16fe83fc660a8f1a3b68dbea31747ae630",
+    "operation": "operations/99446bc1-703f-4ea4-8744-22076d341a62",
+    "assetId": "137887189037010"
+  },
+  "SteppedOrbitGround1.png": {
+    "hash": "ac1b5ed2a69ea1b25985596273ab8fd4bf684a7ccaf13fafce7026d3845783f0",
+    "operation": "operations/5b405dfc-aa5b-48fb-a962-6703ff67be3d",
+    "assetId": "131765793523304"
+  },
+  "SteppedOrbitGround2.png": {
+    "hash": "92aeb9957c714a03934dee4201b4ff3c107e7e8293c4dd2c3ecb096e634b85dd",
+    "operation": "operations/a0b51948-30f1-4997-82ac-32ba0b32648c",
+    "assetId": "122740613393177"
+  },
+  "SteppedOrbitImpact1.png": {
+    "hash": "a2de76bf5c03f0c3be34675218ad7c3eba2fed4fde924011583d4cd4b6a842a0",
+    "operation": "operations/7b6026f0-12a4-4a44-bc97-109acc2bcec6",
+    "assetId": "80124135370913"
+  },
+  "SteppedOrbitImpact2.png": {
+    "hash": "7c2e433c08c609fb5bfed196f710f03e92677ff552e671880eab36413b46d800",
+    "operation": "operations/d3de5343-7b3b-4d96-b1b2-4e1139de7c09",
+    "assetId": "105824202104784"
+  },
+  "SteppedOrbitSource.png": {
+    "hash": "8e0dd04aefbd8bd7dff0d5295c25ac5b557516b1055f7383abcd76e6ebe5e590",
+    "operation": "operations/5b3e26f9-4aae-4fa0-bf8c-93c71b79d2eb",
+    "assetId": "99516237042592"
+  },
+  "SurveyRingGround1.png": {
+    "hash": "8570c54ec2d5fe158d99583a4b7e28cc8dbecc2a4605e2c4f5cd76ec3a0f143f",
+    "operation": "operations/f08a3d53-8100-4e64-940d-d83b7f302d85",
+    "assetId": "137905935983505"
+  },
+  "SurveyRingGround2.png": {
+    "hash": "965198e6ca8294b57feb979cef914f4371fe891b62f5c18432e6b5bcdbb2844e",
+    "operation": "operations/a77b930b-3ad0-4c05-ac7f-2c8ed23143d4",
+    "assetId": "74532848607818"
+  },
+  "SurveyRingImpact1.png": {
+    "hash": "3744abafe1ca0ebc04afe69de310d75c42fa3562195a39fa419c5134e0b3f24c",
+    "operation": "operations/88ba40e4-192b-459b-b22f-511e0b23a609",
+    "assetId": "102665095527846"
+  },
+  "SurveyRingImpact2.png": {
+    "hash": "90c56c476ba9d81220584737097448552b471957ba7eaf6c81d79fb8bbc0dbf5",
+    "operation": "operations/e53ac6e8-fd65-4753-961d-fcc47dd5fa6b",
+    "assetId": "117550793631947"
+  },
+  "SurveyRingSource.png": {
+    "hash": "39c400eb6775633c69f5d001421584e38f0f002ed19e1e08408be3c12a99afc2",
+    "operation": "operations/ccde441a-2687-4e84-b3d1-b70fbd5aae9e",
+    "assetId": "81242596528407"
+  },
+  "TwinPressGround1.png": {
+    "hash": "a210af7d674a79cc38a9cf45ae84ae126d4381223cf6e7a5c33f55a65912fc0d",
+    "operation": "operations/9dfe425d-a536-4421-88d5-07e36c1451c9",
+    "assetId": "134970584620983"
+  },
+  "TwinPressGround2.png": {
+    "hash": "77db4d311f9759fc5d313124fe890b8b63b586f9b016cc782cd038dd772abf60",
+    "operation": "operations/3079d742-f9c8-44de-95e2-5d0912390c8d",
+    "assetId": "87461425585881"
+  },
+  "TwinPressImpact1.png": {
+    "hash": "b8a86bfecdd59ca7e5c752c281c046edf5c46ac1d57ed27b254a9c133c7433a3",
+    "operation": "operations/ee6c156d-4b62-4d2b-813d-d82082128e2e",
+    "assetId": "104054191149300"
+  },
+  "TwinPressImpact2.png": {
+    "hash": "0c0aec3f667f0190cf2bb7f4b2fd890b13151ada4bf237ddabca57c39682d3e0",
+    "operation": "operations/9e05601d-3529-44a1-bf6d-255896e0c38a",
+    "assetId": "72531544831277"
+  },
+  "TwinPressSource.png": {
+    "hash": "80cbe5335649e82cdcbb493ba52adfdc073706c615cf0d0ddde25d0e8dcb9dab",
+    "operation": "operations/59d6ae82-d379-4b85-92f9-863ee5400bd2",
+    "assetId": "87545379482583"
+  },
+  "TwinStampsGround1.png": {
+    "hash": "c23e013032f6201d2f192f7ddf6bb3a8631132c4fb33e2f6ca63cebb9553538c",
+    "operation": "operations/9fe13090-5731-4a37-8358-a63f513dfc86",
+    "assetId": "103022774900231"
+  },
+  "TwinStampsGround2.png": {
+    "hash": "448f32977ab496c97099b7c9976ed88215161b21894b284a3dd5f34f5ed10203",
+    "operation": "operations/033b7885-32b5-4f52-bc2b-3836203cb590",
+    "assetId": "79847613847671"
+  },
+  "TwinStampsImpact1.png": {
+    "hash": "763922baba8ee267980442176e41eab443d0d38c4056851d21248079394ac420",
+    "operation": "operations/141c038b-8914-4303-aade-681d5f975c30",
+    "assetId": "80376425445695"
+  },
+  "TwinStampsImpact2.png": {
+    "hash": "f46e508fa6d923235c1acf34519d5ea25efc150400c045c90be9925d53a58267",
+    "operation": "operations/339ac92a-6f92-4c99-be39-11dabf109098",
+    "assetId": "96273534186458"
+  },
+  "TwinStampsSource.png": {
+    "hash": "0b75eb3fab2d3cc51178a01d2e19713b2940e22b05a0d54cb3e4858a1c1cca41",
+    "operation": "operations/fc30d7c4-d25c-45c0-b694-57b4443e3b07",
+    "assetId": "72639195026492"
+  }
+}

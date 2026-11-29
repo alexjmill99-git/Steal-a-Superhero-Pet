@@ -1,0 +1,37 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "tools/pet_forge/batch/motion-profile.schema.json",
+ "title": "Pet motion profile (batch pipeline F2)",
+ "description": "Per-species numbers for src/shared/Pets/BodyPlanPose.luau. Angles are degrees [pitch, yaw, roll] in the model-pivot basis (rig faces -Z), authored for the L side; R mirrors as [pitch, -yaw, -roll]. Positions are studs [x, y, z] at authored scale. Cast weights come from the server cast clock (PetController castWeights: load rises from phase.start to phase.release, release follows through and recovers).",
+ "type": "object",
+ "required": ["kind", "lead_joint", "cycle", "breath", "bob", "turn", "idle_accent", "recovery", "casts"],
+ "properties": {
+  "kind": {"enum": ["quadruped", "avian", "quadruped_jointed", "bird", "sprawler", "hopper", "hexapod", "pinniped", "swimmer", "ray", "serpent", "octopod", "cephalopod", "medusa", "primate"], "description": "BodyPlanPose KINDS key (an unknown kind is an error). Stub kinds breathe and lead with the head until their pilot authors the motion."},
+  "springs": {"description": "Per-bone spring stiffness in rad/s (bone, Name{S} or default); 0 snaps a bone; false snaps every bone. Defaults follow Kit7Poses.", "oneOf": [{"const": false}, {"type": "object", "additionalProperties": {"type": "number"}}]},
+  "spring_damping": {"type": "number", "description": "Damping ratio, default 0.72"},
+  "spring_cast_boost": {"type": "number", "description": "Stiffness multiplier while a cast performance runs, default 1.45"},
+  "lead_joint": {"type": "string", "description": "Joint that initiates travel and most casts, chosen from anatomy and the signature ability."},
+  "cycle": {"type": "object", "required": ["idle_s", "travel_s"], "properties": {"idle_s": {"type": "number"}, "travel_s": {"type": "number"}}},
+  "breath": {"type": "object", "properties": {"amp": {"type": "number"}, "period_s": {"type": "number"}}},
+  "bob": {"type": "object", "properties": {"idle": {"type": "number"}, "travel": {"type": "number"}}},
+  "gait": {"type": "object", "description": "quadruped / quadruped_jointed: diagonal-pair stride; jointed adds lower-segment fold and toe-off (degrees, L-authored)", "properties": {"front_swing_deg": {"type": "number"}, "hind_swing_deg": {"type": "number"}, "front_lower_flex_deg": {"type": "number"}, "front_paw_flex_deg": {"type": "number"}, "front_toe_off_deg": {"type": "number"}, "hind_lower_flex_deg": {"type": "number"}, "hind_paw_flex_deg": {"type": "number"}, "hind_toe_off_deg": {"type": "number"}}},
+  "flap": {"type": "object", "description": "avian: wing roll, sweep and lagging wrist", "properties": {"lift_deg": {"type": "number"}, "lift_amp_deg": {"type": "number"}, "sweep_deg": {"type": "number"}, "sweep_amp_deg": {"type": "number"}, "wrist_fold_deg": {"type": "number"}, "wrist_amp_deg": {"type": "number"}, "wrist_lag": {"type": "number"}, "travel_pitch_deg": {"type": "number"}}},
+  "secondary": {"type": "array", "description": "Secondary motion (tail, ears, wings): angles scaled by a signal.", "items": {"type": "object", "required": ["bone", "angles", "source"], "properties": {"bone": {"type": "string"}, "angles": {"$ref": "#/$defs/angles"}, "source": {"enum": ["listen", "step", "travel", "idle", "accent"]}}}},
+  "turn": {"type": "object", "description": "Directional turn: lean/bank into the yaw rate, head leads, tail counters.", "properties": {"style": {"enum": ["lean", "bank", "head_first", "whole_body"]}, "full_rate": {"type": "number", "description": "rad/s that gives the full pose"}, "lean_deg": {"type": "number"}, "head_lead_deg": {"type": "number"}, "tail_counter_deg": {"type": "number"}, "wing_bank_deg": {"type": "number"}}},
+  "idle_accent": {"type": "object", "required": ["name", "period_s", "duration_s", "pose"], "properties": {"name": {"type": "string"}, "period_s": {"type": "number"}, "delay_s": {"type": "number"}, "duration_s": {"type": "number"}, "pose": {"$ref": "#/$defs/pose"}}},
+  "recovery": {"type": "object", "properties": {"body_drop": {"type": "number"}, "breath_amp": {"type": "number"}, "breath_period_s": {"type": "number"}, "pose": {"$ref": "#/$defs/pose"}}},
+  "casts": {"type": "object", "description": "One entry per cast id (RosterCombatMoves action id). Each must differ physically from the others.", "additionalProperties": {"$ref": "#/$defs/cast"}}
+ },
+ "$defs": {
+  "angles": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+  "pose": {"type": "object", "description": "bone name (or Name{S} for both sides) -> angles", "additionalProperties": {"$ref": "#/$defs/angles"}},
+  "cast": {"type": "object", "required": ["slot", "lead", "socket", "windup", "follow", "timing"], "properties": {
+   "slot": {"type": "integer", "minimum": 1, "maximum": 5},
+   "lead": {"type": "string", "description": "Releasing joint"},
+   "socket": {"type": "string", "description": "Posed socket the effect leaves from (CastOrigin, ReceiverL...)"},
+   "windup": {"$ref": "#/$defs/pose"}, "follow": {"$ref": "#/$defs/pose"},
+   "body": {"type": "object", "properties": {"windup": {"$ref": "#/$defs/angles"}, "follow": {"$ref": "#/$defs/angles"}}, "description": "Body offset in studs at full windup / release"},
+   "timing": {"type": "object", "description": "Server cast clock. 'server' means phase.start/release/extension/recovery from the cast event; extra fields document intent.", "properties": {"clock": {"const": "server"}, "beats": {"type": "integer"}, "note": {"type": "string"}}},
+   "note": {"type": "string"}}}
+ }
+}

@@ -1,0 +1,923 @@
+{
+ "id": "S13",
+ "name": "Haildrum",
+ "extends": "tools/pet_forge/species/S13.json",
+ "template_pilot": {
+  "template": "bird",
+  "worker": "claude-pilot-bird-1129",
+  "brief": "reference-analysis/build/production/template-pilot-handoff.md",
+  "budget_credits": 150
+ },
+ "topology": "avian",
+ "bodyplan": "bodyplans/bird.json",
+ "work": "D:/Roblox/SuperheroPets/pet-forge/S13/tripo/textured-1129b",
+ "game": {
+  "fit_axis": "y",
+  "studs_per_unit": 7.33,
+  "fit_studs": 7.33,
+  "fit_note": "Fit to the native S13 lineup height of 7.33 studs (3.95 x 7.33 x 5.12 visible beside the 5.51-stud R15 avatar, world/art/NextTen/README.md). The crest tip carries the height. Tripo bounds are 1.0 unit tall, so studs_per_unit = 7.33.",
+  "palette": {
+   "mantle": "1e2547",
+   "cream": "efe4cc",
+   "white_patch": "f4f1ea",
+   "coral": "e8705e",
+   "beak": "9fb4c8",
+   "feet": "6f7680",
+   "eye": "2a2f3a"
+  }
+ },
+ "kit": {
+  "source_note": "Template pilot 29 Nov. Image 1 is the S13 holo card front cropped to the woodpecker. Images 2-3 are PetReference3 0:22 gameplay frames of the long-beaked crested flier: stacked stud courses along the neck and bill, an orange crest of stepped plates, and arched wings with square repeats between raised dark edging, carried on stacked-block legs beside the avatar.",
+  "pack_render": "D:/Roblox/SuperheroPets/pet-forge/S13/kit/pack-render.png",
+  "pack_render_source": {
+   "file": "D:/Roblox/SuperheroPets/holo-cards/fronts/S13.png",
+   "crop_xywh": [
+    70,
+    200,
+    620,
+    630
+   ]
+  },
+  "construction": [
+   {
+    "path": "D:/Roblox/SuperheroPets/pet-forge/S13/kit/02-flier-head-crest.jpg",
+    "borrow": "how a toy bird's long straight bill is built from stacked stepped courses with a visible seam, how the crest rises as a wedge of overlapping stepped plates, and how the eye sits recessed under a brow ledge",
+    "timestamp": "PetReference3 0:22"
+   },
+   {
+    "path": "D:/Roblox/SuperheroPets/pet-forge/S13/kit/03-flier-wing-legs.jpg",
+    "borrow": "how each wing is a stiff panel of square-stud repeats framed by a raised dark leading edge, held away from the body with daylight beneath it, and how the legs are stacked block segments ending in separate toes",
+    "timestamp": "PetReference3 0:22"
+   }
+  ],
+  "identity": "Haildrum, a navy-and-coral woodpecker whose chisel beak drums shockwaves through the ground",
+  "identity_borrow": "the tall swept coral crest, the cream face with a dark eye stripe and cheek stripe, the cream throat stripe running down the neck, the white wing patch, the long frost-blue chisel beak and the grey gripping feet",
+  "form": "Stand Haildrum upright and alert on the ground, not perched and not flying: a tall, upright tapering torso, a long neck, and a large head with a diagonal wedge crest sweeping up and back from the crown. A long, straight, flat chisel beak points straight forward, about 45% of the head length, closed. Attach one wing at each shoulder and hold both wings half open and raised out to the sides, like a bird stretching before take-off: each wing reaches sideways and slightly back from the shoulder with its leading edge near shoulder height, its primary feathers fanned and angled outward and down, and its tip well above the ground and well clear of the flank, so both wings read as separate stiff panels with daylight under and behind them. Attach exactly one leg at each hip, two legs in total: a short feathered thigh, then a bare grey shank straight down to a large foot with two toes forward and two toes back, all four toes spread flat and gripping the ground. Plant the two feet side by side directly under the hips, at exactly the same depth, the same distance from the beak, with daylight between the legs and under the belly in the front and back views. In each profile the far leg and foot are hidden exactly behind the near leg and foot, so only one leg and one foot show; never stagger the feet front to back. A stiff fan of long tail feathers stems from the rump and angles down and back to brace on the ground behind the feet, spread wider at its tip than at its root.",
+  "construction_text": "Build the navy mantle from broad overlapping feather courses that step down the back, shoulders and wings, each lower edge lifted slightly so a thin darker seam shows beneath it. Give each wing a raised dark leading edge and a panel of square stud repeats between narrow rib lines, ending in four or five separate stepped primary feather tips. Keep the cream throat stripe, cheek and white wing patch as smoother lighter planes. Build the crest as three or four stacked, stepped coral plates that rise in a wedge, with one muted coral face and a darker edge. Build the beak from stepped courses with two raised frost-blue ridges along its top and a visible straight seam where the upper and lower bill meet. Wrap each shank in short stacked grey scale segments and give every toe a dark curved claw.",
+  "expression": "Give Haildrum the pack's confident, eager expression. Seat a large dark eye on each side of the head inside the dark eye stripe, under a short angled brow ledge, each eye with a visible upper lid edge and a bright highlight. Build a cream cheek pad that bulges behind the beak base, a short dark cheek stripe running back from the gape, and the corner of the bill turned slightly up at the cheek. In profile, the brow ledge, the eye socket, the cheek pad, the beak ridges and each crest plate should break the contour. Keep the expression legible in single-color clay.",
+  "lead": "beak",
+  "baseline": "toe baseline",
+  "lowest": "toes and tail-feather tips",
+  "landmarks": [
+   "the crest tip",
+   "the beak tip",
+   "both wing tips",
+   "the two feet",
+   "the tail fan tip"
+  ],
+  "margins": [
+   "the crest tip",
+   "the beak tip",
+   "both wing tips",
+   "the tail fan tip"
+  ],
+  "detail": "Show the thickness of the crest plates, the raised wing leading edges, the daylight under each raised wing, and the beak ridges.",
+  "anatomy_checks": [
+   "exactly two wings at the shoulders, half spread and raised, tips clear of the ground and the flank",
+   "exactly two legs at the hips; in each profile only one leg and one foot are visible (the far one hidden behind)",
+   "each foot has two toes forward and two back",
+   "one straight chisel beak about 45% of head length, closed",
+   "one wedge crest of stepped coral plates",
+   "a stiff tail fan stemming from the rump, bracing behind the feet",
+   "daylight between the legs and under the belly in front and back views"
+  ],
+  "size_studs": [
+   3.6,
+   3.0,
+   2.3
+  ],
+  "size_note": "Card size 1.8 x 3.0 x 2.3 is the folded body; width set to 3.6 for the half-spread wings (estimate; the 20% proportion tolerance applies). Native lineup model 3.95 x 7.33 x 5.12.",
+  "symmetric": true,
+  "symmetry_reason": "Bilateral standing bird: paired wings, legs and eye markings; crest and beak on the midline.",
+  "expected_large_components": {},
+  "generator": "Codex CLI image_generation (owner ChatGPT allowance) via generate_sheets.py",
+  "draft_note": "Corrected kit, owner decision 29 Nov (relayed by the coordinator): generate this sheet with Codex for the regeneration. Two changes from attempts 1-3: (1) feet side by side at the same depth, so each profile shows one leg and one foot; attempt 3 staggered them and Tripo built four legs; (2) wings half-spread and raised clear of the body, so Tripo avian builds shoulder wing chains as it did for S02's spread-winged bat. The lowered-wing pose needed box region bones, which fail the flap gate on S13's rig (flap up p99 5.35, 5.7% of edges past 50%, 149 flipped triangles; D:/Roblox/SuperheroPets/pet-forge/S13/study/convert-dryrun/deform.json)."
+ },
+ "studs": {
+  "basecolor": "D:/Roblox/SuperheroPets/pet-forge/S13/tripo/textured-1129b/fbx/tripo_convert_01a22909-27c0-7187-93c4-76ee6d93cae7.fbm/tripo_rgb_01a22908-4444-7c63-84a5-5243beb45e11.jpg",
+  "surface": "D:/Roblox/SuperheroPets/pet-forge/S13/tripo/textured-1129b/surface-for-bake.npz",
+  "surface_note": "read_surface.py output rotated -90 deg about Blender Z so the beak (Tripo +X) sits at low Y as bake_studs expects; UVs unchanged.",
+  "out": "D:/Roblox/SuperheroPets/pet-forge/S13/tripo/textured-1129b/stud-finish",
+  "fit_axis_blender": 2,
+  "fit_studs": 7.33,
+  "front": "low_y",
+  "colour": [
+   [
+    "b",
+    ">",
+    58
+   ],
+   [
+    "b",
+    ">",
+    "r",
+    1.15
+   ],
+   [
+    "r",
+    "<",
+    80
+   ],
+   [
+    "g",
+    "<",
+    80
+   ]
+  ],
+  "colour_note": "navy mantle only: not coral crest, cream throat/wing patch, grey beak/feet or black eye mask",
+  "studded": [
+   {
+    "up": [
+     0.18,
+     0.62
+    ]
+   }
+  ],
+  "studded_note": "back, shoulders, breast sides and wing panels; head, crest, beak, neck top, legs, feet and tail-fan tips stay smooth"
+ },
+ "rig": {
+  "blender_front": "+X",
+  "rig_name": "HaildrumRig",
+  "local_content": "SuperheroPetTemplatePilots",
+  "sockets": {
+   "BeakTip": {
+    "parent": "Head",
+    "at": "extreme",
+    "bone": "Head",
+    "axis": "-z",
+    "note": "#1456: every peck leaves the bill tip. Card rig note: origin at the beak tip."
+   },
+   "CastOrigin": {
+    "parent": "Head",
+    "at": "extreme",
+    "bone": "Head",
+    "axis": "-z",
+    "note": "Same point as BeakTip for the existing cast path."
+   },
+   "Feet": {
+    "parent": "Root",
+    "at": "floor_centre",
+    "note": "#1456: under the body between the feet, for floor glow and ground strikes."
+   },
+   "GroundFX": {
+    "parent": "Root",
+    "at": "floor_centre",
+    "note": "#1456: ground effects under the body."
+   },
+   "PortraitAim": {
+    "parent": "Head",
+    "at": "centroid",
+    "bone": "Head",
+    "note": "Card portrait keeps the raised crest in frame."
+   },
+   "Label": {
+    "parent": "Root",
+    "at": "above_top",
+    "clearance_studs": 0.6,
+    "note": "Clears the crest tip."
+   }
+  },
+  "required_bones": {
+   "Head": "#1456 and ability coordinator 29 Nov: own bone hinged at the neck; Q Fault drum blurs the head at drumming frequency.",
+   "NeckMid": "Ability coordinator 29 Nov: Body > NeckMid > Head. F Sounding bore's long wind-up and E's twelve-peck roll need a two-joint neck arc, keeping the blur on Head alone. Expected from Tripo avian Head_0 (S02 study: Spine_0 > Head_0 > Head_1).",
+   "TailFan": "Ability coordinator 29 Nov: pivot at the tail base, not mid-fan, so the tail presses down as a brace on every peck (woodpecker stance). Expected from Tripo avian's Root tail bone (S02 study: bone 31, y 0.23 z 0.38 -> 0.97)."
+  },
+  "region_bones_note": "Crest only. Head, NeckMid and TailFan come from Tripo bones on the second rig, so no region is needed for them.",
+  "source_fbx": "D:/Roblox/SuperheroPets/pet-forge/S13/tripo/textured-1129b/fbx/tripo_convert_01a22909-27c0-7187-93c4-76ee6d93cae7.fbx",
+  "tripo_rigged": "D:/Roblox/SuperheroPets/pet-forge/S13/tripo/textured-1129b/tripo-rig/Haildrum-tripo-rigged.fbx",
+  "studs_per_unit": 7.33,
+  "maps": {
+   "Color": "D:/Roblox/SuperheroPets/pet-forge/S13/tripo/textured-1129b/stud-finish/Haildrum-BaseColor.png",
+   "Normal": "D:/Roblox/SuperheroPets/pet-forge/S13/tripo/textured-1129b/stud-finish/Haildrum-Normal.png",
+   "Roughness": "D:/Roblox/SuperheroPets/pet-forge/S13/tripo/textured-1129b/stud-finish/Haildrum-Roughness.png"
+  },
+  "regions": [
+   {
+    "bone": "Crest",
+    "parent": "Head",
+    "box": {
+     "x": [
+      -0.15,
+      0.15
+     ],
+     "y": [
+      0.83,
+      1.05
+     ],
+     "z": [
+      -0.2,
+      0.35
+     ]
+    },
+    "pivot": [
+     0,
+     0.82,
+     0.02
+    ],
+    "feather": 0.03,
+    "take_from": [
+     "Head"
+    ],
+    "reason": "Cast need: the ability overhaul's rhythm hook flares the crest on every fourth beat (claude-ability-coordinator-1128, 29 Nov), and the expression rule (attention reads through the crest). Tripo's second avian rig has no crest bone."
+   }
+  ]
+ },
+ "motion": {
+  "kind": "bird",
+  "lead_joint": "Head",
+  "lead_note": "Woodpecker: the head and bill initiate every cast (peck); NeckMid carries the arc, TailFan braces.",
+  "cycle": {
+   "idle_s": 0.9,
+   "travel_s": 0.44
+  },
+  "breath": {
+   "amp": 0.03,
+   "period_s": 2.2
+  },
+  "bob": {
+   "idle": 0.12,
+   "travel": 0.08
+  },
+  "springs": {
+   "default": 18,
+   "Head": 34,
+   "NeckMid": 24,
+   "Crest": 10,
+   "TailFan": 12,
+   "Wrist{S}": 11,
+   "Wing{S}": 14,
+   "Foot{S}": 22
+  },
+  "springs_note": "Head stiff enough to read a drumming blur on the server beats; crest and tail lag and overshoot.",
+  "walk": {
+   "takeoff_after_s": 0.9,
+   "takeoff_s": 0.35,
+   "land_s": 0.5,
+   "hover_height": 1.2,
+   "stride_deg": 28,
+   "foot_counter": 0.8,
+   "foot_curl_deg": -25,
+   "head_bob_deg": 9,
+   "walk_pitch_deg": -4,
+   "tuck_leg_deg": -45,
+   "tuck_foot_deg": -40
+  },
+  "flap": {
+   "lift_deg": 9,
+   "lift_amp_deg": 40,
+   "sweep_deg": 12,
+   "sweep_amp_deg": 7,
+   "wrist_fold_deg": 17,
+   "wrist_amp_deg": 13,
+   "wrist_lag": 0.88,
+   "travel_pitch_deg": -14
+  },
+  "flap_note": "Amplitudes stay inside the deform-checked flap up (Wing roll -51) and flap down (+33) extremes.",
+  "perch": {
+   "wing": [
+    0,
+    6,
+    4
+   ],
+   "wrist": [
+    0,
+    8,
+    0
+   ],
+   "flutter_deg": 4
+  },
+  "tail": {
+   "brace_deg": 12,
+   "tap_brace_deg": 8,
+   "flight_lift_deg": 10,
+   "steer_deg": 10
+  },
+  "crest": {
+   "lift_deg": -14
+  },
+  "idle_tap": {
+   "period_s": 7,
+   "delay_s": 3,
+   "duration_s": 0.5,
+   "peck_deg": -28
+  },
+  "turn": {
+   "style": "head-lead hop turn",
+   "full_rate": 3,
+   "lean_deg": 10,
+   "head_lead_deg": 18,
+   "wing_bank_deg": 10
+  },
+  "idle_accent": {
+   "name": "listen tilt",
+   "period_s": 6.5,
+   "delay_s": 4.5,
+   "duration_s": 0.9,
+   "pose": {
+    "Head": [
+     4,
+     14,
+     18
+    ],
+    "NeckMid": [
+     0,
+     8,
+     0
+    ],
+    "Crest": [
+     -12,
+     0,
+     0
+    ]
+   }
+  },
+  "recovery": {
+   "body_drop": 0.14,
+   "breath_amp": 0.022,
+   "breath_period_s": 2.6,
+   "pose": {
+    "Head": [
+     -16,
+     0,
+     0
+    ],
+    "NeckMid": [
+     -8,
+     0,
+     0
+    ],
+    "Wing{S}": [
+     0,
+     20,
+     -5
+    ],
+    "Wrist{S}": [
+     0,
+     40,
+     0
+    ],
+    "TailFan": [
+     15,
+     0,
+     0
+    ],
+    "Crest": [
+     12,
+     0,
+     0
+    ]
+   }
+  },
+  "casts_owner": "Interim performances by the bird pilot; the ability overhaul (claude-ability-coordinator-1128, #1456) authors the final cast performances and replaces these.",
+  "casts": {
+   "ChiselTap": {
+    "slot": 1,
+    "lead": "Head",
+    "socket": "BeakTip",
+    "timing": {
+     "clock": "server",
+     "beats": 4,
+     "note": "four fast pecks; the fourth lifts the slab fan"
+    },
+    "windup": {
+     "NeckMid": [
+      22,
+      0,
+      0
+     ],
+     "Head": [
+      18,
+      0,
+      0
+     ],
+     "Body": [
+      6,
+      0,
+      0
+     ],
+     "TailFan": [
+      6,
+      0,
+      0
+     ]
+    },
+    "follow": {
+     "NeckMid": [
+      -30,
+      0,
+      0
+     ],
+     "Head": [
+      -34,
+      0,
+      0
+     ],
+     "Body": [
+      -8,
+      0,
+      0
+     ],
+     "TailFan": [
+      12,
+      0,
+      0
+     ],
+     "Crest": [
+      -10,
+      0,
+      0
+     ]
+    },
+    "body": {
+     "windup": [
+      0,
+      0.05,
+      0.12
+     ],
+     "follow": [
+      0,
+      -0.06,
+      -0.18
+     ]
+    }
+   },
+   "HollowRoll": {
+    "slot": 2,
+    "lead": "NeckMid",
+    "socket": "BeakTip",
+    "timing": {
+     "clock": "server",
+     "beats": 12,
+     "note": "drum roll of twelve pecks; three ridges race down the lane"
+    },
+    "windup": {
+     "Body": [
+      10,
+      0,
+      0
+     ],
+     "NeckMid": [
+      18,
+      0,
+      0
+     ],
+     "Head": [
+      10,
+      0,
+      0
+     ],
+     "Wing{S}": [
+      0,
+      0,
+      -10
+     ],
+     "TailFan": [
+      10,
+      0,
+      0
+     ]
+    },
+    "follow": {
+     "Body": [
+      -12,
+      0,
+      0
+     ],
+     "NeckMid": [
+      -24,
+      0,
+      0
+     ],
+     "Head": [
+      -20,
+      0,
+      0
+     ],
+     "TailFan": [
+      14,
+      0,
+      0
+     ],
+     "Wing{S}": [
+      0,
+      10,
+      -6
+     ]
+    },
+    "body": {
+     "windup": [
+      0,
+      0.04,
+      0.1
+     ],
+     "follow": [
+      0,
+      -0.05,
+      -0.25
+     ]
+    }
+   },
+   "SoundingBore": {
+    "slot": 3,
+    "lead": "Body",
+    "socket": "BeakTip",
+    "timing": {
+     "clock": "server",
+     "beats": 1,
+     "note": "one deep peck with a long wind-up; the echo drops the ring"
+    },
+    "windup": {
+     "Body": [
+      14,
+      0,
+      0
+     ],
+     "NeckMid": [
+      28,
+      0,
+      0
+     ],
+     "Head": [
+      22,
+      0,
+      0
+     ],
+     "Wing{S}": [
+      0,
+      -10,
+      -20
+     ],
+     "Crest": [
+      -20,
+      0,
+      0
+     ]
+    },
+    "follow": {
+     "Body": [
+      -15,
+      0,
+      0
+     ],
+     "NeckMid": [
+      -35,
+      0,
+      0
+     ],
+     "Head": [
+      -40,
+      0,
+      0
+     ],
+     "TailFan": [
+      12,
+      0,
+      0
+     ],
+     "Crest": [
+      8,
+      0,
+      0
+     ]
+    },
+    "body": {
+     "windup": [
+      0,
+      0.18,
+      0.15
+     ],
+     "follow": [
+      0,
+      -0.12,
+      -0.3
+     ]
+    }
+   },
+   "HeartwoodBeat": {
+    "slot": 4,
+    "lead": "Head",
+    "socket": "BeakTip",
+    "timing": {
+     "clock": "server",
+     "beats": 2,
+     "note": "two crossing sets of ridges: a left-angled peck then a right-angled peck"
+    },
+    "windup": {
+     "Body": [
+      6,
+      -14,
+      0
+     ],
+     "NeckMid": [
+      14,
+      -18,
+      0
+     ],
+     "Head": [
+      12,
+      -10,
+      8
+     ],
+     "TailFan": [
+      6,
+      12,
+      0
+     ]
+    },
+    "follow": {
+     "Body": [
+      -10,
+      16,
+      0
+     ],
+     "NeckMid": [
+      -22,
+      20,
+      0
+     ],
+     "Head": [
+      -26,
+      12,
+      -8
+     ],
+     "TailFan": [
+      12,
+      -12,
+      0
+     ],
+     "Wing{S}": [
+      0,
+      8,
+      -14
+     ]
+    },
+    "body": {
+     "windup": [
+      0.08,
+      0.04,
+      0.08
+     ],
+     "follow": [
+      -0.08,
+      -0.05,
+      -0.2
+     ]
+    }
+   },
+   "FaultDrum": {
+    "slot": 5,
+    "lead": "Head",
+    "socket": "BeakTip",
+    "timing": {
+     "clock": "server",
+     "note": "head blurs at drumming frequency; wings spread and the crest flares; the lane corrugates"
+    },
+    "windup": {
+     "Body": [
+      12,
+      0,
+      0
+     ],
+     "NeckMid": [
+      20,
+      0,
+      0
+     ],
+     "Head": [
+      16,
+      0,
+      0
+     ],
+     "Wing{S}": [
+      0,
+      -6,
+      -30
+     ],
+     "Wrist{S}": [
+      0,
+      -10,
+      0
+     ],
+     "Crest": [
+      -25,
+      0,
+      0
+     ],
+     "TailFan": [
+      14,
+      0,
+      0
+     ]
+    },
+    "follow": {
+     "Body": [
+      -10,
+      0,
+      0
+     ],
+     "NeckMid": [
+      -18,
+      0,
+      0
+     ],
+     "Head": [
+      -30,
+      0,
+      0
+     ],
+     "Wing{S}": [
+      0,
+      10,
+      -38
+     ],
+     "Crest": [
+      -20,
+      0,
+      0
+     ],
+     "TailFan": [
+      12,
+      0,
+      0
+     ]
+    },
+    "body": {
+     "windup": [
+      0,
+      0.1,
+      0.1
+     ],
+     "follow": [
+      0,
+      -0.04,
+      -0.15
+     ]
+    }
+   }
+  },
+  "deform_check": {
+   "file": "D:/Roblox/SuperheroPets/pet-forge/S13/motion/dc/deform-casts.json",
+   "template_extremes": "D:/Roblox/SuperheroPets/pet-forge/S13/tripo/textured-1129b/tripo-rig/deform.json",
+   "poses": {
+    "ChiselTap windup": [
+     1.095,
+     0.0,
+     0
+    ],
+    "ChiselTap follow": [
+     1.166,
+     0.121,
+     0
+    ],
+    "HollowRoll windup": [
+     1.113,
+     0.067,
+     0
+    ],
+    "HollowRoll follow": [
+     1.158,
+     0.033,
+     0
+    ],
+    "SoundingBore windup": [
+     1.244,
+     0.421,
+     5
+    ],
+    "SoundingBore follow": [
+     1.193,
+     0.225,
+     7
+    ],
+    "HeartwoodBeat windup": [
+     1.14,
+     0.0,
+     0
+    ],
+    "HeartwoodBeat follow": [
+     1.221,
+     0.179,
+     2
+    ],
+    "FaultDrum windup": [
+     1.293,
+     0.709,
+     9
+    ],
+    "FaultDrum follow": [
+     1.414,
+     0.826,
+     15
+    ],
+    "recovery": [
+     1.216,
+     0.179,
+     1
+    ],
+    "idle accent": [
+     1.147,
+     0.021,
+     0
+    ]
+   },
+   "format": "[p99 stretch, % edges past 50%, flipped tris]",
+   "result": "all within p99 1.7 / 2%"
+  }
+ },
+ "casts": [
+  "ChiselTap",
+  "HollowRoll",
+  "SoundingBore",
+  "HeartwoodBeat",
+  "FaultDrum"
+ ],
+ "casts_source": "reference-analysis/build/production/pet-ability-overhaul/roster-3-energy-and-blasts.md (S13 Haildrum: M1 Chisel tap, E Hollow roll, F Sounding bore, R Heartwood beat, Q Fault drum)",
+ "placement": {
+  "roster": "S13 Haildrum (new HaildrumRig)",
+  "pack": "per world-one-pet-drops.md (Epic)",
+  "drop": "per world-one-pet-drops.md",
+  "shop": "per pack",
+  "card_portrait": "existing S13 holo card art (4:5 and 2:3 via shared card renderer)",
+  "note": "Native neutral model in world/art/NextTen is design reference only; the Tripo body replaces it."
+ },
+ "tripo_topology": "avian",
+ "kit_v1": {
+  "source_note": "Template pilot 29 Nov. Image 1 is the S13 holo card front cropped to the woodpecker. Images 2-3 are PetReference3 0:22 gameplay frames of the long-beaked crested flier: stacked stud courses along the neck and bill, an orange crest of stepped plates, and arched wings with square repeats between raised dark edging, carried on stacked-block legs beside the avatar.",
+  "pack_render": "D:/Roblox/SuperheroPets/pet-forge/S13/kit/pack-render.png",
+  "pack_render_source": {
+   "file": "D:/Roblox/SuperheroPets/holo-cards/fronts/S13.png",
+   "crop_xywh": [
+    70,
+    200,
+    620,
+    630
+   ]
+  },
+  "construction": [
+   {
+    "path": "D:/Roblox/SuperheroPets/pet-forge/S13/kit/02-flier-head-crest.jpg",
+    "borrow": "how a toy bird's long straight bill is built from stacked stepped courses with a visible seam, how the crest rises as a wedge of overlapping stepped plates, and how the eye sits recessed under a brow ledge",
+    "timestamp": "PetReference3 0:22"
+   },
+   {
+    "path": "D:/Roblox/SuperheroPets/pet-forge/S13/kit/03-flier-wing-legs.jpg",
+    "borrow": "how each wing is a stiff panel of square-stud repeats framed by a raised dark leading edge, held away from the body with daylight beneath it, and how the legs are stacked block segments ending in separate toes",
+    "timestamp": "PetReference3 0:22"
+   }
+  ],
+  "identity": "Haildrum, a navy-and-coral woodpecker whose chisel beak drums shockwaves through the ground",
+  "identity_borrow": "the tall swept coral crest, the cream face with a dark eye stripe and cheek stripe, the cream throat stripe running down the neck, the white wing patch, the long frost-blue chisel beak and the grey gripping feet",
+  "form": "Stand Haildrum upright and alert on the ground, not perched and not flying: a tall, upright tapering torso, a long neck, and a large head with a diagonal wedge crest sweeping up and back from the crown. A long, straight, flat chisel beak points straight forward, about 45% of the head length, closed. Attach one wing at each shoulder and hold both wings partly open and lowered, like a bird mantling before take-off: each wing hangs down and slightly back from the shoulder with its tip just above the ground behind the feet, and a clear gap of daylight between the inner wing surface and the flank, so both wings read as separate stiff panels with distinct leading and trailing edges and visible primary feather tips. Attach one leg at each hip: a short feathered thigh, then a bare grey shank angled slightly forward to a large foot with two toes forward and two toes back, all four toes spread flat and gripping the ground. Plant the two feet apart with daylight between the legs and under the belly in the front and back views. A stiff fan of long tail feathers stems from the rump and angles down and back to brace on the ground behind the feet, spread wider at its tip than at its root.",
+  "construction_text": "Build the navy mantle from broad overlapping feather courses that step down the back, shoulders and wings, each lower edge lifted slightly so a thin darker seam shows beneath it. Give each wing a raised dark leading edge and a panel of square stud repeats between narrow rib lines, ending in four or five separate stepped primary feather tips. Keep the cream throat stripe, cheek and white wing patch as smoother lighter planes. Build the crest as three or four stacked, stepped coral plates that rise in a wedge, with one muted coral face and a darker edge. Build the beak from stepped courses with two raised frost-blue ridges along its top and a visible straight seam where the upper and lower bill meet. Wrap each shank in short stacked grey scale segments and give every toe a dark curved claw.",
+  "expression": "Give Haildrum the pack's confident, eager expression. Seat a large dark eye on each side of the head inside the dark eye stripe, under a short angled brow ledge, each eye with a visible upper lid edge and a bright highlight. Build a cream cheek pad that bulges behind the beak base, a short dark cheek stripe running back from the gape, and the corner of the bill turned slightly up at the cheek. In profile, the brow ledge, the eye socket, the cheek pad, the beak ridges and each crest plate should break the contour. Keep the expression legible in single-color clay.",
+  "lead": "beak",
+  "baseline": "toe baseline",
+  "lowest": "toes and tail-feather tips",
+  "landmarks": [
+   "the crest tip",
+   "the beak tip",
+   "both wing tips",
+   "both feet",
+   "the tail fan tip"
+  ],
+  "margins": [
+   "the crest tip",
+   "the beak tip",
+   "the tail fan tip",
+   "the toes"
+  ],
+  "detail": "Show the thickness of the crest plates, the raised wing leading edges, the gap between each wing and the flank, and the beak ridges.",
+  "anatomy_checks": [
+   "exactly two wings at the shoulders, each held away from the flank with daylight beneath it",
+   "exactly two legs at the hips, each foot with two toes forward and two back",
+   "one straight chisel beak about 45% of head length, closed",
+   "one wedge crest of stepped coral plates",
+   "a stiff tail fan stemming from the rump, bracing behind the feet",
+   "daylight between the legs and under the belly in front and back views"
+  ],
+  "size_studs": [
+   2.0,
+   3.0,
+   2.3
+  ],
+  "size_note": "designs.json card size is 1.8 x 3.0 x 2.3 (width x height x length). Width set to 2.0 because the wings are held partly away from the flanks for rigging. The native lineup model is 3.95 x 7.33 x 5.12.",
+  "symmetric": true,
+  "symmetry_reason": "Bilateral standing bird: paired wings, legs and eye markings; crest and beak on the midline.",
+  "expected_large_components": {},
+  "generator": "Codex CLI image_generation (owner ChatGPT allowance) via generate_sheets.py",
+  "retired": "attempts 1-3 (29 Nov); attempt 3 gave a four-legged mesh"
+ },
+ "regeneration": {
+  "date": "2026-11-29",
+  "kit": "attempt 6 (kit_v2, raised half-spread wings)",
+  "mesh": "01a22907-0f0f-7c56-ae94-a141b0ba22f0",
+  "textured": "01a22908-e79f-79ae-9b57-039017d375e9",
+  "previous_fail": "D:/Roblox/SuperheroPets/pet-forge/S13/FAIL-four-legs.md (mesh-1 files kept in tripo/mesh-1 and tripo/textured-1129)"
+ },
+ "gate": {
+  "static_bones": [
+   "Root"
+  ],
+  "static_note": "Root is the synthetic floor pivot (bird.json bones.Root synthetic); BodyPlanPose never drives it."
+ }
+}

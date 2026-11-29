@@ -1,0 +1,4 @@
+interface:
+  display_name: "World Build"
+  short_description: "Build the map to the reference's measurements with our own designs"
+  default_prompt: "Use $world-build to block out this area to the reference's route, sizes and sightlines, then dress it with our own models."

@@ -1,0 +1,142 @@
+{
+ "id": "S28",
+ "name": "Inkwake",
+ "budget": {
+  "cap_credits": 230,
+  "rule": "template-pilot-handoff.md owner decision 29 Nov: 100 mesh, 10 texture, 20 rig, +20 for one rig retry only after a coordinator-reviewed rig-retry.md",
+  "spent_credits": 100,
+  "owner_decisions": [
+   "owner approved 2nd mesh, 29 Nov (relayed by claude-template-pilots-coord-1129): 100 + 100 + 10 + 20 = 230, no rig retry; ask before further spend"
+  ],
+  "final_spent": 100
+ },
+ "kit": {
+  "selected": "D:/Roblox/SuperheroPets/pet-forge/S28/kit/attempts/12",
+  "codex_seconds": 228.0,
+  "codex_tokens": 90840,
+  "credits": 0,
+  "diagonal_run": {
+   "codex_seconds": 299.4,
+   "codex_tokens": 92800,
+   "attempts": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "credits": 0
+  }
+ },
+ "calls": [
+  {
+   "stage": "S2 mesh",
+   "intent": "S28-kit7-1129-mesh-1",
+   "logged_before_submit": "2026-11-29",
+   "settings": {
+    "family": "smart_mesh",
+    "model_version": "Nexus-v2.0-20260801",
+    "quad": true,
+    "face_limit": 5000,
+    "texture": false
+   },
+   "slots": {
+    "front": {
+     "file": "attempts/8/views/front.png",
+     "faces": "toward the viewer",
+     "sha256": "f5d1c0d7b0f6020e2e687ad44e64b4e545e7d1a8cc5c055557acef321e7b7766"
+    },
+    "left": {
+     "file": "attempts/8/views/right.png",
+     "faces": "viewer's left (checked visually)",
+     "sha256": "7d92873a1e8f5588b5d1cc906403045d172199e6d5af9a8abf3f52b0c3a2d28b"
+    },
+    "back": {
+     "file": "attempts/8/views/back.png",
+     "faces": "away from the viewer",
+     "sha256": "6eff31a19a715cc602325ba9fd50339dd43413b9f72860268f5404ecc4a948ee"
+    },
+    "right": {
+     "file": "attempts/8/views/left.png",
+     "faces": "viewer's right (checked visually)",
+     "sha256": "78a098e7f6e9f38c1868773cf425823ccbf66cd4c2de9e423cea41fe1d161f42"
+    }
+   },
+   "slot_rule": "Tripo Left = kit right.png, Tripo Right = kit left.png (AGENTS.md slot swap)",
+   "quote_credits": 100,
+   "task_id": "01a228d8-0d00-7219-a9bd-c5e986fe0217",
+   "charge_credits": 100,
+   "result": "FAIL, needs owner intervention: wrong anatomy (about 14 arms against the card exactly eight); side IoU below 0.85. No Retry Selection spent (cannot fix limb count). No further spend.",
+   "submitted": "2026-11-29T19:46:17Z",
+   "active_before_submit": 1,
+   "model_id": "01a228d8-7efc-7db1-aa77-7b0a25c82188",
+   "finished": "2026-11-29T19:46:46Z",
+   "charge_note": "reference estimate (known P2 Quad price); the MCP does not report the account charge",
+   "output": {
+    "fbx": "D:/Roblox/SuperheroPets/pet-forge/S28/tripo/mesh1/S28-k7-mesh1.fbx",
+    "fbx_sha256": "b8e5d5832cb181cdca28c948ff2d12535258dc17c640a24520594ee30772a0a7",
+    "glb": "D:/Roblox/SuperheroPets/pet-forge/S28/tripo/mesh1/S28-k7-mesh1.glb",
+    "faces": 5815,
+    "verts": 5043
+   },
+   "qa": {
+    "front_iou": 0.855,
+    "left_iou": 0.837,
+    "back_iou": 0.875,
+    "right_iou": 0.828,
+    "left_aspect_error": 0.066,
+    "right_aspect_error": 0.068,
+    "rump_face": false,
+    "arm_tips_counted": 14,
+    "arm_directions_outer_ring": "11-12 (angular histogram)",
+    "card_requires": 8
+   }
+  },
+  {
+   "stage": "S2 mesh (second, owner-approved)",
+   "intent": "S28-kit7-1129-mesh-2",
+   "approval": "owner approved 2nd mesh, 29 Nov",
+   "logged_before_submit": "2026-11-29",
+   "settings": {
+    "family": "smart_mesh",
+    "model_version": "Nexus-v2.0-20260801",
+    "quad": true,
+    "face_limit": 5000,
+    "texture": false
+   },
+   "arm_count_in_views": {
+    "front": "4+4",
+    "back": "4+4 mirrored",
+    "left": "2 fwd + 2 back near-side, 2 far tips",
+    "right": "2 fwd + 2 back near-side, 2 far tips"
+   },
+   "slots": {
+    "front": {
+     "file": "attempts/12/views/front.png",
+     "faces": "toward the viewer",
+     "sha256": "7c4ca667fd64a30feed7a796654ab6fc763b858db45b8dce8ff61aa423c85b2d"
+    },
+    "left": {
+     "file": "attempts/12/views/right.png",
+     "faces": "viewer's left (checked visually)",
+     "sha256": "5709e9258a79b4b167c238c465345ed8f6d6e22a8edf19c885315276bdb9c613"
+    },
+    "back": {
+     "file": "attempts/12/views/back.png",
+     "faces": "away from the viewer",
+     "sha256": "fc4e1553763af0ea1e5a1612aea099e072569ff23b4086127ef6658b6e48e910"
+    },
+    "right": {
+     "file": "attempts/12/views/left.png",
+     "faces": "viewer's right (checked visually)",
+     "sha256": "289fcb03a12aa895f0a3d2b1ddaa858654be20d277710c8df4d85b8725275bef"
+    }
+   },
+   "slot_rule": "Tripo Left = kit right.png, Tripo Right = kit left.png (AGENTS.md slot swap)",
+   "quote_credits": 100,
+   "task_id": null,
+   "charge_credits": null,
+   "result": "NOT SUBMITTED: the tripo_multiview_to_model call was denied by this session's permission check (auto mode) on 29 Nov. Views uploaded, no task, no charge. Waiting for the user to approve the spend directly."
+  }
+ ],
+ "route": "Blender (owner, 29 Nov): body v2 by session s28-octopus-model; texture, studs and rig in Blender. No Tripo spend after mesh 1."
+}

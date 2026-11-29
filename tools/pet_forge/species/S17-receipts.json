@@ -1,0 +1,132 @@
+{
+  "id": "S17",
+  "name": "Breakwater",
+  "budget_credits": 150,
+  "budget_note": "Owner decision 29 Nov (template pilots): 100 mesh, 10 texture, 20 rig, plus 20 for one rig retry backed by rig-retry.md reviewed by the coordinator. No second mesh or texture.",
+  "spent_credits": 130,
+  "calls": [
+    {
+      "stage": "S2 mesh",
+      "tool": "tripo_multiview_to_model",
+      "idempotency_key": "S17-pilot-1129-mesh-1",
+      "logged_before_submit": "2026-11-29T19:46Z",
+      "kit": "D:/Roblox/SuperheroPets/pet-forge/S17/kit/attempts/4/views (agent_pick attempt 4)",
+      "slots": {
+        "front": {
+          "file": "front.png",
+          "muzzle": "toward the viewer",
+          "sha256": "65e3b2c7ff68ff495e58c077b208f39f1ae82e78a5956d77542b7652fefece22"
+        },
+        "left": {
+          "file": "right.png",
+          "muzzle": "points left",
+          "sha256": "806fa849f377e47ce417cf4392c23f9346d59c07dc16e560c0cc30b2046a6141"
+        },
+        "back": {
+          "file": "back.png",
+          "muzzle": "away from the viewer",
+          "sha256": "6952cb231c5361329ba0762bd1426bd44169de828138d6c0d34d0d9080ef4e1d"
+        },
+        "right": {
+          "file": "left.png",
+          "muzzle": "points right",
+          "sha256": "7e62a1bcf0a55b6b758e22187cd74733f31695adfbaf713364971489459cc4ac"
+        }
+      },
+      "slot_note": "Tripo profile slots are swapped relative to kit names (AGENTS.md); muzzle directions verified by eye on the view files.",
+      "settings": {
+        "family": "smart_mesh",
+        "model_version": "Nexus-v2.0-20260801",
+        "quad": true,
+        "face_limit": 5000,
+        "texture": false
+      },
+      "quote_credits": 100,
+      "task_id": "01a228d7-d813-7411-abd6-6d85c12745d0",
+      "charge_credits": 100,
+      "submitted": "2026-11-29T19:46:03.941Z",
+      "status": "success",
+      "finish": "2026-11-29T19:46:33Z",
+      "model_id": "01a228d8-49c0-769d-bb27-eb71a61a694e",
+      "charge_note": "P2 Quad price (owner-approved quote); MCP does not report the balance",
+      "output": {
+        "file": "D:/Roblox/SuperheroPets/pet-forge/S17/tripo/mesh-1/Breakwater-P2-Quad-mesh.fbx",
+        "verts": 5762,
+        "faces": 6333,
+        "tris": 11516
+      },
+      "qa": {
+        "silhouette_qa": {
+          "front": 0.842,
+          "left": 0.847,
+          "back": 0.883,
+          "right": 0.848
+        },
+        "aspect_error": {
+          "front": 0.123,
+          "left": 0.111,
+          "back": 0.114,
+          "right": 0.118
+        },
+        "height_fit_uniform_iou": {
+          "front": 0.896,
+          "left": 0.826,
+          "back": 0.883,
+          "right": 0.82
+        },
+        "gate": "PASS by pilot brief (back >= 0.85, no face at the rump). Front/profiles 0.842-0.848 are a near miss: the mesh's flippers splay wider and the hind flippers/tail reach further back than drawn, enlarging the bbox; global, not a localized blemish, so no Retry Selection. Flagged to the coordinator.",
+        "report": "D:/Roblox/SuperheroPets/pet-forge/S17/tripo/mesh-1/qa/silhouette-qa.json",
+        "coordinator": "claude-template-pilots-coord-1129 confirmed PASS 29 Nov; carry the three near-miss numbers and cause into the close-out; check flipper splay vs follower/ground clipping at rig and Play."
+      },
+      "muzzle_recheck": "Bridge #1923 (29 Nov): profile muzzles were verified by eye on the view files before submission (right.png muzzle left -> Left slot; left.png muzzle right -> Right slot); no swap needed."
+    },
+    {
+      "stage": "S4 texture",
+      "tool": "tripo_texture_model",
+      "idempotency_key": "S17-pilot-1129-texture-1",
+      "logged_before_submit": "2026-11-29T19:49Z",
+      "source_model_id": "01a228d8-49c0-769d-bb27-eb71a61a694e",
+      "inputs": "the four kit views already uploaded for the mesh, same swapped slots (left=right.png muzzle left, right=left.png muzzle right)",
+      "settings": {
+        "texture_quality": "standard (2K)",
+        "delight": true,
+        "texture_alignment": "original_image"
+      },
+      "quote_credits": 10,
+      "task_id": "01a228da-92a5-7e75-92b0-ec565b8ccd9f",
+      "charge_credits": 10,
+      "status": "success",
+      "finish": "2026-11-29T19:49:46Z",
+      "model_id": "01a228db-3f19-76f7-95cd-ea373a566016",
+      "charge_note": "2K texture price (quote); MCP does not report the balance",
+      "raw_basecolor": "D:/Roblox/SuperheroPets/pet-forge/S17/tripo/textured-1/fbx/ (2048x2048)"
+    },
+    {
+      "stage": "S4 export",
+      "tool": "tripo_export_model",
+      "note": "FBX zip exports (no credits): 01a228db-7249-763e-907c-4a9db9b67488 default orientation (length on Blender X), 01a228dc-c4cf-7ba0-a6e4-5429b64c9806 export_orientation -y to match S01's -Y front",
+      "charge_credits": 0
+    },
+    {
+      "stage": "S4 rig",
+      "tool": "tripo_rig_model",
+      "idempotency_key": "S17-pilot-1129-rig-quadruped-1",
+      "logged_before_submit": "2026-11-29T19:56Z",
+      "source_model_id": "01a228db-3f19-76f7-95cd-ea373a566016",
+      "source_note": "textured model (texture task 01a228da-92a5-7e75-92b0-ec565b8ccd9f)",
+      "settings": {
+        "topology": "quadruped",
+        "spec": "tripo (default)"
+      },
+      "quote_credits": 20,
+      "task_id": "01a228e1-cc5c-7ae2-8927-1a7c58cc7388",
+      "charge_credits": 20,
+      "phase0": "coordinator message + bridge #1921, 29 Nov",
+      "submitted": "2026-11-29T19:56:56.296Z",
+      "status": "success",
+      "finish": "2026-11-29T19:57:24Z",
+      "model_id": "01a228e2-38b7-775d-8445-5aa5d68f879a",
+      "charge_note": "rig price (quote); MCP does not report the balance"
+    }
+  ]
+}

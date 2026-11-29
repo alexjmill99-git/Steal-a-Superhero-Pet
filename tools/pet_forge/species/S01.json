@@ -1,0 +1,98 @@
+{
+  "id": "S01",
+  "name": "Springback",
+  "quad_master": "D:/Roblox/SuperheroPets/pet-forge/S01/tripo/max-kit-7/quad-master/Springback-A7-Web-Quad.fbx",
+  "glb": "D:/Roblox/SuperheroPets/pet-forge/S01/tripo/max-kit-7/quad-master/delivery.glb",
+  "views": "D:/Roblox/SuperheroPets/pet-forge/S01/kit/attempts/7/views",
+  "tripo_task": "01a22430-288b-77ab-a480-d60ac7bc9e21",
+  "front_axis": "+X",
+  "symmetric": false,
+  "fit_axis": "z",
+  "fit_studs": 7.14,
+  "facet_tris": 3200,
+  "planar_deg": 4,
+  "color_source": "tripo_base_color",
+  "palette": {
+    "copper": "e97536",
+    "rust": "913f25",
+    "cream": "f4d3a4",
+    "claw": "69412e"
+  },
+  "smooth_passes": 1,
+  "muzzle_paint": {
+    "piece": "Head__cream",
+    "image": "world/art/textures/SpringbackMuzzle.png",
+    "nose_z": -3.55,
+    "back_z": -2.64,
+    "nose_half_width": 0.35,
+    "side_projection": [0.93, 0.37],
+    "width": 2.04,
+    "top": 1.835,
+    "height": 0.73
+  },
+  "face": {
+    "y": 0.345,
+    "width": 0.34,
+    "height": 0.12,
+    "seat_percentile": 12
+  },
+  "bone_rules": [
+    {
+      "bone": "TailTip",
+      "box": [0, 1, 0.79, 1, 0.44, 0.85]
+    },
+    {
+      "bone": "TailArc",
+      "box": [0, 1, 0.7, 1, 0.57, 1]
+    },
+    {
+      "bone": "TailBase",
+      "box": [0, 1, 0.38, 0.72, 0.76, 1]
+    },
+    {
+      "bone": "Head",
+      "box": [0, 1, 0.23, 0.65, 0, 0.24]
+    },
+    {
+      "bone": "FrontL",
+      "box": [0, 0.5, 0, 0.37, 0, 0.49]
+    },
+    {
+      "bone": "HindL",
+      "box": [0, 0.5, 0, 0.35, 0.49, 1]
+    },
+    {
+      "bone": "FrontR",
+      "box": [0.5, 1, 0, 0.37, 0, 0.49]
+    },
+    {
+      "bone": "HindR",
+      "box": [0.5, 1, 0, 0.35, 0.49, 1]
+    }
+  ],
+  "parents": {
+    "TailTip": "TailArc",
+    "TailArc": "TailBase",
+    "TailBase": "Body",
+    "Head": "Body",
+    "FrontL": "Body",
+    "HindL": "Body",
+    "FrontR": "Body",
+    "HindR": "Body"
+  },
+  "joint_overlap": 0.16,
+  "binding": {
+    "assetId": 132746713570926,
+    "paintedPiece": "Head__cream",
+    "floorAligned": true,
+    "swapLimbSides": true,
+    "bellyLining": {"center": [0, 1.92, 0.05], "size": [3.65, 1.55, 4.55], "color": "rust"},
+    "jointPositions": {
+      "Head": [0.07, 2.32, -1.94],
+      "FrontL": [1.79, 1.66, -1.11], "FrontR": [-1.78, 1.69, -1.23],
+      "HindL": [1.81, 1.62, 1.50], "HindR": [-1.68, 1.64, 1.55],
+      "TailBase": [-0.05, 2.44, 2.23], "TailArc": [0.79, 3.39, 2.60], "TailTip": [0.71, 4.06, 2.14]
+    },
+    "socketPositions": {"CastOrigin": [-0.55, 4.08, 1.04]}
+  }
+}

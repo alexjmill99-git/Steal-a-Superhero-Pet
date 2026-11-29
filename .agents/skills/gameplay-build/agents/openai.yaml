@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gameplay Build"
+  short_description: "Match rules, numbers and pacing with sourced values"
+  default_prompt: "Use $gameplay-build to implement this system with values traced to the reference footage and the owner's pet rules."

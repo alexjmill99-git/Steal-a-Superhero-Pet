@@ -1,0 +1,115 @@
+{
+ "id": "S02",
+ "name": "Echowing",
+ "glb": "D:/Roblox/SuperheroPets/pet-forge/S02/tripo/S02-a5-p2-f5000.glb",
+ "views": "D:/Roblox/SuperheroPets/pet-forge/S02/kit/attempts/5/views",
+ "tripo_task": "01a223c4-cb4c-70f7-bd27-f5af5accead1",
+ "front_axis": "+X",
+ "symmetric": true,
+ "fit_axis": "x",
+ "fit_studs": 5.8,
+ "facet_tris": 1500,
+ "planar_deg": 8,
+ "palette_k": 7,
+ "smooth_passes": 4,
+ "view_priority": [
+  "front",
+  "back"
+ ],
+ "face": {
+  "y": 0.6,
+  "width": 0.17,
+  "height": 0.16,
+  "seat_percentile": 35
+ },
+ "bone_rules": [
+  {
+   "bone": "EarL",
+   "box": [
+    0.0,
+    0.5,
+    0.71,
+    1.0,
+    0,
+    1
+   ]
+  },
+  {
+   "bone": "EarR",
+   "box": [
+    0.5,
+    1.0,
+    0.71,
+    1.0,
+    0,
+    1
+   ]
+  },
+  {
+   "bone": "Head",
+   "box": [
+    0.32,
+    0.68,
+    0.515,
+    0.71,
+    0,
+    1
+   ]
+  },
+  {
+   "bone": "WristL",
+   "box": [
+    0.0,
+    0.23,
+    0.0,
+    1.0,
+    0,
+    1
+   ]
+  },
+  {
+   "bone": "WristR",
+   "box": [
+    0.77,
+    1.0,
+    0.0,
+    1.0,
+    0,
+    1
+   ]
+  },
+  {
+   "bone": "WingL",
+   "box": [
+    0.0,
+    0.385,
+    0.3,
+    0.71,
+    0,
+    1
+   ]
+  },
+  {
+   "bone": "WingR",
+   "box": [
+    0.615,
+    1.0,
+    0.3,
+    0.71,
+    0,
+    1
+   ]
+  }
+ ],
+ "parents": {
+  "Head": "Body",
+  "EarL": "Head",
+  "EarR": "Head",
+  "WingL": "Body",
+  "WingR": "Body",
+  "WristL": "WingL",
+  "WristR": "WingR"
+ },
+ "joint_overlap_exclude": ["WingL", "WingR", "WristL", "WristR"],
+ "joint_overlap": 0.35
+}

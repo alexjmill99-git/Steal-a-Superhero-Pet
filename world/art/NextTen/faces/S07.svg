@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="512" height="512">
+  <title>Switchstep Gecko face</title>
+  <polygon points="44,362 93,216 213,174 318,231 400,384 394,531 322,635 208,644 83,561" fill="#27372B"/>
+  <polygon points="956,362 907,216 787,174 682,231 600,384 606,531 678,635 792,644 917,561" fill="#27372B"/>
+  <polygon points="67,362 113,251 211,213 294,258 366,389 354,526 287,594 199,603 100,536" fill="#DC9B45"/>
+  <polygon points="933,362 887,251 789,213 706,258 634,389 646,526 713,594 801,603 900,536" fill="#DC9B45"/>
+  <polygon points="118,347 178,258 229,252 295,312 328,396 302,515 251,579 160,552 122,488" fill="#F9C66C"/>
+  <polygon points="882,347 822,258 771,252 705,312 672,396 698,515 749,579 840,552 878,488" fill="#F9C66C"/>
+  <polygon points="217,253 239,331 246,415 222,541 205,572 188,507 193,416" fill="#282834"/>
+  <polygon points="783,253 761,331 754,415 778,541 795,572 812,507 807,416" fill="#282834"/>
+  <rect x="155" y="325" width="65" height="60" rx="17" fill="#FFF2CD"/>
+  <rect x="780" y="325" width="65" height="60" rx="17" fill="#FFF2CD"/>
+  <rect x="265" y="498" width="37" height="32" fill="#FEDE8B"/>
+  <rect x="698" y="498" width="37" height="32" fill="#FEDE8B"/>
+  <polygon points="53,306 102,207 174,178 258,177 336,240 364,281 253,226 165,226 109,252" fill="#8C9F6A"/>
+  <polygon points="947,306 898,207 826,178 742,177 664,240 636,281 747,226 835,226 891,252" fill="#8C9F6A"/>
+  <rect x="66" y="665" width="37" height="25" rx="8" fill="#D9D9AB"/>
+  <rect x="897" y="665" width="37" height="25" rx="8" fill="#D9D9AB"/>
+  <rect x="108" y="702" width="37" height="25" rx="8" fill="#D9D9AB"/>
+  <rect x="855" y="702" width="37" height="25" rx="8" fill="#D9D9AB"/>
+  <rect x="162" y="676" width="37" height="25" rx="8" fill="#D9D9AB"/>
+  <rect x="801" y="676" width="37" height="25" rx="8" fill="#D9D9AB"/>
+  <rect x="226" y="711" width="37" height="25" rx="8" fill="#D9D9AB"/>
+  <rect x="737" y="711" width="37" height="25" rx="8" fill="#D9D9AB"/>
+  <polygon points="183,768 323,813 520,824 701,803 826,758 792,813 650,858 486,876 314,855" fill="#364C3A"/>
+</svg>

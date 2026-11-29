@@ -1,0 +1,695 @@
+{
+  "aura_A01": {
+    "assetId": "117985593348200",
+    "sha256": "876b7843c6f4ff5db7b0265d68ff1b2b7aa049df1d499eb6a5c1dac1c4c61083",
+    "width": 1024,
+    "height": 1024,
+    "uploadedAt": "2026-11-28T08:08:58.349Z"
+  },
+  "aura_A02": {
+    "assetId": "99812126913507",
+    "sha256": "1a2d55ad2b49ad882686ed7e5bff5103743a4ac15c3a381656bad84af7ec254a",
+    "width": 1024,
+    "height": 1024,
+    "uploadedAt": "2026-11-28T08:09:02.106Z"
+  },
+  "aura_A03": {
+    "assetId": "76107101774924",
+    "sha256": "8dc6aa932e8af48836b26df44eaab3c7d8d12f1dfc68a64ece0093ce7cee6572",
+    "width": 1024,
+    "height": 1024,
+    "uploadedAt": "2026-11-28T08:09:05.929Z"
+  },
+  "aura_A04": {
+    "assetId": "128283537030031",
+    "sha256": "d7c906e6028923fdcb6e1ff5d49dc93089db1f9efba6c276cc1fa2c6d35b0bef",
+    "width": 1024,
+    "height": 1024,
+    "uploadedAt": "2026-11-28T08:09:08.187Z"
+  },
+  "aura_A05": {
+    "assetId": "93686206118322",
+    "sha256": "e3d80499de6a5dfbf65adcf904eee91bd4c78c4aeb7b0cb37e9a482ebde02e0b",
+    "width": 1024,
+    "height": 1024,
+    "uploadedAt": "2026-11-28T08:09:12.007Z"
+  },
+  "aura_A06": {
+    "assetId": "139301516999866",
+    "sha256": "f5b74b6667d0984321b32554983f3ddd57c199df33a22c1eb2ed116c160315d3",
+    "width": 1024,
+    "height": 1024,
+    "uploadedAt": "2026-11-28T08:09:15.978Z"
+  },
+  "aura_A07": {
+    "assetId": "111245539196709",
+    "sha256": "93ea950626931a02f33d2b866573070302f9800176d01e8c0f2c108ef9c452dd",
+    "width": 1024,
+    "height": 1024,
+    "uploadedAt": "2026-11-28T08:09:19.848Z"
+  },
+  "aura_A08": {
+    "assetId": "71597656341226",
+    "sha256": "6713800219f9aa44b340dc1fe885cd4e38c49cc2e6cf7010025cfbe14b2a01a7",
+    "width": 1024,
+    "height": 1024,
+    "uploadedAt": "2026-11-28T08:09:23.752Z"
+  },
+  "aura_A09": {
+    "assetId": "72033342242598",
+    "sha256": "f4e80f0ef05d27b82346cafb3739c0a5cf6d023fd54e65abadfb0e34acd29c99",
+    "width": 1024,
+    "height": 1024,
+    "uploadedAt": "2026-11-28T08:09:27.781Z"
+  },
+  "aura_A10": {
+    "assetId": "96073627397839",
+    "sha256": "235399f441a3de67b49e5e3ba351940c15e098ab33f32aa198e8ba05b52b845e",
+    "width": 1024,
+    "height": 1024,
+    "uploadedAt": "2026-11-28T08:09:31.620Z"
+  },
+  "aura_A11": {
+    "assetId": "87422025896045",
+    "sha256": "f7b7158386381956f9656549f07fd7545935e3f226334b73aac9fd1da4fae84d",
+    "width": 1024,
+    "height": 1024,
+    "uploadedAt": "2026-11-28T08:09:36.015Z"
+  },
+  "aura_A12": {
+    "assetId": "85918924529539",
+    "sha256": "97f430bc44e887e1b783024553d4b49e64618f2dc8a6f2c8e60938287b8be24a",
+    "width": 1024,
+    "height": 1024,
+    "uploadedAt": "2026-11-28T08:09:40.115Z"
+  },
+  "aura_A13": {
+    "assetId": "96297759504645",
+    "sha256": "36e663deb55c16a3b50f79c91acb8800bad717ea3c6d9ab0b81b9bde5e9014f3",
+    "width": 1024,
+    "height": 1024,
+    "uploadedAt": "2026-11-28T08:09:43.838Z"
+  },
+  "aura_A14": {
+    "assetId": "139570213750449",
+    "sha256": "c5fbc2edc8f9ec216a7b4848b97b210bd1871598103db81628e587831247f489",
+    "width": 1024,
+    "height": 1024,
+    "uploadedAt": "2026-11-28T08:09:48.355Z"
+  },
+  "body_A01": {
+    "assetId": "121090507256155",
+    "sha256": "53fcfd400191f3b6be6dbd766f0ea3476748e35e0854d4c61bb6dc1faf395f56",
+    "width": 1024,
+    "height": 1024,
+    "uploadedAt": "2026-11-28T13:58:15.192Z"
+  },
+  "body_A02": {
+    "assetId": "113011207729059",
+    "sha256": "8c259751ea535c24dad39919440b759735caacdadaa93082f85a0205c9775eb6",
+    "width": 1024,
+    "height": 1024,
+    "uploadedAt": "2026-11-28T13:58:17.190Z"
+  },
+  "body_A03": {
+    "assetId": "75033093952978",
+    "sha256": "336bcb03d2ff1be01df90f1ea689566fb28915dc041590c6b8957a7680cda5cc",
+    "width": 1024,
+    "height": 1024,
+    "uploadedAt": "2026-11-28T13:58:19.100Z"
+  },
+  "body_A04": {
+    "assetId": "113086006794943",
+    "sha256": "d0b366864c1e3b16889976ca327c875944816621ad1bed0b1e9e52622a724fa2",
+    "width": 1024,
+    "height": 1024,
+    "uploadedAt": "2026-11-28T13:58:21.035Z"
+  },
+  "body_A05": {
+    "assetId": "132161526066561",
+    "sha256": "ad3ecf1d980c16528da00dbdc2b1a8fbc838deb44a494e9c471cb72eecc4fd8b",
+    "width": 1024,
+    "height": 1024,
+    "uploadedAt": "2026-11-28T13:58:22.971Z"
+  },
+  "body_A06": {
+    "assetId": "74078163861479",
+    "sha256": "b5fdce3505ded49cfc0818d9825f5aa5e6b891bd2a437db6caf74e1c395c49c9",
+    "width": 1024,
+    "height": 1024,
+    "uploadedAt": "2026-11-28T13:58:24.884Z"
+  },
+  "body_A07": {
+    "assetId": "100907195918155",
+    "sha256": "ea998e5312dd2414e79bfa3128fa8ddcfe7b96f52da6cb0d66f94c21eee4aed7",
+    "width": 1024,
+    "height": 1024,
+    "uploadedAt": "2026-11-28T13:58:27.207Z"
+  },
+  "body_A08": {
+    "assetId": "110467189273828",
+    "sha256": "020aaf907dcb376a4f54efe977eaf5efaf1fbb97202b390bf0919623a6ead200",
+    "width": 1024,
+    "height": 1024,
+    "uploadedAt": "2026-11-28T13:58:29.258Z"
+  },
+  "body_A09": {
+    "assetId": "84186653134162",
+    "sha256": "120bfbe0f60ee6bf4ffb4b2f61ab8bb24b9c0c1cafc28992e519ced97645c8bd",
+    "width": 1024,
+    "height": 1024,
+    "uploadedAt": "2026-11-28T13:58:31.193Z"
+  },
+  "body_A10": {
+    "assetId": "96985790829450",
+    "sha256": "de216f935d936e03683fe2daeb77122ae7548fb410af160a6ecf41b66d5ff729",
+    "width": 1024,
+    "height": 1024,
+    "uploadedAt": "2026-11-28T13:58:33.169Z"
+  },
+  "body_A11": {
+    "assetId": "124122228666249",
+    "sha256": "51a4480a4b30299bdcbf1c0aab2e9ae068e7a381ded7f3c0ea9ca1e467118cf6",
+    "width": 1024,
+    "height": 1024,
+    "uploadedAt": "2026-11-28T13:58:35.159Z"
+  },
+  "body_A12": {
+    "assetId": "86418675777764",
+    "sha256": "3135450391df59b194ba256f3e0b038763ec5f5948eef6f85578fff7b180daa3",
+    "width": 1024,
+    "height": 1024,
+    "uploadedAt": "2026-11-28T13:58:37.158Z"
+  },
+  "body_A13": {
+    "assetId": "99774391623075",
+    "sha256": "9681a5ff08be7e2ec681320a9fe71e79a99c95a55d2197ea251eb500178d417c",
+    "width": 1024,
+    "height": 1024,
+    "uploadedAt": "2026-11-28T13:58:39.122Z"
+  },
+  "body_A14": {
+    "assetId": "100257965390307",
+    "sha256": "a448f96111b76913f6b0035d49361c4248c05e43b7618b5518afbd6f9648314f",
+    "width": 1024,
+    "height": 1024,
+    "uploadedAt": "2026-11-28T13:58:41.039Z"
+  },
+  "card_A01": {
+    "assetId": "73718509918981",
+    "sha256": "41c367da48f1a15ac5aa18bcc4e540d5295f314ef5368803134ea18e04d63d63",
+    "width": 512,
+    "height": 512,
+    "uploadedAt": "2026-11-28T13:58:42.951Z"
+  },
+  "card_A02": {
+    "assetId": "119518629296476",
+    "sha256": "b40bc4404f1b48d830859e3804c2d3aee27bb8a37428dcf228cdde4008140254",
+    "width": 512,
+    "height": 512,
+    "uploadedAt": "2026-11-28T13:58:44.930Z"
+  },
+  "card_A03": {
+    "assetId": "101407617959514",
+    "sha256": "92f0217e33bbcfcae47b7cb22c421e594994d0a9aa9bb3963188c2beaaa6ca7f",
+    "width": 512,
+    "height": 512,
+    "uploadedAt": "2026-11-28T13:58:46.863Z"
+  },
+  "card_A04": {
+    "assetId": "140131454951903",
+    "sha256": "ae9ad57fccba2ee2d6ba65fe1af4f9219c6975f1fd4bb244fca22fb45a8e338f",
+    "width": 512,
+    "height": 512,
+    "uploadedAt": "2026-11-28T13:58:48.774Z"
+  },
+  "card_A05": {
+    "assetId": "99957576293690",
+    "sha256": "02b816e26c5974928dc017ed8d063c3037c73add572959d58d4fcfffbcd7ae4a",
+    "width": 512,
+    "height": 512,
+    "uploadedAt": "2026-11-28T13:58:50.764Z"
+  },
+  "card_A06": {
+    "assetId": "139305144787688",
+    "sha256": "b674ed512951a41de8c391a5ca385d924d5ca8addbec2ff0e7f1e4a76891bd08",
+    "width": 512,
+    "height": 512,
+    "uploadedAt": "2026-11-28T13:58:52.680Z"
+  },
+  "card_A07": {
+    "assetId": "80198585802032",
+    "sha256": "1de427e30090fc467502ab38d8b3ebc541e41d2898cf313de32b5cebb17f60a0",
+    "width": 512,
+    "height": 512,
+    "uploadedAt": "2026-11-28T13:58:54.611Z"
+  },
+  "card_A08": {
+    "assetId": "92010242749169",
+    "sha256": "99a80cffe09750c35068586bea718683e0826e953315b4b037e6fa2ce022f18e",
+    "width": 512,
+    "height": 512,
+    "uploadedAt": "2026-11-28T13:58:56.507Z"
+  },
+  "card_A09": {
+    "assetId": "103212481139087",
+    "sha256": "e58249a22b3b5128a6629a8c80eaab4e69cdebe57a9696e5097a28f6cfbcb2a6",
+    "width": 512,
+    "height": 512,
+    "uploadedAt": "2026-11-28T13:58:58.492Z"
+  },
+  "card_A10": {
+    "assetId": "70528051110696",
+    "sha256": "5a76aa083fd882783d69dbfa490e256a59286e341664688c655d6fffa97d06ba",
+    "width": 512,
+    "height": 512,
+    "uploadedAt": "2026-11-28T13:59:00.449Z"
+  },
+  "card_A11": {
+    "assetId": "126885302492337",
+    "sha256": "e46ed4fe6aedf8b7668c0d787bdcc8ac03689074e7c45e2a7a568e82a1c71726",
+    "width": 512,
+    "height": 512,
+    "uploadedAt": "2026-11-28T13:59:02.365Z"
+  },
+  "card_A12": {
+    "assetId": "98877199875143",
+    "sha256": "fc79f4ed293432fd7e7e172027cbc35fb6776b94fef308a2d9184996baa4e5a8",
+    "width": 512,
+    "height": 512,
+    "uploadedAt": "2026-11-28T13:59:04.349Z"
+  },
+  "card_A13": {
+    "assetId": "88395117726056",
+    "sha256": "af767f8dda7be9cfd8bb9fd90912c28dfb8cf85b013998d3a9affe0bb76fe559",
+    "width": 512,
+    "height": 512,
+    "uploadedAt": "2026-11-28T13:59:06.267Z"
+  },
+  "card_A14": {
+    "assetId": "85447969051098",
+    "sha256": "1dc4b5a84f66c817f58a9639d88294e4b68f833825247252b816e1b225c50976",
+    "width": 512,
+    "height": 512,
+    "uploadedAt": "2026-11-28T13:59:08.164Z"
+  },
+  "card_T01": {
+    "assetId": "93887153497951",
+    "sha256": "782e99422798f6eb90d138c33eece2994d0b68e72275b28cc8d3542bd43cc31b",
+    "width": 512,
+    "height": 512,
+    "uploadedAt": "2026-11-28T13:59:10.055Z"
+  },
+  "card_T02": {
+    "assetId": "124893421319232",
+    "sha256": "41241471adc722686fbf6873b41569d29dd2a6c235c007d3b7bd4b36d0ace0b1",
+    "width": 512,
+    "height": 512,
+    "uploadedAt": "2026-11-28T13:59:11.966Z"
+  },
+  "card_T03": {
+    "assetId": "106724853770042",
+    "sha256": "9c3cdb6290e01c07d135992eb6a98b76a878afa975578b4ad2e1f27607325b7b",
+    "width": 512,
+    "height": 512,
+    "uploadedAt": "2026-11-28T13:59:13.974Z"
+  },
+  "card_T04": {
+    "assetId": "90673451718589",
+    "sha256": "58f06f00b7e98f93851c6d722ddd11d5a1eb821f562b0bf2a06de0a3d4a3183a",
+    "width": 512,
+    "height": 512,
+    "uploadedAt": "2026-11-28T13:59:15.870Z"
+  },
+  "card_T05": {
+    "assetId": "130210583487452",
+    "sha256": "4c95255cef49308aba6bb82f12979bc97698ede5199b74b309c341a5203bcfbe",
+    "width": 512,
+    "height": 512,
+    "uploadedAt": "2026-11-28T13:59:17.762Z"
+  },
+  "card_T06": {
+    "assetId": "72212808732312",
+    "sha256": "1f45d21f209721fdbe62a63c66d1b615a1bb8637672b1fb7742fd4910a10756b",
+    "width": 512,
+    "height": 512,
+    "uploadedAt": "2026-11-28T13:59:19.661Z"
+  },
+  "card_T07": {
+    "assetId": "111182867676976",
+    "sha256": "ff63bb0f6a24ef06c1cb5d841d5b0486f96799944c21b611fe68e98e2eab9eba",
+    "width": 512,
+    "height": 512,
+    "uploadedAt": "2026-11-28T13:59:21.592Z"
+  },
+  "card_T08": {
+    "assetId": "136946214722705",
+    "sha256": "29f2161a4e5b4ab34ddffcab60d2d3273c9f96e8dd5ef5b32766cf09d6fb8d9b",
+    "width": 512,
+    "height": 512,
+    "uploadedAt": "2026-11-28T13:59:23.578Z"
+  },
+  "card_T09": {
+    "assetId": "122703723655366",
+    "sha256": "d8ff789edb490f1858ad5b62fe7d25e47c0ab3c45d593a43fc67d1e37fb86434",
+    "width": 512,
+    "height": 512,
+    "uploadedAt": "2026-11-28T13:59:25.463Z"
+  },
+  "card_T10": {
+    "assetId": "136491425533670",
+    "sha256": "03e6ac040fcffc5d02c2e66c52e78bb7bdff28137a6bedba6ecdb0fac529ec91",
+    "width": 512,
+    "height": 512,
+    "uploadedAt": "2026-11-28T13:59:27.347Z"
+  },
+  "card_T11": {
+    "assetId": "103270263782146",
+    "sha256": "0282d8f269eadcaec08d6fca38425696a4e5c9e843b0bbbc04a64c732834d4a7",
+    "width": 512,
+    "height": 512,
+    "uploadedAt": "2026-11-28T13:59:29.217Z"
+  },
+  "card_T12": {
+    "assetId": "83072633621864",
+    "sha256": "a9f55adfc12ccd0b7c23416b3fa5404b20b4c09762051e65ee77187d453e2440",
+    "width": 512,
+    "height": 512,
+    "uploadedAt": "2026-11-28T13:59:31.105Z"
+  },
+  "card_T13": {
+    "assetId": "89289721038334",
+    "sha256": "4e843dc68e62765fd1653ffa261f97c644a792243542a4a1cefe341b697e9b5c",
+    "width": 512,
+    "height": 512,
+    "uploadedAt": "2026-11-28T13:59:33.018Z"
+  },
+  "card_T14": {
+    "assetId": "138357752083097",
+    "sha256": "8d9fec346f652ed8228e10577a5d4bf657ea7408ba44126331f570d4e8eede9a",
+    "width": 512,
+    "height": 512,
+    "uploadedAt": "2026-11-28T13:59:34.902Z"
+  },
+  "card_health": {
+    "assetId": "74711959640491",
+    "sha256": "f6e7774e786262f45d3ef5d71c9ba6d26a65402647e8c70d41fdc242f32c77e1",
+    "width": 512,
+    "height": 512,
+    "uploadedAt": "2026-11-28T08:10:47.712Z"
+  },
+  "card_luck": {
+    "assetId": "88560584415139",
+    "sha256": "85902946d72e6fdc8a4de4faac476dbe42c459d09a39f81e50fe795b9e49b307",
+    "width": 512,
+    "height": 512,
+    "uploadedAt": "2026-11-28T08:10:49.710Z"
+  },
+  "card_power": {
+    "assetId": "104756856852365",
+    "sha256": "c9743bd3b4e8085746fba9d0bc3e2941eb9a4069ea3f2e7833c58e72287fcad4",
+    "width": 512,
+    "height": 512,
+    "uploadedAt": "2026-11-28T08:10:51.717Z"
+  },
+  "dial": {
+    "assetId": "109401138333297",
+    "sha256": "6da34a51973818dda59f0e6a8963a2f0593861b377786d6b8d7d534b88d2a13d",
+    "width": 1024,
+    "height": 128,
+    "uploadedAt": "2026-11-28T08:30:10.479Z"
+  },
+  "fx_bolt": {
+    "assetId": "129150131451779",
+    "sha256": "08d18c89afcf121524f65c2cfe66611754b13d71facd993ea6bfd5219272e46f",
+    "width": 1024,
+    "height": 1024,
+    "uploadedAt": "2026-11-28T13:59:36.874Z"
+  },
+  "fx_bubble": {
+    "assetId": "104102536067133",
+    "sha256": "e4e0052e168794afd08add031f132cf0a4f8bc0948caefa9798824ae2a59b728",
+    "width": 1024,
+    "height": 1024,
+    "uploadedAt": "2026-11-28T13:59:38.837Z"
+  },
+  "fx_glow": {
+    "assetId": "139861604798745",
+    "sha256": "02b726981fb3f0b0ba8f51c9ea8102f5ccc3bad99053f0ed4de9dae9d1aac701",
+    "width": 1024,
+    "height": 1024,
+    "uploadedAt": "2026-11-28T13:59:42.303Z"
+  },
+  "fx_shard": {
+    "assetId": "114894737222025",
+    "sha256": "452a7de84aa5d8f99b8c3cc01d0c56064c287758bbc248fffaca448183dda298",
+    "width": 1024,
+    "height": 1024,
+    "uploadedAt": "2026-11-28T13:59:44.205Z"
+  },
+  "fx_smoke": {
+    "assetId": "95354352898665",
+    "sha256": "3d3bab4ba0b8ef98a5de28385b38dcbb255b6e9c8026d14ecf33bcdcd009bc4f",
+    "width": 1024,
+    "height": 1024,
+    "uploadedAt": "2026-11-28T13:59:46.195Z"
+  },
+  "fx_sparkle": {
+    "assetId": "88615769295626",
+    "sha256": "33b54dd52eaa9affe2a46a22c736e50aac5ca2f8bf8f0c9b15bb10b4fd76d29c",
+    "width": 1024,
+    "height": 1024,
+    "uploadedAt": "2026-11-28T13:59:48.069Z"
+  },
+  "fx_wisp": {
+    "assetId": "127153635417952",
+    "sha256": "0cb7da9fa178dc7fe76b153cbdd0900c3b5d4a4b82722f803b8907413a4b2a06",
+    "width": 1024,
+    "height": 1024,
+    "uploadedAt": "2026-11-28T13:59:49.948Z"
+  },
+  "ring_A01": {
+    "assetId": "113107434282113",
+    "sha256": "300c97498dadee0088f9a690726fff929200cd718b5640121d101a274784d77d",
+    "width": 1024,
+    "height": 1024,
+    "uploadedAt": "2026-11-28T13:59:53.470Z"
+  },
+  "ring_A02": {
+    "assetId": "130082886991358",
+    "sha256": "79863c70f799e98bd1c08eecd608991a1a1f76c6dbf3b2c1d729d786190a6e6f",
+    "width": 1024,
+    "height": 1024,
+    "uploadedAt": "2026-11-28T13:59:57.120Z"
+  },
+  "ring_A03": {
+    "assetId": "87584199246685",
+    "sha256": "20341b782a055788a27a11fa4d7b2f23b4bd04ad8421bc9be716050ea94d70bf",
+    "width": 1024,
+    "height": 1024,
+    "uploadedAt": "2026-11-28T14:00:01.214Z"
+  },
+  "ring_A04": {
+    "assetId": "89969488062243",
+    "sha256": "9b9b5c462980d358dd703459fdcf3841f4210651436c52e1780cc636b311d21f",
+    "width": 1024,
+    "height": 1024,
+    "uploadedAt": "2026-11-28T14:00:06.260Z"
+  },
+  "ring_A05": {
+    "assetId": "125833764509270",
+    "sha256": "3ce173148378080ce218ad3fe395a3f2dac8de8d842c3c85a27e04f75643c204",
+    "width": 1024,
+    "height": 1024,
+    "uploadedAt": "2026-11-28T14:00:13.455Z"
+  },
+  "ring_A06": {
+    "assetId": "104437720785308",
+    "sha256": "46a34131b6a67e66e6d0fb1fb36830ad22fe34df0df52ecb55f035625840ec55",
+    "width": 1024,
+    "height": 1024,
+    "uploadedAt": "2026-11-28T14:00:17.080Z"
+  },
+  "ring_A07": {
+    "assetId": "94307787172608",
+    "sha256": "a86e29025431afa1fb3865e17a91ba6834e24d2f95657a5207965d2c000a289a",
+    "width": 1024,
+    "height": 1024,
+    "uploadedAt": "2026-11-28T14:00:20.742Z"
+  },
+  "ring_A08": {
+    "assetId": "87594296903431",
+    "sha256": "2aa22a2669f4cb02e66ac39c8aaa81d65e5728ca6244f6bf13503937fc266628",
+    "width": 1024,
+    "height": 1024,
+    "uploadedAt": "2026-11-28T14:00:24.529Z"
+  },
+  "ring_A09": {
+    "assetId": "130026572150519",
+    "sha256": "44de64f731e517475fe24f60c8ad13ddea0360b1d7b47e08f8e3eed3f899f19f",
+    "width": 1024,
+    "height": 1024,
+    "uploadedAt": "2026-11-28T14:00:28.138Z"
+  },
+  "ring_A10": {
+    "assetId": "87956887119213",
+    "sha256": "66e65ad2f00c6e85aca477cd97e76d483e6072d74d7b239bafdf59538ee3e9e5",
+    "width": 1024,
+    "height": 1024,
+    "uploadedAt": "2026-11-28T14:00:31.759Z"
+  },
+  "ring_A11": {
+    "assetId": "98446478514632",
+    "sha256": "25575d1810d29e1842511f5dd74dada7f9a9b7b138af47395a85037265b74c5b",
+    "width": 1024,
+    "height": 1024,
+    "uploadedAt": "2026-11-28T14:00:35.413Z"
+  },
+  "ring_A12": {
+    "assetId": "104131023024238",
+    "sha256": "aa7728f34257d259c3ce1c99c69868cdd5c8f865a6d333aab2e952a714adb395",
+    "width": 1024,
+    "height": 1024,
+    "uploadedAt": "2026-11-28T14:00:38.945Z"
+  },
+  "ring_A13": {
+    "assetId": "133666442835222",
+    "sha256": "b103cbd36d6114c36cb803c34c5f580e5624bfa72d60104b6a3be9522dcaf73d",
+    "width": 1024,
+    "height": 1024,
+    "uploadedAt": "2026-11-28T14:00:42.511Z"
+  },
+  "ring_A14": {
+    "assetId": "128757772845228",
+    "sha256": "99d47ddad55f2f8e994ddbde6f44ef6374cac089c9e4bc42317353b8e94aec97",
+    "width": 1024,
+    "height": 1024,
+    "uploadedAt": "2026-11-28T14:00:46.216Z"
+  },
+  "spark": {
+    "assetId": "137318807223074",
+    "sha256": "ad4257c866337dce01cef07d8f407772156b57ad2eb58d95df57c7b780d6c4d3",
+    "width": 512,
+    "height": 512,
+    "uploadedAt": "2026-11-28T08:10:55.755Z"
+  },
+  "strip_comet": {
+    "assetId": "97176936660423",
+    "sha256": "ac7649c136388e45e0b36861a1cb665145d5bf3b1e6685478c6855549c6a52df",
+    "width": 1024,
+    "height": 128,
+    "uploadedAt": "2026-11-28T14:07:49.770Z"
+  },
+  "strip_core": {
+    "assetId": "93774549101502",
+    "sha256": "3c25dbf4989485f0b5e70a113054d18e5b033e5ab5ce7b6e580c94e0877c856c",
+    "width": 1024,
+    "height": 128,
+    "uploadedAt": "2026-11-28T14:07:51.830Z"
+  },
+  "strip_glow": {
+    "assetId": "95504846691127",
+    "sha256": "b107cf504bf61115d1fa585c76e544ba1a903c1b2201a270a74cf921f35c7022",
+    "width": 1024,
+    "height": 256,
+    "uploadedAt": "2026-11-28T14:07:53.901Z"
+  },
+  "trail_T01": {
+    "assetId": "125775853864693",
+    "sha256": "ce6d0fd3420ad3f845f1db8026719a42eec9312e6afec8184ec91a78f2a1996c",
+    "width": 1024,
+    "height": 256,
+    "uploadedAt": "2026-11-28T14:07:56.026Z"
+  },
+  "trail_T02": {
+    "assetId": "99986093670992",
+    "sha256": "3e891caa00f4b6ae919b30f0efce0ffeb4f64571eab0c7d48fa83c9a5d775ee2",
+    "width": 1024,
+    "height": 256,
+    "uploadedAt": "2026-11-28T14:07:58.079Z"
+  },
+  "trail_T03": {
+    "assetId": "110355331118547",
+    "sha256": "efcf7eb922502960240b4e873c9901ac62061326fc88a53d99c84c0877054051",
+    "width": 1024,
+    "height": 256,
+    "uploadedAt": "2026-11-28T14:08:00.141Z"
+  },
+  "trail_T04": {
+    "assetId": "74125263444120",
+    "sha256": "a66f681d6094806f3807f2b4adb554db4056433292955462a0fa7457c7aea9bf",
+    "width": 1024,
+    "height": 256,
+    "uploadedAt": "2026-11-28T14:08:02.314Z"
+  },
+  "trail_T05": {
+    "assetId": "103359431808855",
+    "sha256": "4a85f6ec907a4057200754c24b0e2a379775e6b9a7ddd911c615cf8381436f6f",
+    "width": 1024,
+    "height": 256,
+    "uploadedAt": "2026-11-28T14:08:04.440Z"
+  },
+  "trail_T06": {
+    "assetId": "78888305234890",
+    "sha256": "23eb4a5f607f04755bcc17dad5d84bed770e039527e6c044c60e817d8e739e31",
+    "width": 1024,
+    "height": 256,
+    "uploadedAt": "2026-11-28T14:08:06.485Z"
+  },
+  "trail_T07": {
+    "assetId": "117892385867037",
+    "sha256": "fd3091bfa07b31c0b2b4361c418d27ea7acd4968a6ad9dc1d87414c0f97ff0f9",
+    "width": 1024,
+    "height": 256,
+    "uploadedAt": "2026-11-28T14:08:08.600Z"
+  },
+  "trail_T08": {
+    "assetId": "92124920568541",
+    "sha256": "56cf3ff526f7288147f8c271bddee5701cb612a2dbe5123f9f289caa554590ce",
+    "width": 1024,
+    "height": 256,
+    "uploadedAt": "2026-11-28T14:08:10.715Z"
+  },
+  "trail_T09": {
+    "assetId": "137396106556820",
+    "sha256": "edf8b4c209ae92428ab058675d34ccde1700d088e154c6bfe5f5925306be6e81",
+    "width": 1024,
+    "height": 256,
+    "uploadedAt": "2026-11-28T14:08:12.786Z"
+  },
+  "trail_T10": {
+    "assetId": "98108225511061",
+    "sha256": "b4c243ba1736911f7ba590b5a9fef949810947e41cf56c138112bfe95d4e3eb3",
+    "width": 1024,
+    "height": 256,
+    "uploadedAt": "2026-11-28T14:08:14.898Z"
+  },
+  "trail_T11": {
+    "assetId": "74667023510127",
+    "sha256": "7016b2255f1a543bf28298856d07b25a6a5b835f244abbf694e4f1dd9f33add6",
+    "width": 1024,
+    "height": 256,
+    "uploadedAt": "2026-11-28T14:08:16.946Z"
+  },
+  "trail_T12": {
+    "assetId": "88408629406662",
+    "sha256": "9b04e43ed23edc4b70590aa132751c3e5ea48c18046038886fd9560562d551aa",
+    "width": 1024,
+    "height": 256,
+    "uploadedAt": "2026-11-28T14:08:19.014Z"
+  },
+  "trail_T13": {
+    "assetId": "71583282484174",
+    "sha256": "dcf8e14a3f732876b3c88d91191c1482ed93ca9c9060e2fbc7004179e687bce8",
+    "width": 1024,
+    "height": 256,
+    "uploadedAt": "2026-11-28T14:08:21.114Z"
+  },
+  "trail_T14": {
+    "assetId": "117726709200792",
+    "sha256": "363fa735282481e118663b3b45f7832910a7d34d1b535aceb33d0f8252c10ebc",
+    "width": 1024,
+    "height": 256,
+    "uploadedAt": "2026-11-28T14:08:23.180Z"
+  }
+}

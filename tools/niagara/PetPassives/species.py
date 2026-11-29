@@ -1,0 +1,89 @@
+"""Two inks and two contours per layer, ordered as the species direction sheets.
+The accent is animated in its own local plane. Count is the number of repeated
+primary features in one baked motif, independent of the rig's paired sockets.
+"""
+# id, idle contour+accent:count, two inks, travel contour+accent:count, two inks
+ROWS = """
+P01 orbit+star:1 9357EE FFBF77 coil+bead:1 9555F0 FFCA94
+P02 chevron+ray:3 F7BD53 FFF1A8 shaft+spear:1 F4B94E FFF4BF
+E01 flame+wisp:2 57EE7D D0FF78 horseshoe+ember:1 4DDD61 F7A14A
+E02 brick+stud:1 F03740 FFC364 dash+brick:3 F34C45 FFB76B
+E03 orbit+bead:2 F78942 FFDB82 sine+spark:2 FF822A FFF4AF
+E04 crack+facet:3 F62D4E 302338 chevron+shard:1 E83352 2A2032
+E05 barb+bead:3 505A72 C8D6DE barb+scratch:3 42495B C9D7E6
+E06 corner+corner:2 DF3549 FF906F corner+dash:2 F33545 A22B45
+L04 broken+ember:1 E87431 383242 ember+wisp:3 FF8237 918886
+L05 ripple+bell:2 8249A6 DE87DC ripple+wave:3 955CE2 DCB4FF
+L06 leaf+flake:3 E4A74A FFEAB1 crescent+tick:2 E7AB49 FBC76C
+L07 moon+bead:1 C83448 F46F6D crescent+bead:2 46965F F56262
+L08 cloud+fan:2 EFEAD6 FFD580 plume+cloud:3 F5D687 FFF9E7
+L09 pane+crystal:1 B5DCED 60B3FC scallop+plate:2 8DC5F6 E6FCFF
+L10 hex+grain:1 AAD9F5 FAFFFF snow+grain:1 86C4F1 F6FDFF
+L11 loops+spark:2 4CD8F4 FDFFBB rail+bar:2 4278D1 78E7FF
+L12 wisp+scale:3 C9ECF8 82BBD8 sine+scale:2 9BC6E7 ECFAFF
+L13 pane+edge:3 85CFF2 C8F7FF pane+plume:2 BFE1EE 83D6FB
+L14 pleat+lip:2 E5A23B FFF1BE pleat+crease:3 DFA140 FFF1B6
+L15 tassel+bead:1 D8A948 FFF1AD stroke+fork:1 F4C256 FFE2A1
+L16 fork+rib:4 F2AE48 BE7349 wire+zig:2 EEB054 FFE5A1
+L17 parapet+edge:3 D49C45 FFE297 paver+seam:3 E8AF55 FFDA83
+L18 dial+flake:1 C59643 FFE288 tick+hand:4 E8B853 FFF0B1
+S33 rim+edge:3 518EDA F8C965 plate+edge:1 4785C5 FDD074
+S52 orbit+bead:2 DAB466 579EE8 crossing+bead:2 E8B860 91CAF7
+S55 comb+star:2 B88852 FFDA79 comb+tick:1 B18B59 EBC891
+S57 wheel+spoke:1 EFC35F FFF5CA wheel+arc:1 F3BD4F FFE9AA
+S51 rib+bead:3 EAC056 58CF89 scale+wire:3 42A877 F5C654
+S39 reed+eye:3 8CA04F B9ED54 reed+tip:2 55764E A5EB55
+S40 curl+edge:2 65BF85 D2F0AE ribbon+crease:1 63B778 275646
+S34 band+cap:3 89DA66 6CE2C0 dash+tip:2 A7DC53 E2FC85
+S38 lid+pendant:3 69C397 E6B766 stroke+fleck:1 49A486 CFAC69
+S50 bell+crescent:4 C6A55A 8BD588 bell+wave:3 E0BF71 72CE8B
+S26 hare+lattice:1 4CCA88 A9FFD3 crossing+diamond:2 47D895 A2FFD1
+S36 runner+grain:1 E98DA2 FAD0AF fan+grain:1 DB89A0 72596B
+S30 wing+bud:1 F2C15E 85C66F plume+bud:2 E5AE56 8AC875
+S31 beetle+bead:1 9970DD 65C8FF bead+specter:3 5BB2F7 A279E5
+S54 wing+halo:1 E4C372 F8A89B helix+curl:2 DDA77D FFCEB6
+S42 globe+orbit:1 BD6454 DFB877 wire+latitude:2 C57159 E6B679
+S45 orbit+node:1 D3AB55 FFDF8B ribbon+gap:1 E1BA63 55443A
+S43 cloud+whorl:2 CDA16E F3DFC0 ribbon+whorl:2 D19166 F4DCB7
+S44 belt+ripple:2 3D66A3 E9F2FA wave+echo:2 3768B7 F2F5F8
+S56 disc+loop:2 3B3746 DFB858 disc+curl:1 373544 EABA64
+S01 hook+glint:1 D9A35B FFE3A3 hook+tip:1 C28550 E2AF73
+S02 ripple+tip:1 4EBCB1 B1F0DC dash+edge:2 E2AF54 F8D793
+S03 fork+glint:1 8EDBFA FFF2C0 shard+edge:2 A1DDF4 E9F8FD
+S04 notch+glint:1 7AD5B4 C3F9D9 tick+tick:2 7CD6B8 B0F2D3
+S05 bead+wisp:1 99DDB5 E6F4CF curl+wisp:2 99CEB0 CDDFCA
+S06 ripple+bar:2 91AEC3 C99B72 wave+gap:2 829CB4 CAD8E3
+S07 pad+bead:2 68CCBA BCF1CA pad+pad:2 67CFB6 A9E9CB
+S08 stud+glint:2 C7A25A E8C882 stud+rim:2 89949F C9CDD0
+S09 grain+snow:3 EAB288 96D8EF branch+crystal:1 A4DDF3 DCF7FA
+S10 comb+tip:3 554A57 F3CE53 comb+edge:2 655668 E4C66A
+S11 lens+horizon:1 B9E9C9 E7F2C5 crescent+lens:2 9ACAC2 DFECC7
+S12 wave+lip:2 58ADAF B7E5CE vee+drop:1 345E86 D3B475
+S13 bar+bar:3 80BEEA D4EEFF pleat+tick:2 82B6DA D0E5F4
+S14 bow+line:2 64C9C2 D4F4D6 ribbon+fold:1 63BBB9 B5E9D4
+S15 fan+bead:1 EADF73 C68F55 fan+crease:1 E6D367 FBEFA1
+S16 drop+rim:2 CA9064 65BBA6 leaf+flake:2 C78960 549C91
+S17 meniscus+lip:1 6FBEAA E2F2DC foam+curl:2 81C6B5 D6F2D9
+S18 pane+edge:2 E6B156 FFE59E facet+corner:2 DAA64D F8D795
+S19 lens+waist:2 93CCF1 D9F4FE diamond+tip:2 91C5EB E0F7FA
+S20 rain+drop:3 839FAE C5E1E9 rain+grain:3 8CAEBF DBE8E7
+S21 shard+crack:2 6B6268 DDB276 plate+edge:2 655F65 E2B578
+S22 dial+hand:2 B68852 F4CD81 dial+tick:2 B68B5E E7C888
+S23 cloud+bud:2 E6EDDA A1C674 cloud+sprout:3 D5E5D1 87C19D
+S47 orbit+seed:3 EBC566 D6A25A coil+bead:1 C79455 EBC66E
+S25 lattice+node:1 C6A163 F5DA92 diamond+wire:2 C49F5E F1DC99
+S32 plate+seam:2 80828C ECC173 ledge+crack:2 777580 F3BE6C
+S27 shell+echo:2 646BB2 D1CDF4 notch+wave:2 A68A57 919BD5
+S28 wisp+arm:2 5D496D 65B6A3 scallop+pad:2 72577D B1D9C4
+S29 ruff+edge:2 E0E5E5 B0C7D8 hock+grain:1 E6ECF1 B1CDD9
+S41 shelf+moon:2 A5C4CF F4E9D3 ribbon+seam:2 88ADBF E6EBE8
+S48 comet+needle:1 A4D4F2 EAF7FF comet+filament:1 D8E7F4 6CAEEA
+S37 vault+rib:3 BA9660 E9C88E arcade+keystone:2 C1985E EED19A
+S58 crown+crossing:1 F9E6BB 69C2BB sheet+rib:2 E8B567 76BEB9
+S24 ledge+edge:2 A5D8E8 E1F7FD plate+chip:2 83BDDD D0EDF5
+S35 dial+sector:1 BFCBDA EEF6FD tick+index:3 BBD8E3 EBF5FF
+S46 frond+pleat:3 72D8E2 F1ACCE pleat+band:3 8CDAE5 EDABCF
+S53 drop+facet:3 AF8ADA E1C9FB bead+drop:4 B391DA DDCFF3
+S49 shelf+spill:3 699FC6 BBE5F4 spill+wave:2 639ABD B6DEF1
+"""
+

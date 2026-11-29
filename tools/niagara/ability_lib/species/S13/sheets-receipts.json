@@ -1,0 +1,40 @@
+{
+  "S13_RidgeHeave_emissive.png": {
+    "hash": "fac99a411168bcf2e4cf8e18da42179d61ec0839c1ddadf571ef44a0cae2fa37",
+    "operation": "operations/b44fca4c-af66-498d-a8aa-f3e9f8c2884a",
+    "system": "S13/RidgeHeave",
+    "pass": "emissive",
+    "assetId": "132683215813253"
+  },
+  "S13_RidgeHeave_dark.png": {
+    "hash": "5fef8337f5080bf9e431fc2bdd4639e3a75a095ac418987c059180f1c2db9626",
+    "operation": "operations/3fd78a41-3b93-4955-9598-4ff0303a15f5",
+    "system": "S13/RidgeHeave",
+    "pass": "dark",
+    "assetId": "95212580686521"
+  },
+  "S13_SurfBreak_emissive.png": {
+    "hash": "5dc5003a47e9fa07e987eabddea38c064282160178b7e00bf0a64426c9f950bb",
+    "operation": "operations/eb783d7f-ba2e-4fe4-9012-d4808d2317dd",
+    "system": "S13/SurfBreak",
+    "pass": "emissive",
+    "history": {
+      "92a03ad905f910f459ec4f0bfc0462408564eec8c598f82dc4a465d85d11e739": {
+        "assetId": "109132521408962"
+      }
+    },
+    "assetId": "102613342708849"
+  },
+  "S13_SurfBreak_dark.png": {
+    "hash": "e85b0906ca7ed80e8501d58341a50b23b18db719656415a29f9bf0312c014aac",
+    "operation": "operations/aab5a434-36da-4b9f-8105-7e8ffee95f02",
+    "system": "S13/SurfBreak",
+    "pass": "dark",
+    "history": {
+      "874a76436d67a2fffb77e443ba410aed0abb3965bd94dc26d366abc833149b23": {
+        "assetId": "108097287412271"
+      }
+    },
+    "assetId": "81082017432820"
+  }
+}

@@ -1,0 +1,843 @@
+{
+ "id": "S25",
+ "name": "Stormnet",
+ "extends": "tools/pet_forge/species/S25.json",
+ "template_pilot": {
+  "template": "arachnid",
+  "worker": "claude-pilot-arachnid-1129",
+  "brief": "reference-analysis/build/production/template-pilot-handoff.md",
+  "budget_credits": 150
+ },
+ "topology": "octopod",
+ "bodyplan": "bodyplans/arachnid.json",
+ "work": "D:/Roblox/SuperheroPets/pet-forge/S25/tripo/k7-textured-1129",
+ "game": {
+  "fit_axis": "x",
+  "studs_per_unit": 6.4,
+  "fit_note": "Width (leg span) 6.4 studs = 2x the designs.json card width 3.2, matching S04's native lineup oversize (~2.2x card) so the spider stands about chest height beside the 5.51-stud R15 avatar (PetReference3 oversized proportions). Height 4.74, length 5.54 studs. Blender bounds: width = Y (1.000 units), length = X (0.866), height = Z (0.741); face at +X.",
+  "fit_studs": 6.4,
+  "palette": {
+   "chitin": "1d1f33",
+   "joint_slate": "6b6a86",
+   "net_gold": "e0a92a",
+   "blotch_butter": "f2d77a",
+   "eye_amber": "f2b51b",
+   "mouth": "e0607a"
+  }
+ },
+ "studs": {
+  "basecolor": "D:/Roblox/SuperheroPets/pet-forge/S25/tripo/k7-textured-1129/fbx/tripo_convert_01a228dd-10f9-75be-b2a4-0e621bc6f6c7.fbm/tripo_rgb_01a228dc-47c5-77fa-8683-b2dac8e1df5d.jpg",
+  "surface": "D:/Roblox/SuperheroPets/pet-forge/S25/tripo/k7-textured-1129/surface-for-bake-front-lowy.npz",
+  "surface_note": "read_surface.py output rotated 90 deg about Z (x' = y, y' = -x) so the +X face sits at low Y, the only front bake_studs.py measures. UVs untouched; positions are used only for regions and the 3D stud pitch.",
+  "out": "D:/Roblox/SuperheroPets/pet-forge/S25/tripo/k7-textured-1129/stud-finish",
+  "fit_axis_blender": 0,
+  "fit_studs": 6.4,
+  "front": "low_y",
+  "colour": [
+   [
+    "r",
+    "<",
+    82
+   ],
+   [
+    "b",
+    ">",
+    "r",
+    1.25
+   ]
+  ],
+  "colour_note": "blue-black chitin (about 55,55,82); not the gold net or chevron, the lilac leg segments, amber eyes or the pink mouth",
+  "studded": [
+   {
+    "front": [
+     0.5,
+     1.0
+    ],
+    "up": [
+     0.4,
+     1.0
+    ],
+    "absx": [
+     0,
+     0.26
+    ]
+   },
+   {
+    "front": [
+     0.15,
+     0.5
+    ],
+    "up": [
+     0.52,
+     1.0
+    ],
+    "absx": [
+     0,
+     0.14
+    ]
+   }
+  ],
+  "studded_note": "abdomen plates and the cephalothorax shield; face, eyes, fangs, pedipalps, legs and gold ridges stay smooth"
+ },
+ "rig": {
+  "blender_front": "+X",
+  "rig_name": "StormnetRig",
+  "local_content": "SuperheroPetTemplatePilots",
+  "sockets": {
+   "CastOrigin": {
+    "parent": "Head",
+    "at": "extreme",
+    "bone": "Head",
+    "axis": "-z",
+    "note": "Species card rig note: the front emission guide between the forelegs, ahead of the pedipalps. Thread zap threads and the Storm lattice pluck leave from here."
+   },
+   "PortraitAim": {
+    "parent": "Head",
+    "at": "centroid",
+    "bone": "Head",
+    "note": "Card and collection portrait aim."
+   },
+   "Label": {
+    "parent": "Body",
+    "at": "above_top",
+    "clearance_studs": 0.6,
+    "note": "Clears the raised abdomen dome."
+   },
+   "GroundFX": {
+    "parent": "Body",
+    "at": "floor_centre",
+    "note": "Under the body for the lattice drop and floor anchors."
+   },
+   "ForeTipL": {
+    "parent": "Leg1TipL",
+    "at": "extreme",
+    "bone": "Leg1TipL",
+    "axis": "-y",
+    "note": "Front-leg tip: Storm lattice is plucked from the forelegs and Slack line hauls the threads with them; the tip travels far from its bone pivot, so it gets a socket."
+   },
+   "ForeTipR": {
+    "parent": "Leg1TipR",
+    "at": "extreme",
+    "bone": "Leg1TipR",
+    "axis": "-y",
+    "note": "Mirror front-leg tip."
+   }
+  },
+  "region_bones": {},
+  "region_bones_note": "Decided at S4 on the real rig. Candidates: Abdomen if Tripo does not give one (species card: separate head-thorax and raised abdomen; rear net flexes at release), and Fangs (expression rule: an appealing face with a mouth that opens). Recorded with each reason here if added.",
+  "sockets_note": "26-bone limit counts sockets (coordinator 29 Nov): 19 bones + 4 default sockets + ForeTipL/R = 25, leaving one slot (Fangs region bone, if the expression needs it). Spinneret and NetCrest are not sockets: the abdomen is rigid on its own bone, so effects use Abdomen with a fixed offset (rig.abdomen_offsets).",
+  "source_fbx": "D:/Roblox/SuperheroPets/pet-forge/S25/tripo/k7-textured-1129/fbx/tripo_convert_01a228dd-10f9-75be-b2a4-0e621bc6f6c7.fbx",
+  "tripo_rigged": "D:/Roblox/SuperheroPets/pet-forge/S25/tripo/k7-textured-1129/tripo-rig/Stormnet-tripo-rigged.fbx",
+  "studs_per_unit": 6.4,
+  "maps": {
+   "Color": "D:/Roblox/SuperheroPets/pet-forge/S25/tripo/k7-textured-1129/stud-finish/Stormnet-BaseColor.png",
+   "Normal": "D:/Roblox/SuperheroPets/pet-forge/S25/tripo/k7-textured-1129/stud-finish/Stormnet-Normal.png",
+   "Roughness": "D:/Roblox/SuperheroPets/pet-forge/S25/tripo/k7-textured-1129/stud-finish/Stormnet-Roughness.png"
+  },
+  "body_bone": "tripo::Root",
+  "body_bone_note": "Tripo's hub bone (first branching) is the abdomen bone 0_Left_Limb_0, whose head sits inside the abdomen; tripo::Root's head is on the centre line at the waist, 30% up.",
+  "mirror_pivots": true,
+  "mirror_pivots_note": "Kit is symmetric (four paired leg chains). Tripo's octopod weights near the body differ L/R (pair 3 root 1.36 vs 1.01 studs out), so each L/R pivot pair is averaged across the centre line; weights stay Tripo's.",
+  "abdomen_offsets": {
+   "frame": "Abdomen bone local frame at rest (game frame: +Y up, -Z front), studs at authored scale (fit 6.4 studs wide); multiply by the follower's Scale",
+   "SpinneretTip": [
+    0,
+    0.18,
+    2.523
+   ],
+   "NetCentre": [
+    0,
+    2.536,
+    1.87
+   ],
+   "pivot_game": [
+    0,
+    2.133,
+    0
+   ],
+   "measured": "29 Nov 2026 on the S25 source mesh (spinneret = lowest centre-line points of the abdomen's rear underside; net centre = top of the dorsal net)",
+   "note": "No sockets for these (26-bone limit counts sockets). Every thread author starts from these points (claude-ability-coordinator-1128, 29 Nov)."
+  }
+ },
+ "motion": {
+  "kind": "octopod",
+  "lead_joint": "Leg1L",
+  "lead_note": "The forelegs lead: they test the ground in the walk, pluck the lattice and haul the threads (species card: front emission guide between the forelegs).",
+  "cycle": {
+   "idle_s": 1.6,
+   "travel_s": 0.62
+  },
+  "breath": {
+   "amp": 0.02,
+   "period_s": 2.8
+  },
+  "bob": {
+   "travel": 0.05
+  },
+  "gait": {
+   "stride_deg": 18,
+   "lift_deg": 16,
+   "tip_tuck_deg": 22,
+   "wave_lag": 0.35,
+   "pair_gain": [
+    1.15,
+    1.0,
+    0.95,
+    1.05
+   ],
+   "turn_stride_gain": 0.45,
+   "body_sway_deg": 3,
+   "abdomen_pump_deg": 4
+  },
+  "springs": {
+   "Abdomen": 11,
+   "Head": 20
+  },
+  "secondary": [
+   {
+    "bone": "Head",
+    "angles": [
+     3,
+     0,
+     0
+    ],
+    "source": "listen"
+   },
+   {
+    "bone": "Leg1{S}",
+    "angles": [
+     4,
+     0,
+     -6
+    ],
+    "source": "listen"
+   }
+  ],
+  "turn": {
+   "style": "head_first",
+   "full_rate": 3,
+   "lean_deg": 4,
+   "head_lead_deg": 14,
+   "abdomen_trail_deg": 10
+  },
+  "idle_accent": {
+   "name": "web pluck",
+   "period_s": 6,
+   "delay_s": 2.5,
+   "duration_s": 0.8,
+   "pose": {
+    "Leg1L": [
+     12,
+     -10,
+     -28
+    ],
+    "Leg1TipL": [
+     0,
+     0,
+     20
+    ],
+    "Head": [
+     0,
+     -10,
+     4
+    ],
+    "Abdomen": [
+     -4,
+     6,
+     0
+    ]
+   }
+  },
+  "recovery": {
+   "body_drop": 0.3,
+   "breath_amp": 0.02,
+   "breath_period_s": 3.0,
+   "pose": {
+    "Head": [
+     -12,
+     0,
+     0
+    ],
+    "Abdomen": [
+     8,
+     0,
+     0
+    ],
+    "Leg1{S}": [
+     0,
+     8,
+     -8
+    ],
+    "Leg2{S}": [
+     0,
+     4,
+     -8
+    ],
+    "Leg3{S}": [
+     0,
+     -4,
+     -8
+    ],
+    "Leg4{S}": [
+     0,
+     -8,
+     -8
+    ],
+    "Leg1Tip{S}": [
+     0,
+     0,
+     34
+    ],
+    "Leg2Tip{S}": [
+     0,
+     0,
+     30
+    ],
+    "Leg3Tip{S}": [
+     0,
+     0,
+     30
+    ],
+    "Leg4Tip{S}": [
+     0,
+     0,
+     34
+    ]
+   }
+  },
+  "casts": {
+   "S25ThreadZap": {
+    "slot": 1,
+    "lead": "Leg1L",
+    "socket": "CastOrigin",
+    "timing": {
+     "clock": "server",
+     "beats": 3,
+     "note": "three flicks, alternating forelegs: beat 1 ForeTipL, beat 2 ForeTipR, beat 3 ForeTipL; each casts a thread to the target"
+    },
+    "windup": {
+     "Body": [
+      10,
+      0,
+      0
+     ],
+     "Leg1{S}": [
+      18,
+      -10,
+      -34
+     ],
+     "Leg1Tip{S}": [
+      0,
+      0,
+      26
+     ],
+     "Abdomen": [
+      10,
+      0,
+      0
+     ],
+     "Head": [
+      8,
+      0,
+      0
+     ]
+    },
+    "follow": {
+     "Body": [
+      -6,
+      0,
+      0
+     ],
+     "Leg1{S}": [
+      -8,
+      -22,
+      10
+     ],
+     "Leg1Tip{S}": [
+      0,
+      0,
+      -14
+     ],
+     "Head": [
+      -10,
+      0,
+      0
+     ],
+     "Abdomen": [
+      -6,
+      0,
+      0
+     ]
+    },
+    "body": {
+     "windup": [
+      0,
+      0.12,
+      0.1
+     ],
+     "follow": [
+      0,
+      -0.04,
+      -0.12
+     ]
+    },
+    "alternate_sockets": [
+     "ForeTipL",
+     "ForeTipR",
+     "ForeTipL"
+    ]
+   },
+   "S25StormLattice": {
+    "slot": 2,
+    "lead": "Leg1L",
+    "socket": "ForeTipL",
+    "timing": {
+     "clock": "server",
+     "note": "rears, spreads the front four legs wide to spin the web overhead, then plucks it down from the forelegs"
+    },
+    "windup": {
+     "Body": [
+      26,
+      0,
+      0
+     ],
+     "Leg1{S}": [
+      22,
+      -16,
+      -44
+     ],
+     "Leg2{S}": [
+      10,
+      -8,
+      -30
+     ],
+     "Leg1Tip{S}": [
+      0,
+      0,
+      18
+     ],
+     "Abdomen": [
+      16,
+      0,
+      0
+     ],
+     "Head": [
+      12,
+      0,
+      0
+     ]
+    },
+    "follow": {
+     "Body": [
+      -10,
+      0,
+      0
+     ],
+     "Leg1{S}": [
+      -14,
+      -20,
+      18
+     ],
+     "Leg2{S}": [
+      -6,
+      -6,
+      12
+     ],
+     "Leg1Tip{S}": [
+      0,
+      0,
+      -20
+     ],
+     "Abdomen": [
+      -14,
+      0,
+      0
+     ],
+     "Head": [
+      -8,
+      0,
+      0
+     ]
+    },
+    "body": {
+     "windup": [
+      0,
+      0.45,
+      0.25
+     ],
+     "follow": [
+      0,
+      -0.08,
+      -0.2
+     ]
+    }
+   },
+   "S25TripMesh": {
+    "slot": 3,
+    "lead": "Abdomen",
+    "socket": "CastOrigin",
+    "timing": {
+     "clock": "server",
+     "note": "crouches low and swings the abdomen side to side to lay the zigzag, then snaps the threads taut"
+    },
+    "windup": {
+     "Body": [
+      -8,
+      18,
+      0
+     ],
+     "Abdomen": [
+      -12,
+      30,
+      0
+     ],
+     "Leg4{S}": [
+      0,
+      14,
+      -12
+     ],
+     "Leg3{S}": [
+      0,
+      8,
+      -6
+     ],
+     "Head": [
+      0,
+      -14,
+      0
+     ]
+    },
+    "follow": {
+     "Body": [
+      -4,
+      -14,
+      0
+     ],
+     "Abdomen": [
+      -6,
+      -34,
+      0
+     ],
+     "Leg1{S}": [
+      0,
+      -10,
+      8
+     ],
+     "Head": [
+      -6,
+      10,
+      0
+     ]
+    },
+    "body": {
+     "windup": [
+      0,
+      -0.25,
+      0.05
+     ],
+     "follow": [
+      0,
+      -0.2,
+      -0.1
+     ]
+    }
+   },
+   "S25SlackLine": {
+    "slot": 4,
+    "lead": "Leg1L",
+    "socket": "GroundFX",
+    "timing": {
+     "clock": "server",
+     "note": "every leg reaches out and grips, then hauls inward at once as all threads pull taut"
+    },
+    "windup": {
+     "Leg1{S}": [
+      10,
+      -18,
+      -14
+     ],
+     "Leg2{S}": [
+      0,
+      -12,
+      -16
+     ],
+     "Leg3{S}": [
+      0,
+      10,
+      -16
+     ],
+     "Leg4{S}": [
+      -6,
+      16,
+      -14
+     ],
+     "Body": [
+      6,
+      0,
+      0
+     ],
+     "Abdomen": [
+      -8,
+      0,
+      0
+     ]
+    },
+    "follow": {
+     "Leg1{S}": [
+      -6,
+      20,
+      12
+     ],
+     "Leg2{S}": [
+      0,
+      12,
+      10
+     ],
+     "Leg3{S}": [
+      0,
+      -10,
+      10
+     ],
+     "Leg4{S}": [
+      4,
+      -16,
+      10
+     ],
+     "Leg1Tip{S}": [
+      0,
+      0,
+      22
+     ],
+     "Leg4Tip{S}": [
+      0,
+      0,
+      22
+     ],
+     "Body": [
+      -12,
+      0,
+      0
+     ],
+     "Abdomen": [
+      16,
+      0,
+      0
+     ]
+    },
+    "body": {
+     "windup": [
+      0,
+      0.15,
+      0
+     ],
+     "follow": [
+      0,
+      -0.3,
+      0.15
+     ]
+    }
+   },
+   "S25CanopySnare": {
+    "slot": 5,
+    "lead": "Abdomen",
+    "socket": "GroundFX",
+    "timing": {
+     "clock": "server",
+     "beats": 2,
+     "note": "rears with the spinneret skyward as the anchor lines fire, scuttles fast in place while the orb web forms (the spider runs the lines), then drops and cinches every leg as the canopy falls"
+    },
+    "windup": {
+     "Body": [
+      30,
+      0,
+      0
+     ],
+     "Abdomen": [
+      -30,
+      0,
+      0
+     ],
+     "Leg1{S}": [
+      20,
+      -18,
+      -40
+     ],
+     "Leg2{S}": [
+      0,
+      -10,
+      -32
+     ],
+     "Leg3{S}": [
+      0,
+      10,
+      -28
+     ],
+     "Leg4{S}": [
+      -10,
+      20,
+      -20
+     ],
+     "Head": [
+      16,
+      0,
+      0
+     ]
+    },
+    "follow": {
+     "Body": [
+      -14,
+      0,
+      0
+     ],
+     "Abdomen": [
+      20,
+      0,
+      0
+     ],
+     "Leg1{S}": [
+      -10,
+      16,
+      14
+     ],
+     "Leg2{S}": [
+      0,
+      10,
+      12
+     ],
+     "Leg3{S}": [
+      0,
+      -10,
+      12
+     ],
+     "Leg4{S}": [
+      6,
+      -16,
+      12
+     ],
+     "Leg1Tip{S}": [
+      0,
+      0,
+      24
+     ],
+     "Leg2Tip{S}": [
+      0,
+      0,
+      20
+     ],
+     "Leg3Tip{S}": [
+      0,
+      0,
+      20
+     ],
+     "Leg4Tip{S}": [
+      0,
+      0,
+      24
+     ],
+     "Head": [
+      -14,
+      0,
+      0
+     ]
+    },
+    "body": {
+     "windup": [
+      0,
+      0.6,
+      0.3
+     ],
+     "follow": [
+      0,
+      -0.35,
+      -0.1
+     ]
+    },
+    "scuttle": {
+     "hz": 5.5,
+     "amp": 0.85,
+     "note": "octopod kind: while held at the rear-up (load high, before release) the legs run the tetrapod gait in place at hz"
+    }
+   }
+  },
+  "casts_note": "INTERIM performances (claude-pilot-arachnid-1129, confirmed by claude-ability-coordinator-1128 on 29 Nov as interim for the S6 recording; S25's kit migrates in Phase 4 and the overhaul re-keys or replaces them)."
+ },
+ "casts": [
+  "S25ThreadZap",
+  "S25StormLattice",
+  "S25TripMesh",
+  "S25SlackLine",
+  "S25CanopySnare"
+ ],
+ "casts_source": "reference-analysis/build/production/pet-ability-overhaul/roster-4-creatures-craft-and-elements.md (S25 Stormnet: M1 Thread zap, E Storm lattice, F Trip mesh, R Slack line, Q Canopy snare)",
+ "kit": {
+  "source_note": "Template pilot 29 Nov. Image 1 is the S25 holo card front cropped to the spider (the white web under the face is card VFX, not body). Images 2-3 are the owner-approved PetReference3 Mesa Ram gameplay frames (1:09 and 1:14) used for Prismhorn kit 7. Earlier attempts 1-6 used the old method and are reference only.",
+  "pack_render": "D:/Roblox/SuperheroPets/pet-forge/S25/kit/pack-render.png",
+  "pack_render_source": {
+   "file": "D:/Roblox/SuperheroPets/holo-cards/fronts/S25.png",
+   "crop_xywh": [
+    80,
+    232,
+    620,
+    568
+   ]
+  },
+  "construction": [
+   {
+    "path": "D:/Roblox/SuperheroPets/pet-forge/Prismhorn-reference-only-prompt/02-mesa-ram-quarter.jpg",
+    "borrow": "the depth between the brow, eye and mouth and how a chunky toy creature carries its weight over its legs",
+    "timestamp": "PetReference3 1:09"
+   },
+   {
+    "path": "D:/Roblox/SuperheroPets/pet-forge/Prismhorn-reference-only-prompt/03-mesa-ram-flank.jpg",
+    "borrow": "the way overlapping armor plates change the body outline and how each leg bends at visible joints beneath them",
+    "timestamp": "PetReference3 1:14"
+   }
+  ],
+  "identity": "Stormnet, a blue-black garden spider that conducts storm tension through its web",
+  "identity_borrow": "the blue-black chitin, the slate-purple leg segments with darker joint bands, the gold net lines and pale butter-gold blotches on the abdomen, the gold chevron on the head and the large amber eyes under angled brows",
+  "form": "Stand Stormnet in a calm, planted stance, not attacking. Join a compact rounded cephalothorax at the front to a large raised oval abdomen behind it through a short narrow waist; the abdomen fills about half the body length and tilts up so its top is the highest point. Attach exactly eight thick, chunky toy legs to the cephalothorax, four on each side. Each leg rises from the body to a high knee above the body's side, then angles down through a shin to a single pointed foot. The front pair reaches forward, the two middle pairs reach out to the sides and the rear pair reaches back past the waist. Plant all eight feet on the ground in an oval around the body, each foot well apart from the others. In the front and back views the four feet on each side land at four clearly different distances from the centre line, with white gaps between every leg and between the legs and the body. Keep two short, thick pedipalps folded beside the mouth, smaller than any leg and not touching the ground.",
+  "construction_text": "Build the abdomen from broad blue-black plates separated by raised gold ridges that form a connected net pattern over its top and sides, each plate edge stepped slightly above the next so a thin darker seam shows below it, with a pale butter-gold blotch on several plates. Cover the cephalothorax with one domed shield plate carrying a raised gold chevron that runs back from between the eyes. Build each leg from thick tapered slate-purple segments with darker blue-black bands at every joint, each segment a solid rounded plate with visible thickness, never a thin stick.",
+  "expression": "Give Stormnet the pack's bright, mischievous expression. Set two large amber eyes on the front of the cephalothorax under thick angled brow plates, each eye in a recessed socket with a visible upper lid edge. Below them, give it a short projecting face with a small open mouth showing a pink interior and two small curved fangs. In profile, the brow plates, the eye sockets, the mouth and the pedipalps should break the contour. Keep the expression legible in single-color clay.",
+  "lead": "face",
+  "baseline": "foot baseline",
+  "lowest": "feet",
+  "landmarks": [
+   "the knees",
+   "the abdomen top",
+   "the eyes",
+   "the foot tips"
+  ],
+  "margins": [
+   "the foot tips",
+   "the abdomen",
+   "the knees"
+  ],
+  "detail": "Show the thickness of the leg segments, the raised gold net ridges and the stepped edges of the abdomen plates.",
+  "anatomy_checks": [
+   "exactly eight legs, four per side, all attached to the cephalothorax",
+   "all eight foot tips separate and planted",
+   "two short pedipalps smaller than any leg",
+   "raised abdomen about half the body length with a gold net pattern",
+   "two large amber eyes with brows and an open mouth with small fangs"
+  ],
+  "size_studs": [
+   3.2,
+   2.1,
+   2.8
+  ],
+  "size_note": "designs.json card size (width x height x length).",
+  "symmetric": true,
+  "symmetry_reason": "Four paired leg chains and a centred abdomen net.",
+  "expected_large_components": {},
+  "generator": "Codex CLI image_generation (owner ChatGPT allowance) via generate_sheets.py"
+ },
+ "placement": {
+  "roster": "S25 Stormnet (new StormnetRig)",
+  "pack": "per pet-atlas collection (Mythic)",
+  "drop": "per world-one-pet-drops.md",
+  "shop": "per pack",
+  "card_portrait": "existing S25 holo card art (4:5 and 2:3 via shared card renderer)",
+  "note": "Only arachnid; first octopod-topology pet."
+ },
+ "casts_note": "Keys are the server move ids (ExtendedRosterCombatMoves S25), which PetController passes as the cast action."
+}

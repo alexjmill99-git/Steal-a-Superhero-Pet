@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="512" height="512">
+  <title>Keelback Turtle face</title>
+  <polygon points="12,269 124,124 341,173 456,360 418,567 290,745 123,721 26,533" fill="#1C3B49"/>
+  <polygon points="988,269 876,124 659,173 544,360 582,567 710,745 877,721 974,533" fill="#1C3B49"/>
+  <polygon points="55,322 147,207 317,240 400,385 363,562 272,680 137,643 65,515" fill="#FFF5D3"/>
+  <polygon points="945,322 853,207 683,240 600,385 637,562 728,680 863,643 935,515" fill="#FFF5D3"/>
+  <ellipse cx="239.5" cy="451.5" rx="88.5" ry="221.5" fill="#DCA74D"/>
+  <ellipse cx="760.5" cy="451.5" rx="88.5" ry="221.5" fill="#DCA74D"/>
+  <ellipse cx="243.5" cy="444.5" rx="38.5" ry="171.5" fill="#28332F"/>
+  <ellipse cx="756.5" cy="444.5" rx="38.5" ry="171.5" fill="#28332F"/>
+  <ellipse cx="233" cy="360" rx="20" ry="43" fill="#FFFFFF"/>
+  <ellipse cx="747" cy="360" rx="20" ry="43" fill="#FFFFFF"/>
+  <ellipse cx="479" cy="176" rx="34" ry="61" fill="#2F6269"/>
+  <ellipse cx="560.5" cy="222" rx="19.5" ry="47" fill="#2F6269"/>
+  <ellipse cx="99.5" cy="828.5" rx="27.5" ry="47.5" fill="#2F6269"/>
+  <ellipse cx="179" cy="871.5" rx="21" ry="35.5" fill="#2F6269"/>
+  <ellipse cx="255.5" cy="838.5" rx="24.5" ry="43.5" fill="#2F6269"/>
+  <ellipse cx="899.5" cy="828.5" rx="27.5" ry="47.5" fill="#2F6269"/>
+  <ellipse cx="819" cy="871.5" rx="21" ry="35.5" fill="#2F6269"/>
+  <ellipse cx="744.5" cy="838.5" rx="24.5" ry="43.5" fill="#2F6269"/>
+</svg>

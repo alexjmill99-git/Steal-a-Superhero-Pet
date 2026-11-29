@@ -1,0 +1,41 @@
+{
+  "id": "S13",
+  "name": "Haildrum",
+  "template": "bird",
+  "settings": "tools/pet_forge/batch/settings/S13.json",
+  "views": "D:/Roblox/SuperheroPets/pet-forge/S13/kit/attempts/6/views",
+  "tripo_task": "01a22906-9e9d-746c-b7ed-8caa8cec4323",
+  "front_axis": "+X",
+  "symmetric": true,
+  "fit_axis": "y",
+  "fit_studs": 7.33,
+  "color_source": "tripo_base_color",
+  "palette": {
+    "mantle": "1e2547",
+    "cream": "efe4cc",
+    "white_patch": "f4f1ea",
+    "coral": "e8705e",
+    "beak": "9fb4c8",
+    "feet": "6f7680",
+    "eye": "2a2f3a"
+  },
+  "design_reference": "world/art/NextTen/NextTenPets.rbxm (S13 native neutral-pose model, 3.95 x 7.33 x 5.12 studs)",
+  "status": "integrated (29 Nov): ReplicatedStorage.HaildrumRig in place 80629123213061 v229, verified in a fresh main-place Play. Checkout: world/art/Pilots/HaildrumRig.rbxmx + code.project.json mapping.",
+  "tripo_model": "01a22907-0f0f-7c56-ae94-a141b0ba22f0",
+  "tripo_textured": "01a22908-e79f-79ae-9b57-039017d375e9",
+  "tripo_rigged": "01a22909-69f2-7316-8d48-120c85fada90",
+  "previous_fail": "D:/Roblox/SuperheroPets/pet-forge/S13/FAIL-four-legs.md",
+  "cloud": {
+    "place": 80629123213061,
+    "version": 229,
+    "rig": "ReplicatedStorage.HaildrumRig",
+    "mesh": "rbxassetid://113774459059685",
+    "rig_asset": 126410955254530,
+    "maps": {
+      "Color": 108768677535750,
+      "Normal": 114677320540178,
+      "Roughness": 87674926373645
+    },
+    "request": 573
+  }
+}

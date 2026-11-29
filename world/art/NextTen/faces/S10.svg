@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="512" height="512">
+  <title>Voltquill Porcupine face</title>
+  <polygon points="17,187 256,241 462,485 433,682 289,824 132,727 51,532" fill="#2D222C"/>
+  <polygon points="983,187 744,241 538,485 567,682 711,824 868,727 949,532" fill="#2D222C"/>
+  <polygon points="83,312 220,344 396,511 373,641 260,733 149,654 93,481" fill="#FFF0B7"/>
+  <polygon points="917,312 780,344 604,511 627,641 740,733 851,654 907,481" fill="#FFF0B7"/>
+  <ellipse cx="252.5" cy="531" rx="84.5" ry="148" fill="#ECAF32"/>
+  <ellipse cx="747.5" cy="531" rx="84.5" ry="148" fill="#ECAF32"/>
+  <ellipse cx="263" cy="543.5" rx="35" ry="108.5" fill="#241A2B"/>
+  <ellipse cx="737" cy="543.5" rx="35" ry="108.5" fill="#241A2B"/>
+  <ellipse cx="242.5" cy="479.5" rx="19.5" ry="35.5" fill="#FFF8DD"/>
+  <ellipse cx="716.5" cy="479.5" rx="19.5" ry="35.5" fill="#FFF8DD"/>
+  <polygon points="410,33 544,35 505,217 568,205 452,449 471,264 428,276" fill="#FFF0B7"/>
+  <polygon points="10,597 140,735 37,801 96,839 16,902" fill="#D5AC6D"/>
+  <polygon points="990,597 860,735 963,801 904,839 984,902" fill="#D5AC6D"/>
+</svg>

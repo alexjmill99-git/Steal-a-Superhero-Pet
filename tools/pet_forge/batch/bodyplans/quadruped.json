@@ -1,0 +1,295 @@
+{
+ "topology": "quadruped",
+ "tripo_topology": "quadruped",
+ "reference_rigs": [
+  "world/art/Starters/SpringbackRig.rbxmx",
+  "world/art/Starters/PrismhornRig.rbxmx"
+ ],
+ "frame": "Model pivot on the floor under the body, +Y up, rig faces -Z.",
+ "sides": {
+  "L": "+X",
+  "R": "-X",
+  "note": "Measured: SpringbackRig FrontL x=+1.105, HindL x=+1.105; PrismhornRig FrontL x=+1.334. L is the creature's anatomical right; keep it, PetController strides depend on it."
+ },
+ "bones": {
+  "Body": {
+   "parent": ""
+  },
+  "Head": {
+   "parent": "Body"
+  },
+  "FrontL": {
+   "parent": "Body",
+   "side": "L"
+  },
+  "FrontR": {
+   "parent": "Body",
+   "side": "R"
+  },
+  "HindL": {
+   "parent": "Body",
+   "side": "L"
+  },
+  "HindR": {
+   "parent": "Body",
+   "side": "R"
+  },
+  "TailBase": {
+   "parent": "Body",
+   "optional": true
+  },
+  "TailArc": {
+   "parent": "TailBase",
+   "optional": true
+  },
+  "TailTip": {
+   "parent": "TailArc",
+   "optional": true
+  }
+ },
+ "tripo_map": {
+  "note": "Tripo names are generic (bone_N) and its Left/Right labels are not trusted. Rules match by position in game-frame fractions of the mesh bounds: x in [-0.5,0.5], y in [0,1] from the floor, z in [-0.5,0.5] with the front at -0.5. A bone matching a rule starts that game bone; descendants inherit until another rule matches inside it. leaf_min_y is the lowest joint in the bone's subtree. Leaf bone tails can point below the floor, so floor bounds on leaf_min_y start at -1 (measured on the S01 Tripo quadruped rig, 28 Nov).",
+  "rules": [
+   {
+    "bone": "Front{S}",
+    "within": "Body",
+    "where": {
+     "z": [
+      -0.5,
+      0.0
+     ],
+     "leaf_min_y": [
+      -1,
+      0.15
+     ],
+     "y": [
+      0,
+      0.75
+     ],
+     "absx": [
+      0.02,
+      0.5
+     ]
+    }
+   },
+   {
+    "bone": "Hind{S}",
+    "within": "Body",
+    "where": {
+     "z": [
+      0.0,
+      0.5
+     ],
+     "leaf_min_y": [
+      -1,
+      0.15
+     ],
+     "y": [
+      0,
+      0.75
+     ],
+     "absx": [
+      0.02,
+      0.5
+     ]
+    }
+   },
+   {
+    "bone": "Head",
+    "within": "Body",
+    "where": {
+     "z": [
+      -0.5,
+      -0.12
+     ],
+     "y": [
+      0.35,
+      1.0
+     ],
+     "absx": [
+      0,
+      0.12
+     ],
+     "leaf_min_y": [
+      0.2,
+      1
+     ]
+    }
+   },
+   {
+    "bone": "Tail",
+    "within": "Body",
+    "where": {
+     "z": [
+      0.12,
+      0.5
+     ],
+     "absx": [
+      0,
+      0.2
+     ],
+     "leaf_min_y": [
+      0.15,
+      1
+     ]
+    },
+    "segments": [
+     [
+      "TailBase",
+      0.34
+     ],
+     [
+      "TailArc",
+      0.67
+     ],
+     [
+      "TailTip",
+      1.0
+     ]
+    ]
+   }
+  ]
+ },
+ "sockets": {
+  "CastOrigin": {
+   "parent": "Head",
+   "at": "extreme",
+   "bone": "Head",
+   "axis": "-z",
+   "note": "Default: front of the muzzle. Settings override, e.g. Springback's tail tip."
+  },
+  "PortraitAim": {
+   "parent": "Head",
+   "at": "centroid",
+   "bone": "Head"
+  },
+  "Label": {
+   "parent": "Body",
+   "at": "above_top",
+   "clearance_studs": 0.6
+  },
+  "GroundFX": {
+   "parent": "Body",
+   "at": "floor_centre"
+  }
+ },
+ "pose": {
+  "controller": "src/shared/Pets/BodyPlanPose.luau",
+  "kind": "quadruped",
+  "drives": [
+   "Body",
+   "Head",
+   "FrontL",
+   "FrontR",
+   "HindL",
+   "HindR",
+   "TailBase",
+   "TailArc",
+   "TailTip"
+  ],
+  "gait": "Diagonal pairs: FrontL with HindR. Pitch about local X, stride sign +1 for L.",
+  "defaults": {
+   "cycle_idle_s": 0.72,
+   "cycle_travel_s": 0.58,
+   "front_swing_deg": 24,
+   "hind_swing_deg": 22,
+   "bob_travel": 0.065,
+   "breath": 0.025,
+   "breath_period_s": 2.4,
+   "turn_lean_deg": 6,
+   "turn_head_lead_deg": 12
+  }
+ },
+ "extremes": [
+  {
+   "name": "stride",
+   "pose": {
+    "FrontL": [
+     30,
+     0,
+     0
+    ],
+    "HindL": [
+     -30,
+     0,
+     0
+    ],
+    "FrontR": [
+     -30,
+     0,
+     0
+    ],
+    "HindR": [
+     30,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "tuck (Unstrung windup)",
+   "pose": {
+    "Front{S}": [
+     -55,
+     0,
+     0
+    ],
+    "Hind{S}": [
+     55,
+     0,
+     0
+    ],
+    "Head": [
+     -38,
+     0,
+     0
+    ],
+    "TailBase": [
+     -45,
+     0,
+     0
+    ],
+    "TailArc": [
+     -40,
+     0,
+     0
+    ],
+    "TailTip": [
+     -30,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "name": "tail whip",
+   "pose": {
+    "TailBase": [
+     0,
+     -54,
+     0
+    ],
+    "TailArc": [
+     0,
+     -30,
+     38
+    ],
+    "TailTip": [
+     0,
+     0,
+     62
+    ]
+   }
+  },
+  {
+   "name": "head turn",
+   "pose": {
+    "Head": [
+     -20,
+     25,
+     0
+    ]
+   }
+  }
+ ]
+}

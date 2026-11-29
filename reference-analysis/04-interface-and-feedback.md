@@ -1,5 +1,7 @@
 # Interface, interaction and reward feedback
 
+The [pack opening motion study](parity/pack-opening.md) documents the full opening, including the separate foil, mouth flash, centered stack, traveling deal, rarity effects and return to inventory.
+
 The player can answer three questions without opening a menu. **What do I do next?** Read the upper-center objective and follow the yellow route. **Can I fight?** Read health above the action and cooldowns below it. **What did that earn?** Watch the reward near the avatar, then read the lower-center Power and level totals. After the guided sequence, the objective clears and commercial controls occupy more of the edges.
 
 Times below are offsets in the [source recording](../BaseGameReference.mp4). Positions are approximate painted bounds of settled frames on the recorded **3430 × 1438 desktop viewport**. Percentages run left to right or top to bottom across the entire frame. They describe the picture and cannot establish hit areas, Roblox inset configuration, fonts or behavior on another device.

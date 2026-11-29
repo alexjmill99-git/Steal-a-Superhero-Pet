@@ -1,0 +1,44 @@
+{
+  "id": "S04",
+  "name": "Zipjack",
+  "template": "quadruped_jointed",
+  "settings": "tools/pet_forge/batch/settings/S04.json",
+  "views": "D:/Roblox/SuperheroPets/pet-forge/S04/kit/views",
+  "tripo_task": "01a228d6-24d3-7978-879c-29f2a81edcb4",
+  "front_axis": "+X",
+  "symmetric": false,
+  "fit_axis": "y",
+  "fit_studs": 6.52,
+  "color_source": "tripo_base_color",
+  "palette": {
+    "sand": "c9a27a",
+    "streak": "8a6446",
+    "cream": "f1dfc4",
+    "ear_dark": "4a3a33",
+    "ear_pink": "f2a9a4",
+    "slate": "5f6b78",
+    "mint": "9ee8c9",
+    "eye": "e3a23a"
+  },
+  "design_reference": "world/art/NextTen/NextTenPets.rbxm (S04 native neutral-pose model, 3.57 x 6.52 x 4.73 studs)",
+  "status": "integrated (cloud v223, 29 Nov); main-place Play verified",
+  "mesh_model": "01a228d6-e590-718e-8a09-15d354ec8239",
+  "textured_model": "01a228da-b834-7e0a-b77f-a737ec7109a4",
+  "rigged_model": "01a228de-d1a2-75c3-93d3-bccc5b30e3b6",
+  "review_package": "D:/Roblox/SuperheroPets/pet-forge/S04/review/review-package.json",
+  "cloud": {
+    "place": 80629123213061,
+    "version": 223,
+    "rig": "ReplicatedStorage.ZipjackRig",
+    "rig_model_asset": "93007976112355",
+    "mesh": "rbxassetid://86707206210511",
+    "maps": {
+      "Color": "127460710122321",
+      "Normal": "91275796812205",
+      "Roughness": "123113538057182"
+    },
+    "checkout_rig": "world/art/Pilots/ZipjackRig.rbxmx",
+    "plan": "D:/Roblox/SuperheroPets/pet-forge/S04/cloud/plan.json",
+    "note": "GLB import keeps the 16 weighted bones; the 8 sockets are re-added at their reviewed positions; bone fit error 0"
+  }
+}

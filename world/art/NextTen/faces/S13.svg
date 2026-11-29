@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="512" height="512">
+  <title>Haildrum Woodpecker face</title>
+  <polygon points="5,192 166,120 315,140 440,302 466,441 392,429 414,591 381,753 265,718 172,808 71,730 5,742" fill="#F5E8CB"/>
+  <polygon points="995,192 834,120 685,140 560,302 534,441 608,429 586,591 619,753 735,718 828,808 929,730 995,742" fill="#F5E8CB"/>
+  <polygon points="62,344 147,199 278,215 411,364 388,571 280,736 175,681 94,528" fill="#1B2946"/>
+  <polygon points="938,344 853,199 722,215 589,364 612,571 720,736 825,681 906,528" fill="#1B2946"/>
+  <ellipse cx="234" cy="452.5" rx="114" ry="187.5" fill="#FFFEF2"/>
+  <ellipse cx="766" cy="452.5" rx="114" ry="187.5" fill="#FFFEF2"/>
+  <ellipse cx="252.5" cy="460.5" rx="74.5" ry="160.5" fill="#8896B7"/>
+  <ellipse cx="747.5" cy="460.5" rx="74.5" ry="160.5" fill="#8896B7"/>
+  <ellipse cx="261" cy="457.5" rx="40" ry="124.5" fill="#151C39"/>
+  <ellipse cx="739" cy="457.5" rx="40" ry="124.5" fill="#151C39"/>
+  <ellipse cx="259" cy="385" rx="23" ry="42" fill="#FFFFFF"/>
+  <ellipse cx="737" cy="385" rx="23" ry="42" fill="#FFFFFF"/>
+  <polygon points="75,269 150,145 280,201 407,350 291,301 161,252" fill="#1B2946"/>
+  <polygon points="925,269 850,145 720,201 593,350 709,301 839,252" fill="#1B2946"/>
+  <polygon points="425,0 525,0 555,113 507,179 466,134" fill="#EF6D64"/>
+</svg>

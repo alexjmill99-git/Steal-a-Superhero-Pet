@@ -1,0 +1,126 @@
+{
+ "ledger": "Tripo paid-call ledger for S11 Fogglass (template pilot hopper, claude-pilot-hopper-1129). Budget cap 150 credits: 100 mesh, 10 texture, 20 rig, 20 for one reviewed rig retry.",
+ "budget_credits": 150,
+ "spent_credits": 130,
+ "calls": [
+  {
+   "stage": "S2 mesh",
+   "tool": "tripo_multiview_to_model",
+   "idempotency_key": "S11-hopper-pilot-1129-mesh-1",
+   "logged_before_submit": "2026-11-29T19:43Z",
+   "settings": {
+    "family": "smart_mesh",
+    "model_version": "Nexus-v2.0-20260801",
+    "quad": true,
+    "face_limit": 5000,
+    "texture": false
+   },
+   "kit": "D:/Roblox/SuperheroPets/pet-forge/S11/kit/attempts/1/views",
+   "slot_mapping": [
+    {
+     "tripo_slot": "front",
+     "file": "front.png",
+     "muzzle": "toward the viewer",
+     "sha256": "5a2b38a79a18318996f99d39de3938337766771896afcf672ea84a8f0d0d587c"
+    },
+    {
+     "tripo_slot": "left",
+     "file": "right.png",
+     "muzzle": "points left (verified visually)",
+     "sha256": "c07b2853611f1160f9ac5bf59696c56b82218f225dd1cb73a5991c0c5546899f"
+    },
+    {
+     "tripo_slot": "back",
+     "file": "back.png",
+     "muzzle": "away from the viewer",
+     "sha256": "3360e7ae6159ad0a6b56e1e512e3094499ef0e0f88661f47ad96c3702a261832"
+    },
+    {
+     "tripo_slot": "right",
+     "file": "left.png",
+     "muzzle": "points right (verified visually)",
+     "sha256": "1409e7ba11874709c12df6c30d2f6ee6cff57e0675caafe3c7cb1cf04ed61687"
+    }
+   ],
+   "quote_credits": 100,
+   "active_tasks_before_submit": 0,
+   "task_id": "01a228d4-e09e-7b95-8acf-5ac35280d501",
+   "charge_credits": 100,
+   "submitted": "2026-11-29T19:42:49Z",
+   "status": "success",
+   "finished": "2026-11-29T19:43:18Z",
+   "model_id": "01a228d5-5392-74ef-9b3b-90e36498ac14",
+   "charge_note": "P2 Quad owner-approved price; account balance not readable through the MCP, so this is the quote, not a verified debit.",
+   "delivery": {
+    "file": "D:/Roblox/SuperheroPets/pet-forge/S11/tripo/mesh-1/Fogglass-P2-Quad.fbx",
+    "sha256": "2b83cf255ea657a9e02986a8dc91563922ac9c16fcc1ba23b86766e59ecdc89f",
+    "faces": 6074,
+    "quads": 4294,
+    "verts": 5262,
+    "components": 22
+   },
+   "qa": {
+    "iou": {
+     "front": 0.9519,
+     "left": 0.8594,
+     "back": 0.8966,
+     "right": 0.8589
+    },
+    "aspect_error": {
+     "front": 0.0004,
+     "left": 0.0556,
+     "back": 0.0344,
+     "right": 0.0653
+    },
+    "face_at_rump": false,
+    "verdict": "PASS on the brief's S2 gate (back IoU >= 0.85, no rump face; every view >= 0.85). Profiles exceed the proposed 5% aspect calibration tolerance (5.6%, 6.5%): the mesh is ~6% longer than the sheet profiles. Whole-body proportion, not a local blemish, so no Retry Selection; recorded as a deviation for the owner close-out.",
+    "report": "D:/Roblox/SuperheroPets/pet-forge/S11/tripo/mesh-1/qa/silhouette-qa.json"
+   }
+  },
+  {
+   "stage": "S4 texture",
+   "tool": "tripo_texture_model",
+   "idempotency_key": "S11-hopper-pilot-1129-texture-1",
+   "logged_before_submit": "2026-11-29T19:48Z",
+   "source_model_id": "01a228d5-5392-74ef-9b3b-90e36498ac14",
+   "settings": {
+    "texture_quality": "standard (2K)",
+    "delight": true,
+    "texture_alignment": "original_image",
+    "input": "images: the same four uploaded kit views as the mesh"
+   },
+   "slot_mapping": "same as S2: front=front.png, left=right.png (muzzle left), back=back.png, right=left.png (muzzle right)",
+   "quote_credits": 10,
+   "active_tasks_before_submit": 2,
+   "task_id": "01a228d9-363e-78ef-bc20-4aafa0cd83d1",
+   "charge_credits": 10,
+   "submitted": "2026-11-29T19:47:33Z",
+   "status": "success",
+   "finished": "2026-11-29T19:48:14Z",
+   "model_id": "01a228d9-d6ed-761f-9068-9f342d524f16",
+   "charge_note": "2K texture standard price; balance not readable through the MCP (quote, not a verified debit)."
+  },
+  {
+   "stage": "S4 rig",
+   "tool": "tripo_rig_model",
+   "idempotency_key": "S11-hopper-pilot-1129-rig-1",
+   "logged_before_submit": "2026-11-29T19:55Z",
+   "source_model_id": "01a228d9-d6ed-761f-9068-9f342d524f16",
+   "settings": {
+    "topology": "quadruped",
+    "spec": "tripo (default)"
+   },
+   "quote_credits": 20,
+   "authorised_by": "coordinator Phase 0 done message (handoff #1921)",
+   "task_id": "01a228da-c7e4-776a-822b-e3c6e2227b51",
+   "charge_credits": 20,
+   "submitted": "2026-11-29T19:49:16Z",
+   "active_tasks_before_submit": 2,
+   "status": "success",
+   "finished": "2026-11-29T19:49:35Z",
+   "model_id": "01a228db-13e9-7122-9059-771c0d4fc6f8",
+   "charge_note": "rig standard price; balance not readable through the MCP (quote, not a verified debit)."
+  }
+ ],
+ "status": "130/150 spent; ready for review; no rig retry"
+}

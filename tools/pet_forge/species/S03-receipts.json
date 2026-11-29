@@ -1,0 +1,13 @@
+{
+  "3e7f7836163588e5b95fae4be720285bc8f9d7fd93c35b5977ebf59aff1be101": {
+    "operation": "operations/e9ff3517-1efb-4cb2-86ae-f7610a3f58fd",
+    "uploaded": "2026-11-28T22:10:30.344Z",
+    "assetId": "99383503735607"
+  },
+  "latest": "d2ca2b336b4fac5a83e2e58862a4ccfb6c7718645bc85ebbf9f3a0ebe36898e0",
+  "d2ca2b336b4fac5a83e2e58862a4ccfb6c7718645bc85ebbf9f3a0ebe36898e0": {
+    "operation": "operations/c476214f-983e-4079-b212-d1b64185f947",
+    "uploaded": "2026-11-28T22:23:32.738Z",
+    "assetId": "74138876268345"
+  }
+}

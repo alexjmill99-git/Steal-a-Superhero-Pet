@@ -1,0 +1,17 @@
+{
+  "PetStudColor": {
+    "hash": "a8225d0a1e283b4b27655daccbcc0a52886a9db7c0bc9274eb19509daf3dfb28",
+    "operation": "operations/652d7c6a-513b-4eba-9ab3-fc788d4d4820",
+    "assetId": "134192331109422"
+  },
+  "PetStudNormal": {
+    "hash": "972b3ddac32a9f175a445611aab80068c16b0e184bab49e80792b0aeec8a6400",
+    "operation": "operations/60023c6c-ebac-477e-a544-6976bb38034f",
+    "assetId": "86077201186558"
+  },
+  "PetStudRoughness": {
+    "hash": "5b87e546ab4eeff0f96e73bdb8729649da80bff0e5fa5c5bd352ebeb17b477fd",
+    "operation": "operations/a0706b39-0ac6-4647-b460-bd4ae38063a6",
+    "assetId": "105908395125432"
+  }
+}

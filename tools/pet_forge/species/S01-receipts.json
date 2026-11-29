@@ -1,0 +1,23 @@
+{
+  "5bc8aeb56cdf5c2b755593d9968e14ed92f5e82feb87f43cabf4a3e3fed1c930": {
+    "operation": "operations/91bfc58d-751a-495a-8315-d3dcef4387ba",
+    "uploaded": "2026-11-28T19:20:15.643Z",
+    "assetId": "99013441220251"
+  },
+  "latest": "336a7167ee9cf256febbaf44c55440fcef00ab9e41af4820043d921aa90e0b2e",
+  "f53b5da78cd7b325d076c2aa9111ba25cf8cb36773535401c2f6a65d1a5b1edd": {
+    "operation": "operations/03b185d7-68ac-4159-9351-3da3047009b4",
+    "uploaded": "2026-11-28T22:10:19.026Z",
+    "assetId": "85367042408719"
+  },
+  "a96130c4e17672289c5883dfacb418faa691a3596c6311086bf812052c5f4093": {
+    "operation": "operations/7207441c-fcec-4c78-9042-06731fb21df6",
+    "uploaded": "2026-11-28T22:24:49.120Z",
+    "assetId": "86660539851874"
+  },
+  "336a7167ee9cf256febbaf44c55440fcef00ab9e41af4820043d921aa90e0b2e": {
+    "operation": "operations/0a4ef6da-b510-4434-a1c5-d35a90d30c5c",
+    "uploaded": "2026-11-28T22:55:32.486Z",
+    "assetId": "132746713570926"
+  }
+}

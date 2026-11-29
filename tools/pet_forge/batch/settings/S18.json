@@ -1,0 +1,896 @@
+{
+ "id": "S18",
+ "name": "Glassbolt",
+ "extends": "tools/pet_forge/species/S18.json",
+ "template_pilot": {
+  "template": "insect",
+  "worker": "claude-pilot-insect-1129",
+  "brief": "reference-analysis/build/production/template-pilot-handoff.md",
+  "budget_credits": 150
+ },
+ "topology": "insect",
+ "tripo_topology": "hexapod",
+ "bodyplan": "bodyplans/insect.json",
+ "owner_ruling_s2": {
+  "date": "2026-11-29",
+  "quote": "I reviewed this one and it's a pass.",
+  "relayed_by": "claude-template-pilots-coord-1129",
+  "back_iou": 0.7649,
+  "note": "S2 back-view IoU 0.765 is below the 0.85 gate; the owner accepted the mesh."
+ },
+ "work": "D:/Roblox/SuperheroPets/pet-forge/S18/tripo/textured-1129",
+ "game": {
+  "fit_axis": "y",
+  "studs_per_unit": null,
+  "fit_note": "Provisional, confirmed at S4 beside the 5.51-stud R15 avatar: 6.4 studs to the antenna tips (2x the 3.2-stud card height), so the Legendary mantis's head and raised blades sit at the avatar's head height and the blades read at follower distance. No native lineup model exists for S18.",
+  "fit_studs": 6.4,
+  "palette": {
+   "jade": "86c440",
+   "flex_green": "2f6a2c",
+   "amber_rim": "e6a21e",
+   "glass": "dcefe6",
+   "underside": "7a4b2c",
+   "eye": "f2f0d8",
+   "pupil": "1d1d1d",
+   "mouth": "c8455a"
+  }
+ },
+ "studs": {
+  "basecolor": "D:/Roblox/SuperheroPets/pet-forge/S18/tripo/textured-1129/fbx/textures/Glassbolt-S18-basecolor.png",
+  "surface": "D:/Roblox/SuperheroPets/pet-forge/S18/tripo/textured-1129/surface-for-bake.npz",
+  "out": "D:/Roblox/SuperheroPets/pet-forge/S18/tripo/textured-1129/stud-finish",
+  "fit_axis_blender": 2,
+  "fit_studs": 6.4,
+  "front": "low_y",
+  "front_note": "Export with export_orientation -y puts the head at -Y (head-band mean y -0.205 vs low body +0.048), Z up.",
+  "colour": [
+   [
+    "g",
+    ">",
+    150
+   ],
+   [
+    "g",
+    ">",
+    "r",
+    1.2
+   ],
+   [
+    "b",
+    "<",
+    90
+   ]
+  ],
+  "colour_note": "bright jade plates (texture mode ~[128,192,0]); excludes deep-green flex bands, amber rims, glass, brown underside, eyes",
+  "studded": [
+   {
+    "front": [
+     0.45,
+     1.0
+    ],
+    "up": [
+     0.2,
+     0.56
+    ],
+    "absx": [
+     0,
+     0.17
+    ]
+   }
+  ],
+  "studded_note": "the abdomen plates and folded wing covers only (measured mesh occupancy: abdomen front 0.45-1.0, up 0.15-0.5, absx < 0.18). Head, eyes, mandibles, antennae, thorax, forearms, blades and the slender legs stay smooth."
+ },
+ "rig": {
+  "blender_front": "-Y",
+  "rig_name": "GlassboltRig",
+  "local_content": "SuperheroPetTemplatePilots",
+  "sockets": {
+   "CastOrigin": {
+    "parent": "BladeL",
+    "at": "bone_tail",
+    "tripo_bone": "tripo::0_Left_Limb_1",
+    "note": "Card rig note: origin at the leading inner wrist, the joint where the glass blade meets the green forearm (Tripo femur tail). Cut lines and glass crescents leave the blade edge.",
+    "bone": "BladeL"
+   }
+  },
+  "region_bones_note": "Decided on the real rig 29 Nov: one region bone, Abdomen (reason in rig.regions). Head and the per-arm Arm/Forearm/Blade chain come from Tripo bones, so no region is needed for them; the antennae and folded wing covers stay rigid on Head and Abdomen.",
+  "source_fbx": "D:/Roblox/SuperheroPets/pet-forge/S18/tripo/textured-1129/fbx/Glassbolt-S18-P2-Quad-textured-1129.fbx",
+  "tripo_rigged": "D:/Roblox/SuperheroPets/pet-forge/S18/tripo/textured-1129/tripo-rig/Glassbolt-tripo-rigged-hexapod-1129.fbx",
+  "tripo_rig_task": "01a228ef-5ecb-7375-a8cc-f3f62067a3b4",
+  "tripo_rig_model": "01a228ef-b6fa-75a6-80e0-52766671cd4a",
+  "studs_per_unit": 6.4,
+  "body_bone": "tripo::Spine_0",
+  "maps": {
+   "Color": "D:/Roblox/SuperheroPets/pet-forge/S18/tripo/textured-1129/stud-finish/Glassbolt-BaseColor.png",
+   "Normal": "D:/Roblox/SuperheroPets/pet-forge/S18/tripo/textured-1129/stud-finish/Glassbolt-Normal.png",
+   "Roughness": "D:/Roblox/SuperheroPets/pet-forge/S18/tripo/textured-1129/stud-finish/Glassbolt-Roughness.png"
+  },
+  "sockets_note": "Template supplies BladeTipL/R (Blade extreme +y, the upper scythe tip), PortraitAim (Head centroid), Label (above the antenna tips) and GroundFX (floor centre). No socket may share a bone name, so there is no Head socket: the Head bone is the head attach point.",
+  "regions": [
+   {
+    "bone": "Abdomen",
+    "parent": "Body",
+    "box": {
+     "x": [
+      -0.17,
+      0.17
+     ],
+     "y": [
+      0.1,
+      0.62
+     ],
+     "z": [
+      0.02,
+      0.5
+     ]
+    },
+    "pivot": [
+     0,
+     0.34,
+     -0.02
+    ],
+    "feather": 0.03,
+    "take_from": [
+     "Body",
+     "HindL",
+     "HindR",
+     "HindLowerL",
+     "HindLowerR"
+    ],
+    "reason": "Needed (owner rule 29 Nov): Tripo's hexapod rig has no abdomen bone and weighted 678 abdomen vertices to the right rear leg's outer bone (bone_40), so the abdomen would swing with that leg. The region returns them to one Abdomen bone, which the expression rule also needs: the abdomen visibly pumps with breath and lags the step and every blade strike."
+   },
+   {
+    "bone": "Abdomen",
+    "parent": "Body",
+    "box": {
+     "x": [
+      -0.2,
+      0.2
+     ],
+     "y": [
+      0.08,
+      0.62
+     ],
+     "z": [
+      0.06,
+      0.5
+     ]
+    },
+    "pivot": [
+     0,
+     0.34,
+     -0.02
+    ],
+    "feather": 0.015,
+    "take_from": [
+     "HindL",
+     "HindR",
+     "HindLowerL",
+     "HindLowerR"
+    ],
+    "reason": "Same Abdomen bone, second box: removes the rear-leg weight Tripo bled onto the abdomen sides (x 0.17-0.22). Behind z 0.06 every true rear-leg vertex lies outside |x| 0.2 (the femur runs x 0.24 -> 0.33), so only the bleed moves."
+   },
+   {
+    "bone": "Abdomen",
+    "parent": "Body",
+    "box": {
+     "x": [
+      -0.1,
+      0.1
+     ],
+     "y": [
+      0.1,
+      0.45
+     ],
+     "z": [
+      -0.08,
+      0.06
+     ]
+    },
+    "pivot": [
+     0,
+     0.34,
+     -0.02
+    ],
+    "feather": 0.015,
+    "take_from": [
+     "HindL",
+     "HindR",
+     "HindLowerL",
+     "HindLowerR"
+    ],
+    "reason": "Same Abdomen bone, third box: removes rear-leg bleed at the abdomen's front underside between the hips (rear coxae start at |x| 0.12)."
+   },
+   {
+    "bone": "HindLowerR",
+    "parent": "HindR",
+    "side": "R",
+    "box": {
+     "x": [
+      0.26,
+      0.5
+     ],
+     "y": [
+      -0.05,
+      0.12
+     ],
+     "z": [
+      0.0,
+      0.35
+     ]
+    },
+    "pivot": [
+     0.33,
+     0.11,
+     0.13
+    ],
+    "feather": 0.02,
+    "take_from": [
+     "HindR"
+    ],
+    "reason": "Needed (owner rule 29 Nov): Tripo omitted the right rear leg's lower bones, so without it that leg is rigid from the hip and cannot step in the tripod walk like the left. Pivot mirrors the measured left knee (Tripo 2_Left_Limb_2 head at x -0.33, y 0.11, z 0.13)."
+   }
+  ],
+  "extra_rules": [
+   {
+    "bone": "Hind{S}",
+    "within": "Body",
+    "where": {
+     "absx": [
+      0.04,
+      0.5
+     ],
+     "y": [
+      0.0,
+      0.45
+     ],
+     "leaf_min_y": [
+      0.12,
+      0.3
+     ],
+     "leaf_max_z": [
+      0.0,
+      0.5
+     ]
+    },
+    "note": "S18 only: Tripo built the right rear leg as a 2-bone stub (bone_39, bone_40) that ends at hip height (leaf_min_y 0.24), so the template's walking-leg rule misses it. The whole stub maps to HindR; HindLowerR comes from the region below."
+   }
+  ],
+  "converter_note": "Converted 29 Nov with convert_rig.py plus a one-line change that lets one region bone take several boxes (D:/Roblox/SuperheroPets/pet-forge/S18/scripts/convert_rig_multibox.py); sent to the coordinator to merge."
+ },
+ "motion": {
+  "kind": "hexapod",
+  "note": "S18 Glassbolt on the hexapod kind (tripod walk; raptorial forearms leave the gait and hold their fold). Signs measured on the real rig (sign_probe.py): leg yaw - carries a foot forward, leg roll - lifts it; Forearm/Blade pitch + cocks the blade back, - strikes forward; Head pitch + looks up; Abdomen pitch + lowers it; Body pitch + rears up. Cast performances are DRAFTS from roster-1 so every slot has a distinct physical performance; the ability overhaul (#1456, claude-ability-coordinator-1128) owns and may replace them.",
+  "lead_joint": "MidL",
+  "lead_joint_note": "Travel starts from the middle walking legs (the tripod's forward reach); every cast leads from a forearm (CastOrigin at the left inner wrist).",
+  "cycle": {
+   "idle_s": 2.8,
+   "travel_s": 0.5
+  },
+  "breath": {
+   "amp": 0.015,
+   "period_s": 2.4
+  },
+  "bob": {
+   "travel": 0.03
+  },
+  "tripod": {
+   "raptorial": true,
+   "duty": 0.5,
+   "leg_swing_deg": 20,
+   "leg_lift_deg": 16,
+   "lower_counter": 0.6,
+   "swing_scale": {
+    "Mid": 1.0,
+    "Hind": 0.9
+   },
+   "turn_step": 0.7,
+   "turn_stride": 0.35,
+   "bob": 0.03,
+   "stride_roll_deg": 3,
+   "travel_pitch_deg": -4,
+   "rock_period_s": 2.8,
+   "rock_roll_deg": 5,
+   "rock_shift": 0.06,
+   "rock_head_yaw_deg": 4,
+   "head_level": 0.8,
+   "abdomen_pump_deg": 3,
+   "abdomen_bob_deg": 4,
+   "abdomen_counter_deg": 8,
+   "arm_ride_deg": 5,
+   "arm_twitch_deg": 4,
+   "twitch_period_s": 3.7
+  },
+  "springs": {
+   "Mid{S}": 28,
+   "MidLower{S}": 24,
+   "Hind{S}": 28,
+   "HindLower{S}": 24,
+   "Arm{S}": 22,
+   "Forearm{S}": 22,
+   "Blade{S}": 18,
+   "Head": 20,
+   "Abdomen": 11
+  },
+  "turn": {
+   "style": "head_then_body",
+   "full_rate": 3,
+   "lean_deg": 4,
+   "head_lead_deg": 18
+  },
+  "secondary": [],
+  "idle_accent": {
+   "name": "head cock",
+   "period_s": 6.5,
+   "delay_s": 3.0,
+   "duration_s": 1.0,
+   "pose": {
+    "Head": [
+     0,
+     22,
+     18
+    ],
+    "Blade{S}": [
+     -6,
+     0,
+     0
+    ],
+    "Forearm{S}": [
+     -3,
+     0,
+     0
+    ]
+   },
+   "note": "the mantis swivels and cocks its head to watch, blades twitching (expression rule: attention through the head)"
+  },
+  "recovery": {
+   "body_drop": 0.12,
+   "breath_amp": 0.02,
+   "breath_period_s": 2.6,
+   "pose": {
+    "Head": [
+     -14,
+     0,
+     0
+    ],
+    "Forearm{S}": [
+     30,
+     0,
+     0
+    ],
+    "Blade{S}": [
+     30,
+     0,
+     0
+    ],
+    "Abdomen": [
+     6,
+     0,
+     0
+    ],
+    "Mid{S}": [
+     0,
+     0,
+     8
+    ],
+    "Hind{S}": [
+     0,
+     0,
+     8
+    ]
+   },
+   "note": "head bowed, blades folded tight in the praying pose, abdomen drooped, legs splayed low"
+  },
+  "casts": {
+   "S18SickleSnap": {
+    "slot": 1,
+    "lead": "ForearmL",
+    "socket": "CastOrigin",
+    "timing": {
+     "clock": "server",
+     "beats": 4,
+     "note": "M1: four snaps, blades cock back then cross; each cut is a thin line first; the finisher crosses both blades into an X"
+    },
+    "windup": {
+     "Arm{S}": [
+      0,
+      20,
+      0
+     ],
+     "Forearm{S}": [
+      25,
+      0,
+      0
+     ],
+     "Blade{S}": [
+      20,
+      0,
+      0
+     ],
+     "Head": [
+      -6,
+      0,
+      0
+     ],
+     "Body": [
+      -4,
+      0,
+      0
+     ]
+    },
+    "follow": {
+     "Arm{S}": [
+      0,
+      -25,
+      0
+     ],
+     "Forearm{S}": [
+      -35,
+      0,
+      0
+     ],
+     "Blade{S}": [
+      -40,
+      0,
+      0
+     ],
+     "Body": [
+      -8,
+      0,
+      0
+     ],
+     "Abdomen": [
+      6,
+      0,
+      0
+     ]
+    },
+    "body": {
+     "windup": [
+      0,
+      -0.05,
+      0.06
+     ],
+     "follow": [
+      0,
+      0,
+      -0.18
+     ]
+    }
+   },
+   "S18GlassCircuit": {
+    "slot": 2,
+    "lead": "ForearmL",
+    "socket": "CastOrigin",
+    "timing": {
+     "clock": "server",
+     "note": "E blink: a tight coiled crouch with blades sheathed, then a stretched lunge as it vanishes down the lane"
+    },
+    "windup": {
+     "Forearm{S}": [
+      30,
+      0,
+      0
+     ],
+     "Blade{S}": [
+      35,
+      0,
+      0
+     ],
+     "Head": [
+      -10,
+      0,
+      0
+     ],
+     "Abdomen": [
+      -6,
+      0,
+      0
+     ]
+    },
+    "follow": {
+     "Arm{S}": [
+      0,
+      -10,
+      0
+     ],
+     "Forearm{S}": [
+      -20,
+      0,
+      0
+     ],
+     "Blade{S}": [
+      -25,
+      0,
+      0
+     ],
+     "Body": [
+      -12,
+      0,
+      0
+     ],
+     "Abdomen": [
+      8,
+      0,
+      0
+     ]
+    },
+    "body": {
+     "windup": [
+      0,
+      -0.14,
+      0.05
+     ],
+     "follow": [
+      0,
+      0.05,
+      -0.35
+     ]
+    }
+   },
+   "S18CriticalAngle": {
+    "slot": 3,
+    "lead": "ForearmL",
+    "socket": "CastOrigin",
+    "timing": {
+     "clock": "server",
+     "note": "F leap: deep crouch with blades raised high, then it comes down blade first, nose diving"
+    },
+    "windup": {
+     "Arm{S}": [
+      0,
+      0,
+      -15
+     ],
+     "Forearm{S}": [
+      40,
+      0,
+      0
+     ],
+     "Blade{S}": [
+      10,
+      0,
+      0
+     ],
+     "Abdomen": [
+      8,
+      0,
+      0
+     ],
+     "Mid{S}": [
+      0,
+      0,
+      10
+     ],
+     "Hind{S}": [
+      0,
+      0,
+      10
+     ]
+    },
+    "follow": {
+     "Arm{S}": [
+      0,
+      0,
+      10
+     ],
+     "Forearm{S}": [
+      -45,
+      0,
+      0
+     ],
+     "Blade{S}": [
+      -35,
+      0,
+      0
+     ],
+     "Body": [
+      -18,
+      0,
+      0
+     ],
+     "Head": [
+      -12,
+      0,
+      0
+     ],
+     "Abdomen": [
+      -10,
+      0,
+      0
+     ]
+    },
+    "body": {
+     "windup": [
+      0,
+      -0.16,
+      0.04
+     ],
+     "follow": [
+      0,
+      0.1,
+      -0.1
+     ]
+    }
+   },
+   "S18DoubleBevel": {
+    "slot": 4,
+    "lead": "ArmL",
+    "socket": "CastOrigin",
+    "timing": {
+     "clock": "server",
+     "note": "R spin: the arms sweep in opposite directions, left blade at head height and right blade at knee height, scissoring through the fan"
+    },
+    "windup": {
+     "ArmL": [
+      0,
+      25,
+      -20
+     ],
+     "ArmR": [
+      0,
+      25,
+      20
+     ],
+     "ForearmL": [
+      25,
+      0,
+      0
+     ],
+     "ForearmR": [
+      10,
+      0,
+      0
+     ],
+     "Body": [
+      0,
+      15,
+      0
+     ],
+     "Head": [
+      0,
+      -8,
+      0
+     ]
+    },
+    "follow": {
+     "ArmL": [
+      0,
+      -30,
+      -20
+     ],
+     "ArmR": [
+      0,
+      -30,
+      25
+     ],
+     "ForearmL": [
+      -30,
+      0,
+      0
+     ],
+     "ForearmR": [
+      -30,
+      0,
+      0
+     ],
+     "BladeL": [
+      -30,
+      0,
+      0
+     ],
+     "BladeR": [
+      -20,
+      0,
+      0
+     ],
+     "Body": [
+      0,
+      -25,
+      0
+     ],
+     "Abdomen": [
+      0,
+      15,
+      0
+     ]
+    },
+    "body": {
+     "windup": [
+      0,
+      0,
+      0.04
+     ],
+     "follow": [
+      0,
+      0,
+      -0.08
+     ]
+    }
+   },
+   "S18TotalReflection": {
+    "slot": 5,
+    "lead": "ArmL",
+    "socket": "CastOrigin",
+    "timing": {
+     "clock": "server",
+     "note": "Q: rears up tall with both blades spread wide like a mirror frame, then lands at the far end and sheathes both blades with a bow"
+    },
+    "windup": {
+     "Arm{S}": [
+      0,
+      35,
+      -15
+     ],
+     "Forearm{S}": [
+      -10,
+      0,
+      0
+     ],
+     "Blade{S}": [
+      -20,
+      0,
+      0
+     ],
+     "Head": [
+      12,
+      0,
+      0
+     ],
+     "Body": [
+      8,
+      0,
+      0
+     ],
+     "Abdomen": [
+      6,
+      0,
+      0
+     ]
+    },
+    "follow": {
+     "Arm{S}": [
+      0,
+      -15,
+      10
+     ],
+     "Forearm{S}": [
+      35,
+      0,
+      0
+     ],
+     "Blade{S}": [
+      40,
+      0,
+      0
+     ],
+     "Head": [
+      -14,
+      0,
+      0
+     ],
+     "Body": [
+      -6,
+      0,
+      0
+     ]
+    },
+    "body": {
+     "windup": [
+      0,
+      0.12,
+      0.1
+     ],
+     "follow": [
+      0,
+      -0.08,
+      -0.2
+     ]
+    }
+   }
+  }
+ },
+ "casts": [
+  "S18SickleSnap",
+  "S18GlassCircuit",
+  "S18CriticalAngle",
+  "S18DoubleBevel",
+  "S18TotalReflection"
+ ],
+ "casts_source": "reference-analysis/build/production/pet-ability-overhaul/roster-1-might-and-motion.md (S18 Glassbolt: M1 Sickle snap, E Glass circuit, F Critical angle, R Double bevel, Q Total reflection)",
+ "kit": {
+  "source_note": "Template pilot 29 Nov. Image 1 is the S18 holo card front cropped to the mantis. Images 2-3 are PetReference3 frames of the Sandstinger scorpion (1:19 front, 1:21 flank): the only jointed-leg arthropod in the owner-approved target, showing framed eyes on a front plate, chunky toy pincers and stacked segment plates with dark joint seams over separate jointed legs.",
+  "pack_render": "D:/Roblox/SuperheroPets/pet-forge/S18/kit/pack-render.png",
+  "pack_render_source": {
+   "file": "D:/Roblox/SuperheroPets/holo-cards/fronts/S18.png",
+   "crop_xywh": [
+    70,
+    270,
+    640,
+    510
+   ]
+  },
+  "construction": [
+   {
+    "path": "D:/Roblox/SuperheroPets/pet-forge/S18/kit/02-scorpion-front.jpg",
+    "borrow": "how a toy arthropod frames large eyes in a projecting front plate and builds chunky jointed forelimbs from thick blocky segments",
+    "timestamp": "PetReference3 1:19"
+   },
+   {
+    "path": "D:/Roblox/SuperheroPets/pet-forge/S18/kit/03-scorpion-flank.jpg",
+    "borrow": "the way stacked body plates overlap with a dark seam at each joint, and how each separate jointed leg drops from under the plates to a pointed foot",
+    "timestamp": "PetReference3 1:21"
+   }
+  ],
+  "identity": "Glassbolt, a jade-green praying mantis assassin whose two forearms end in long glass scythe blades",
+  "identity_borrow": "the triangular head with large pale eyes and a fierce angled brow, the long antennae, the bright jade-green body, the brown underside of the abdomen and the amber-rimmed glass scythe blades",
+  "form": "Stand Glassbolt upright and poised to strike, not walking. The long abdomen rests low at the rear, tilted slightly up toward its tip, with two folded leaf-shaped wing covers lying flat along its top. From the front of the abdomen a narrow thorax rises steeply forward to a triangular head held high, wider than the thorax, with two thick antennae sweeping up and back. Six legs attach to the thorax and no more: two pairs of slender walking legs, one middle and one rear pair, each bending up at a visible knee and then down to a pointed foot, planted wide in four separate quadrants with daylight between each leg, the body and its neighbor. The front pair are the raptorial forearms, attached high on the thorax just below the head: each thick upper arm angles forward and up, then folds at an open elbow into a long curved scythe blade that rises to about head height, with a clear gap between the blade and the upper arm and between each forearm and the chest. Keep the head visible in the opening between the two raised forearms in the front view. Make the head, the forearms and the blades oversized and chunky like a toy, and keep the abdomen short enough that the whole creature is a little taller than it is long.",
+  "construction_text": "Build the abdomen from broad overlapping jade-green plates that step back toward the tip, each lower edge lifted slightly so a thin deep-green seam shows beneath it, with the brown underside showing as a smoother band below. Give the thorax a raised top shield and the folded wing covers a raised center vein and a thick edge. Mark every leg joint with a deep-green flex band, and give each leg segment a squared cross-section. Frame each scythe blade in a thick opaque amber rim with a row of short blunt teeth on its inner edge, and fill the rim with a recessed flat panel of pale glass, so the blade reads as a solid framed plate with depth rather than a flat card.",
+  "expression": "Give Glassbolt a focused, fierce hunter's expression. Seat two large pale eyes at the upper corners of the triangular head, each with a round dark pupil set inside a raised green eye frame and a sharp angled brow plate over it, so it glares forward. Give it short paired mandibles at the bottom point of the head, slightly parted to show a red mouth. In profile, the brow plate, the bulge of the eye frame, the mandible tip and the base of each antenna should break the contour. Keep the expression legible in single-color clay.",
+  "lead": "head",
+  "baseline": "foot baseline",
+  "lowest": "feet",
+  "landmarks": [
+   "the antenna tips",
+   "the blade tips",
+   "the eyes",
+   "the abdomen tip",
+   "the feet"
+  ],
+  "margins": [
+   "the antenna tips",
+   "the blade tips",
+   "the abdomen tip",
+   "the rear feet"
+  ],
+  "detail": "Show the thickness of the amber blade rims, the edges of the overlapping abdomen plates and the wing-cover edges.",
+  "anatomy_checks": [
+   "exactly six legs, all attached to the thorax: two raised raptorial forearms ending in amber-rimmed glass blades plus four slender walking legs on the ground",
+   "each foot tip separate from the antennae and wing edges",
+   "head visible between the forearms in the front view",
+   "folded wing covers flat on the abdomen, no spread wings",
+   "daylight between legs, body and forearms in front and back views"
+  ],
+  "size_studs": [
+   2.2,
+   3.2,
+   2.8
+  ],
+  "size_note": "designs.json card size (width x height x length).",
+  "symmetric": true,
+  "symmetry_reason": "card model and rig note describe a mirrored rest pose; both forearms raised to head height",
+  "expected_large_components": {},
+  "generator": "Codex CLI image_generation (owner ChatGPT allowance) via generate_sheets.py"
+ },
+ "placement": {
+  "roster": "S18 Glassbolt (new GlassboltRig)",
+  "pack": "Legendary pack (250, x3)",
+  "drop": "World One drop per world-one-pet-drops.md: Gilded Conductor 29.493%, levels 1-10",
+  "shop": "per pack",
+  "card_portrait": "existing S18 holo card art (4:5 and 2:3 via shared card renderer)",
+  "note": "No native model exists; the Tripo body is the first model."
+ },
+ "casts_ids_note": "Cast keys are the full action ids from src/shared/Pets/ExtendedRosterCombatMoves.luau (S18SickleSnap ... S18TotalReflection), per the coordinator 29 Nov.",
+ "gate": {
+  "static_bones": [
+   "Root"
+  ],
+  "static_note": "Root is the synthetic floor pivot (template bones.Root synthetic); it never moves by design, as on S55."
+ },
+ "cloud": {
+  "place_id": "80629123213061",
+  "saved_version": 225,
+  "integration_request": 566,
+  "rig": "ReplicatedStorage.GlassboltRig",
+  "rig_model_asset": "73467354609972",
+  "mesh_asset": "rbxassetid://111930861944278",
+  "stud_surface": {
+   "color": "119247287071112",
+   "normal": "129871179787473",
+   "roughness": "120030342067239"
+  },
+  "catalog_row": "PetPassiveCatalog S18 aura/trail Fore* -> Blade*/Scythe Edge",
+  "verified": "fresh main-place Play 29 Nov: equips with GlassboltSkin and stud finish, idle animates, blade aura sockets bind",
+  "checkout": "world/art/Pilots/GlassboltRig.rbxmx (from the v225 dump) + code.project.json mapping + catalog row; rojo build passes"
+ }
+}

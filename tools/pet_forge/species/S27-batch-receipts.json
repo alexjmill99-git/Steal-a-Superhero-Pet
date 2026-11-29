@@ -1,0 +1,37 @@
+{
+  "Rig": {
+    "hash": "2eca71e8bc76fc05a6a8a158d8ca551fac6f89495864437c3ff5833f8d05c9a7",
+    "file": "D:\\Roblox\\SuperheroPets\\pet-forge\\S27\\tripo\\textured-1129\\tripo-rig\\Deepcall-game-rig.glb",
+    "operation": "operations/5e0fb000-d19d-4fb2-93bf-ed2f6d1f828f",
+    "at": "2026-11-29T21:37:53.234Z",
+    "assetId": "132931987088749"
+  },
+  "Color": {
+    "hash": "6568bb5499e7994175003989484dd43258159a009bc33a550de845baebd08faa",
+    "file": "D:/Roblox/SuperheroPets/pet-forge/S27/tripo/textured-1129/stud-finish/Deepcall-BaseColor.png",
+    "operation": "operations/122a2cc1-6e28-49ec-a6dc-00845b894d23",
+    "at": "2026-11-29T21:38:05.431Z",
+    "assetId": "116417952890012"
+  },
+  "Normal": {
+    "hash": "780f4111b1ee04f91e9451a46ecf089f7e06a61ddeb3746045354837c95e5444",
+    "file": "D:/Roblox/SuperheroPets/pet-forge/S27/tripo/textured-1129/stud-finish/Deepcall-Normal.png",
+    "operation": "operations/d612db79-3b77-4cab-9bdb-e9ba927eeacc",
+    "at": "2026-11-29T21:38:10.777Z",
+    "assetId": "92620394985592"
+  },
+  "Roughness": {
+    "hash": "7e886bd8e3c361ea8e4d865faead70a055d2440ea5d1a2ee08d67d4f4abf1af5",
+    "file": "D:/Roblox/SuperheroPets/pet-forge/S27/tripo/textured-1129/stud-finish/Deepcall-Roughness.png",
+    "operation": "operations/0245a51f-ed17-4dea-9266-f45b50b057a0",
+    "at": "2026-11-29T21:38:12.865Z",
+    "assetId": "129880993474718"
+  },
+  "CloudRig": {
+    "hash": "7f64ec64a6b87db402fe5bca0a3e0b5517bbe7b67dcfa029eb848079afb2b9f1",
+    "file": "D:/Roblox/SuperheroPets/pet-forge/S27/cloud/DeepcallRig.rbxm",
+    "operation": "operations/d4745934-d57e-4ac1-b08f-d73772a1cac7",
+    "at": "2026-11-29T21:42:27.968Z",
+    "assetId": "108884974905973"
+  }
+}
