@@ -1,8 +1,8 @@
 # Steal a Superhero Pet
 
 <p align="center">
-  <img src="docs/media/key-art-guardian-battle.jpg" alt="Key art: a blocky Roblox hero and a crystal-horned creature companion fight a red guardian while a griffin swoops overhead" width="100%"><br>
-  <sub>Storefront key art, generated from in-game Studio references. In-game captures follow below.</sub>
+  <img src="docs/media/batch-roster.jpg" alt="Eight creature companions in Play beside the player avatar: Fogglass, Haildrum, Glassbolt, Stormnet, Deepcall, Moonphase, Lodestar and Breakwater" width="100%"><br>
+  <sub>Eight pets from the autonomous Tripo pipeline, in Play beside the player avatar.</sub>
 </p>
 
 **A Roblox collection-and-combat game, built by one developer directing a team of AI agents.**
@@ -24,40 +24,13 @@ This repository is a showcase rather than a buildable checkout. It holds the gam
 
 ## The game
 
-<table>
-  <tr>
-    <td width="50%"><img src="docs/media/game-starters.jpg" alt="The three starters, Prismhorn, Springback and Echowing, beside a player avatar"></td>
-    <td width="50%"><img src="docs/media/game-choose-starter.jpg" alt="Choose a starter panel listing Springback Pangolin, Echowing Bat and Prismhorn Ram"></td>
-  </tr>
-  <tr>
-    <td><b>Starters at true scale.</b> Each creature is sized by its species, so a large animal is several times the player's height.</td>
-    <td><b>First choice.</b> Three starters, each with its own superpower kit and a preview of its moves.</td>
-  </tr>
-  <tr>
-    <td><img src="docs/media/game-echowing.jpg" alt="Echowing, a studded blue bat creature with teal wings, in Studio"></td>
-    <td><img src="docs/media/game-pet-ability.jpg" alt="Haildrum's travelling fault ridges erupting across an arena during Play"></td>
-  </tr>
-  <tr>
-    <td><b>Studded creature finish.</b> Square stud relief is baked into each pet's UV maps by body region, with smooth trim.</td>
-    <td><b>Pet abilities in combat.</b> Pets cast their own kits. Each cast pairs temporary 3D geometry with baked Niagara effects.</td>
-  </tr>
-</table>
+**The loop.** Train Power at your plot. Fight mobs, then a zone guardian, to win a sealed pack. Carry it home or risk it deeper in the world. Open packs to collect species, and equip one primary and up to four supports. Pets level up and evolve, unlocking up to five moves (MB1, E, F, R and a fifth slot), and earn in the pen while you're away. Death costs only your unbanked cargo.
 
-<img src="docs/media/game-ability-casts.jpg" alt="Three ability casts in Play: Echowing's ultimate ring, Seventh Interval and a two-ring heavy impact" width="100%">
+- **Any kind of creature.** The roster is open to animals, mythical beings, constructs and invented lifeforms. Each one is sized by its species, so a large animal is several times the player's height.
+- **Studded finish.** Square stud relief is baked into each pet's UV colour, normal and roughness maps by body region, with smooth trim.
+- **Pets fight for you.** Pets cast their own kits. Each cast pairs temporary 3D geometry with baked Niagara effects, timed to the server's cast clock.
 
 <img src="docs/media/game-auras.jpg" alt="Four aura cosmetics on the player avatar: Cinder, Prism, Volt and Genesis Orbit" width="100%">
-
-<table>
-  <tr>
-    <td width="70%"><img src="docs/media/key-art-pack-reveal.jpg" alt="Store art: three foil creature cards burst out of a sealed hero pack while a blocky avatar cheers"></td>
-    <td width="30%"><img src="docs/media/icon-prismhorn.jpg" alt="Game icon: Prismhorn, a studded violet ram with crystal horns"></td>
-  </tr>
-  <tr>
-    <td colspan="2"><b>Store art.</b> The pack-reveal thumbnail and the Prismhorn game icon, generated with an image model from in-game Studio references. The prompts are in <a href="storefront/image-prompts.md">storefront/image-prompts.md</a>.</td>
-  </tr>
-</table>
-
-**The loop.** Train Power at your plot. Fight mobs, then a zone guardian, to win a sealed pack. Carry it home or risk it deeper in the world. Open packs to collect species, and equip one primary and up to four supports. Pets level up and evolve, unlocking up to five moves (MB1, E, F, R and a fifth slot), and earn in the pen while you're away. Death costs only your unbanked cargo.
 
 ---
 
@@ -166,27 +139,17 @@ Every pet goes through the same gated pipeline. Agents run it end to end. The Tr
 
 `gate.py` records a PASS, DEVIATION or FAIL for every stage. `status.py` keeps a shared ledger, so workers don't have to message the coordinator. Each pet has a standing budget of 130 Tripo credits: 100 for the mesh, 10 for the texture and 20 for the rig.
 
-<table>
-  <tr>
-    <td width="55%"><img src="docs/media/rig-echowing.jpg" alt="Echowing in Tripo: clay turnaround, part segmentation, auto-rig bones, and the converted game skeleton with skin regions"></td>
-    <td width="45%"><img src="docs/media/rig-poses-inkwake.jpg" alt="Inkwake the octopus in a grid of rig test poses"></td>
-  </tr>
-  <tr>
-    <td><b>From Tripo rig to game skeleton.</b> Tripo's clay mesh, part segmentation and auto-rig, then the converted body-plan skeleton with its skin regions.</td>
-    <td><b>Rig pose tests.</b> Inkwake's eight-arm rig posed in Blender to check how the skin deforms.</td>
-  </tr>
-</table>
+<img src="docs/media/rig-echowing.jpg" alt="Echowing in Tripo: clay turnaround, part segmentation, auto-rig bones, and the converted game skeleton with skin regions" width="100%">
+
+**From Tripo rig to game skeleton.** Tripo's clay mesh, part segmentation and auto-rig, then the converted body-plan skeleton with its skin regions.
 
 **When Tripo gets the anatomy wrong.** Silhouette scores can't count limbs, so a mesh with an extra, missing or merged limb fails the limb gate. Agents then rebuild the faulty parts in Blender rather than paying for another generation, and the rebuilt mesh goes back through every gate. Inkwake's v2 body was built this way: 14,584 triangles, all eight arms counted from both the top and the underside, and no extra Tripo credits.
 
 <img src="docs/media/blender-rebuild-inkwake.jpg" alt="Inkwake v2, rebuilt in Blender: nine clay views above nine colour views" width="100%">
-<img src="docs/media/qa-silhouette-iou.jpg" alt="Silhouette IoU overlays for front, left, back and right views; red and blue show where mesh and kit disagree" width="100%">
 
 ### Batch results, 29 November 2026
 
-Thirteen pets went through the autonomous batch, with a coordinator dispatching Sonnet workers, one per body-plan family. Eleven passed every gate and are live in the main cloud place. The other two are being remodelled in Blender. The batch spent **1,790 Tripo credits**, about 138 per pet, including approved second meshes.
-
-<img src="docs/media/batch-roster.jpg" alt="Eight pets from the batch in Play beside the avatar: Fogglass, Haildrum, Glassbolt, Stormnet, Deepcall, Moonphase, Lodestar and Breakwater" width="100%">
+Thirteen pets went through the autonomous batch, with a coordinator dispatching Sonnet workers, one per body-plan family. Eleven passed every gate and are live in the main cloud place. The other two are being remodelled in Blender. The batch spent **1,790 Tripo credits**, about 138 per pet, including approved second meshes. Eight of the batch pets appear in the image at the top of this page.
 
 ---
 
