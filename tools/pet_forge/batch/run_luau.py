@@ -22,9 +22,9 @@ REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO / "tools" / "agent_bridge"))
 
 from bridge import STATE_DIR  # noqa: E402
-from store import Store, BridgeError  # noqa: E402
-from studio_client import authorize_target, connect  # noqa: E402
-from workflows import Workflow  # noqa: E402
+from agent_bridge.store import Store, BridgeError  # noqa: E402
+from agent_bridge.studio_client import authorize_target, connect  # noqa: E402
+from agent_bridge.workflows import Workflow  # noqa: E402
 
 
 def text_of(value):
