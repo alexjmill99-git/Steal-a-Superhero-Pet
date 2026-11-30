@@ -4,7 +4,7 @@ This file is the whole brief for an autonomous pet batch ([autonomous mode](pet-
 
 ## Start a batch
 
-Paste this into a new **Sonnet 5.5** session at high effort. The coordinator mostly reads JSON and runs scripts. It hands the judgement calls (sheet and contact-sheet looks, Play stills, FAIL diagnosis) to short Opus subagents, so quality stays where it was at a fraction of the tokens.
+Paste this into a new **Sonnet 5.5** session at high effort. The coordinator mostly reads JSON and runs scripts. It hands the judgement calls to short Opus subagents, so quality stays where it was at a fraction of the tokens. Those calls are the sheet and contact-sheet looks, Play stills, FAIL diagnosis and everything under [Escalate to Opus](#escalate-to-opus).
 
 ```text
 Coordinate autonomous pet batch <batch> (10 pets) by following
@@ -60,7 +60,7 @@ The goal is that the batch's pets go from species card to the saved main cloud p
 
 **4. Canary.**
 - Run the first pet of the batch's largest family through S0–S6 alone, before any fan-out.
-- Settle every open item that `roster.json`'s `measured_on` notes record for the canary's template. Fix the template before the other pets use it.
+- Settle every open item that `roster.json`'s `measured_on` notes record for the canary's template, through an Opus subagent ([Escalate to Opus](#escalate-to-opus)). Fix the template before the other pets use it.
   - Example: the quadruped_jointed default hind-leg flex signs sink S01's swinging hind foot about 0.26 studs.
 - Fix every tool bug the canary hits in the shared tools.
 
@@ -78,7 +78,16 @@ The goal is that the batch's pets go from species card to the saved main cloud p
   - **S1:** the selected sheet. Check anatomy and limb count against the card, then record `agent_pick`.
   - **S7:** one contact sheet per pet. Check the material, that nothing is detached or clipping, and that the silhouette reads beside the avatar.
 - Send a FAIL that needs diagnosis to an Opus subagent too.
-- Merge workers' shared-file diffs yourself, then rerun `make_profiles.py` once for the batch.
+- Merge workers' shared-file diffs yourself only when they are trivial: a data row, a constant or a one-line guard. Send any other diff to an Opus subagent ([Escalate to Opus](#escalate-to-opus)). Then rerun `make_profiles.py` once for the batch.
+
+### Escalate to Opus
+
+The coordinator runs the written steps. Hand these to an Opus subagent (Agent tool, model `opus`) and act on its answer:
+- **Shared-file diffs:** any diff to `convert_rig.py`, `make_profiles.py`, `BodyPlanPose.luau`, `BodyPlanCore.luau`, `PetController` or `CompanionMotion.luau` that changes logic. Brief the subagent with the diff, the worker's reason and the files. It merges the change, reruns the converter regression on S01 or the affected pilot, and reports.
+- **Template questions:** the canary's open template item, and any template default a worker wants changed.
+- **Anything outside this runbook:** an error the runbook doesn't name, a tool that behaves differently from its description, a capacity or memory problem that WAIT doesn't clear, or two rules that conflict. Pause the affected step, keep independent steps running, and brief the subagent with what happened and what the runbook says.
+
+Keep each brief to the facts and the file paths. The subagent's answer replaces your own judgement on that point. Pass anything that needs the owner on to the owner.
 
 **7. Integrate the PASS pets.**
 - Follow [Cloud integration](#cloud-integration).
