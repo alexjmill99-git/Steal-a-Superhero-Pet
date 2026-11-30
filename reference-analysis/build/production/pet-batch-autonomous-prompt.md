@@ -17,6 +17,17 @@ reference-analysis/build/production/pet-batch-autonomous-prompt.md.
 - Start every batch in a fresh session. A long coordinator conversation gets summarised, and each summary is expensive.
 - Before starting, allow the Tripo mesh, texture and rig tools in that session's permission settings for the batch's budget. Workers run as subagents of the coordinator and use its permissions. An approval relayed from another session never passes a session's permission check.
 
+### One-time setup (owner)
+
+- **Permissions.** Add these to `permissions.allow` in `.claude/settings.local.json` once. Agents never edit permission settings themselves.
+  - **Tripo:** `mcp__tripo__tripo_create_image_upload_grant`, `mcp__tripo__tripo_multiview_to_model`, `mcp__tripo__tripo_texture_model`, `mcp__tripo__tripo_rig_model`, `mcp__tripo__tripo_export_model`, `mcp__tripo__tripo_get_model_task`, `mcp__tripo__tripo_get_model_task_progress`, `mcp__tripo__tripo_get_model_asset`, `mcp__tripo__tripo_get_model_export`.
+    - Only mesh, texture, rig and export can spend credits.
+    - Text-to-model and the other paid tools stay behind a prompt.
+  - **Bridge:** `mcp__AgentBridge__begin_task`, `open_private_test`, `close_private_test`, `request_cloud_turn`, `wait_for_turn`, `integrate_cloud_change`, `reconcile_cloud_change`, `release_cloud_turn`, `request_studio_pass` and `finish_task`, each written with the `mcp__AgentBridge__` prefix.
+  - **Shell:** `Bash(blender:*)`, `Bash(node tools/pet_forge/batch/upload_batch.js:*)`, `Bash(uv run tools/pet_forge/batch/run_luau.py:*)`, `Bash(python tools/pet_forge/batch/:*)`, `Bash(python tools/studio_capacity.py:*)`, `Bash(rojo build:*)`, `Bash(codex:*)`.
+- **Credits.** Check the Tripo Studio balance covers the batch, at 130 credits per pet.
+- **Bridge code.** Nothing to restart: each new session starts its own Agent Bridge process from the checkout.
+
 ## Coordinator steps
 
 The goal is that the batch's pets go from species card to the saved main cloud place `80629123213061`, with the owner reviewing them afterwards. Never publish the live experience.
@@ -45,7 +56,7 @@ The goal is that the batch's pets go from species card to the saved main cloud p
 
 **3. Foundations check.** Stop and report BLOCKED if either fails.
 - `play_gate.py`, `play_probe.luau`, `gate.py` and `status.py` exist, and `prepare_private.py` ships `Shared.BatchReview`.
-- This session may call the Tripo mesh, texture and rig tools, Codex, Blender, uv, node and the AgentBridge tools.
+- This session may call the Tripo mesh, texture and rig tools, Codex, Blender, uv, node and the AgentBridge tools. Read `.claude/settings.local.json` and compare it with [One-time setup](#one-time-setup-owner). If a rule is missing, report BLOCKED with the missing rules for the owner to add, and spend nothing.
 
 **4. Canary.**
 - Run the first pet of the batch's largest family through S0–S6 alone, before any fan-out.
