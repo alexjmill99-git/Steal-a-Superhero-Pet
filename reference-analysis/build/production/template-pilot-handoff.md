@@ -267,11 +267,13 @@ Shared code in cloud place 80629123213061:
 | S41 Moonphase | ray | v228, rig plus catalog row | 130 |
 | S45 Starlace | serpent | v222 | 130 |
 | S55 Lodestar | primate | v217 | 130 |
+| S53 Clearbell | medusa | v238, rig, medusa kind v2, profile row and catalog line | 130 |
+| S28 Inkwake | cephalopod | v240, rig, profile row (hover 0) and catalog line | 100 |
 
 Each pet was verified in a fresh main-place Play, its checkout rig `.rbxmx` and `code.project.json` mapping are written, and `rojo build default.project.json` passes. The 11 templates are now marked `measured` in `roster.json`. Rollback per pet: delete `ReplicatedStorage.<Rig>`, and the pet falls back to its old body.
 
 - **Not in this batch:**
-  - S28 Inkwake: Blender v2 body, rigged; no Play recording yet; its pilot session stopped.
-  - S53 Clearbell: Blender arms rebuilt; waiting for the owner's go.
+  - S28 Inkwake: integrated afterwards as v240 by its pilot, on the owner's go given in the pilot session (an approval relayed by the coordinator was refused by the pilot's permission check). Main-place Play: grounded (0.00 studs), 21/24 bones animate. The cephalopod template is now `measured`, so all 13 templates are measured.
+  - S53 Clearbell: integrated afterwards as v238 on the owner's go, given in the coordinator session. The coordinator ran the cloud turn from the pilot's staged plan; the version note failed moderation, and the save was reconciled after inspection. Main-place Play: 17 driven bones animate, pivot 0.60 above ground. The medusa template is now `measured`.
 - **Publishing:** the live experience still needs the owner's explicit go.
 

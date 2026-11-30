@@ -141,7 +141,7 @@ Rig S01 Springback (`quadruped`) and S02 Echowing (`avian`) with Tripo `tripo_ri
 
 ## Autonomous mode
 
-**Owner decision, 29 November 2026:** a batch may run from the owner's request to a saved main place with no owner touchpoint. Pets that pass every automated gate are integrated first and reviewed by the owner afterwards. Publishing the live experience still waits for the owner's explicit go. The coordinator's brief is [pet-batch-autonomous-prompt.md](pet-batch-autonomous-prompt.md).
+**Owner decision, 29 November 2026:** a batch may run from the owner's request to a saved main place with no owner touchpoint. Pets that pass every automated gate are integrated first and reviewed by the owner afterwards. Publishing the live experience still waits for the owner's explicit go. The coordinator's runbook, worker brief and cloud-integration rules are in [pet-batch-autonomous-prompt.md](pet-batch-autonomous-prompt.md); a batch starts from the two-line prompt at its top.
 
 **Roles**
 - **Coordinator: one Opus agent at high effort.** It picks eligible pets and holds the shared files (`BodyPlanPose`, `BodyPlanCore`, `BodyPlanProfiles`, `convert_rig.py`, `make_profiles.py`, `roster.json`, the `PetController` hook). It makes the visual calls, runs the single batch cloud turn and writes the report. It reads `status.py show` and the workers' gate JSON, not their transcripts.

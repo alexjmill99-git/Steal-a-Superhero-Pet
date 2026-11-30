@@ -29,8 +29,14 @@ Tools for the [ten-pet batch pipeline](../../../reference-analysis/build/product
 | `play_camera.luau`, `play_record.luau` | Client review camera, and the server timeline per pet and phase (`move`, `recovery`, `casts`). The recorder is a module: `prepare_private.py` ships it as `ReplicatedStorage.Shared.BatchReview.PlayRecord`. It logs server errors and the cast ledger. |
 | `play_probe.luau` | Client module (`Shared.BatchReview.PlayProbe`), started just before each recorder phase. It samples follower distance and bone angles, summarises them per marker window, audits world UI and the 4:5 and 2:3 portraits, and returns about 1.5 KB. |
 | `play_gate.py` | Autonomous S7 gate for the model and animation: reads each phase's record and probe JSON and writes one PASS or FAIL JSON per pet. Limits come from the settings `gate` block or the defaults. Cast results, if given, are information only. |
-| `upload_batch.js` | S8 restricted uploads with receipts in `../species/<ID>-batch-receipts.json`. `--dry` lists what would upload. |
-| `cloud_plan.py` | Writes the scoped `request_cloud_turn` plan for the batch. |
+| `studs_glb.py` | Blender: turns convert_rig's game-rig GLB into the stud-scale, -Y-facing GLB the cloud rig is built from. |
+| `upload_batch.js` | S8 restricted uploads (the stud-scale rig as `RigStuds`, plus the three maps) with receipts in `../species/<ID>-batch-receipts.json`. `--dry` lists what would upload. |
+| `make_cloud_args.py` | Writes a group's `request_cloud_turn` args (rigs, profile rows, catalog lines), a scoped rollback plan per pet, `rehearse.luau` and the Play-check files. At most 10 pets. |
+| `rig_build.luau` | The cloud rig builder that `make_cloud_args.py` embeds: keeps the imported bones, recreates dropped sockets, adds maps, anchors and the AnimationController. |
+| `write_rig_rbxmx.py` | Writes each checkout rig `.rbxmx` and its `code.project.json` mapping from the review rig plus the rehearsal, matching the cloud build. |
+| `run_luau.py` | Runs a Luau file in your private copy, or as a main-place Play probe under a held turn, through the bridge's guards; the result goes to a file. |
+| `main_play_check.luau` | Template for the main-place Play check: seeds each pet in turn, then reports spawn, moving bones, hover height and hidden block art per pet. |
+| `cloud_plan.py` | Superseded by `make_cloud_args.py` (kept for the S8 history). |
 
 ## Runner checklist
 
@@ -51,7 +57,7 @@ In supervised mode, stop at each owner gate. In [autonomous mode](../../../refer
    - **Repeat** for `recovery`. The `casts` phase is optional in autonomous mode. Abilities belong to the ability overhaul, so their result is information only and never fails the pet.
    - **Then run** `python tools/pet_forge/batch/play_gate.py settings/<ID>.json --move … --recovery … [--casts …] --out pet-forge/<ID>/play/play-gate.json`.
    - **Send the coordinator** the `PLAY_GATE` line and the contact sheet path.
-9. **S8 ship.** Run `upload_batch.js` per pet, then `cloud_plan.py`. Fill the fingerprints and call `request_cloud_turn`, then `wait_for_turn` and `integrate_cloud_change`. Verify in a fresh main-place Play. Publishing only on the owner's explicit go.
+9. **S8 ship.** Follow [Cloud integration](../../../reference-analysis/build/production/pet-batch-autonomous-prompt.md#cloud-integration): `studs_glb.py` and `upload_batch.js` per pet, then `make_cloud_args.py`, the rehearsal with `run_luau.py`, `write_rig_rbxmx.py` and `gate.py checkout`, then the cloud turn and the main-place Play check. Publishing only on the owner's explicit go.
 10. **S9.** Update the ledgers and the [Pet Completion Tracker](https://claude.ai/artifact/FhLH7vEeyHHTyaKHzQeLzE) (Claude Docs Sheets connector), run `close_private_test` (Don't Save), then `finish_task`.
 
 ## S0 kit sheets runbook

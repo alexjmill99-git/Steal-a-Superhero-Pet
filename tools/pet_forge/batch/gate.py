@@ -3,6 +3,7 @@
 python tools/pet_forge/batch/gate.py sheet --id S13 --manifest <kit manifest.json>
 python tools/pet_forge/batch/gate.py mesh  --id S13 --qa <silhouette-qa.json> --limbs <limb-check.json>
 python tools/pet_forge/batch/gate.py rig   --id S13 --convert <convert-report.json> --deform <deform.json> [--deform ...]
+python tools/pet_forge/batch/gate.py checkout --id S13     (after writing any rig or mapping to the checkout)
 
 Encodes the rulings the coordinator used to give by message (29 Nov 2026 template pilots):
 
@@ -16,6 +17,10 @@ Encodes the rulings the coordinator used to give by message (29 Nov 2026 templat
                 bones+sockets, a pose with missing bones, p99 stretch > 1.7 or > 2% of edges
                 past +-50% at any extreme or cast pose
          DEVIATION  unweighted vertices, or flipped triangles above 0.5% at a pose
+  checkout FAIL a *Rig mapping in code.project.json that is not a text .rbxmx, a mapped .rbxmx
+                that is not valid XML or writes WorldPivotData as anything but
+                OptionalCoordinateFrame, or `rojo build default.project.json` failing. These
+                broke every agent's private build twice in the template pilot.
 
 PASS and DEVIATION exit 0 (carry on, no coordinator round trip). FAIL exits 2: stop spending,
 mark the pet fail_needs_owner, and tell the coordinator. `--owner-override "<owner's exact
@@ -27,7 +32,8 @@ The mesh limb file is written by the worker after counting by eye (README#limb-c
   {"matches_card": true, "rump_face": false, "counts": {"top": {...}, "underside": {...}, ...},
    "foot_slice": {"height_frac": 0.06, "toe_groups": 4}}
 """
-import argparse, json, sys
+import argparse, json, re, subprocess, sys, tempfile
+import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -36,6 +42,7 @@ import status  # noqa: E402
 
 GATE_IOU, P99_MAX, EDGES_MAX, REST_MAX, BONES_MAX, FLIP_SHARE = 0.85, 1.7, 2.0, 1e-5, 26, 0.005
 WORK = Path("D:/Roblox/SuperheroPets/pet-forge")
+REPO = Path(__file__).resolve().parents[3]
 
 
 def read(path):
@@ -127,9 +134,49 @@ def rig(a):
     return fails, devs, nums
 
 
+def checkout(a):
+    fails, devs, nums = [], [], {}
+    project = json.loads((REPO / "code.project.json").read_text(encoding="utf-8"))
+    maps = []
+
+    def walk(node, name=""):
+        if isinstance(node, dict):
+            if "$path" in node:
+                maps.append((name, node["$path"]))
+            for k, v in node.items():
+                if not k.startswith("$"):
+                    walk(v, k)
+    walk(project)
+    rigs = [(n, p) for n, p in maps if n.endswith("Rig")]
+    nums["rig_mappings"] = len(rigs)
+    for n, p in rigs:
+        f = REPO / p
+        if not p.endswith(".rbxmx"):
+            fails.append(f"{n} maps {p}: rigs must be text .rbxmx")
+            continue
+        if not f.exists():
+            fails.append(f"{n} maps missing file {p}")
+            continue
+        text = f.read_text(encoding="utf-8")
+        try:
+            ET.fromstring(text)
+        except ET.ParseError as e:
+            fails.append(f"{p} is not valid XML ({e})")
+            continue
+        bad = re.findall(r'<(\w+) name="WorldPivotData"', text)
+        if any(t != "OptionalCoordinateFrame" for t in bad):
+            fails.append(f"{p} writes WorldPivotData as {sorted(set(bad))}; use OptionalCoordinateFrame")
+    with tempfile.TemporaryDirectory() as tmp:
+        r = subprocess.run(["rojo", "build", "default.project.json", "-o", str(Path(tmp) / "check.rbxl")],
+                           cwd=REPO, capture_output=True, text=True)
+    if r.returncode:
+        fails.append("rojo build default.project.json failed: " + (r.stderr or r.stdout).strip()[-400:])
+    return fails, devs, nums
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=("sheet", "mesh", "rig"))
+    ap.add_argument("stage", choices=("sheet", "mesh", "rig", "checkout"))
     ap.add_argument("--id", required=True)
     ap.add_argument("--manifest")
     ap.add_argument("--qa")
@@ -139,11 +186,11 @@ def main():
     ap.add_argument("--owner-override", help="the owner's exact words, only when the owner said so directly")
     ap.add_argument("--no-ledger", action="store_true", help="print only; do not write gates.json or the status ledger")
     a = ap.parse_args()
-    need = {"sheet": ["manifest"], "mesh": ["qa"], "rig": ["convert"]}[a.stage]
+    need = {"sheet": ["manifest"], "mesh": ["qa"], "rig": ["convert"], "checkout": []}[a.stage]
     for k in need:
         if not getattr(a, k):
             ap.error(f"{a.stage} needs --{k}")
-    fails, devs, nums = {"sheet": sheet, "mesh": mesh, "rig": rig}[a.stage](a)
+    fails, devs, nums = {"sheet": sheet, "mesh": mesh, "rig": rig, "checkout": checkout}[a.stage](a)
     verdict = "FAIL" if fails else ("DEVIATION" if devs else "PASS")
     if fails and a.owner_override:
         devs = [f"owner override of: {f}" for f in fails] + devs

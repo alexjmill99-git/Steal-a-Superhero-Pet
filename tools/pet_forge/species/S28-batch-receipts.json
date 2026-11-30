@@ -1,0 +1,31 @@
+{
+  "RigStuds": {
+    "hash": "2ce91d39eb474f9310162ce3991ba0a700bfe4219a514ade00ee332fc6011d2d",
+    "file": "D:/Roblox/SuperheroPets/pet-forge/S28/cloud/Inkwake-game-rig-studs.glb",
+    "note": "convert_rig game rig (body v2), turned snout +X -> -Y and scaled x6 to studs so the skinned bind pose matches the stud-space bones",
+    "operation": "operations/577248f7-ea77-4824-b1fa-b3cb8c0f0e3a",
+    "at": "2026-11-29T23:52:00.934Z",
+    "assetId": "109041834537568"
+  },
+  "Color": {
+    "hash": "bdf27fa827575c29dc448622221b2742c51625fe323baf7d256f710984645bd0",
+    "file": "D:/Roblox/SuperheroPets/pet-forge/S28/blender/tex-v2/stud-finish/Inkwake-BaseColor.png",
+    "operation": "operations/174a466f-d695-4103-b311-34acd4d6d697",
+    "at": "2026-11-29T23:52:13.247Z",
+    "assetId": "83692174055713"
+  },
+  "Normal": {
+    "hash": "679f6be91287f9c4cbb49f1e97619e9c0cb78aa9b41e25d68b6de62647814ffc",
+    "file": "D:/Roblox/SuperheroPets/pet-forge/S28/blender/tex-v2/stud-finish/Inkwake-Normal.png",
+    "operation": "operations/62c8b02a-bfe3-41e9-ac58-49d2b08a462c",
+    "at": "2026-11-29T23:52:16.470Z",
+    "assetId": "80262225158368"
+  },
+  "Roughness": {
+    "hash": "c5f3386d87c1f2e12b199302db16eeafb8e9b99a51d2481f746d540e09164d29",
+    "file": "D:/Roblox/SuperheroPets/pet-forge/S28/blender/tex-v2/stud-finish/Inkwake-Roughness.png",
+    "operation": "operations/f59fb027-2938-4b2a-b4cf-e6490dfd381e",
+    "at": "2026-11-29T23:52:18.488Z",
+    "assetId": "90135864593365"
+  }
+}
