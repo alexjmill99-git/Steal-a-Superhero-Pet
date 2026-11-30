@@ -9,7 +9,7 @@
 
 Train your hero's Power and fight through World 1's zones and guardians. Steal sealed packs from the bosses, then carry them home past the exits while they're still at risk. Open them to collect superpowered creatures that fight at your side and earn cash in your pen.
 
-This repository is a showcase rather than a buildable checkout. It holds the game's Luau source and the tooling that generated its creatures, effects and world art. It also holds the design documents the agents worked from and **AgentBridge**, the coordination layer that let up to 19 Claude, Codex and GPT agents work on one live Roblox place at once. Some heavy binaries and capture evidence are left out; [the omissions are listed below](#what-is-not-in-this-repository).
+This repository is a showcase rather than a buildable checkout. It holds the game's Luau source and the tooling that generated its creatures, effects and world art. It also holds the design documents the agents worked from and **AgentBridge**, the coordination layer that let up to 19 Claude, Codex and GPT agents work on one live Roblox place at once. Some files are left out of this showcase.
 
 | | |
 | --- | --- |
@@ -143,13 +143,13 @@ Every pet goes through the same gated pipeline. Agents run it end to end. The Tr
 
 **From Tripo rig to game skeleton.** Tripo's clay mesh, part segmentation and auto-rig, then the converted body-plan skeleton with its skin regions.
 
-**When Tripo gets the anatomy wrong.** Silhouette scores can't count limbs, so a mesh with an extra, missing or merged limb fails the limb gate. Agents then rebuild the faulty parts in Blender rather than paying for another generation, and the rebuilt mesh goes back through every gate. Inkwake's v2 body was built this way: 14,584 triangles, all eight arms counted from both the top and the underside, and no extra Tripo credits.
+### When Tripo gets the anatomy wrong: Inkwake
 
-<img src="docs/media/blender-rebuild-inkwake.jpg" alt="Inkwake v2, rebuilt in Blender: nine clay views above nine colour views" width="100%">
+Inkwake is an octopus, so its species card calls for eight arms. In its kit sheet's side views, the near and far arms overlap and read as extra arms, and Tripo built a mesh with about 14. Silhouette IoU can't count limbs, so the mesh still passed in two of its four views. The clay limb count caught it, and the mesh was rejected before any texture or rig spend.
 
-### Batch results, 29 November 2026
+Rather than pay for another generation, an agent rebuilt the body in Blender from octopus anatomy references. It set the arms in four pairs on the diagonals so that no two stack in any view, and built each arm as one tube with a single root and tip. The rebuilt body has 14,584 triangles and counts eight arms from both the top and the underside. The owner accepted its lower silhouette scores (0.74–0.77), since the kit's own profiles implied the extra arms. It then went on through studs, rig and pose checks with no further Tripo credits.
 
-Thirteen pets went through the autonomous batch, with a coordinator dispatching Sonnet workers, one per body-plan family. Eleven passed every gate and are live in the main cloud place. The other two are being remodelled in Blender. The batch spent **1,790 Tripo credits**, about 138 per pet, including approved second meshes. Eight of the batch pets appear in the image at the top of this page.
+<img src="docs/media/inkwake-before-after.jpg" alt="Inkwake before and after. Top row: the Tripo clay mesh from the top, three-quarter and underside, with about 14 arms. Bottom row: the Blender rebuild from the same angles, with eight arms each drawn in its own colour, and the painted model" width="100%">
 
 ---
 
@@ -245,12 +245,7 @@ docs/            README media and the original developer notes
 
 ## What is not in this repository
 
-This is a showcase, so some material stays local. Some design-doc links point at these files and won't resolve on GitHub.
-
-- **Gameplay recordings** (about 9.6 GB of reference and pet footage), plus most capture evidence: Studio screenshots, Play recordings, comparison sheets and HTML review galleries. A few early reference frames remain from the first commit.
-- **Generated binaries**: Roblox place files, the generated world model, FBX, GLB and Blend meshes, textures and flipbook sheets, the Unreal project content (~256 MB of Niagara assets) and the Wally packages.
-- **Promotional art sources**, apart from the images in `docs/media`.
-- **Credentials.** Open Cloud keys are read from the environment or a gitignored `.env.local` and are never committed. The bridge's local auth token stays in `.tmp/`.
+Some files are omitted from this showcase, so a few links in the design docs won't resolve on GitHub.
 
 The original developer guide, with build commands, Rojo projects and the Blender geometry budgets, is in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
