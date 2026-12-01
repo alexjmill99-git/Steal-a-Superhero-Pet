@@ -38,6 +38,38 @@ Tools for the [ten-pet batch pipeline](../../../reference-analysis/build/product
 | `main_play_check.luau` | Template for the main-place Play check: seeds each pet in turn, then reports spawn, moving bones, hover height and hidden block art per pet. |
 | `cloud_plan.py` | Superseded by `make_cloud_args.py` (kept for the S8 history). |
 
+### Stage commands
+
+`stage.py` runs each S2–S6 step of one pet as one command, filling every path and number from the settings file, and prints a few lines (full reports go to disk). It replaces the per-pet helper scripts of b03–b05; do not write or copy helper scripts for these jobs, and add a missing capability here instead. `python tools/pet_forge/batch/stage.py -h` lists the options. It re-runs itself under `uv` when numpy is missing. `PET_FORGE_REPO=<checkout>` points it at another checkout's settings and tools.
+
+| File | Job |
+| --- | --- |
+| `stage.py` | `unzip`, `glb`, `mesh`, `stray`, `init`, `settings`, `surface`, `studs`, `fix`, `rig`, `deform`, `gait`, `views`, `weights`, `gaps`, `contact` (one pet, one stage). |
+| `receipt.py` | The pet's paid-call ledger `../species/<ID>-receipts.json`: `mesh` logs the S2 entry before submit (swapped slot mapping, sha256, muzzle direction, kit `limb_check`, refuses without it), `add`, `set <key or #n>`, `show`. Recomputes `spent` and warns past the cap. |
+| `blender_ops.py` | Blender side of `stage.py`: clay and foot slices, surface npz, stray deletion, the free rig fixes, deform attribution, textured, weight and see-through renders, rig arrays. |
+| `gait.py` | Foot heights over the travel cycle (`quadruped_jointed`, `sprawler`, `hexapod` replicas) and the recovery pose (any kind), with the quadruped_jointed key search. |
+| `contact_sheet.py` | The S7 contact sheet from the saved Play phases (`stage.py contact`). |
+
+**Free rig fixes as data.** List the fixes in `rig.fixes`, keep Tripo's file in `rig.tripo_rigged_raw`, and `stage.py rig` (or `fix`) rebuilds `rig.tripo_rigged` from them every time. Each fix asserts that the surface fingerprint is unchanged and writes `fixN-<op>-report.json` beside the output.
+
+| `op` | Parameters | Precedent |
+| --- | --- | --- |
+| `mirror_limb` | `root`, `good` (the complete chain), `stub` (bones to remove), `twin` {bone: twin}, `lateral` (1 for front ±X), `prefix` | S04, S08, S14, S20 hind leg |
+| `smooth` | `bones` (game names, `{S}` allowed), `iterations`, `lambda` (0.5), optional `split` {`a`, `b`, `y0`, `y1`, `sharpen`} | S08, S10, S19, S20 |
+| `move_pivot` | `pairs` [[bone, toward bone]], `t` | S08, S20 shoulders |
+| `shells_to_bone` | `targets` ["Wing{S}", "Wrist{S}"], `left_x_sign` (avian −1), `min_x` studs, `keep` | S24 wing shells |
+
+Every op also takes `all_influences` (default true; S20's mirror used false, glTF's four strongest). S20's recorded chain:
+`[{"op": "mirror_limb", "root": "tripo::0_Left_Limb_0", "good": ["tripo::0_Left_Limb_1", "tripo::0_Left_Limb_2", "tripo::0_Left_Limb_3"], "stub": ["bone_19"], "twin": {"bone_11": "bone_15", "bone_12": "bone_16", "bone_13": "bone_17", "bone_14": "bone_18"}, "prefix": "fix::0_MirrorY_Limb_", "all_influences": false}, {"op": "smooth", "bones": ["Body", "Front{S}", "FrontLower{S}"], "iterations": 25}, {"op": "move_pivot", "pairs": [["bone_11", "bone_12"], ["bone_15", "bone_16"]], "t": 0.65}]`
+
+**Regression (1 Dec 2026, headless, no credits, no Studio).** Run from scratch on the finished S20 (quadruped_jointed) and S24 (bird), the commands reproduced their records:
+- `mesh` gave identical IoU and aspect errors and the same `gate.py mesh` verdicts (S20 PASS, S24 DEVIATION on front/back aspect), and identical foot slices.
+- `stray` gave the same deleted part and report.
+- `surface` gave the same bake npz arrays, and `studs` gave byte-identical maps.
+- `rig` (fix chain, convert, deform) gave the same joints, mapping and every deform number in both files, and the same `gate.py rig` verdicts (S20 DEVIATION with recovery p99 1.624 / 1.684%, S24 PASS with flap up 1.36).
+- `gait` gave S20's recorded hoof heights, both its tuned keys and the template defaults.
+- `init` gave the recorded `studs_per_unit` (8.0 and 7.1602).
+
 ## Runner checklist
 
 In supervised mode, stop at each owner gate. In [autonomous mode](../../../reference-analysis/build/production/pet-batch-pipeline.md#autonomous-mode) (owner decision, 29 November 2026), the coordinator replaces steps 2, 4 and 8 with the automated gates there. Use no Chrome. Return your status block to the coordinator rather than stopping. Record every paid call (task id, idempotency key, quote, charge) in the species ledger. Standing budget: 130 credits per pet, once (100 mesh, 10 texture, 20 rig); a failed gate is FAIL, needs owner intervention, with no further spend.
@@ -45,11 +77,16 @@ In supervised mode, stop at each owner gate. In [autonomous mode](../../../refer
 0. **S0 kits.** `python tools/pet_forge/batch/generate_sheets.py settings/S01.json … --parallel 5 --report <out.json>`. It writes each attempt (`turnaround_prompt.py`), runs `codex exec` headless, repacks the sheet (`repack_sheet.py`), runs `check_views.py`, and retries as fresh generations with measured fixes. Up to four sheets per pet, then the best one is selected (best of four). Only a pet whose best sheet is past the tolerance is FAIL, needs owner intervention. Read the report JSON, not the images. See [S0 kit sheets runbook](#s0-kit-sheets-runbook).
 1. **Inputs.** Ten settings files, ten kits passing `check_views.py`, a template per topology, the approved budget and cast definitions. Missing template: build it first as a one-pet pilot.
 2. **S1 gate.** `grid.py images` of the ten sheets, plus the budget, in one message.
-3. **S2 mesh.** For each pet: upload the four views and call `tripo_multiview_to_model` with `smart_mesh`, `Nexus-v2.0-20260801`, `quad: true`, `face_limit: 5000` and `texture: false`. Pass **`right.png` as `left` and `left.png` as `right`**, and log the mapping and file hashes first. Run `silhouette_qa.py` on the downloaded GLB.
+3. **S2 mesh.** For each pet: upload the four views and call `tripo_multiview_to_model` with `smart_mesh`, `Nexus-v2.0-20260801`, `quad: true`, `face_limit: 5000` and `texture: false`. Pass **`right.png` as `left` and `left.png` as `right`**, and log the mapping and file hashes first with `receipt.py mesh <ID> --batch <b>`. Fill the task id and charge with `receipt.py set <ID> <key> '{...}'`. Extract the download with `stage.py unzip`. Then run `stage.py mesh <ID> --glb <mesh.glb>`, which runs `silhouette_qa.py`, the clay limb renders and the foot slices. Count the limbs, write `qa/limb-check.json`, and re-run with `--limbs qa/limb-check.json` for `gate.py mesh`. Use `stage.py stray` when the QA reports a detached sliver part.
 4. **S3 gate.** `grid.py qa` of all ten. A view below 0.85 gets one free Chrome Retry Selection, or the pet is held.
-5. **S4.** Run the MCP texture at 2K with lighting removed, then export the FBX. Run `read_surface.py` and `bake_studs.py settings/<ID>.json`. Rig with `tripo_rig_model` (`topology` from the settings), download the rigged GLB to `rig.tripo_rigged`, then run `$B -b --python-exit-code 2 -P convert_rig.py -- settings/<ID>.json`. It must print `sides ok True` and a rest error near zero. Then run `deform_check.py` on `<Name>-game-rig.glb`.
-6. **S5, same pass as S4.** Configure the species animation before the pet leaves the rig step: fill `motion` (idle, gait, both turns, Recovery, one distinct performance per cast slot on the server clock), run `make_profiles.py` and `deform_check.py` at the extremes. A failure is FAIL, needs owner intervention.
-7. **S6.** Run `prepare_private.py <dest> --settings ... --rigs ...`. Run `python tools/studio_capacity.py` and launch only on `OPEN`; follow [AGENTS.md](../../../AGENTS.md#parallel-studio-testing-and-main-place-integration) on `REUSE` or `WAIT`. Then call `open_private_test(source_root=<dest>)` with the worker's one agent ID and start Play. Run `play_camera.luau` on the Client. For each pet, record the `move`, `recovery` and `casts` phases of `play_record.luau`, one video each, because capture stops at 30 s. Repeat `casts` until every slot has released. Build a contact sheet per pet from the marker and release times (manifest `creation_timestamp_ms` is the video's zero).
+5. **S4.** Run the MCP texture at 2K with lighting removed, then export the FBX. Record each paid call with `receipt.py add`.
+   - Run `stage.py init <ID> --work <textured dir> --fit y=<studs>`. It finds the FBX and basecolor, reads the surface and writes `studs_per_unit` and the path blocks.
+   - Write your judgment (fit note, palette, `studs.colour` and regions, sockets, anchors, regions) as one JSON fragment and run `stage.py settings <ID> merge <fragment.json>`.
+   - Run `stage.py studs <ID>`, and optionally `stage.py views <ID>` for textured renders.
+   - Rig with `tripo_rig_model` (`topology` from the settings) and download the rigged file to `rig.tripo_rigged`, or to `rig.tripo_rigged_raw` when `rig.fixes` will be used. Then run `stage.py rig <ID> --gate`: fix chain, `convert_rig.py`, deform at the template extremes and cast poses, and `gate.py rig`.
+   - It must print `sides ok True` and a rest error near zero. A pose over the limits is broken down by bone pair (`EXPLAIN`). Answer that with a free fix in `rig.fixes` and re-run. `stage.py weights` and `stage.py gaps` show the skin and any see-through.
+6. **S5, same pass as S4.** Configure the species animation before the pet leaves the rig step: fill `motion` (idle, gait, both turns, Recovery, one distinct performance per cast slot on the server clock) through `stage.py settings <ID> merge`. Check the feet with `stage.py gait <ID>` (`--search` tunes quadruped_jointed keys, `--write` stores them). Then run `stage.py deform <ID> --only casts` and `make_profiles.py`. A failure is FAIL, needs owner intervention.
+7. **S6.** Run `prepare_private.py <dest> --settings ... --rigs ...`. Run `python tools/studio_capacity.py` and launch only on `OPEN`; follow [AGENTS.md](../../../AGENTS.md#parallel-studio-testing-and-main-place-integration) on `REUSE` or `WAIT`. Then call `open_private_test(source_root=<dest>)` with the worker's one agent ID and start Play. Run `play_camera.luau` on the Client. For each pet, record the `move`, `recovery` and `casts` phases of `play_record.luau`, one video each, because capture stops at 30 s. Repeat `casts` until every slot has released. Copy each clip folder to `pet-forge/<ID>/play/<phase>/` right after capture. Build the contact sheet with `stage.py contact <ID>`, which picks frames by marker and release time (the manifest's `creation_timestamp_ms` is the video's zero).
 8. **S7 gate.** Supervised mode: one grid and the recordings for the owner. Autonomous mode: run the Play gate on every phase. Call `close_private_test` as soon as the recordings are saved, whatever the verdict.
    - **Client, first:** `require(game.ReplicatedStorage.Shared.BatchReview.PlayProbe)({ species = "<ID>" })`.
    - **Server, then:** `require(game.ReplicatedStorage.Shared.BatchReview.PlayRecord)({ species = "<ID>", phase = "move" })`. Poll `BatchRecordState` until it reads `done`.
