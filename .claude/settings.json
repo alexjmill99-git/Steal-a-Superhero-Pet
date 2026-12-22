@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__computer-use__.*|mcp__claude-in-chrome__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/tools/agent_bridge/agent_bridge/pc_switch.py\" hook || exit 0",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -96,6 +96,10 @@ Request `studio:control` only when commands for the shared window are ready. Wai
 
 As soon as the sequence finishes, stop your shared Play session, remove your probes and release with a short handoff note. Release before coding, reviewing captures, waiting or switching tasks. If another session is queued, finish cleanup and requeue at the back for further commands. Cancel your queued turn if you switch to private testing or are no longer ready. Continue independent work while others use the game. Run `close_private_test` and then `finish_task`. For interrupted work, report the blocked or cancelled outcome and the remaining work.
 
+## When the owner is using the PC
+
+The owner has an "I'm using the PC" tray switch (owner request, 22 Dec 2026). Before driving the desktop mouse or keyboard, bringing a window forward or using the owner's Chrome, run `python tools/agent_bridge/agent_bridge/pc_switch.py status`. While it prints `on`, hold those steps, including through scripts, and continue work that does not need the desktop. Run the same script with `wait` to resume when it turns off. Never quit or toggle the switch. Keep private Studio copies hidden, including while recording. [Switch details](tools/agent_bridge/docs/technical-reference.md#im-using-the-pc-switch)
+
 ## Scratch files
 
 Save temporary files, extracted video frames, contact sheets, Studio screenshots and other generated images under `D:\Roblox\SuperheroPets\`, outside this repository. Do not write them to `.tmp/` or anywhere else in the checkout. `tools/reference_frames/refshot.py` already writes to `D:\Roblox\SuperheroPets\ref\`. An image worth keeping as evidence is copied into `reference-analysis/evidence/` deliberately, with a line in that folder's README.

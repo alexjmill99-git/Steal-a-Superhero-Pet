@@ -27,6 +27,10 @@ How to keep `screen_capture` and `video_capture` working when many Studio window
 
 The following were ruled out. A covered window, an unfocused window and a hidden window all capture correctly. C: has enough free space (about 195 GB; `NoSpaceOnDevice` only appeared at 3.8 GB). The capture folder is writable. The shared MCP hub on `127.0.0.1:13469`, run by the oldest `StudioMCP.exe`, relays all sessions correctly. Restarting the proxy would not help, and it would disconnect every agent.
 
+## Bridge copies stay hidden
+
+`open_private_test` hides its Studio window from launch (2026-12-22). Tested hidden: 60 FPS in Play and 30 FPS recordings with 0 drops. Do not un-minimize or show a bridge copy to record it. [Details and the `show` command](../agent_bridge/docs/technical-reference.md#background-studio-windows)
+
 ## Procedure
 
 1. The display setting above already keeps the display awake. If that setting is ever reverted, or on another machine, use the helper below. It holds a display-required power request. It changes no settings and is released when it exits (default 60 minutes). It does not prevent a manual lock or a closed lid.
