@@ -204,13 +204,6 @@ kit("S34", "Head", true, "303552", "619CB2", "C9FFF4", {
 	{ "BeaconArray", "Mast", "Cross", 8, 5.49, 3.09 },
 })
 
-kit("S35", "Head", true, "283B5B", "789FC5", "E7F7FC", {
-	{ "DialChip", "Fragment", "Rake", 5, 1.23, 1.50 },
-	{ "Snowclock", "Ring", "Orbit", 7, 2.24, 1.84 },
-	{ "QuarterTurn", "Floe", "Pitch", 6, 1.91, 3.31 },
-	{ "PausedWinter", "Floe", "Pause", 6, 2.91, 3.48 },
-	{ "LastHour", "Ring", "Stagger", 10, 4.21, 2.87 },
-})
 
 kit("S36", "LegR", false, "55403C", "C1895F", "F4D193", {
 	{ "SpurKick", "Ridge", "Whip", 3, 0.84, 1.93 },

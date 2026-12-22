@@ -5,7 +5,7 @@ local sheets = {
 	{ image = "rbxassetid://73310586910334", keys = { "S39", "S40", "S34", "S38", "S50", "Canopy Signal" } },
 	{ image = "rbxassetid://74492043385346", keys = { "S26", "S36", "S30", "S31", "S54", "Weatherfront" } },
 	{ image = "rbxassetid://71318936549140", keys = { "S42", "S45", "S43", "S44", "S56", "Night Sky" } },
-	{ image = "rbxassetid://109500503799548", keys = { "E01", "E02", "E03", "E04", "E05", "E06" } },
+	{ image = "rbxassetid://99870279657217", keys = { "E01", "E02", "E03", "E04", "E05", "E06" } }, -- 12 Dec: E02 cell regenerated with the kit's mortar-amber core light (was 109500503799548)
 }
 local tiles: { [string]: {image: string, offset: Vector2} } = {}
 for _, sheet in sheets do

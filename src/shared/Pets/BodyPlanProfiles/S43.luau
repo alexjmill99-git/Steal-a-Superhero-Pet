@@ -1,0 +1,243 @@
+return {
+	kind = "quadruped_jointed",
+	note = "Batch b05. Minimal distinct cast entries only (abilities belong to the ability overhaul). The marked left foreleg (the wrist beside the eclipse mark) leads the claw and shoulder casts; the thick tail counterweights. Poses stay inside the template deform extremes.",
+	lead_joint = "FrontL",
+	cycle = {
+		idle_s = 0.85,
+		travel_s = 0.55,
+	},
+	breath = {
+		amp = 0.03,
+		period_s = 2.6,
+	},
+	bob = {
+		travel = 0.05,
+	},
+	gait = {
+		front_swing_deg = 14.0,
+		hind_swing_deg = 12.0,
+		front_lower_flex_deg = 10.0,
+		front_paw_flex_deg = 0.0,
+		front_toe_off_deg = 0.0,
+		hind_lower_flex_deg = -12.5,
+		hind_paw_flex_deg = 0.0,
+		hind_toe_off_deg = 0.0,
+		front_stance_comp = 0.8,
+		hind_stance_comp = 1.0,
+		paw_flat = 1.0,
+	},
+	gait_note = "Paw-height sweep (pet-forge/S43/motion/gait-14-12.json, S21/scripts/gait_sweep.py on S43/rig.npz, bob 0.05, swing 14/12, paw_flat 1.0): template defaults left hind swinging paws +0.19..+0.59 and planted paws -0.07..+0.17; the tuned keys keep swinging paws +0.05..+0.16 and planted paws 0.00..+0.08 studs above the floor.",
+	secondary = { {
+			bone = "Body",
+			angles = { 0, 0, 2.5 },
+			source = "stride",
+			mirror = false,
+		}, {
+			bone = "Head",
+			angles = { 3, 0, 0 },
+			source = "listen",
+		}, {
+			bone = "Head",
+			angles = { 0, 3, 0 },
+			source = "step",
+			mirror = false,
+		}, {
+			bone = "Head",
+			angles = { -4, 0, 0 },
+			source = "travel",
+		}, {
+			bone = "TailBase",
+			angles = { 0, 10, 0 },
+			source = "step",
+			mirror = false,
+		}, {
+			bone = "TailArc",
+			angles = { 0, 8, 0 },
+			source = "step",
+			mirror = false,
+		}, {
+			bone = "TailTip",
+			angles = { 0, 10, 0 },
+			source = "step",
+			mirror = false,
+		}, {
+			bone = "TailBase",
+			angles = { 8, 0, 0 },
+			source = "listen",
+		}, {
+			bone = "TailBase",
+			angles = { -6, 0, 0 },
+			source = "travel",
+		}, {
+			bone = "TailTip",
+			angles = { 6, 0, 0 },
+			source = "listen",
+		} },
+	secondary_note = "A confident stalking walk: the head stays high and level, the thick tail sways as a slow counterweight. The tail tip curls over a little behind the arc.",
+	turn = {
+		style = "head_first",
+		full_rate = 2.6,
+		lean_deg = 7,
+		head_lead_deg = 18,
+		tail_counter_deg = 14,
+	},
+	idle_accent = {
+		name = "eclipse paw raise",
+		period_s = 6.0,
+		delay_s = 2.5,
+		duration_s = 1.5,
+		pose = {
+			Head = { -6, -12, 0 },
+			FrontL = { 20, 0, 0 },
+			FrontLowerL = { 18, 0, 0 },
+			FrontPawL = { -28, 0, 0 },
+			TailBase = { 0, 14, 0 },
+		},
+	},
+	recovery = {
+		body_drop = 1.0,
+		breath_amp = 0.03,
+		breath_period_s = 3.2,
+		pose = {
+			Head = { -6, 10, 0 },
+			["Front{S}"] = { 35, 0, 0 },
+			["FrontLower{S}"] = { 25, 0, 0 },
+			["FrontPaw{S}"] = { -60, 0, 0 },
+			["HindLower{S}"] = { -55, 0, 0 },
+			["HindPaw{S}"] = { 55, 0, 0 },
+			TailBase = { 8, 10, 0 },
+		},
+		note = "recovery_search (S21/scripts/recovery_search.py on S43/rig.npz, drop 1.0): paws -0.01..-0.00 studs, belly 0.71 above the floor",
+	},
+	casts = {
+		S43EclipseClaw = {
+			slot = 1,
+			lead = "FrontL",
+			socket = "CastOrigin",
+			timing = {
+				clock = "server",
+				note = "the marked left shoulder rolls toward the viewer and the wrist rakes a crescent across the fan",
+			},
+			windup = {
+				FrontL = { 22, 0, -14 },
+				FrontLowerL = { 18, 0, 0 },
+				Head = { -4, 12, 0 },
+				Body = { 0, 8, 0 },
+			},
+			follow = {
+				FrontL = { 28, 0, 14 },
+				FrontPawL = { -14, 0, 0 },
+				Head = { -6, -12, 0 },
+				Body = { 0, -8, 0 },
+			},
+			body = {
+				windup = { 0, -0.06, 0.12 },
+				follow = { 0, -0.08, -0.28 },
+			},
+		},
+		S43CrescentFall = {
+			slot = 2,
+			lead = "FrontL",
+			socket = "CastOrigin",
+			timing = {
+				clock = "server",
+				note = "the shoulder marking turns toward the imagined light as the wrist rolls over it",
+			},
+			windup = {
+				Body = { 0, 0, 6 },
+				FrontL = { -10, 0, -18 },
+				Head = { 4, -10, 0 },
+			},
+			follow = {
+				Body = { 0, 0, -4 },
+				FrontL = { 20, 0, 10 },
+				FrontLowerL = { 10, 0, 0 },
+				Head = { -6, 8, 0 },
+				TailBase = { 0, -12, 0 },
+			},
+			body = {
+				windup = { 0, -0.1, 0.04 },
+				follow = { 0, 0.04, -0.12 },
+			},
+		},
+		S43UmbraEdge = {
+			slot = 3,
+			lead = "FrontL",
+			socket = "CastOrigin",
+			timing = {
+				clock = "server",
+				note = "drops the shoulders and drives a long shadow edge down the lane",
+			},
+			windup = {
+				Head = { 8, 0, 0 },
+				["Front{S}"] = { 10, 0, 0 },
+				Body = { 4, 0, 0 },
+				TailBase = { -10, 0, 0 },
+			},
+			follow = {
+				["Front{S}"] = { -10, 0, 0 },
+				Body = { -5, 0, 0 },
+				Head = { -8, 0, 0 },
+				TailBase = { 10, 0, 0 },
+			},
+			body = {
+				windup = { 0, -0.08, 0.1 },
+				follow = { 0, -0.1, -0.3 },
+			},
+		},
+		S43RingContact = {
+			slot = 4,
+			lead = "FrontL",
+			socket = "CastOrigin",
+			timing = {
+				clock = "server",
+				note = "crosses both forelegs outward in turn as the two shadow discs overlap and part",
+			},
+			windup = {
+				FrontL = { -12, 0, -10 },
+				FrontR = { -12, 0, 10 },
+				Head = { 6, 0, 0 },
+			},
+			follow = {
+				["Front{S}"] = { 14, 0, 0 },
+				["FrontLower{S}"] = { 8, 0, 0 },
+				Head = { -6, 0, 0 },
+				Body = { -3, 0, 0 },
+			},
+			body = {
+				windup = { 0, -0.06, 0.06 },
+				follow = { 0, -0.08, -0.2 },
+			},
+		},
+		S43Totality = {
+			slot = 5,
+			lead = "FrontL",
+			socket = "CastOrigin",
+			timing = {
+				clock = "server",
+				note = "rises tall on straight legs as the eclipse closes, then drops and sends the bright return stroke out the left paw",
+			},
+			windup = {
+				["Front{S}"] = { 6, 0, 6 },
+				["Hind{S}"] = { -6, 0, 6 },
+				Head = { 12, 0, 0 },
+				Body = { 4, 0, 0 },
+				TailBase = { 8, 0, 0 },
+			},
+			follow = {
+				["Front{S}"] = { 8, 0, -8 },
+				["Hind{S}"] = { -8, 0, -8 },
+				Head = { -10, 0, 0 },
+				Body = { -6, 0, 0 },
+				TailBase = { -10, 0, 0 },
+				FrontL = { 26, 0, 0 },
+			},
+			body = {
+				windup = { 0, 0.14, 0.0 },
+				follow = { 0, -0.2, -0.12 },
+			},
+		},
+	},
+	drives = { "Body", "Head", "FrontL", "FrontLowerL", "FrontPawL", "FrontR", "FrontLowerR", "FrontPawR", "HindL", "HindLowerL", "HindPawL", "HindR", "HindLowerR", "HindPawR", "TailBase", "TailArc", "TailTip" },
+	rig = "EclipsaRig",
+}

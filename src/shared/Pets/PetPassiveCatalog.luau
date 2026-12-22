@@ -11,7 +11,7 @@ catalog.bands.Secret = { rank = 8, reach = 1.10, life = 0.62 }
 catalog.bands.Cosmic = { rank = 9, reach = 1.25, life = 0.70 }
 catalog.bands.Ancient = { rank = 10, reach = 1.40, life = 0.80 }
 catalog.species.F01 = { band = catalog.bands.Ancient, sheet = "rbxassetid://129413543470895", row = 0,
-    aura = "Head/Head@pair", trail = "Fore*/Wrist Coil@out" }
+    aura = "Head/Head@pair", trail = "Front*/Paw@out" }
 catalog.species.P01 = { band = catalog.bands.Legendary, sheet = "rbxassetid://121081421382560", row = 0,
     aura = "", trail = "" }
 catalog.species.P02 = { band = catalog.bands.Legendary, sheet = "rbxassetid://121081421382560", row = 512,
@@ -43,21 +43,21 @@ catalog.species.L06 = { band = catalog.bands.God, sheet = "rbxassetid://72175965
 catalog.species.L07 = { band = catalog.bands.Secret, sheet = "rbxassetid://72175965303837", row = 512,
     aura = "Ear*/Outer Ear@back", trail = "Hind*/Paw@back" }
 catalog.species.L08 = { band = catalog.bands.Ancient, sheet = "rbxassetid://121317233994428", row = 0,
-    aura = "Crest/Crest Lobe@back", trail = "Tail/Forked Tail Tip@pair" }
+    aura = "Crest/Crest Lobe@back", trail = "TailFan/Forked Tail Tip@pair" }
 catalog.species.L09 = { band = catalog.bands.Legendary, sheet = "rbxassetid://121317233994428", row = 512,
-    aura = "Body/Species Panel glacierPlate@front", trail = "Fin*/Stepped Flight Panel@out" }
+    aura = "Body/Plate@front", trail = "HindFlipper*/Tip@back" }
 catalog.species.L10 = { band = catalog.bands.Mythic, sheet = "rbxassetid://102614469238565", row = 0,
-    aura = "Fore*/Paw@top", trail = "Hind*/Paw@back" }
+    aura = "Front*/Paw@top", trail = "Hind*/Paw@back" }
 catalog.species.L11 = { band = catalog.bands.God, sheet = "rbxassetid://102614469238565", row = 512,
-    aura = "Crest/Open Crest Wire@pair", trail = "Wing*/Leading Spar@mid" }
+    aura = "Head/Open Crest Wire@pair", trail = "Wing*/Leading Spar@mid" }
 catalog.species.L12 = { band = catalog.bands.Secret, sheet = "rbxassetid://129290953804425", row = 0,
-    aura = "Head/Head@top", trail = "Tail/Forked Tail Tip@back" }
+    aura = "Head/Head@top", trail = "Fluke/Forked Tail Tip@back" }
 catalog.species.L13 = { band = catalog.bands.Cosmic, sheet = "rbxassetid://129290953804425", row = 512,
     aura = "Wing*/Leading Spar@mid", trail = "Wing*/Stepped Flight Panel@out" }
 catalog.species.L14 = { band = catalog.bands.Epic, sheet = "rbxassetid://73599030631994", row = 0,
     aura = "Body/Stepped Carapace Band@top", trail = "Body/Stepped Carapace Band@back" }
 catalog.species.L15 = { band = catalog.bands.Legendary, sheet = "rbxassetid://73599030631994", row = 512,
-    aura = "Ear*/Outer Ear@top", trail = "Fore*/Lower Limb@out" }
+    aura = "Ear*/Outer Ear@top", trail = "Front*/Lower Limb@out" }
 catalog.species.L16 = { band = catalog.bands.Mythic, sheet = "rbxassetid://77049189122024", row = 0,
     aura = "Wing*/Leading Spar@mid", trail = "Wing*/Flight Membrane@out" }
 catalog.species.L17 = { band = catalog.bands.God, sheet = "rbxassetid://77049189122024", row = 512,
@@ -71,21 +71,21 @@ catalog.species.S52 = { band = catalog.bands.Secret, sheet = "rbxassetid://13984
 catalog.species.S55 = { band = catalog.bands.Cosmic, sheet = "rbxassetid://139841530538032", row = 512,
     aura = "Fore*/Paw@out,Body/Stepped Shoulder@front", trail = "Fore*/Paw@back" }
 catalog.species.S57 = { band = catalog.bands.Ancient, sheet = "rbxassetid://76130225794503", row = 0,
-    aura = "Fore*/Braced Foreplate@out", trail = "Hind*/Paw@back" }
+    aura = "FrontLower*/Braced Foreplate@out", trail = "HindPaw*/Paw@back" }
 catalog.species.S51 = { band = catalog.bands.Ancient, sheet = "rbxassetid://76130225794503", row = 512,
     aura = "Head/Hood Edge@pair", trail = "Tail/Tail Taper@back" }
 catalog.species.S39 = { band = catalog.bands.God, sheet = "rbxassetid://114239951769861", row = 0,
     aura = "Wing*/Leading Spar@mid", trail = "Wing*/Stepped Flight Panel@out" }
 catalog.species.S40 = { band = catalog.bands.God, sheet = "rbxassetid://114239951769861", row = 512,
-    aura = "Body/Stepped Shoulder@top", trail = "Tail/Raised Tail Vane@back" }
+    aura = "Body/Stepped Shoulder@top", trail = "TailBase/Raised Tail Vane@back" }
 catalog.species.S34 = { band = catalog.bands.Secret, sheet = "rbxassetid://94966226100174", row = 0,
-    aura = "Horn*/Horn Root@top", trail = "Horn*/Horn Tip@out" }
+    aura = "Head/Horn Root@top", trail = "Head/Horn Tip@out" }
 catalog.species.S38 = { band = catalog.bands.Secret, sheet = "rbxassetid://94966226100174", row = 512,
     aura = "Body/Neck Step@front", trail = "Wing*/Stepped Flight Panel@out" }
 catalog.species.S50 = { band = catalog.bands.Cosmic, sheet = "rbxassetid://98962500467943", row = 0,
-    aura = "Horn*/Resonance Bell@out", trail = "Horn*/Antler Fork@back" }
+    aura = "Head/Resonance Bell@out", trail = "Head/Antler Fork@back" }
 catalog.species.S26 = { band = catalog.bands.Mythic, sheet = "rbxassetid://98962500467943", row = 512,
-    aura = "Hind*/Paw@top", trail = "Hind*/Paw@back" }
+    aura = "HindPaw*/Paw@top", trail = "HindPaw*/Paw@back" }
 catalog.species.S36 = { band = catalog.bands.God, sheet = "rbxassetid://90765350451432", row = 0,
     aura = "Leg*/Heel@out", trail = "Leg*/Heel@back" }
 catalog.species.S30 = { band = catalog.bands.Secret, sheet = "rbxassetid://90765350451432", row = 512,
@@ -95,11 +95,11 @@ catalog.species.S31 = { band = catalog.bands.Cosmic, sheet = "rbxassetid://10961
 catalog.species.S54 = { band = catalog.bands.Ancient, sheet = "rbxassetid://109612595854773", row = 512,
     aura = "Wing*/Stepped Flight Panel@out", trail = "Wing*/Stepped Flight Panel@out" }
 catalog.species.S42 = { band = catalog.bands.God, sheet = "rbxassetid://126160343002847", row = 0,
-    aura = "Tail/Tail Root@top", trail = "Tail/Forked Tail Tip@pair" }
+    aura = "TailFan/Tail Root@top", trail = "TailFan/Forked Tail Tip@pair" }
 catalog.species.S45 = { band = catalog.bands.Secret, sheet = "rbxassetid://126160343002847", row = 512,
     aura = "Body/Torso Core@top", trail = "Tail/Tail Taper@back" }
 catalog.species.S43 = { band = catalog.bands.Secret, sheet = "rbxassetid://121972147040306", row = 0,
-    aura = "Body/Species Panel eclipse@pair", trail = "Tail/Tail Taper@back" }
+    aura = "Body/Species Panel eclipse@pair", trail = "TailBase/Tail Taper@back" }
 catalog.species.S44 = { band = catalog.bands.Secret, sheet = "rbxassetid://121972147040306", row = 512,
     aura = "Body/Neck Step@front", trail = "Tail/Tail Taper@back" }
 catalog.species.S56 = { band = catalog.bands.Cosmic, sheet = "rbxassetid://114211467070353", row = 0,
@@ -119,9 +119,9 @@ catalog.species.S06 = { band = catalog.bands.Uncommon, sheet = "rbxassetid://966
 catalog.species.S07 = { band = catalog.bands.Uncommon, sheet = "rbxassetid://96635692388282", row = 512,
     aura = "FrontPawL/Teal transfer print@top,HindPawR/Teal transfer print@top", trail = "FrontPaw*/Chalk-edged climbing pad@out,HindPaw*/Chalk-edged climbing pad@out" }
 catalog.species.S08 = { band = catalog.bands.Uncommon, sheet = "rbxassetid://114894987678627", row = 0,
-    aura = "ShoulderShell*/Recoil rivet@out", trail = "Foreplate*/Rivet on impact pad@out" }
+    aura = "Front*/Recoil rivet@out", trail = "FrontLower*/Rivet on impact pad@out" }
 catalog.species.S09 = { band = catalog.bands.Rare, sheet = "rbxassetid://114894987678627", row = 512,
-    aura = "Fore*/Dark shank@out", trail = "Brush3/Brush tier 6@back" }
+    aura = "FrontLower*/Dark shank@out", trail = "TailTip/Brush tier 6@back" }
 catalog.species.S10 = { band = catalog.bands.Rare, sheet = "rbxassetid://140197481481817", row = 0,
     aura = "QuillBank*/Gold bevel tip@top,QuillBankCore/Gold bevel tip@top", trail = "QuillBank*/Gold bevel tip@back" }
 catalog.species.S11 = { band = catalog.bands.Rare, sheet = "rbxassetid://140197481481817", row = 512,
@@ -131,11 +131,11 @@ catalog.species.S12 = { band = catalog.bands.Rare, sheet = "rbxassetid://8316481
 catalog.species.S13 = { band = catalog.bands.Epic, sheet = "rbxassetid://83164816789593", row = 512,
     aura = "Head/Chisel blade@pair", trail = "Foot*/Gripping toe@out" }
 catalog.species.S14 = { band = catalog.bands.Epic, sheet = "rbxassetid://108216587657218", row = 0,
-    aura = "Tail/Raised Tail Vane@pair", trail = "Tail/Raised Tail Vane@back" }
+    aura = "TailTip/Raised Tail Vane@pair", trail = "TailTip/Raised Tail Vane@back" }
 catalog.species.S15 = { band = catalog.bands.Epic, sheet = "rbxassetid://108216587657218", row = 512,
     aura = "Crest/Open Crest Wire@top", trail = "Crest/Open Crest Wire@back" }
 catalog.species.S16 = { band = catalog.bands.Epic, sheet = "rbxassetid://111171305895347", row = 0,
-    aura = "Emitter*/Gill Blade@out", trail = "Body/Dorsal Power Fin@back" }
+    aura = "Gill*/Gill Blade@out", trail = "Body/Dorsal Power Fin@back" }
 catalog.species.S17 = { band = catalog.bands.Legendary, sheet = "rbxassetid://111171305895347", row = 512,
     aura = "Horn*/Horn Root@mid", trail = "Fin*/Leading Spar@back" }
 catalog.species.S18 = { band = catalog.bands.Legendary, sheet = "rbxassetid://139464767829896", row = 0,
@@ -143,43 +143,43 @@ catalog.species.S18 = { band = catalog.bands.Legendary, sheet = "rbxassetid://13
 catalog.species.S19 = { band = catalog.bands.Legendary, sheet = "rbxassetid://139464767829896", row = 512,
     aura = "Head/Brow Step@pair", trail = "Wing*/Stepped Flight Panel@out" }
 catalog.species.S20 = { band = catalog.bands.Legendary, sheet = "rbxassetid://90599302306758", row = 0,
-    aura = "Horn*/Horn Root@mid", trail = "Body/Species Panel rainMane@back" }
+    aura = "Head/Horn Root@pair", trail = "Body/Species Panel rainMane@back" }
 catalog.species.S21 = { band = catalog.bands.Mythic, sheet = "rbxassetid://90599302306758", row = 512,
-    aura = "Fore*/Braced Foreplate@out", trail = "Fore*/Paw@out" }
+    aura = "FrontLower*/Braced Foreplate@out", trail = "FrontPaw*/Paw@out" }
 catalog.species.S22 = { band = catalog.bands.Mythic, sheet = "rbxassetid://99922225092279", row = 0,
     aura = "Hind*/Leg Hinge@out", trail = "Hind*/Leg Hinge@back" }
 catalog.species.S23 = { band = catalog.bands.Mythic, sheet = "rbxassetid://99922225092279", row = 512,
-    aura = "Emitter*/Gill Blade@out", trail = "Emitter*/Gill Blade@back" }
+    aura = "Gill*/Gill Blade@out", trail = "Gill*/Gill Blade@back" }
 catalog.species.S47 = { band = catalog.bands.God, sheet = "rbxassetid://96653302382348", row = 0,
     aura = "Body/Species Panel sunHump@top", trail = "Body/Species Panel sunHump@pair" }
 catalog.species.S25 = { band = catalog.bands.God, sheet = "rbxassetid://96653302382348", row = 512,
     aura = "Body/Dorsal Power Fin@back,Hind*/Leg Hinge@out", trail = "Rear*/Leg Tip@out" }
 catalog.species.S32 = { band = catalog.bands.God, sheet = "rbxassetid://106784390852652", row = 0,
-    aura = "Fore*/Braced Foreplate@out", trail = "Fore*/Braced Foreplate@back" }
+    aura = "FrontLower*/Braced Foreplate@out", trail = "FrontLower*/Braced Foreplate@back" }
 catalog.species.S27 = { band = catalog.bands.Secret, sheet = "rbxassetid://106784390852652", row = 512,
     aura = "Tail/Tail Taper@back", trail = "Tail/Tail Taper@back" }
 catalog.species.S28 = { band = catalog.bands.Secret, sheet = "rbxassetid://80462683273966", row = 0,
-    aura = "Mantle/Hood shoulder stud@pair", trail = "Tendril5Tip/Returning hook@back,Tendril6Tip/Returning hook@back,Tendril7Tip/Returning hook@back,Tendril8Tip/Returning hook@back" }
+    aura = "Body/Hood shoulder stud@pair", trail = "ArmTip3*/Returning hook@back,ArmTip4*/Returning hook@back" }
 catalog.species.S29 = { band = catalog.bands.Secret, sheet = "rbxassetid://80462683273966", row = 512,
-    aura = "Head/Head@pair", trail = "Hind*/Lower Limb@back" }
+    aura = "Head/Head@pair", trail = "HindLower*/Lower Limb@back" }
 catalog.species.S41 = { band = catalog.bands.Cosmic, sheet = "rbxassetid://137072467358846", row = 0,
     aura = "Head/Muzzle Plane@pair", trail = "FinTip*/Leading Spar@out" }
 catalog.species.S48 = { band = catalog.bands.Cosmic, sheet = "rbxassetid://137072467358846", row = 512,
-    aura = "Tail/Raised Tail Vane@top", trail = "Tail/Raised Tail Vane@back" }
+    aura = "TailArc/Raised Tail Vane@top", trail = "TailArc/Raised Tail Vane@back" }
 catalog.species.S37 = { band = catalog.bands.Ancient, sheet = "rbxassetid://101898878031031", row = 0,
     aura = "Body/Species Panel spade@pair", trail = "Body/Species Panel spade@back" }
 catalog.species.S58 = { band = catalog.bands.Ancient, sheet = "rbxassetid://101898878031031", row = 512,
-    aura = "Crest/Crest Lobe@top", trail = "Wing*/Stepped Flight Panel@out" }
+    aura = "Head/Crest Lobe@top", trail = "Wing*/Stepped Flight Panel@out" }
 catalog.species.S24 = { band = catalog.bands.Legendary, sheet = "rbxassetid://107893160923670", row = 0,
     aura = "Wing*/Stepped Flight Panel@top", trail = "Wing*/Leading Spar@out" }
-catalog.species.S35 = { band = catalog.bands.God, sheet = "rbxassetid://107893160923670", row = 512,
-    aura = "Horn*/Ridge Dial@out", trail = "Horn*/Ridge Dial@back" }
 catalog.species.S46 = { band = catalog.bands.Secret, sheet = "rbxassetid://88221871823264", row = 0,
-    aura = "Emitter*/Gill Blade@out", trail = "Emitter*/Gill Blade@back" }
+    aura = "Gill*/Gill Blade@out", trail = "Gill*/Gill Blade@back" }
 catalog.species.S53 = { band = catalog.bands.Secret, sheet = "rbxassetid://88221871823264", row = 512,
-    aura = "Head/Head@pair", trail = "Tendril1/Curl@back,Tendril2/Curl@back,Tendril3/Curl@back,Tendril4/Curl@back" }
+    aura = "Body/Torso Core@top", trail = "ArmFTip*/Arm tip@back,ArmBTip*/Arm tip@back" }
+local wrathjawMuzzle = if game:GetService("ReplicatedStorage"):FindFirstChild("WrathjawRig")
+    then "Jaw/Muzzle Plane@pair" else "FaceJaw/Muzzle Plane@pair"
 catalog.species.S49 = { band = catalog.bands.Cosmic, sheet = "rbxassetid://112571393810026", row = 0,
-    aura = "FaceJaw/Muzzle Plane@pair", trail = "FaceJaw/Muzzle Plane@pair" }
+    aura = wrathjawMuzzle, trail = wrathjawMuzzle }
 catalog.species.E01.print = "rbxassetid://131113578848232"
 catalog.species.E01.poses = {
     { idle = {Vector2.new(0.59,0.33)}, wake = {Vector2.new(0.53,0.79), Vector2.new(0.87,0.83)} },

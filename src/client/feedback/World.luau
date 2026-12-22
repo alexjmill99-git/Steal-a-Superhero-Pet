@@ -45,7 +45,7 @@ local World = {}
 
 local RETURN_TAG = "BatYardReturnPrompt"
 local BARRIER_TAG = "EncounterGateBarrier"
-local LOOP_RANGE = 120 -- studs from the camera within which loops run
+local LOOP_RANGE = 120 -- studs from the avatar within which loops run
 local ARROW_MAX_DISTANCE = 36 -- interaction prompt visual role (phases/03 world UI table)
 local ARROW_STUDS = Vector2.new(1.6, 2.3)
 local REP_GAP = 0.25
@@ -314,13 +314,20 @@ local function buildArrow(part: BasePart, guiName: string?)
 	return gui
 end
 
-local function cameraPosition(): Vector3?
-	local camera = Workspace.CurrentCamera
-	if camera then
-		return camera.CFrame.Position
-	end
+local function bodyPosition(): Vector3?
 	local root = rootPart()
 	return root and root.Position
+end
+
+-- Audio follows the listener separately from the longer visual draw range.
+local function loopAudio(entry, cue: string, audible: boolean, distance: number)
+	if entry.audio and (not audible or entry.audio.stopped) then
+		entry.audio.Stop(0.1)
+		entry.audio = nil
+	end
+	if audible and not entry.audio then
+		entry.audio = Sound.StartLoop(cue, { parent = entry.part, rollOffMax = distance, fadeIn = 0.15 })
+	end
 end
 
 local function refreshBeacons(eye: Vector3?)
@@ -337,6 +344,7 @@ local function refreshBeacons(eye: Vector3?)
 			if entry.arrow then
 				entry.arrow:Destroy()
 			end
+			loopAudio(entry, "PortalLoop", false, 60)
 			beacons[prompt] = nil
 		else
 			local zone = prompt:GetAttribute("RewardZone")
@@ -348,6 +356,7 @@ local function refreshBeacons(eye: Vector3?)
 				available = art:GetAttribute("PortalShown") == true
 			end
 			local near = eye ~= nil and (eye - part.Position).Magnitude <= LOOP_RANGE
+			loopAudio(entry, "PortalLoop", available and eye ~= nil and (eye - part.Position).Magnitude <= 60, 60)
 			if available and near then
 				if entry.handle and entry.quality ~= quality() then
 					stopLoop(entry)
@@ -363,7 +372,6 @@ local function refreshBeacons(eye: Vector3?)
 				if not entry.arrow then
 					entry.arrow = buildArrow(part)
 					-- Clear the beacon's roof: the reference arrow bobs above the whole device (A 02:47-02:50).
-					local art = part.Parent
 					if art and art:IsA("Model") then
 						local box, extent = art:GetBoundingBox()
 						entry.arrowLift = box.Position.Y + extent.Y / 2 - part.Position.Y + 1.2
@@ -389,10 +397,12 @@ local function refreshGates(eye: Vector3?)
 	for barrier, entry in gates do
 		if not (barrier.Parent and CollectionService:HasTag(barrier, BARRIER_TAG)) then
 			stopLoop(entry)
+			loopAudio(entry, "GateRuneLoop", false, 40)
 			gates[barrier] = nil
 		else
 			local open = listed("OpenGates", barrier:GetAttribute("RewardZone"))
 			local near = eye ~= nil and (eye - barrier.Position).Magnitude <= LOOP_RANGE
+			loopAudio(entry, "GateRuneLoop", open and eye ~= nil and (eye - barrier.Position).Magnitude <= 40, 40)
 			if open and near then
 				if entry.handle and entry.quality ~= quality() then
 					stopLoop(entry)
@@ -577,7 +587,7 @@ end
 World.BuildArrow = buildArrow
 
 function World.RefreshBeacons()
-	refreshBeacons(cameraPosition())
+	refreshBeacons(bodyPosition())
 end
 
 function World.Start()
@@ -585,6 +595,11 @@ function World.Start()
 		return
 	end
 	started = true
+	game:GetService("ProximityPromptService").PromptTriggered:Connect(function(prompt, who)
+		if who == player and CollectionService:HasTag(prompt, RETURN_TAG) then
+			Sound.Play("HomeBeacon")
+		end
+	end)
 	wasTraining = player:GetAttribute("BatTraining") == true
 	player:GetAttributeChangedSignal("BatTraining"):Connect(function()
 		local now = player:GetAttribute("BatTraining") == true
@@ -595,7 +610,7 @@ function World.Start()
 	end)
 	RunService.Heartbeat:Connect(bounceArrows)
 	local function refresh()
-		local eye = cameraPosition()
+		local eye = bodyPosition()
 		refreshBeacons(eye)
 		refreshGates(eye)
 	end

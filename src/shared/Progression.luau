@@ -5,6 +5,7 @@
 -- proposal (ours to choose) or owner. Recordings: Fresh = GameReferenceFresh.mp4, A =
 -- BaseGameReference.mp4, B = GameReference2.mp4. Names are this game's own.
 local Catalog = require(script.Parent.Pets.PackCatalog)
+local Roster = require(script.Parent.Enemies.Roster)
 
 local P = {}
 
@@ -15,7 +16,7 @@ P.BaseWalkSpeed = 30 -- ref: A 04:01 Trails header "Walk Speed: 30" before any t
 
 P.Station = {
 	Interval = 0.25, -- proposal: build/01, four pulses per second (Fresh 00:56–01:02 reaches 120 Power in ~6 s at +5)
-	MaxTier = 40, -- proposal: build/01 launch cap; Fresh 40:44 shows tier 38 → 39 still on sale
+	MaxTier = 100, -- ref: Game 3 01:05, Level 100 MAX LEVEL
 	Reach = 18, -- proposal: buy from the board or the lift deck (board stands 8.3 studs from the deck centre)
 }
 
@@ -39,20 +40,25 @@ function P.StationRobux(tier: number): number
 	return price
 end
 
--- Neutral Power per pulse before multipliers.
--- ref: tier 1 = 5 (Fresh 00:56). derived: tiers 20–23 = 115, 152, 204.67, 277.78 from B's +172.5/+228/+307/+416.67
--- divided by build/01's ×1.5 calibration multiplier. proposal: 5.2 at tier 2, geometric 2→20, ×1.18 per tier above 23.
-local STATION_ANCHORS = { [1] = 5, [2] = 5.2, [20] = 115, [21] = 152, [22] = 204.67, [23] = 277.78 }
-function P.StationGain(tier: number): number
-	tier = math.clamp(math.floor(tier), 1, P.Station.MaxTier)
-	local anchor = STATION_ANCHORS[tier]
-	if anchor then
-		return anchor
+-- Owner: AFK training runs indefinitely, below ordinary combat in the
+-- player's unlocked field. Proposal: neutral Power/s at lift 100, tuned
+-- against successful field groups in tools/progression/world1_pacing.py.
+-- The lower Cinder rate reflects longer fights. Neither streaks nor boss
+-- payouts apply here. Rebirths retain the player's earned field access.
+local FIELD_LIFT_RATES = {
+	100, 180, 1200, 3600, 4000, 1.1e6, 3e9, 2.5e12, 2.75e15, 3e18,
+}
+
+function P.StationGain(tier: number, clears: { [string]: any }?): number
+	local field = 1
+	while clears and field < #FIELD_LIFT_RATES and clears[Roster.Zones[field].guardianId] do
+		field += 1
 	end
-	if tier < 20 then
-		return 5.2 * (115 / 5.2) ^ ((tier - 2) / 18)
-	end
-	return 277.78 * 1.18 ^ (tier - 23)
+	-- Proposal: 20% to 100% with diminishing returns. Fresh 00:56 still
+	-- earns 5 per pulse at tier 1. Boosts multiply this once, like kills.
+	local rank = math.clamp(math.floor(tier), 1, P.Station.MaxTier)
+	local progress = (math.sqrt(rank) - 1) / (math.sqrt(P.Station.MaxTier) - 1)
+	return FIELD_LIFT_RATES[field] * (0.2 + 0.8 * progress) * P.Station.Interval
 end
 
 -- Plate stages on the lift. proposal: the authored Tier2/Tier3 plates appear at tiers 2 and 3.
@@ -140,18 +146,25 @@ end
 function P.StreakSeconds(rank: number): number
 	return 5 + 0.1 * rank -- ref: 5 s base, +0.1 s per rank (5.9 s at 9)
 end
-function P.CarryCapacity(rank: number): number
-	return 5 + rank -- ref: 5 packs, +1 per rank, 10 at rank 5 (Fresh 30:46–31:02)
+-- Owner P05: CommerceManager combines native and gifted ownership. Re-evaluate
+-- policy at grant time. Never save the bonus in the purchased rank.
+function P.HasDoubleBossLoot(player: Player): boolean
+	return player:GetAttribute("DoubleBossLoot") == true and player:GetAttribute("PaidLuckEligible") == true
+end
+
+function P.CarryCapacity(rank: number, player: Player?): number
+	local base = 5 + math.clamp(rank, 0, P.UpgradeByKey.carry.cap) -- ref: Fresh 30:46–31:02
+	return base + (if player and P.HasDoubleBossLoot(player) then 1 else 0)
 end
 
 -- Displayed value of a row at a rank, in the row's own unit.
-function P.UpgradeText(key: string, rank: number): string
+function P.UpgradeText(key: string, rank: number, player: Player?): string
 	if key == "cash" then
 		return string.format("×%g", P.CashRankMultiplier(rank))
 	elseif key == "health" then
 		return string.format("+%d%%", rank * 10)
 	elseif key == "carry" then
-		return string.format("%d packs", P.CarryCapacity(rank))
+		return string.format("%d packs", P.CarryCapacity(rank, player))
 	elseif key == "crit" then
 		return string.format("%g%%", P.CritChance(rank) * 100)
 	elseif key == "cooldown" then
@@ -179,8 +192,9 @@ export type Gear = {
 local hex = Color3.fromHex
 
 -- Rows 1–7: ref A 04:01–04:03, 07:45–07:46 and Fresh 34:00 (+8 free, +15 $3K, +22 $15K, +30 $60K, +40 $240K,
--- +50 $1M, +62 $4M). Robux: ref R$12, 19, 25, 39, 55, 69 for rows 2–7. Rows 8–14: proposal, price ×4 per row
--- as filmed, speed steps of 12–13, Robux continuing the filmed ~1.25× step.
+-- +50 $1M, +62 $4M). Fresh 34:00.5 and 34:02 show +75/$17M and +100.
+-- T09 keeps its earned route. T10's proposed +106 splits the gap to T11's +112.
+-- Rows 8–14 retain the game's mapped Robux products. Unobserved rows are proposals.
 P.Trails = {
 	{ id = "T01", name = "Chalk Ribbon", rarity = "Common", price = 0, speed = 8, colors = { hex("FFFFFF"), hex("B9D7F2") }, source = "ref" },
 	{ id = "T02", name = "Fern Ribbon", rarity = "Uncommon", price = 3_000, robux = 12, speed = 15, colors = { hex("7BE36A"), hex("1E9E4C") }, source = "ref" },
@@ -189,9 +203,9 @@ P.Trails = {
 	{ id = "T05", name = "Glacier Ribbon", rarity = "Epic", price = 240_000, robux = 39, speed = 40, colors = { hex("D8FBFF"), hex("38B8D8") }, source = "ref" },
 	{ id = "T06", name = "Venom Ribbon", rarity = "Epic", price = 1_000_000, robux = 55, speed = 50, colors = { hex("D9FF3D"), hex("3E9E1A") }, source = "ref" },
 	{ id = "T07", name = "Dusk Ribbon", rarity = "Legendary", price = 4_000_000, robux = 69, speed = 62, colors = { hex("FFC35A"), hex("E2366B") }, source = "ref" },
-	{ id = "T08", name = "Cinder Ribbon", rarity = "Legendary", price = 16_000_000, robux = 89, speed = 75, colors = { hex("FFE07A"), hex("D9361E") }, source = "proposal" },
-	{ id = "T09", name = "Nebula Ribbon", rarity = "Mythic", price = 64_000_000, robux = 109, speed = 88, colors = { hex("C7A2FF"), hex("4B2AA8") }, source = "proposal" },
-	{ id = "T10", name = "Aurora Ribbon", rarity = "Mythic", price = 256_000_000, robux = 139, speed = 100, colors = { hex("8CFFC9"), hex("7A4DFF") }, source = "proposal" },
+	{ id = "T08", name = "Cinder Ribbon", rarity = "Legendary", price = 17_000_000, robux = 89, speed = 75, colors = { hex("FFE07A"), hex("D9361E") }, source = "ref stat and cash / project Robux" },
+	{ id = "T09", name = "Nebula Ribbon", rarity = "Mythic", price = 64_000_000, robux = 109, speed = 100, colors = { hex("C7A2FF"), hex("4B2AA8") }, source = "ref stat / project price" },
+	{ id = "T10", name = "Aurora Ribbon", rarity = "Mythic", price = 256_000_000, robux = 139, speed = 106, colors = { hex("8CFFC9"), hex("7A4DFF") }, source = "proposal" },
 	{ id = "T11", name = "Solar Ribbon", rarity = "God", price = 1_000_000_000, robux = 179, speed = 112, colors = { hex("FFF6B0"), hex("FF9A1F") }, source = "proposal" },
 	{ id = "T12", name = "Comet Ribbon", rarity = "God", price = 4_000_000_000, robux = 229, speed = 124, colors = { hex("FFFFFF"), hex("5FA8FF") }, source = "proposal" },
 	{ id = "T13", name = "Rift Ribbon", rarity = "Secret", price = 16_000_000_000, robux = 279, speed = 136, colors = { hex("2EF2E0"), hex("15283B") }, source = "proposal" },
@@ -199,8 +213,8 @@ P.Trails = {
 } :: { Gear }
 
 -- Rows 1–7: ref A 04:09–04:11 and Fresh 33:55 (×1.5 free, ×2 $9K, ×3 $45K, ×4 $180K, ×5 $820K, ×7 $3.4M,
--- ×10 $17M). Robux: ref R$19, 29, 45, 69, 109, 139 for rows 2–7. Rows 8–14: proposal, price ×5 per row as
--- filmed for the last step, multiplier ×1.4 per row, Robux continuing the filmed ~1.25× step.
+-- ×10 $17M). Fresh 30:16 shows the eighth aura at ×16. Its cash route and Robux product are
+-- the game's existing offers. Rows 9–14 are proposals.
 P.Auras = {
 	{ id = "A01", name = "Spark Orbit", rarity = "Common", price = 0, multiplier = 1.5, colors = { hex("FFF3A6"), hex("F5C451") }, source = "ref" },
 	{ id = "A02", name = "Gust Orbit", rarity = "Uncommon", price = 9_000, robux = 19, multiplier = 2, colors = { hex("FFFFFF"), hex("A9C7DE") }, source = "ref" },
@@ -209,7 +223,7 @@ P.Auras = {
 	{ id = "A05", name = "Volt Orbit", rarity = "Epic", price = 820_000, robux = 69, multiplier = 5, colors = { hex("FFFDE0"), hex("F2D031") }, source = "ref" },
 	{ id = "A06", name = "Gilt Orbit", rarity = "Legendary", price = 3_400_000, robux = 109, multiplier = 7, colors = { hex("FFE58A"), hex("D49A1C") }, source = "ref" },
 	{ id = "A07", name = "Cinder Orbit", rarity = "Legendary", price = 17_000_000, robux = 139, multiplier = 10, colors = { hex("FFB347"), hex("D2301E") }, source = "ref" },
-	{ id = "A08", name = "Tidal Orbit", rarity = "Mythic", price = 85_000_000, robux = 179, multiplier = 14, colors = { hex("7FF0FF"), hex("1D5FCF") }, source = "proposal" },
+	{ id = "A08", name = "Tidal Orbit", rarity = "Mythic", price = 85_000_000, robux = 179, multiplier = 16, colors = { hex("7FF0FF"), hex("1D5FCF") }, source = "ref stat / project price" },
 	{ id = "A09", name = "Void Orbit", rarity = "Mythic", price = 425_000_000, robux = 229, multiplier = 20, colors = { hex("B78CFF"), hex("2A1450") }, source = "proposal" },
 	{ id = "A10", name = "Prism Orbit", rarity = "God", price = 2_100_000_000, robux = 279, multiplier = 28, colors = { hex("FFFFFF"), hex("FF7AF0") }, source = "proposal" },
 	{ id = "A11", name = "Solar Orbit", rarity = "God", price = 10_500_000_000, robux = 349, multiplier = 40, colors = { hex("FFF6B0"), hex("FF7A1F") }, source = "proposal" },
@@ -306,20 +320,30 @@ end
 
 -- ── Player health ───────────────────────────────────────────────────────────────────────────────
 
--- Neutral max HP by player level. ref/derived: build/01 anchors from Fresh and A HUD readings at
--- levels 1–38 (366 at L19 before the health rank and aura), proposal: 2,000 at L60 and +60 per level after.
+-- Levels 1–38: ref/derived from Fresh and A; 366 at L19 before health rank and aura.
+-- At 32:22 Fresh bought +130% health. Divide the rounded HUD readings by rank × aura
+-- and, before 32:40, by the active ×1.5 tonic. This estimates neutral HP within the
+-- display's precision. At L87 the ×5 → ×7 swap also yields 67.5K → 94.5K at fixed Power.
+local voltHealthFactor = 2.3 * 5
+local giltHealthFactor = 2.3 * 7
 local HEALTH_ANCHORS = {
 	{ 1, 100 }, { 2, 112 }, { 3, 124 }, { 4, 136 }, { 7, 175 }, { 10, 217 }, { 16, 313 }, { 17, 330 },
 	{ 18, 348 }, { 19, 366 }, { 23, 444 }, { 27, 530 }, { 29, 576 }, { 30, 601 }, { 35, 728 }, { 36, 758 },
-	{ 37, 788 }, { 38, 812 }, { 60, 2000 },
+	{ 37, 788 }, { 38, 812 },
+	{ 60, 43_000 / (voltHealthFactor * 1.5) }, -- Fresh 32:28
+	{ 69, 55_500 / (voltHealthFactor * 1.5) }, -- 32:36
+	{ 75, 43_600 / voltHealthFactor }, -- 32:42, tonic expired
+	{ 87, 94_500 / giltHealthFactor }, { 92, 107_000 / giltHealthFactor }, -- 33:57.9, 34:09
+	{ 99, 127_000 / giltHealthFactor }, { 102, 137_000 / giltHealthFactor }, -- 34:16, 35:30
+	{ 130, 260_000 / giltHealthFactor }, { 141, 330_000 / giltHealthFactor }, -- 36:54, 37:42
+	{ 148, 383_000 / giltHealthFactor }, { 165, 547_000 / giltHealthFactor }, -- 38:02, 40:44
 }
 function P.NeutralHealth(level: number): number
-	if level >= 60 then
-		return 2000 + 60 * (level - 60)
-	end
+	level = math.max(1, level)
 	for i = 2, #HEALTH_ANCHORS do
 		local a, b = HEALTH_ANCHORS[i - 1], HEALTH_ANCHORS[i]
-		if level <= b[1] then
+		if level <= b[1] or i == #HEALTH_ANCHORS then
+			-- Proposal: linear between samples; continue the last measured slope above L165.
 			return a[2] + (b[2] - a[2]) * (level - a[1]) / (b[1] - a[1])
 		end
 	end
@@ -330,6 +354,8 @@ end
 
 -- Works on a saved profile and on the client snapshot (same field names).
 export type Economy = {
+	boost_power: (boolean | number)?,
+	boost_cash: (boolean | number)?,
 	upgrades: { [string]: number }?,
 	capacityRanks: number?,
 	rebirths: number?,
@@ -366,16 +392,22 @@ function P.IndexMultiplier(state: Economy): number
 	return 1 + Catalog.Bonus(state.claimed) / 100
 end
 
+-- Existing profiles use true for Double Power/Cash. New receipts store the
+-- absolute tier, never the product of all preceding purchases (Fresh 07:38).
+function P.BoostFactor(value: (boolean | number)?): number
+	return if value == true then 2 elseif type(value) == "number" then value else 1
+end
+
 -- proposal (production/08 factor buckets): each bucket multiplies; round once at the end.
 function P.CashMultiplier(state: Economy): number
-	return P.CashRankMultiplier(P.Rank(state, "cash")) * P.RebirthMultiplier(state.rebirths or 0) * P.IndexMultiplier(state)
+	return P.BoostFactor(state.boost_cash) * P.CashRankMultiplier(P.Rank(state, "cash")) * P.RebirthMultiplier(state.rebirths or 0) * P.IndexMultiplier(state)
 end
 
 -- ref: aura multiplies bench pulses and boss Power (Fresh 15:41 vs 18:58, 33:55–34:06), and so does an
 -- active Power potion (×1.5, the same fixture). now is server time in seconds; omitted means no potion.
 function P.PowerMultiplier(state: Economy, now: number?): number
 	local potion = if now then P.PotionFactor(state.potions, "power", now) else 1
-	return P.AuraMultiplier(state) * P.RebirthMultiplier(state.rebirths or 0) * P.IndexMultiplier(state) * potion
+	return P.BoostFactor(state.boost_power) * P.AuraMultiplier(state) * P.RebirthMultiplier(state.rebirths or 0) * P.IndexMultiplier(state) * potion
 end
 
 -- derived: Fresh 03:23–03:45, L19 366 → 403 (+10%) → 604 (×1.5), rounding once from unrounded factors.
@@ -393,15 +425,28 @@ function P.WalkSpeed(state: Economy): number
 	return P.BaseWalkSpeed + (if trail then trail.speed or 0 else 0)
 end
 
--- Short number format shared with the HUD (K, M, B, T).
+-- One suffix per power of 1,000 through the largest finite number.
+local suffixes = { "K", "M", "B", "T", "Qa", "Qn", "Sx", "Sp", "Oc", "No", "Dc" }
+local firstPair = #suffixes + 1
+for tier = firstPair, 102 do
+	local index = tier - firstPair
+	suffixes[tier] = string.char(97 + math.floor(index / 26), 97 + index % 26)
+end
+
 function P.Short(n: number): string
-	for _, unit in { { 1e12, "T" }, { 1e9, "B" }, { 1e6, "M" }, { 1e3, "K" } } do
-		if n >= unit[1] then
-			local digits = string.format("%.2f", n / unit[1]):gsub("0+$", ""):gsub("%.$", "")
-			return digits .. unit[2]
-		end
+	if n < 1000 then
+		return tostring(math.floor(n))
 	end
-	return tostring(math.floor(n))
+	if not (n < math.huge) then
+		return tostring(n)
+	end
+	local tier = math.clamp(math.floor(math.log10(n) / 3), 1, #suffixes)
+	local scaled = n / 10 ^ (3 * tier)
+	local digits = string.format("%.2f", scaled)
+	if digits == "1000.00" then
+		return "1" .. suffixes[tier + 1]
+	end
+	return digits:gsub("0+$", ""):gsub("%.$", "") .. suffixes[tier]
 end
 
 return P

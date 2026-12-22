@@ -293,6 +293,10 @@ local function recovery(p, add, now)
 	local r = p.recovery
 	local breath = math.sin(now * tau / (r.breath_period_s or 2.5))
 	add("Body", CFrame.new(0, -(r.body_drop or 0.16) + (r.breath_amp or 0.022) * breath, 0))
+	-- Offsets precede joint rotation so the mandible can slide under the upper lip.
+	for bone, translation in r.offsets or {} do
+		add(bone, offset(translation))
+	end
 	addPose(add, r.pose or {}, 1)
 end
 
@@ -311,7 +315,32 @@ function BodyPlanPose.Apply(species, state, input, set)
 		add(bone, identity) -- every driven bone is written each frame, so no pose lingers
 	end
 	local f = input.travel
-	state.phase = (state.phase + dt * tau * ((1 - f) / p.cycle.idle_s + f / p.cycle.travel_s)) % tau
+	local cyc = p.cycle
+	if cyc.stride_studs and input.moved then
+		-- Opt-in distance clock (b06-1210, E01 + birdstride): travel advances the gait by ground distance
+		-- (input.moved, studs this frame) over a stride that grows with ground speed, stride_studs at
+		-- stride_ref_speed (30) times (speed / ref) ^ stride_speed_exp (0 = fixed), clamped to
+		-- stride_min_scale..stride_max_scale; idle keeps its time cycle. state.stride and state.groundSpeed
+		-- are the live values; state.timePhase keeps the time clock for parts that must not follow the
+		-- ground (a bird's wing beat). Profiles without stride_studs, and callers without moved, keep time.
+		local moved = input.moved
+		local gs = state.groundSpeed or 0
+		if dt > 0 then
+			gs += (moved / dt - gs) * math.min(1, dt / 0.15)
+			state.groundSpeed = gs
+		end
+		local stride = cyc.stride_studs
+		if cyc.stride_speed_exp then
+			local k = (math.max(gs, 1e-3) / (cyc.stride_ref_speed or 30)) ^ cyc.stride_speed_exp
+			stride *= math.clamp(k, cyc.stride_min_scale or 0.5, cyc.stride_max_scale or 1.5)
+		end
+		state.stride = stride
+		state.timePhase = ((state.timePhase or state.phase) + dt * tau * ((1 - f) / cyc.idle_s + f / cyc.travel_s))
+			% tau
+		state.phase = (state.phase + dt * tau * (1 - f) / cyc.idle_s + tau * f * moved / stride) % tau
+	else
+		state.phase = (state.phase + dt * tau * ((1 - f) / p.cycle.idle_s + f / p.cycle.travel_s)) % tau
+	end
 	turnRate(state, input.look or -Vector3.zAxis, dt)
 	if input.role == "Recovery" then
 		recovery(p, add, input.now)

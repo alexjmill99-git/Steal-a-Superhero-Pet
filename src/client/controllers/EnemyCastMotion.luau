@@ -49,7 +49,7 @@ function Motion.Prepare(fx, part)
 		and (part.side or 0) == 0 and (part.start or 0) == 0 and (part.forward or 0) == 0
 	local breadth = if fx.kind == "lane" then math.min(fx.w - 1.1, fx.l * 0.64)
 		elseif fx.kind == "ring" then (fx.outer - fx.inner - 1.1) * 0.65 else fx.outer * 0.60
-	fx.breadth = math.clamp(breadth, 0.5, if fx.guardian then 7.2 else 4.4)
+	fx.breadth = math.clamp(breadth, 0.5, if fx.guardian then 9.4 else 4.4)
 	fx.strokeTime = math.clamp(fx.fam.duration * 0.60, 0.24, 0.54)
 	local offset = fx.socket - fx.c
 	fx.socketAngle = if part.anchor == "target" then 0 else math.atan2(offset:Dot(fx.r), offset:Dot(fx.d))
@@ -66,6 +66,10 @@ function Motion.Sample(fx, age)
 	local swell = 0.32 + 0.68 * math.sin(math.pi * math.min(1, t * 3) * 0.5)
 	local width = fx.breadth * swell
 	local h = 0.26 + fx.breadth * (0.14 + 0.12 * math.sin(math.pi * t))
+	if fx.guardian then
+		-- A high crest clears the feet. Keep its footprint fixed while it lifts.
+		h += fx.breadth * (0.1 + 0.19 * math.sin(math.pi * t))
+	end
 	local pos, forward
 	if fx.kind == "lane" then
 		local inset = 0.55 + width * 0.52

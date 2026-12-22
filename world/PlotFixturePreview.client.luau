@@ -2,22 +2,88 @@
 -- Plot interactions and the live lift upgrade board on every plot.
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
+local inputs = game:GetService("UserInputService")
+local promptsService = game:GetService("ProximityPromptService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
-local B = require(Shared:WaitForChild("Pets"):WaitForChild("Echowing"))
+local TrainingHud = require(script.Parent:WaitForChild("Client"):WaitForChild("ui"):WaitForChild("TrainingHud"))
 local Progression = require(Shared:WaitForChild("Progression"))
 local controllers = script.Parent:WaitForChild("Client"):WaitForChild("controllers")
 local Roles = require(controllers:WaitForChild("PetRoleController"))
 local tag = "WorldReviewPlotFixture"
 local range = 9
--- Station plaque camera cutoff in studs (03 world UI table: 38 for the plaque).
--- The PlayerGui copy keeps the authored face, density and cutoff; MaxDistance is
--- restated here so an older template cannot leave the clone uncapped.
+-- WorldUI handles plot signs and controls using the viewer's body position.
 local PLAQUE_CUTOFF = 38
-local AFFORDABLE = Color3.fromRGB(46, 123, 83)
+local INK = Color3.fromHex("101529")
+local AFFORDABLE = Color3.fromHex("32DB83")
+local SHORT = Color3.fromHex("FF526D")
+local GOLD = Color3.fromHex("FFCE43")
+local cashSize = UDim2.fromScale(0.545, 0.305)
+local cashPosition = UDim2.fromScale(0.05, 0.635)
+
+-- Match the HUD's square studs and heavy lettering on the fixed 60 px/stud face.
+local function lettering(label: TextLabel | TextButton, color: Color3)
+	label.Font = Enum.Font.GothamBlack
+	label.TextScaled = true
+	label.TextColor3 = color
+	label.TextStrokeTransparency = 1
+	local edge = Instance.new("UIStroke")
+	edge.Color = INK
+	edge.Thickness = 3
+	edge.Parent = label
+end
+
+local function finishPrice(label: TextLabel | TextButton)
+	lettering(label, Color3.new(1, 1, 1))
+	label.AnchorPoint = Vector2.zero
+	local rim = (label:FindFirstChild("Rim") :: UIStroke?) or Instance.new("UIStroke")
+	rim.Name = "Rim"
+	rim.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	rim.Color = INK
+	rim.Thickness = 4
+	rim.Parent = label
+	local light = Instance.new("UIGradient")
+	light.Rotation = 90
+	light.Color = ColorSequence.new(Color3.new(1, 1, 1), Color3.fromHex("CEC6EC"))
+	light.Parent = label
+end
+
+local function stylePanel(panel: Frame, level: TextLabel, cash: TextButton, robux: TextLabel?)
+	panel.Position = UDim2.fromScale(0.025, 0.035)
+	panel.AnchorPoint = Vector2.zero
+	panel.Size = UDim2.fromScale(0.95, 0.93)
+	panel.BackgroundColor3 = Color3.fromHex("253966")
+	local studs = Instance.new("ImageLabel")
+	studs.Name = "Studs"
+	studs.BackgroundTransparency = 1
+	studs.Size = UDim2.fromScale(1, 1)
+	studs.Image = "rbxassetid://16425024141"
+	studs.ImageTransparency = 0.6
+	studs.ScaleType = Enum.ScaleType.Tile
+	studs.TileSize = UDim2.fromOffset(36, 36)
+	studs.ZIndex = 0
+	studs.Parent = panel
+	local title = panel:FindFirstChild("Title") :: TextLabel
+	lettering(title, Color3.new(1, 1, 1))
+	title.Text = "Lift Upgrade"
+	title.AnchorPoint = Vector2.zero
+	title.Position = UDim2.fromScale(0.035, 0.035)
+	title.Size = UDim2.fromScale(0.93, 0.28)
+	lettering(level, Color3.fromHex("8FFFE1"))
+	level.AnchorPoint = Vector2.zero
+	level.Position = UDim2.fromScale(0.035, 0.325)
+	level.Size = UDim2.fromScale(0.93, 0.24)
+	finishPrice(cash)
+	if robux then
+		finishPrice(robux)
+		robux.Position = UDim2.fromScale(0.625, 0.635)
+		robux.Size = UDim2.fromScale(0.325, 0.305)
+		robux.BackgroundColor3 = Color3.fromHex("B266FF")
+	end
+end
 local PLATE_BANDS = {
 	{ 10, Color3.fromHex("B87333") }, -- bronze
 	{ 20, Color3.fromHex("C9D3DE") }, -- silver
@@ -42,7 +108,8 @@ local function prepareLift(fixture: Instance, plot: Instance)
 	local tierLabel = panel:FindFirstChild("Level") :: TextLabel
 	local cash = panel:FindFirstChild("Cash") :: TextButton
 	local robux = panel:FindFirstChild("Robux") :: TextLabel?
-	local shortColor = cash.BackgroundColor3
+	surface.LightInfluence = 0
+	stylePanel(panel, tierLabel, cash, robux)
 	cash.Selectable = false
 	-- The Robux quote is a button too: one lift level through the band's developer product.
 	local robuxButton: TextButton? = nil
@@ -51,10 +118,13 @@ local function prepareLift(fixture: Instance, plot: Instance)
 		overlay.Name = "RobuxPress"
 		overlay.Text = ""
 		overlay.BackgroundTransparency = 1
-		overlay.Size = UDim2.fromScale(1, 1)
+		-- Share the label's parent and rectangle. Its UIPadding is for the text only.
+		overlay.AnchorPoint = robux.AnchorPoint
+		overlay.Position = robux.Position
+		overlay.Size = robux.Size
 		overlay.ZIndex = robux.ZIndex + 1
 		overlay.Selectable = false
-		overlay.Parent = robux
+		overlay.Parent = panel
 		robuxButton = overlay
 	end
 
@@ -74,7 +144,11 @@ local function prepareLift(fixture: Instance, plot: Instance)
 	local prompt = Instance.new("ProximityPrompt")
 	prompt.RequiresLineOfSight = false
 	prompt.MaxActivationDistance = range
-	prompt.UIOffset = Vector2.new(0, 43)
+	-- The cash control already lives on the sign. Keep its shortcut there too,
+	-- independent of the lift's E / ButtonX prompt on the neighbouring mat.
+	prompt.Style = Enum.ProximityPromptStyle.Custom
+	prompt.KeyboardKeyCode = Enum.KeyCode.U
+	prompt.GamepadKeyCode = Enum.KeyCode.DPadUp
 	prompt.ObjectText = "Lift"
 	prompt.Parent = anchor
 
@@ -88,25 +162,51 @@ local function prepareLift(fixture: Instance, plot: Instance)
 		return if owner then plot:GetAttribute("StationTier") or 1 else 1, false
 	end
 
+	local queuedTiers: {number} = {}
+	local buying = false
+	local shortcut = ""
+	local nearby = false
+	local padNearby = false
+	local padOffer = ""
+	local requestingOffer = false
+	local quotedTier = 1
+	local actions = {}
+	local disposed = false
 	local function render()
+		if disposed then return end
 		local tier, mine = currentTier()
-		local maxed = tier >= Progression.Station.MaxTier
-		local price = Progression.StationPrice(tier)
+		-- Display the next quoted tier while earlier presses await their receipts.
+		quotedTier = math.max(tier, (queuedTiers[#queuedTiers] or (tier - 1)) + 1)
+		local maxed = quotedTier >= Progression.Station.MaxTier
+		local price = Progression.StationPrice(quotedTier)
 		local wallet = (Roles.Snapshot().cash :: number?) or 0
-		tierLabel.Text = if maxed then string.format("Level %d · Top", tier) else string.format("Level %d → %d", tier, tier + 1)
-		cash.Text = if maxed then "Max" else "$" .. Progression.Short(price)
-		cash.BackgroundColor3 = if mine and not maxed and wallet >= price then AFFORDABLE else shortColor
+		for _, rank in queuedTiers do
+			if rank >= tier then
+				wallet -= Progression.StationPrice(rank)
+			end
+		end
+		tierLabel.Text = if maxed then "Level " .. quotedTier else string.format("Level %d → %d", quotedTier, quotedTier + 1)
+		TrainingHud.Update(actions, if mine then {
+			tier = tier, quote = quotedTier, affordable = wallet >= price,
+			busy = buying or requestingOffer, requesting = requestingOffer,
+			shortcut = shortcut, padOffer = padOffer,
+		} else nil)
+		cash.Position = cashPosition
+		cash.Size = if maxed then UDim2.fromScale(0.90, 0.305) else cashSize
+		cash.Text = if maxed then "MAX LEVEL" else shortcut .. "$" .. Progression.Short(price)
+		cash.BackgroundColor3 = if maxed then GOLD elseif mine and wallet >= price then AFFORDABLE else SHORT
 		if robux then
-			robux.Text = "R$ " .. Progression.StationRobux(tier)
+			robux.Text = padOffer .. "R$ " .. Progression.StationRobux(quotedTier)
 			robux.Visible = not maxed
 		end
 		cash.Interactable = mine and not maxed
 		if robuxButton then
-			robuxButton.Interactable = mine and not maxed
+			robuxButton.Visible = not maxed
+			robuxButton.Interactable = mine and not maxed and not buying and not requestingOffer
 		end
 		surface.Active = mine
 		prompt.Enabled = mine and not maxed
-		prompt.ObjectText = string.format("Lift level %d", tier)
+		prompt.ObjectText = string.format("Lift level %d", quotedTier)
 		prompt.ActionText = "Upgrade · $" .. Progression.Short(price)
 		-- proposal: plates take a metal band as the lift climbs (Fresh 32:36 shows gold plates at tier 30).
 		local band = nil
@@ -121,25 +221,52 @@ local function prepareLift(fixture: Instance, plot: Instance)
 		end
 	end
 
-	local buying = false
 	local function activate()
 		local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
-		local tier, mine = currentTier()
+		local _, mine = currentTier()
 		if
-			buying
-			or not mine
+			not promptsService.Enabled or requestingOffer or not mine or quotedTier >= Progression.Station.MaxTier
 			or not root
 			or not root:IsA("BasePart")
 			or (root.Position - anchor.WorldPosition).Magnitude > Progression.Station.Reach
 		then
 			return
 		end
+		table.insert(queuedTiers, quotedTier)
+		if buying then
+			render()
+			return
+		end
 		buying = true
+		render()
 		task.spawn(function()
-			Roles.Request("BuyStation", nil, nil, nil, { rank = tier })
+			while #queuedTiers > 0 do
+				local ok = Roles.Request("BuyStation", nil, nil, nil, { rank = queuedTiers[1] })
+				table.remove(queuedTiers, 1)
+				if not ok then
+					table.clear(queuedTiers)
+				end
+				render()
+			end
 			buying = false
 			render()
 		end)
+	end
+
+	actions.cash = activate
+	local function refreshShortcut()
+		local input = inputs.PreferredInput
+		padNearby = nearby and input == Enum.PreferredInput.Gamepad
+		shortcut, padOffer = "", ""
+		if padNearby then
+			local accept = inputs:GetStringForKeyCode(Enum.KeyCode.ButtonA)
+			shortcut = "↑  "
+			padOffer = if accept == "ButtonCross" or accept == "Cross" then "L3  " else "LS  "
+		elseif nearby and input == Enum.PreferredInput.KeyboardAndMouse then
+			local key = inputs:GetStringForKeyCode(prompt.KeyboardKeyCode)
+			shortcut = (if key ~= "" then key else prompt.KeyboardKeyCode.Name) .. "  "
+		end
+		render()
 	end
 
 	local connections = {
@@ -147,24 +274,50 @@ local function prepareLift(fixture: Instance, plot: Instance)
 		plot:GetAttributeChangedSignal("StationTier"):Connect(render),
 		player:GetAttributeChangedSignal("BatCash"):Connect(render),
 		Roles.Changed:Connect(render),
+		prompt.PromptShown:Connect(function()
+			nearby = true
+			refreshShortcut()
+		end),
+		prompt.PromptHidden:Connect(function()
+			nearby = false
+			refreshShortcut()
+		end),
+		inputs:GetPropertyChangedSignal("PreferredInput"):Connect(refreshShortcut),
 		prompt.Triggered:Connect(activate),
 		cash.Activated:Connect(activate),
 	}
 	if robuxButton then
-		table.insert(
-			connections,
-			robuxButton.Activated:Connect(function()
-				local _, mine = currentTier()
-				if mine then
-					task.spawn(Roles.Buy, { kind = "lift" })
+		local function offer()
+			local tier, mine = currentTier()
+			if not promptsService.Enabled or not mine or buying or requestingOffer or tier >= Progression.Station.MaxTier then
+				return
+			end
+			requestingOffer = true
+			render()
+			local ok, message = Roles.Buy({ kind = "lift" })
+			requestingOffer = false
+			if surface.Parent then
+				render()
+				if not ok and (message == "Store is loading" or message == "No reply from the store. Try again.") then
+					require(controllers.Parent.feedback.Toasts).Push("warning", message)
 				end
-			end)
-		)
+			end
+		end
+		actions.offer = offer
+		table.insert(connections, robuxButton.Activated:Connect(offer))
+		table.insert(connections, inputs.InputBegan:Connect(function(input, processed)
+			if padNearby and not processed and input.KeyCode == Enum.KeyCode.ButtonL3
+				and promptsService.Enabled and prompt.Enabled then
+				offer()
+			end
+		end))
 	end
 	render()
 	template.Enabled = false
 	surface.Parent = playerGui
 	return function()
+		disposed = true
+		TrainingHud.Update(actions, nil)
 		for _, connection in connections do
 			connection:Disconnect()
 		end
@@ -200,98 +353,3 @@ end)
 for _, fixture in CollectionService:GetTagged(tag) do
 	prepare(fixture)
 end
-
-local prompts: { ProximityPrompt } = {}
-local ownerConnection: RBXScriptConnection? = nil
-local activePlot: Instance? = nil
-local trainingPrompt: ProximityPrompt? = nil
-
-local function updatePrompts()
-	local plot = activePlot
-	local profile = Roles.Snapshot()
-	local enabled = plot ~= nil
-		and plot:GetAttribute("OwnerUserId") == player.UserId
-		and profile.ready
-		and profile.owned
-	for _, prompt in prompts do
-		prompt.Enabled = enabled
-	end
-	if trainingPrompt then
-		trainingPrompt.ActionText = if player:GetAttribute("BatTraining") then "Stop training" else "Train"
-	end
-end
-
-local function setupPrompt(target: Instance?, name: string, objectText: string, actionText: string, action: () -> ())
-	if not target or not target:IsA("BasePart") then
-		return nil
-	end
-	local prompt = Instance.new("ProximityPrompt")
-	prompt.Name = name
-	prompt.RequiresLineOfSight = false
-	prompt.MaxActivationDistance = B.PenReach
-	prompt.ObjectText = objectText
-	prompt.ActionText = actionText
-	prompt.Enabled = false
-	prompt.Triggered:Connect(function()
-		if prompt.Enabled then
-			action()
-		end
-	end)
-	prompt.Parent = target
-	table.insert(prompts, prompt)
-	return prompt
-end
-
-local function openPen()
-	Roles.Request("OpenPen")
-end
-
-local queued = false
-local function refresh()
-	if queued then
-		return
-	end
-	queued = true
-	task.defer(function()
-		queued = false
-		if ownerConnection then
-			ownerConnection:Disconnect()
-			ownerConnection = nil
-		end
-		for _, prompt in prompts do
-			prompt:Destroy()
-		end
-		table.clear(prompts)
-		trainingPrompt = nil
-		local plot = B.Plot(player:GetAttribute("PlotNumber"))
-		activePlot = plot
-		if not plot then
-			return
-		end
-		ownerConnection = plot:GetAttributeChangedSignal("OwnerUserId"):Connect(updatePrompts)
-		setupPrompt(B.Gate(plot), "EchowingManagePen", "Pet Pen", "Manage Pets", openPen)
-		setupPrompt(B.Dispatch(plot), "EchowingPenDispatch", "Pet Pen", "Manage Pets", openPen)
-		trainingPrompt = setupPrompt(B.TrainingDeck(plot), "EchowingDeadlift", "Deadlift", "Train", function()
-			Roles.Request(if player:GetAttribute("BatTraining") then "StopTraining" else "StartTraining")
-		end)
-		updatePrompts()
-	end)
-end
-
-local function worldChanged(instance: Instance)
-	if
-		instance.Name == "GatePier1"
-		or instance.Name == "Key"
-		or instance.Name == "TrainingDeckHull"
-		or instance.Name:match("^Plot%d%d$")
-	then
-		refresh()
-	end
-end
-
-workspace.DescendantAdded:Connect(worldChanged)
-workspace.DescendantRemoving:Connect(worldChanged)
-player:GetAttributeChangedSignal("PlotNumber"):Connect(refresh)
-player:GetAttributeChangedSignal("BatTraining"):Connect(updatePrompts)
-Roles.Changed:Connect(updatePrompts)
-refresh()

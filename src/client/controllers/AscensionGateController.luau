@@ -11,6 +11,7 @@
 local Players = game:GetService("Players")
 local Workspace = game:GetService("Workspace")
 
+local Sound = require(script.Parent.Parent.feedback.Sound)
 local AscensionGateController = {}
 
 local player = Players.LocalPlayer
@@ -78,7 +79,18 @@ end
 function AscensionGateController.Init() end
 
 function AscensionGateController.Start()
-	player:GetAttributeChangedSignal("WorldComplete"):Connect(schedule)
+	-- Profile load and streaming refreshes are silent. Only the local 9/10 → 10/10 edge rings.
+	local prior = player:GetAttribute("WorldComplete")
+	player:GetAttributeChangedSignal("WorldComplete"):Connect(function()
+		local complete = player:GetAttribute("WorldComplete")
+		if prior == false and complete == true then
+			local gate = findGate()
+			local origin = if gate and gate:IsA("Model") then gate:GetPivot().Position else nil
+			Sound.Play("AscensionGate", { origin = origin })
+		end
+		prior = complete
+		schedule()
+	end)
 	task.spawn(function()
 		local world = Workspace:WaitForChild("WorldReview")
 		local regions = world:WaitForChild("Regions")

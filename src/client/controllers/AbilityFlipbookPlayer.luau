@@ -11,8 +11,8 @@
 --   dark      alpha blended, LightEmission 0 (smoke, soot, studded brick; law 5), drawn first
 --   emissive  the tintable body, LightEmission 1
 --   core      the white-hot core of Energy effects, LightEmission 1, untinted, drawn last
--- Gated: nothing plays unless ReplicatedStorage's AbilityOverhaul attribute is true, and, when the caller passes
--- a speciesId, only for migrated species (AbilityKits.IsMigrated) or the Studio fixture T00.
+-- When the caller passes
+-- a speciesId, play only for migrated species (AbilityKits.IsMigrated) or the Studio fixture T00.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -45,6 +45,29 @@ export type BurstOptions = {
 	castId: any?,
 	speciesId: string?,
 	loopFor: number?, -- loop bakes (ChargeOrb, ArcCrawl): seconds to hold before the handle ends itself
+}
+
+-- A soft hero's body (design "Hard and soft heroes"): flipbook particles emitted through a box over time.
+export type VolumeOptions = {
+	at: Vector3 | CFrame, -- the box centre (upright; a CFrame's rotation turns the box)
+	box: Vector3, -- emission box in studs
+	size: number, -- studs across one particle's baked cell
+	rate: number, -- particles per second per pass (halved at Reduced); 0 for a volume fed by VolumePuff
+	reserve: number?, -- particles expected alive when fed by VolumePuff (counted against the cast budget)
+	lifetime: number?, -- seconds per particle (default: the simulated duration)
+	color: Color3 | { emissive: Color3?, core: Color3?, dark: Color3? }?,
+	passes: { string }?,
+	brightness: number?,
+	sizeCurve: { { number } }?,
+	alpha: number?, -- 0..1 opacity of every particle (default 1; the bake carries its own fade)
+	rise: number?, -- upward drift in studs/s
+	drag: number?,
+	spin: number?, -- largest turn rate in degrees/s, either way (default 20)
+	locked: boolean?, -- particles ride with the box (a body that travels); default: they stay where they were born
+	hero: boolean?, -- this volume carries the move's silhouette: the gate counts it toward hero height
+	quality: Quality?,
+	castId: any?,
+	speciesId: string?,
 }
 
 export type BeamOptions = {
@@ -82,7 +105,7 @@ local GRID = {
 type Pass = { textureId: string, grid: number, frames: number, lifetime: number, cellSize: number }
 
 type Handle = {
-	kind: "burst" | "beam",
+	kind: "burst" | "beam" | "volume",
 	library: string,
 	effect: string,
 	castId: any,
@@ -99,6 +122,9 @@ type Handle = {
 	flickerRate: number?,
 	nextFlick: number?,
 	flickIndex: number?,
+	rate: number?, -- volume: particles per second per pass
+	owed: number?, -- volume: fractional particles carried to the next frame
+	particleLife: number?,
 }
 
 local folder: Folder? = nil
@@ -129,9 +155,6 @@ local function abilityKits(): any
 end
 
 function Player.Enabled(speciesId: string?): boolean
-	if ReplicatedStorage:GetAttribute("AbilityOverhaul") ~= true then
-		return false
-	end
 	if speciesId == nil then
 		return true
 	end
@@ -243,6 +266,7 @@ end
 
 local function releaseHolder(part: Part)
 	part.Parent = nil
+	part:SetAttribute("HeroVolume", nil)
 	if #holderPool < 48 then
 		table.insert(holderPool, part)
 	else
@@ -484,7 +508,7 @@ local function ensureHeartbeat()
 	if heartbeat then
 		return
 	end
-	heartbeat = RunService.Heartbeat:Connect(function()
+	heartbeat = RunService.Heartbeat:Connect(function(dt: number)
 		local now = os.clock()
 		for handle in live do
 			if handle.stopped then
@@ -502,6 +526,16 @@ local function ensureHeartbeat()
 					beam.Texture = ids[((handle.flickIndex :: number) - 1) % #ids + 1]
 				end
 				handle.nextFlick = now + 1 / (handle.flickerRate or 20)
+			end
+			if handle.kind == "volume" and (handle.rate or 0) > 0 then
+				local owed = (handle.owed or 0) + (handle.rate :: number) * math.min(dt, 0.1)
+				local n = math.floor(owed)
+				handle.owed = owed - n
+				if n > 0 then
+					for _, emitter in handle.emitters do
+						emitter:Emit(emitAllowance(emitter, n))
+					end
+				end
 			end
 			if now >= handle.endsAt then
 				Player.Stop(handle)
@@ -538,7 +572,9 @@ function Player.Burst(library: string, effect: string, opts: BurstOptions): Hand
 	local size = opts.size or entry.studs or 16
 	local flat = if opts.flat ~= nil then opts.flat else entry.view == "top"
 	local center, rotation = placement(entry, base, size, opts, flat)
-	local lifetime = opts.lifetime or entry.duration
+	-- A held loop (loopFor without lifetime) keeps its particle alive until the hold ends; a particle that lived only
+	-- the simulated duration vanished after one loop while the handle stayed open. An explicit lifetime still wins.
+	local lifetime = opts.lifetime or (if opts.loopFor and opts.loopFor > 0 then opts.loopFor else entry.duration)
 	local chained = entry.chain ~= nil
 	local sheetLife = if chained then lifetime / 2 else lifetime
 	local count = math.max(1, math.floor(opts.count or 1))
@@ -617,6 +653,129 @@ function Player.Burst(library: string, effect: string, opts: BurstOptions): Hand
 	live[handle] = true
 	ensureHeartbeat()
 	return handle
+end
+
+-- Volume --------------------------------------------------------------------------------------------------
+-- Smoke, ash, foam, fog and fire as the hero's body: one emitter per pass fills `box` at `rate` until VolumeEnd,
+-- each particle playing the whole bake at a random turn. Particles stay where they were born, so a moving box
+-- leaves its wake behind. Move or resize the box with VolumeSet; VolumeEnd stops the emission and lets the live
+-- particles finish.
+
+function Player.Volume(library: string, effect: string, opts: VolumeOptions): Handle?
+	if not Player.Enabled(opts.speciesId) then
+		return nil
+	end
+	local entry = entryFor(library, effect)
+	if entry.strip then
+		error(`AbilityFlipbookPlayer: {library}/{effect} is a Beam strip; use Beam()`)
+	end
+	local quality = resolveQuality(opts.quality, opts.castId)
+	local b, key = bucket(opts.castId)
+	local caps = BUDGET[quality]
+	local life = opts.lifetime or entry.duration
+	local rate = math.max(0, opts.rate) * (if quality == "Reduced" then 0.5 else 1)
+	local wanted: { string } = {}
+	for _, pass in PASS_ORDER do
+		if entry[pass] and (opts.passes == nil or table.find(opts.passes, pass)) then
+			if pass == "core" and quality == "Reduced" then
+				continue
+			end
+			table.insert(wanted, pass)
+		end
+	end
+	local handle: Handle = {
+		kind = "volume", library = library, effect = effect, castId = key, quality = quality,
+		emitters = {}, beams = {}, holder = nil, follow = nil, particles = 0,
+		endsAt = math.huge, stopped = false, dropped = {}, rate = rate, owed = 0, particleLife = life,
+	}
+	local holder = acquireHolder()
+	holder.CFrame = if typeof(opts.at) == "CFrame" then opts.at else CFrame.new(opts.at :: Vector3)
+	holder.Size = opts.box:Max(Vector3.one * 0.2)
+	holder:SetAttribute("HeroVolume", if opts.hero then true else nil)
+	holder.Parent = fxFolder()
+	handle.holder = holder
+	local cap = particleCap(quality)
+	local textures = {}
+	local burstOpts: BurstOptions = {
+		at = holder.CFrame, size = opts.size, color = opts.color, brightness = opts.brightness, sizeCurve = opts.sizeCurve,
+	}
+	for _, pass in wanted do
+		local info = entry[pass] :: Pass
+		local alive = math.max(math.ceil(rate * life), opts.reserve or 0)
+		if b.emitters + 1 > caps.emitters or b.particles + alive > cap then
+			table.insert(handle.dropped, pass .. ":" .. (if b.emitters + 1 > caps.emitters then "emitters" else "particles"))
+			continue
+		end
+		local emitter = acquireEmitter(info.textureId)
+		configure(emitter, pass, info, entry, burstOpts, 0, false, life, opts.size, quality)
+		emitter.Lifetime = NumberRange.new(life * 0.85, life * 1.15)
+		emitter.Rotation = NumberRange.new(0, 360)
+		local spin = opts.spin or 20
+		emitter.RotSpeed = NumberRange.new(-spin, spin)
+		emitter.EmissionDirection = Enum.NormalId.Top
+		emitter.Speed = NumberRange.new((opts.rise or 0) * 0.6, opts.rise or 0)
+		emitter.Drag = opts.drag or 0
+		emitter.Transparency = NumberSequence.new(1 - math.clamp(opts.alpha or 1, 0, 1))
+		emitter.LockedToPart = opts.locked == true
+		emitter.Parent = holder
+		b.emitters += 1
+		b.particles += alive
+		handle.particles += alive
+		table.insert(handle.emitters, emitter)
+		table.insert(textures, info.textureId)
+	end
+	preload(textures)
+	live[handle] = true
+	ensureHeartbeat()
+	return handle
+end
+
+-- Move, resize or re-rate a live volume. Nil leaves that value as it is.
+function Player.VolumeSet(handle: Handle?, at: (Vector3 | CFrame)?, box: Vector3?, rate: number?)
+	if not handle or handle.stopped or handle.kind ~= "volume" or not handle.holder then
+		return
+	end
+	if at then
+		handle.holder.CFrame = if typeof(at) == "CFrame" then at else CFrame.new(at :: Vector3)
+	end
+	if box then
+		handle.holder.Size = box:Max(Vector3.one * 0.2)
+	end
+	if rate and handle.endsAt == math.huge then
+		handle.rate = math.max(0, rate) * (if handle.quality == "Reduced" then 0.5 else 1)
+	end
+end
+
+-- Emit n particles per pass around one point, for a volume whose shape the caller choreographs. Call VolumeSet
+-- afterwards in the same frame to leave the holder on the volume's bounds.
+function Player.VolumePuff(handle: Handle?, position: Vector3, jitter: number, n: number)
+	if not handle or handle.stopped or handle.kind ~= "volume" or not handle.holder or handle.endsAt ~= math.huge then
+		return
+	end
+	handle.holder.CFrame = CFrame.new(position)
+	handle.holder.Size = Vector3.one * math.max(0.2, jitter * 2)
+	for _, emitter in handle.emitters do
+		emitter:Emit(emitAllowance(emitter, n))
+	end
+end
+
+-- Emit n particles per pass through the box as it stands now (a body's first fill, so it appears whole).
+function Player.VolumeEmit(handle: Handle?, n: number)
+	if not handle or handle.stopped or handle.kind ~= "volume" or handle.endsAt ~= math.huge then
+		return
+	end
+	for _, emitter in handle.emitters do
+		emitter:Emit(emitAllowance(emitter, n))
+	end
+end
+
+-- Stop emitting. The live particles play out, then the handle frees itself.
+function Player.VolumeEnd(handle: Handle?)
+	if not handle or handle.stopped or handle.kind ~= "volume" or handle.endsAt ~= math.huge then
+		return
+	end
+	handle.rate = 0
+	handle.endsAt = os.clock() + (handle.particleLife or 1) * 1.15 + 0.1
 end
 
 -- Beam ----------------------------------------------------------------------------------------------------
@@ -732,6 +891,13 @@ function Player.Stop(handle: Handle?)
 	table.clear(handle.beams)
 end
 
+-- Cut all layers of a local reel together, even when a burst outlives its mesh.
+function Player.StopCast(castId: string)
+	for handle in live do
+		if handle.castId == castId then Player.Stop(handle) end
+	end
+end
+
 -- Live budget use for a cast (nil castId: calls made without one).
 function Player.Budget(castId: any): { emitters: number, particles: number, beams: number }
 	local b = casts[if castId == nil then "_" else castId]
@@ -834,7 +1000,6 @@ end
 function Player.Test(name: string, opts: { [string]: any }?): any
 	assert(RunService:IsStudio(), "AbilityFlipbookPlayer.Test runs in Studio only")
 	local o = opts or {}
-	ReplicatedStorage:SetAttribute("AbilityOverhaul", true)
 	if name == "clear" then
 		if testState.loop then
 			pcall(task.cancel, testState.loop)

@@ -68,7 +68,7 @@ local BLACK = Color3.new(0.05, 0.045, 0.05)
 local FONT = Enum.Font.GothamBlack
 
 local function enabled()
-	return ReplicatedStorage:GetAttribute("AbilityOverhaul") == true
+	return true
 end
 
 -- Shares GroundReaction's clock, including the Studio-only ReactionFrozenAt review hold.
@@ -151,8 +151,11 @@ local function rigOf(model)
 		ground = if ground and ground:IsA("Attachment") then ground else nil,
 		head = head,
 		anchor = if anchor and anchor:IsA("Attachment") then anchor else nil,
-		torso = model:FindFirstChild("Torso"),
-		legs = { model:FindFirstChild("Left Leg"), model:FindFirstChild("Right Leg") },
+		torso = model:FindFirstChild("UpperTorso") or model:FindFirstChild("Torso"),
+		legs = {
+			model:FindFirstChild("LeftLowerLeg") or model:FindFirstChild("Left Leg"),
+			model:FindFirstChild("RightLowerLeg") or model:FindFirstChild("Right Leg"),
+		},
 		hull = if hull and hull:IsA("BasePart") then hull else nil,
 		scale = scale,
 		height = height,
@@ -430,6 +433,94 @@ end
 local Pool = GroundReaction.Pool
 local floating = {} -- loose effects not owned by one model: { update(t, dt) -> alive, parts }
 
+-- ── Law 11: enemy warnings win ───────────────────────────────────────────────────────────────────
+-- Every piece drawn from the pool is registered here. After the effects have written their own transparency each
+-- frame (and again the moment a warning arrives or a piece is made), a piece inside a live enemy warning drops to the
+-- warning fade at once and stays there for that warning's whole life, then eases back. Package 5's
+-- GroundReaction.WarningFactor is the warning query; the effects themselves draw at full strength.
+local WARNING_TAG = "EchowingCombatWarning"
+local WARNING_FADE = 0.35
+local lawPieces = {} -- [BasePart] = { base, written, f, latch = { [warning] = true }? }
+local lawQueued = false
+
+local function verticalHalf(part)
+	local cf, size = part.CFrame, part.Size
+	return 0.5 * (math.abs(cf.RightVector.Y) * size.X + math.abs(cf.UpVector.Y) * size.Y + math.abs(cf.LookVector.Y) * size.Z)
+end
+
+local function insideAnyWarning(part)
+	local pos = part.Position
+	if GroundReaction.WarningFactor(pos, false) < 1 then
+		return true
+	end
+	-- Lower half too: a tall or tumbling piece whose centre clears 4 studs can still stand in the warning.
+	local half = verticalHalf(part)
+	return GroundReaction.WarningFactor(pos - Vector3.new(0, half * 0.5, 0), false) < 1
+		or GroundReaction.WarningFactor(pos - Vector3.new(0, half, 0), false) < 1
+end
+
+local function latchLive(latch)
+	for warning in latch do
+		if warning.Parent and CollectionService:HasTag(warning, WARNING_TAG) then
+			return true
+		end
+	end
+	return false
+end
+
+local function applyLaw(dt)
+	lawQueued = false
+	if next(lawPieces) == nil then
+		return
+	end
+	local live = CollectionService:GetTagged(WARNING_TAG)
+	local anyWarning = #live > 0
+	for part, w in lawPieces do
+		if not part.Parent then
+			lawPieces[part] = nil
+			continue
+		end
+		local current = part.Transparency
+		if current ~= w.written then
+			w.base = current -- the effect wrote a new value since the last pass
+		end
+		if anyWarning and w.base < 0.999 and insideAnyWarning(part) then
+			local latch = {}
+			for _, warning in live do
+				latch[warning] = true
+			end
+			w.latch = latch
+		elseif w.latch and not latchLive(w.latch) then
+			w.latch = nil
+		end
+		local target = if w.latch then WARNING_FADE else 1
+		if target < w.f then
+			w.f = target
+		else
+			w.f += (target - w.f) * math.min(1, (dt or 0) * 14)
+		end
+		local t = if w.f >= 0.999 then w.base else 1 - (1 - w.base) * w.f
+		if t ~= current then
+			part.Transparency = t
+		end
+		w.written = part.Transparency
+	end
+end
+
+local function queueLaw()
+	if not lawQueued then
+		lawQueued = true
+		task.defer(applyLaw, 0)
+	end
+end
+
+local function releasePiece(part)
+	if part then
+		lawPieces[part] = nil
+	end
+	Pool.Release(part)
+end
+
 local function quality(spec)
 	local q = spec and spec.quality
 	if q == "Reduced" or q == 1 then
@@ -452,7 +543,7 @@ end
 
 local function releaseParts(list)
 	for _, part in list do
-		Pool.Release(part)
+		releasePiece(part)
 	end
 	table.clear(list)
 end
@@ -463,6 +554,8 @@ local function newPiece(kind, color, material, transparency)
 		part.Color = color
 		part.Material = material or Enum.Material.SmoothPlastic
 		part.Transparency = transparency or 0
+		lawPieces[part] = { base = part.Transparency, written = part.Transparency, f = 1 }
+		queueLaw()
 	end
 	return part
 end
@@ -477,6 +570,14 @@ local function add(target, field, value)
 end
 
 local Provider = {}
+
+-- Explicit casts keep control of their own launch/hold. A preceding hit's small
+-- squash or knock does not replace a field enemy's fatal tumble.
+function Provider.OwnsFieldMotion(model, defeated)
+	local s = states[model]
+	return s ~= nil and (s.disp ~= nil or s.freeze ~= nil
+		or (not defeated and (s.knock ~= nil or s.stagger ~= nil or s.squash ~= nil)))
+end
 
 -- Adds this frame's reaction pose to the animator's target pose. Returns (rate, hold).
 function Provider.Pose(model, target, _clock)
@@ -747,9 +848,6 @@ local function addFloating(effect)
 	return effect
 end
 
-local function lawFactor(part)
-	return GroundReaction.WarningFactor(part.Position, false)
-end
 
 -- Streak lines that fly with the body (speed streaks) or converge on a point (wind lines).
 local function streakLines(spec)
@@ -848,7 +946,7 @@ local function playSlide(s, spec, pal, q, kind)
 			local a = t - self.start
 			if a > self.dur + 0.3 or not s.model.Parent then
 				for _, l in lines do
-					Pool.Release(l.part)
+					releasePiece(l.part)
 				end
 				return false
 			end
@@ -900,7 +998,7 @@ local function pullWind(origin, radius, pal, q)
 			local u = (t - start) / 0.5
 			if u >= 1 then
 				for _, l in lines do
-					Pool.Release(l.part)
+					releasePiece(l.part)
 				end
 				return false
 			end
@@ -1070,7 +1168,7 @@ local function playShell(s, spec, pal, q, verb)
 				table.insert(parts, p.part)
 				table.insert(frames, center * l.offset)
 				local alpha = 1 - (1 - l.alpha) * grow
-				p.part.Transparency = 1 - (1 - alpha) * lawFactor(p.part)
+				p.part.Transparency = 1 - (1 - alpha)
 				if crack > 0 then
 					p.part.Color = l.color:Lerp(WHITE, 0.6 * crack)
 				end
@@ -1136,16 +1234,16 @@ local function playSlow(s, spec, pal, q)
 			local a = t - start
 			if a >= dur + 0.3 or not s.model.Parent then
 				if puddle then
-					Pool.Release(puddle)
+					releasePiece(puddle)
 				end
 				if rim then
-					Pool.Release(rim)
+					releasePiece(rim)
 				end
 				for _, c in clumps do
-					Pool.Release(c.part)
+					releasePiece(c.part)
 				end
 				for _, st in strands do
-					Pool.Release(st.part)
+					releasePiece(st.part)
 				end
 				if s.slow and s.slow.start == start then
 					s.slow = nil
@@ -1164,13 +1262,13 @@ local function playSlow(s, spec, pal, q)
 				table.insert(parts, puddle)
 				table.insert(frames, CFrame.new(f.X, floor.y + 0.08, f.Z) * CFrame.Angles(0, 0, math.pi / 2))
 				local pulse = if lit then 0.12 * math.sin(a * 7) else 0
-				puddle.Transparency = 1 - (1 - (if lit then 0.35 + pulse else 0.1)) * opacity * lawFactor(puddle)
+				puddle.Transparency = 1 - (1 - (if lit then 0.35 + pulse else 0.1)) * opacity
 			end
 			if rim then
 				rim.Size = Vector3.new(0.06, 5.2 * scale * wob * grow, 5.2 * scale * wob * grow)
 				table.insert(parts, rim)
 				table.insert(frames, CFrame.new(f.X, floor.y + 0.05, f.Z) * CFrame.Angles(0, 0, math.pi / 2))
-				rim.Transparency = 1 - 0.55 * opacity * lawFactor(rim)
+				rim.Transparency = 1 - 0.55 * opacity
 			end
 			for _, st in strands do
 				local leg = st.leg
@@ -1184,7 +1282,7 @@ local function playSlow(s, spec, pal, q)
 						st.part.Size = Vector3.new(0.3 * scale, 0.3 * scale, len)
 						table.insert(parts, st.part)
 						table.insert(frames, CFrame.lookAt(base:Lerp(top, 0.5), top))
-						st.part.Transparency = 1 - (1 - look.alpha) * opacity * lawFactor(st.part)
+						st.part.Transparency = 1 - (1 - look.alpha) * opacity
 					end
 				end
 			end
@@ -1194,7 +1292,7 @@ local function playSlow(s, spec, pal, q)
 					local cf = leg.CFrame * CFrame.new(math.sin(c.a) * leg.Size.X * 0.45, leg.Size.Y * c.y, math.cos(c.a) * leg.Size.Z * 0.45)
 					table.insert(parts, c.part)
 					table.insert(frames, cf) -- the leg's rendered CFrame already carries the overlay
-					c.part.Transparency = 1 - (1 - look.alpha) * opacity * lawFactor(c.part)
+					c.part.Transparency = 1 - (1 - look.alpha) * opacity
 				end
 			end
 			if #parts > 0 then
@@ -1405,8 +1503,8 @@ local function playGuard(spec, pal, q)
 	end
 	local panels = {}
 	local count = if q == "Reduced" then 3 else 5
-	local k = math.clamp(tonumber(spec.scale) or 1, 0.4, 2)
-	local radius, height, width = 4 * k, 6 * k, 2.7 * k
+	local panelScale = math.clamp(tonumber(spec.scale) or 1, 0.4, 2)
+	local radius, height, width = 4 * panelScale, 6 * panelScale, 2.7 * panelScale
 	for k = 1, count do
 		local part = newPiece("block", pal.saturated, Enum.Material.Plastic, 1)
 		if part then
@@ -1441,7 +1539,7 @@ local function playGuard(spec, pal, q)
 						table.insert(points, p.part.Position + Vector3.new(0, height * 0.25, 0))
 						table.insert(points, p.part.Position - Vector3.new(0, height * 0.15, 0))
 					end
-					Pool.Release(p.part)
+					releasePiece(p.part)
 				end
 				GroundReaction.Burst({ points = points, center = center(), color = pal.saturated, material = Enum.Material.Plastic, size = 1.1, speed = 8, up = 6, life = 0.7, shape = "block", quality = q })
 				return false
@@ -1471,8 +1569,7 @@ local function playGuard(spec, pal, q)
 				table.insert(frames, cf)
 				local alpha = if p.kind == "panel" then 0.2 else 0.1
 				local pulse = if p.kind == "panel" then 0 else 0.15 * math.sin(a * 8 + p.k)
-				local bottom = Vector3.new(cf.Position.X, floorY + 0.5, cf.Position.Z)
-				p.part.Transparency = 1 - (1 - alpha - pulse) * rise * GroundReaction.WarningFactor(bottom, false)
+				p.part.Transparency = 1 - (1 - alpha - pulse) * rise
 			end
 			Workspace:BulkMoveTo(parts, frames, Enum.BulkMoveMode.FireCFrameChanged)
 			return true
@@ -1907,6 +2004,7 @@ local function step(dt)
 	if next(states) == nil and next(floating) == nil and next(glyphs) == nil then
 		updateFlashes()
 		updateNumbers()
+		applyLaw(dt)
 		return
 	end
 	local t = now()
@@ -1959,6 +2057,7 @@ local function step(dt)
 	updateFlashes()
 	updateNumbers()
 	updateGlyphs()
+	applyLaw(dt)
 end
 
 local started = false
@@ -1982,6 +2081,13 @@ function EnemyReaction.Start()
 		end)
 	end)
 	RunService.RenderStepped:Connect(step)
+	-- A warning can replicate after this frame's step: fade the pieces under it on arrival (deferred, so package 5
+	-- has registered it).
+	CollectionService:GetInstanceAddedSignal(WARNING_TAG):Connect(function()
+		if next(lawPieces) ~= nil then
+			queueLaw()
+		end
+	end)
 	task.spawn(function()
 		local net = ReplicatedStorage:WaitForChild("EchowingNet", math.huge)
 		local remote = net and net:WaitForChild("CastFX", math.huge)
@@ -2087,10 +2193,6 @@ end
 function EnemyReaction.Test(name, arg)
 	if not isStudio then
 		return nil
-	end
-	if not enabled() and name ~= "state" then
-		counters.gatedOff += 1
-		return "gated: ReplicatedStorage.AbilityOverhaul is not true"
 	end
 	if name == "verb" then
 		onCastVerb(arg)

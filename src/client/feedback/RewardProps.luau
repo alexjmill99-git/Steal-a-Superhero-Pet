@@ -54,6 +54,7 @@ local Workspace = game:GetService("Workspace")
 local Contract = require(ReplicatedStorage.Shared.Net.FeedbackContract)
 local feedback = script.Parent
 local Loot = require(feedback:WaitForChild("Loot"))
+local Sound = require(feedback:WaitForChild("Sound"))
 local Settings = require(feedback:WaitForChild("Settings"))
 local World = require(feedback:WaitForChild("World"))
 
@@ -201,19 +202,25 @@ local function groundPivot(mesh: BasePart, toward: Vector3?): (CFrame, number)
 	return CFrame.fromMatrix(cf.Position - Vector3.yAxis * height / 2, x, Vector3.yAxis, z), height
 end
 
-local function loadEditable(uri: string)
-	return AssetService:CreateEditableMeshAsync(Content.fromUri(uri), { FixedSize = false })
-end
 
 -- Splits `mesh` by face. classify(points in pivot space) returns a group key or nil (body). Returns
 -- { [key] = { editable, center, meshSize, faces } }, `bounds[key]` in pivot space and the centre of
 -- the whole mesh in its own coordinates. The uploaded coffer and gate already load centred (Play),
 -- but positions are taken relative to the centre so an off-centre asset still maps onto its part.
-local function splitNow(mesh: MeshPart, pivot: CFrame, classify)
+local function splitNow(mesh: MeshPart, pivot: CFrame, classify, allocated)
+	local function loadEditable(uri, fixed)
+		local editable = AssetService:CreateEditableMeshAsync(Content.fromUri(uri), { FixedSize = fixed })
+		if not editable then
+			return nil
+		end
+		allocated[editable] = true
+		return editable
+	end
 	local uri = mesh.MeshId
 	local ratio = mesh.Size / mesh.MeshSize
 	local frame = mesh.CFrame
-	local probe = loadEditable(uri)
+	local probe = loadEditable(uri, true)
+	if not probe then return nil, "mesh budget" end
 	local lo0, hi0
 	for _, vertex in probe:GetVertices() do
 		local p = probe:GetPosition(vertex)
@@ -239,10 +246,20 @@ local function splitNow(mesh: MeshPart, pivot: CFrame, classify)
 		end
 		bounds[key] = b
 	end
+	allocated[probe] = nil
 	probe:Destroy()
 	local groups = {}
+	-- Trim the smaller moving piece before allocating the full body.
+	local order = {}
 	for key in keys do
-		local editable = loadEditable(uri)
+		if key ~= "body" then
+			table.insert(order, key)
+		end
+	end
+	table.insert(order, "body")
+	for _, key in order do
+		local editable = loadEditable(uri, false)
+		if not editable then return nil, "mesh budget" end
 		local kept = 0
 		for _, face in editable:GetFaces() do
 			if faceKey(editable, face) ~= key then
@@ -265,8 +282,19 @@ local function splitNow(mesh: MeshPart, pivot: CFrame, classify)
 			for _, vertex in editable:GetVertices() do
 				editable:SetPosition(vertex, editable:GetPosition(vertex) - center)
 			end
+			-- Finished groups never change topology. Release mutable storage before the next group.
+			local ok, compact = pcall(function()
+				return AssetService:CreateEditableMeshAsync(Content.fromObject(editable), { FixedSize = true })
+			end)
+			if ok and compact then
+				allocated[editable] = nil
+				editable:Destroy()
+				editable = compact
+				allocated[editable] = true
+			end
 			groups[key] = { editable = editable, center = center, meshSize = hi - lo, faces = kept }
 		else
+			allocated[editable] = nil
 			editable:Destroy()
 		end
 	end
@@ -276,7 +304,7 @@ end
 -- Cached per MeshId; concurrent callers wait for the first split.
 local function split(mesh: MeshPart, pivot: CFrame, classify)
 	local cache = splitCache[mesh.MeshId]
-	if cache then
+	if cache and (not cache.retryAt or os.clock() < cache.retryAt) then
 		while cache.state == "pending" do
 			task.wait()
 		end
@@ -284,10 +312,19 @@ local function split(mesh: MeshPart, pivot: CFrame, classify)
 	end
 	cache = { state = "pending" }
 	splitCache[mesh.MeshId] = cache
-	local ok, groups, bounds, center0 = pcall(splitNow, mesh, pivot, classify)
-	if ok and groups.body then
+	local allocated = {}
+	local ok, groups, bounds, center0 = pcall(splitNow, mesh, pivot, classify, allocated)
+	if ok and groups and groups.body then
 		cache.state, cache.groups, cache.bounds, cache.center = "ok", groups, bounds, center0
 	else
+		for editable in allocated do
+			editable:Destroy()
+		end
+		if ok and not groups and bounds == "mesh budget" then
+			-- Keep the intact mesh this time. Allow a later bind to retry.
+			cache.state, cache.error, cache.retryAt = "fallback", bounds, os.clock() + 60
+			return cache
+		end
 		cache.state, cache.error = "failed", if ok then "empty split" else tostring(groups)
 		counts.splitFailures += 1
 		warn(("[RewardProps] mesh split refused for %s: %s"):format(mesh.Name, cache.error))
@@ -580,6 +617,19 @@ local function courtOf(model: Instance): Instance?
 	return model.Parent
 end
 
+-- The tutorial follows the visible prop, while prompts stay on the server model.
+function RewardProps.VisibleModel(model: Instance): Model?
+	local entry = entries[model:GetAttribute("RewardZone")]
+	if entry then
+		local double = if model == entry.chestModel then entry.chest
+			elseif model == entry.portalModel then entry.portal else nil
+		if double and double.model.Parent then
+			return double.model
+		end
+	end
+	return nil
+end
+
 local function gatePosition(model: Instance): Vector3?
 	local court = courtOf(model)
 	local gate = court and court:FindFirstChild("ForwardGate")
@@ -680,6 +730,7 @@ function RewardProps._sync(quietStart: boolean?)
 		end
 		if shown and not pending and entry.openAt and not entry.portalAt then
 			entry.portalAt = if settled then clock - 10 else math.max(clock, entry.openAt) + PORTAL_DELAY
+			entry.portalSoundPlayed = settled
 			entry.ringPortal = settled
 			if not settled then
 				counts.portals += 1
@@ -849,6 +900,12 @@ end
 local function portalPose(entry, double, clock: number)
 	local at = entry.portalAt
 	local t = clock - at
+	if not entry.portalSoundPlayed and t >= -STREAK_TRAVEL then
+		entry.portalSoundPlayed = true
+		if t < GROW_TIME + SETTLE_GROW then
+			Sound.Play("PortalOpen", { origin = double.pivot.Position })
+		end
+	end
 	local busy = false
 	if entry.chest and entry.chest.model.Parent then
 		local from = entry.chest.pivot.Position + Vector3.new(0, entry.chest.height * 0.85, 0)

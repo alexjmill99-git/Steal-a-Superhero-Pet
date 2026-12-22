@@ -40,7 +40,11 @@ local function hopper(p, state, input, add)
 
 	-- Body: arc over the air window, sink in the crouch and the catch; nose up on the push,
 	-- nose down into the catch. Turns yaw the body into the turn mid-air (pivot hop).
-	local rise = (g.height or 0.45) * air - (g.crouch_drop or 0.10) * (crouch + 0.8 * catch)
+	-- push_lift (default 0) raises the body as the legs extend, so long-footed species stay on
+	-- the floor until the hop leaves it (S26).
+	local rise = (g.height or 0.45) * air
+		- (g.crouch_drop or 0.10) * (crouch + 0.8 * catch)
+		+ (g.push_lift or 0) * push
 	local pitch = (g.launch_pitch_deg or 12) * push + (g.land_pitch_deg or -10) * catch
 	local body = offset({ 0, p.breath.amp * listen * (1 - f) * plant + rise * amp, 0 })
 	body *= castBody(cast, load, release)
@@ -51,9 +55,16 @@ local function hopper(p, state, input, add)
 	for _, side in { "L", "R" } do
 		local m = if side == "L" then 1 else -1 -- yaw and roll mirror; pitch does not
 		local trail = (hl.trail_deg or -20) * air
-		local thigh = (hl.thigh_fold_deg or 14) * crouch + (hl.thigh_push_deg or -38) * hopWindow(h, 0.16, 0.38)
-		local shank = (hl.shank_fold_deg or -12) * crouch + (hl.shank_push_deg or 46) * hopWindow(h, 0.19, 0.42)
-		local foot = (hl.foot_fold_deg or 8) * crouch + (hl.foot_push_deg or -40) * hopWindow(h, 0.22, 0.46)
+		-- *_catch_deg (default 0) folds the legs again under the landing drop (S26).
+		local thigh = (hl.thigh_fold_deg or 14) * crouch
+			+ (hl.thigh_push_deg or -38) * hopWindow(h, 0.16, 0.38)
+			+ (hl.thigh_catch_deg or 0) * catch
+		local shank = (hl.shank_fold_deg or -12) * crouch
+			+ (hl.shank_push_deg or 46) * hopWindow(h, 0.19, 0.42)
+			+ (hl.shank_catch_deg or 0) * catch
+		local foot = (hl.foot_fold_deg or 8) * crouch
+			+ (hl.foot_push_deg or -40) * hopWindow(h, 0.22, 0.46)
+			+ (hl.foot_catch_deg or 0) * catch
 		local splay = (hl.splay_deg or 6) * push
 		add("Hind" .. side, CFrame.Angles(rad((thigh + trail) * amp), 0, rad(m * splay * amp)))
 		add("HindLower" .. side, CFrame.Angles(rad(shank * amp), 0, 0))
@@ -82,6 +93,10 @@ local function hopper(p, state, input, add)
 		accent = acc,
 		air = air * f,
 		land = catch * f,
+		-- push and turn are read only by profiles whose secondary layers name them (S26's tail
+		-- counterweight); a profile without such a layer moves exactly as before.
+		push = push * f,
+		turn = turn,
 	})
 end
 

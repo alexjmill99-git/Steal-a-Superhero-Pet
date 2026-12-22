@@ -100,6 +100,18 @@ local function Unlock(p)
 	})
 end
 
+local function teamBorder(color, thickness, transparency, inset)
+	return e("Frame", {
+		Position = UDim2.fromOffset(inset, inset),
+		Size = UDim2.new(1, -2 * inset, 1, -2 * inset),
+		BackgroundTransparency = 1,
+		ZIndex = 5,
+	}, {
+		Corner = K.corner(8 - inset),
+		Stroke = e("UIStroke", { Color = color, Thickness = thickness, Transparency = transparency }),
+	})
+end
+
 function Card.face(p, labels)
 	local pet = Collection.species[p.id]
 	local rarity = p.rarity or (pet and pet.rarity)
@@ -134,6 +146,7 @@ function Card.face(p, labels)
 				h = p.h,
 				insideCard = true,
 				shine = p.pack,
+				indexFoil = p.indexFoil,
 				tall = p.pack,
 			}),
 		Ability = if hasHolo
@@ -147,6 +160,14 @@ function Card.face(p, labels)
 		Unlock = if p.unlock and Sheets[p.unlock.move.id] then e(Unlock, { unlock = p.unlock }) else nil,
 	}
 	local stamped = finished and p.caption == "Limited"
+	if p.teamSlot or p.inPen then
+		local glow = if p.teamSlot == 1 then Color3.fromRGB(255, 177, 39)
+			elseif p.teamSlot then Color3.fromRGB(43, 224, 252)
+			else K.colors.Upgrades
+		children.Halo = teamBorder(glow, 5, 0.67, 0)
+		children.TeamRim = teamBorder(glow, 3, 0.05, 1)
+		children.Glint = teamBorder(glow:Lerp(white, 0.74), 1, 0.03, 2)
+	end
 	if finished then
 		local layers = {
 			Artwork = children.Artwork,
@@ -196,6 +217,34 @@ local function fitTitle(text, size, width)
 	return fitted
 end
 
+function Card.copyText(count)
+	return tostring(count) .. (if count == 1 then " Copy" else " Copies")
+end
+
+function Card.damageLabel(value, w, h)
+	return K.label(string.format("⚔ %g× DMG", value), 4, h * 0.22, w - 8, h * 0.115, 16,
+		{ TextScaled = true, TextColor3 = K.colors.Cash })
+end
+
+local function copyBadge(count, w, h, size, inset)
+	local side = size * 0.58
+	local function sheet(x, y)
+		return K.frame(x, y, side, side * 1.25, {
+			Round = K.corner(2), Edge = K.stroke(K.ink, 1),
+		}, { BackgroundColor3 = white, BackgroundTransparency = 0, ZIndex = 5 })
+	end
+	-- Fit the whole icon + label as one right-aligned unit, including under UIScale.
+	local label = Card.copyText(count)
+	local textWidth = TextService:GetTextSize(label, size, Enum.Font.GothamBlack, Vector2.new(10000, 10000)).X
+	local width = math.min(size + textWidth + 1, w * 0.64 - inset)
+	return K.frame(w - inset - width, h * 0.9 - size / 2, width, size, {
+		Back = sheet(0, 0),
+		Front = sheet(side * 0.35, side * 0.35),
+		Text = K.label(label, size, 0, width - size, size, size,
+			{ TextScaled = textWidth > width - size, TextXAlignment = Enum.TextXAlignment.Left }),
+	}, { ZIndex = 5 })
+end
+
 function Card.compact(p)
 	local w, h = Card.fit(p.w, p.h)
 	local face = table.clone(p)
@@ -203,28 +252,58 @@ function Card.compact(p)
 	face.w, face.h = w, h
 	local titleSize = math.clamp(math.floor(h * 0.13), 9, 22)
 	local footerSize = math.clamp(math.floor(h * 0.112), 9, 17)
+	local inset = if p.copies then math.max(5, math.floor(w * 0.075)) else 5
+	-- The Pets grid sends the two-digit place as its role, or "Pen" in previews.
+	local penSlot = p.penSlot or tonumber(p.role)
+	face.inPen = penSlot ~= nil or p.role == "Pen"
+	local role = if penSlot then string.format("In Pen %02d", penSlot) elseif face.inPen then "In Pen" else p.role
 	local left = Enum.TextXAlignment.Left
 	local right = Enum.TextXAlignment.Right
 	return Card.face(face, {
-		Name = if p.title
+		Damage = if p.damage then Card.damageLabel(p.damage, w, h) else nil,
+		Name = if p.title and p.damage then K.label(p.title, 4, h * 0.035, w - 8, h * 0.175, titleSize,
+			{ TextScaled = true, TextWrapped = true })
+			elseif p.title
 			then K.label(p.title, 4, 2, w - 8, h * 0.28, fitTitle(p.title, titleSize, w - 11), { TextWrapped = true })
 			else nil,
+		Stage = if p.progress and p.level then K.label(
+			if p.ready then "↑ " .. p.progress elseif p.progress == "Max" then "★ MAX" else string.rep("★", p.level),
+			5, h * 0.69, w * 0.57, h * 0.135, math.max(9, footerSize - 2), {
+				TextColor3 = if p.ready then K.colors.Upgrades else K.colors.Cash,
+				TextXAlignment = left,
+			}) else nil,
+		Spares = if p.progress and not p.ready and not role and p.progress ~= "Max"
+			then K.label(p.progress, 5, h * 0.69, w - 10, h * 0.135, math.max(9, footerSize - 2), {
+				TextColor3 = K.colors.Sand, TextXAlignment = right,
+			}) else nil,
 		Level = if p.left
-			then K.label(p.left, 5, h * 0.81, w - 10, h * 0.18, footerSize, { TextXAlignment = left })
+			then K.label(p.left, inset, h * 0.81, if p.indexFoil then w - 2 * inset else w * 0.35 - inset,
+				h * 0.18, footerSize, { TextXAlignment = left, TextScaled = p.indexFoil == true })
 			else nil,
-		Count = if p.right
+		Count = if p.copies then copyBadge(p.copies, w, h, footerSize, inset)
+			elseif p.right
 			then K.label(p.right, 5, h * 0.81, w - 10, h * 0.18, footerSize, { TextXAlignment = right })
 			else nil,
-		Role = if p.role
-			then K.label(p.role, 5, h * 0.67, w - 10, h * 0.15, footerSize, {
+		Role = if role
+			then K.label(role, 5, h * (if face.inPen and p.progress then 0.53 else 0.67), w - 10, h * 0.15, footerSize, {
 				TextXAlignment = right,
-				TextColor3 = p.roleColor or K.colors.Sand,
+				TextColor3 = if p.teamSlot == 1 then Color3.fromRGB(255, 227, 152)
+					elseif p.teamSlot then Color3.fromRGB(161, 249, 255)
+					elseif face.inPen then Color3.fromRGB(164, 255, 191)
+					else p.roleColor or K.colors.Sand,
 			})
 			else nil,
 		Caption = if p.caption
-			then K.label(p.caption, 4, h * 0.81, w - 8, h * 0.18, footerSize, {
-				TextColor3 = p.captionColor or K.colors.Sand,
-				TextWrapped = true,
+			then K.frame(4, h * 0.80, w - 8, h * 0.18, {
+				Round = K.corner(5),
+				Text = K.label(p.caption, 2, 0, w - 12, h * 0.18, footerSize, {
+					TextColor3 = p.captionColor or K.colors.Sand,
+					TextWrapped = true,
+				}),
+			}, {
+				BackgroundColor3 = K.ink,
+				BackgroundTransparency = if p.shopFinish then 0.34 else 1,
+				ZIndex = 5,
 			})
 			else nil,
 	})

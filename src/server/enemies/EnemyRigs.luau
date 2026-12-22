@@ -1,16 +1,7 @@
 --!strict
--- Stock R6 enemy rigs dressed with Roblox catalog items through HumanoidDescription.
--- Contract: reference-analysis/build/phases/12-enemy-runtime-contract.md (Rig template).
--- Wardrobe intent: build/phases/08-enemy-rig-buildouts.md and 09-enemy-implementation-handoff.md §6.
---
--- Build(key) creates the rig with Players:CreateHumanoidModelFromDescription(desc, R6), strips the
--- generated scripts, applies the contract (Humanoid settings, query hull, attachments, costume flags,
--- attributes) and scales it to the Roster height. Built templates are cached and cloned. If the
--- catalog request fails three times the builder falls back to a plain stock R6 rig in body colours.
---
--- R6 has no wrist or forearm accessory attachment: Shoulder accessories ride the arm and are used
--- for arm pieces. Classic Shirts/Pants only (layered clothing does not render on R6).
---
+-- Owner trial: keep the classic catalog wardrobe on articulated stock R15 bodies.
+-- Templates are dressed, measured and scaled once, then cloned for each encounter.
+-- The offline rig uses the same fifteen-part joint and attachment contract.
 -- ── Catalog items (asset id · catalog name · type) ──────────────────────────────────────────────
 -- Shared Yard trousers   16187151075      work jeans                                       Pants
 -- Pusher                 (no shirt: cream torso body colour, bare yellow arms)
@@ -110,7 +101,7 @@
 -- Wardrobe review and render evidence: build/phases/15-mob-wardrobe-review.md. Render every new item on
 -- the rig before committing it: catalog names and thumbnails do not show how a classic item looks here.
 --
--- Hand-made exceptions (no catalog item can carry the piece on R6), 35 parts in total:
+-- Hand-made pieces retained from the original outfits, 35 parts in total:
 --   YardCustodian    HelmetGauge          1 part   brass dial at the right of the helmet brim
 --   RelayMarshal     Paddle poles + discs 4 parts  semaphore paddles carried up the outside of each arm
 --   SunwellRegent    Staff                1 part   two-ended staff held in the right hand (CastSocket tip)
@@ -403,7 +394,11 @@ local CATALOG_ATTEMPTS = 3
 local FALLBACK_RETRY = 120 -- seconds before a fallback template retries the catalog
 local MOB_SCALE_RANGE = 0.15 -- mobs may be rescaled at most ±15 % to land on their Roster height
 
-local BODY_NAMES = { "Head", "Torso", "Right Arm", "Left Arm", "Right Leg", "Left Leg" }
+local BODY_NAMES = {
+	"Head", "LowerTorso", "UpperTorso",
+	"RightUpperArm", "RightLowerArm", "RightHand", "LeftUpperArm", "LeftLowerArm", "LeftHand",
+	"RightUpperLeg", "RightLowerLeg", "RightFoot", "LeftUpperLeg", "LeftLowerLeg", "LeftFoot",
+}
 local ACCESSORY_PROP: { [string]: string } = {
 	Hat = "HatAccessory",
 	Hair = "HairAccessory",
@@ -459,57 +454,47 @@ local function makePart(name: string, size: Vector3, cf: CFrame, color: Color3, 
 	return p
 end
 
--- Fallback: Rig Builder R6 block rig in body colours, no network.
-local FALLBACK_BODY: { { name: string, size: Vector3, pos: Vector3 } } = {
-	{ name = "Head", size = V3(2, 1, 1), pos = V3(0, 4.5, 0) },
-	{ name = "Torso", size = V3(2, 2, 1), pos = V3(0, 3, 0) },
-	{ name = "Right Arm", size = V3(1, 2, 1), pos = V3(1.5, 3, 0) },
-	{ name = "Left Arm", size = V3(1, 2, 1), pos = V3(-1.5, 3, 0) },
-	{ name = "Right Leg", size = V3(1, 2, 1), pos = V3(0.5, 1, 0) },
-	{ name = "Left Leg", size = V3(1, 2, 1), pos = V3(-0.5, 1, 0) },
-}
-local FALLBACK_MOTORS: { { name: string, p0: string, p1: string, c0: CFrame, c1: CFrame } } = {
-	{ name = "RootJoint", p0 = "HumanoidRootPart", p1 = "Torso", c0 = CF(0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 1, 0), c1 = CF(0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 1, 0) },
-	{ name = "Neck", p0 = "Torso", p1 = "Head", c0 = CF(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 1, 0), c1 = CF(0, -0.5, 0, -1, 0, 0, 0, 0, 1, 0, 1, 0) },
-	{ name = "Right Shoulder", p0 = "Torso", p1 = "Right Arm", c0 = CF(1, 0.5, 0, 0, 0, 1, 0, 1, 0, -1, 0, 0), c1 = CF(-0.5, 0.5, 0, 0, 0, 1, 0, 1, 0, -1, 0, 0) },
-	{ name = "Left Shoulder", p0 = "Torso", p1 = "Left Arm", c0 = CF(-1, 0.5, 0, 0, 0, -1, 0, 1, 0, 1, 0, 0), c1 = CF(0.5, 0.5, 0, 0, 0, -1, 0, 1, 0, 1, 0, 0) },
-	{ name = "Right Hip", p0 = "Torso", p1 = "Right Leg", c0 = CF(1, -1, 0, 0, 0, 1, 0, 1, 0, -1, 0, 0), c1 = CF(0.5, 1, 0, 0, 0, 1, 0, 1, 0, -1, 0, 0) },
-	{ name = "Left Hip", p0 = "Torso", p1 = "Left Leg", c0 = CF(-1, -1, 0, 0, 0, -1, 0, 1, 0, 1, 0, 0), c1 = CF(-0.5, 1, 0, 0, 0, -1, 0, 1, 0, 1, 0, 0) },
-}
-
+-- The offline template has the same pivots as a blocky R15. Keep each joint
+-- on its driven part, as on the catalog rig. Positions are relative to the sole.
 local function stockRig(look: Look): Model
 	local model = Instance.new("Model")
-	local parts: { [string]: BasePart } = {}
-	local hrp = makePart("HumanoidRootPart", V3(2, 2, 1), CF(0, 3, 0), look.torso)
-	hrp.Parent = model
-	parts.HumanoidRootPart = hrp
-	for _, b in FALLBACK_BODY do
-		local color = if b.name == "Head" then look.skin
-			elseif b.name == "Torso" then look.torso
-			elseif string.find(b.name, "Arm") then look.arms
-			else look.legs
-		local p = makePart(b.name, b.size, CF(b.pos), color)
-		p.Parent = model
-		parts[b.name] = p
+	local root = makePart("HumanoidRootPart", V3(2, 2, 1), CF(0, 3, 0), look.torso)
+	root.Parent = model
+	local function limb(parent: BasePart, name: string, joint: string, size: Vector3, center: Vector3, pivot: Vector3, color: Color3)
+		local part = makePart(name, size, CF(center), color)
+		part.Parent = model
+		local motor = Instance.new("Motor6D")
+		motor.Name = joint
+		motor.Part0, motor.Part1 = parent, part
+		motor.C0 = parent.CFrame:ToObjectSpace(CF(pivot))
+		motor.C1 = part.CFrame:ToObjectSpace(CF(pivot))
+		motor.Parent = part
+		return part
+	end
+	local hips = limb(root, "LowerTorso", "Root", V3(2, 0.5, 1), V3(0, 2.25, 0), V3(0, 2, 0), look.torso)
+	local chest = limb(hips, "UpperTorso", "Waist", V3(2, 1.5, 1), V3(0, 3.25, 0), V3(0, 2.5, 0), look.torso)
+	local head = limb(chest, "Head", "Neck", V3(2, 1, 1), V3(0, 4.5, 0), V3(0, 4, 0), look.skin)
+	for _, side in { "Left", "Right" } do
+		local x = if side == "Right" then 1.5 else -1.5
+		local arm = limb(chest, side.."UpperArm", side.."Shoulder", V3(1, 0.9, 1), V3(x, 3.55, 0), V3(x, 3.7, 0), look.arms)
+		local forearm = limb(arm, side.."LowerArm", side.."Elbow", V3(1, 0.7, 1), V3(x, 2.75, 0), V3(x, 3.1, 0), look.arms)
+		limb(forearm, side.."Hand", side.."Wrist", V3(1, 0.4, 1), V3(x, 2.2, 0), V3(x, 2.4, 0), look.arms)
+		x /= 3
+		local thigh = limb(hips, side.."UpperLeg", side.."Hip", V3(1, 0.9, 1), V3(x, 1.55, 0), V3(x, 2, 0), look.legs)
+		local shin = limb(thigh, side.."LowerLeg", side.."Knee", V3(1, 0.8, 1), V3(x, 0.7, 0), V3(x, 1.1, 0), look.legs)
+		limb(shin, side.."Foot", side.."Ankle", V3(1, 0.3, 1), V3(x, 0.15, 0), V3(x, 0.3, 0), look.legs)
 	end
 	local mesh = Instance.new("SpecialMesh")
 	mesh.MeshType = Enum.MeshType.Head
-	mesh.Scale = V3(1.25, 1.25, 1.25)
-	mesh.Parent = parts.Head
+	mesh.Scale = Vector3.one * HEAD_VISUAL
+	mesh.Parent = head
 	local face = Instance.new("Decal")
 	face.Name = "face"
-	face.Face = Enum.NormalId.Front
 	face.Texture = "rbxasset://textures/face.png"
-	face.Parent = parts.Head
-	for _, j in FALLBACK_MOTORS do
-		local m = Instance.new("Motor6D")
-		m.Name = j.name
-		m.Part0, m.Part1 = parts[j.p0], parts[j.p1]
-		m.C0, m.C1 = j.c0, j.c1
-		m.Parent = parts[j.p0]
-	end
+	face.Parent = head
 	local humanoid = Instance.new("Humanoid")
-	humanoid.RigType = Enum.HumanoidRigType.R6
+	humanoid.RigType = Enum.HumanoidRigType.R15
+	humanoid.HipHeight = 2
 	humanoid.Parent = model
 	return model
 end
@@ -522,7 +507,7 @@ local function catalogRig(look: Look): (Model?, string?)
 	local lastErr: string? = nil
 	for attempt = 1, CATALOG_ATTEMPTS do
 		local ok, result = pcall(function()
-			return Players:CreateHumanoidModelFromDescription(desc, Enum.HumanoidRigType.R6)
+			return Players:CreateHumanoidModelFromDescriptionAsync(desc, Enum.HumanoidRigType.R15)
 		end)
 		if ok and typeof(result) == "Instance" and result:IsA("Model") then
 			return result, nil
@@ -608,7 +593,7 @@ local function round2(n: number): number
 	return math.floor(n * 100 + 0.5) / 100
 end
 
--- Apply the rig-template contract to a freshly created (catalog or fallback) R6 model.
+-- Apply the rig-template contract to a freshly created (catalog or fallback) R15 model.
 local function finish(model: Model, key: string, look: Look, source: string): Model
 	local template = Roster.Templates[key]
 	model.Name = key
@@ -632,7 +617,8 @@ local function finish(model: Model, key: string, look: Look, source: string): Mo
 
 	local humanoid = model:FindFirstChildOfClass("Humanoid") :: Humanoid
 	assert(humanoid, "EnemyRigs: rig is missing its Humanoid")
-	humanoid.RigType = Enum.HumanoidRigType.R6
+	assert(humanoid.RigType == Enum.HumanoidRigType.R15, "Expected R15 enemy")
+	humanoid.AutomaticScalingEnabled = false
 	humanoid.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
 	humanoid.HealthDisplayType = Enum.HumanoidHealthDisplayType.AlwaysOff
 	humanoid.BreakJointsOnDeath = false
@@ -662,15 +648,24 @@ local function finish(model: Model, key: string, look: Look, source: string): Mo
 
 	local socketPart: BasePart?, socketPos: Vector3? = nil, nil
 	for _, x in look.extras or {} do
-		local carrier = parts[x.on]
-		local p = makePart(x.name, x.size, carrier.CFrame * x.at, x.color, x.shape)
+		-- Preserve the authored whole-arm rest frame. Held sets move as a unit
+		-- at the wrist, while the large strapped shields hinge at the elbow.
+		local carrier, at = parts[x.on], x.at
+		local side = string.match(x.on, "^(%a+) Arm$")
+		if side then
+			local upper, hand = parts[side .. "UpperArm"], parts[side .. "Hand"]
+			carrier = if string.find(x.name, "Shield") then parts[side .. "LowerArm"] else hand
+			local grip = CF(hand.Position + Vector3.yAxis * (1 - hand.Size.Y * 0.5))
+			at = carrier.CFrame:ToObjectSpace(grip * upper.CFrame.Rotation * x.at)
+		end
+		local p = makePart(x.name, x.size, carrier.CFrame * at, x.color, x.shape)
 		p.Material = x.mat or Enum.Material.SmoothPlastic
 		costume(p)
 		p:SetAttribute("EnemyHandMade", true)
 		local w = Instance.new("Weld")
 		w.Name = "CostumeWeld"
 		w.Part0, w.Part1 = carrier, p
-		w.C0 = x.at
+		w.C0 = at
 		w.Parent = p
 		p.Parent = model
 		table.insert(entries, { part = p, cls = if x.tool then "tool" else "acc" })
@@ -684,7 +679,10 @@ local function finish(model: Model, key: string, look: Look, source: string): Mo
 	-- relative to the part size, so the head already scales with the body. Do not multiply mesh.Scale
 	-- as well: doing so drew guardian heads 1.5–2.3× too large and buried their hats.
 	local top0, sole0 = measure(entries, hrp.CFrame, 1)
-	local scale = template.height / (top0 - sole0)
+	-- owner: double the dressed guardian, including its incoming hit hull. Outgoing
+	-- casts use Roster move parts, never this scale or the costume's bounds.
+	local height = template.height * (if template.guardian then 2 else 1)
+	local scale = height / (top0 - sole0)
 	if not template.guardian then
 		scale = math.clamp(scale, 1 - MOB_SCALE_RANGE, 1 + MOB_SCALE_RANGE)
 	end
@@ -726,15 +724,16 @@ local function finish(model: Model, key: string, look: Look, source: string): Mo
 
 	local cast = Instance.new("Attachment")
 	cast.Name = "CastSocket"
-	cast.Position = (socketPos or V3(0, -1, 0)) * scale
-	cast.Parent = socketPart or parts["Right Arm"]
+	cast.Position = if socketPos then socketPos * scale else V3(0, -parts.RightHand.Size.Y * 0.5, 0)
+	cast.Parent = socketPart or parts.RightHand
 
 	local ground = Instance.new("Attachment")
 	ground.Name = "GroundFX"
 	ground.Position = V3(0, sole, 0)
 	ground.Parent = hrp
 
-	local span = root:PointToObjectSpace(parts["Right Arm"].Position).X - root:PointToObjectSpace(parts["Left Arm"].Position).X
+	humanoid.HipHeight = math.max(0, -sole - hrp.Size.Y * 0.5)
+	local span = root:PointToObjectSpace(parts.RightUpperArm.Position).X - root:PointToObjectSpace(parts.LeftUpperArm.Position).X
 	model:SetAttribute("EnemyTemplate", key)
 	model:SetAttribute("EnemyHeight", round2(top - sole))
 	model:SetAttribute("EnemyShoulderWidth", round2(span)) -- arm-centre span
@@ -766,7 +765,7 @@ local function buildTemplate(key: string, look: Look): Model
 	end
 	if not warnedFallback then
 		warnedFallback = true
-		warn(("EnemyRigs: catalog rig unavailable for %s (%s); using stock R6 fallbacks"):format(key, tostring(err)))
+		warn(("EnemyRigs: catalog rig unavailable for %s (%s); using stock R15 fallbacks"):format(key, tostring(err)))
 	end
 	fallbackAt[key] = os.clock()
 	return finish(stockRig(look), key, look, "fallback")

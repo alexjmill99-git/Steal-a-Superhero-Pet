@@ -3,8 +3,10 @@ local React = require(game.ReplicatedStorage.Packages.React)
 local e = React.createElement
 local rgb = Color3.fromHex
 local PaidArt = require(script.Parent.PaidShopArt)
+local PackTextures = require(script.Parent.PackTextures)
 local EditionArt = require(script.Parent.PaidEditionArt)
 local PassArt = require(script.Parent.PaidPassArt)
+local Lighting = require(script.Parent.ShopLighting)
 local Holo = { aspect = 4 / 5, packAspect = 2 / 3 }
 
 -- Pages follow the bake order: S01–S58, L01–L18, F01, then the shared back.
@@ -39,15 +41,46 @@ local function tile(index)
 end
 
 local backImage, backOffset = tile(77)
+local backHD = "rbxassetid://91993034910871"
+-- Two centered 2:3 crops per page, with four pixels of edge bleed.
+-- The binder atlas remains the fallback while a reveal page streams in.
+local revealPages = {
+	{ "rbxassetid://105008836470975", "S01", "S02" },
+	{ "rbxassetid://76788914995308", "S03", "S04" },
+	{ "rbxassetid://98441467576982", "S05", "S06" },
+	{ "rbxassetid://79440658972743", "S07", "S08" },
+	{ "rbxassetid://79245195019654", "S09", "S10" },
+	{ "rbxassetid://70753148912283", "S11", "S12" },
+	{ "rbxassetid://105806134199457", "S13", "S14" },
+	{ "rbxassetid://109010471498502", "S15", "S16" },
+	{ "rbxassetid://84336148001242", "S17", "S18" },
+	{ "rbxassetid://131648175730449", "S19", "S20" },
+	{ "rbxassetid://80916032125953", "S21", "S22" },
+	{ "rbxassetid://108275214209279", "S23", "S24" },
+	{ "rbxassetid://132630639096837", "S25", "S27" },
+	{ "rbxassetid://95805062573657", "S28", "S29" },
+	{ "rbxassetid://100613015916399", "S32" },
+	{ "rbxassetid://117648236865386", "S37", "S41" },
+	{ "rbxassetid://101995944909529", "S46", "S47" },
+	{ "rbxassetid://91559579889038", "S48", "S49" },
+	{ "rbxassetid://111150226939002", "S53", "S58" },
+}
+local reveal = {}
+for _, page in revealPages do
+	reveal[page[2]] = { page[1], Vector2.new(4, 4) }
+	if page[3] then
+		reveal[page[3]] = { page[1], Vector2.new(516, 4) }
+	end
+end
 
 function Holo.initialImages()
-	local wrapper = PaidArt.wrapper("Three Tempests")
+	local wrapper = PackTextures.wrapper("Three Tempests")
 	local opening = { wrapper }
 	for _, id in { "F01", "L01", "L02", "L03" } do
 		local portrait = PaidArt.front(id)
 		table.insert(opening, portrait)
 	end
-	local images = { pages[1], backImage }
+	local images = { pages[1], backImage, backHD }
 	-- PreloadAsync resolves each image in UI texture context. Only the preload call holds these labels.
 	for _, uri in opening do
 		local image = Instance.new("ImageLabel")
@@ -87,6 +120,15 @@ function Holo.front(id, tall)
 		end
 		return pass.image, pass.offset, pass.size, true
 	end
+	local printTile = tall and reveal[aliases[id] or id]
+	if printTile then
+		return printTile[1], printTile[2], Vector2.new(504, 756), true
+	end
+	return Holo.atlasFront(id, tall)
+end
+
+-- Every standard/limited species also has its own original scenic trading-card tile.
+function Holo.atlasFront(id, tall)
 	local index = Holo.index(id)
 	if index == nil then
 		return nil
@@ -106,15 +148,27 @@ local function corner(radius)
 	return e("UICorner", { CornerRadius = UDim.new(0, radius) })
 end
 
-function Holo.sheen(radius, transparency)
+local function Sheen(p)
+	local root = React.useRef(nil)
+	React.useEffect(function()
+		if not p.sweep then return nil end
+		local face = root.current
+		local gradient = face.Spectrum
+		return Lighting.animatePrint(face, function(now, _, quiet)
+			-- Sweep the artwork, then leave a rest so the collector can read the print.
+			local t = ((now + p.sweep * 0.13) % 4.1) / 1.15
+			gradient.Offset = if quiet then Vector2.new(0.28, 0) else Vector2.new(-1.25 + math.min(t, 1) * 2.5, 0)
+		end)
+	end, { p.sweep })
 	return e("Frame", {
+		ref = root,
 		Size = UDim2.fromScale(1, 1),
 		BackgroundColor3 = Color3.new(1, 1, 1),
-		BackgroundTransparency = transparency or 1,
+		BackgroundTransparency = p.transparency or 1,
 		BorderSizePixel = 0,
 		ZIndex = 2,
 	}, {
-		Corner = corner(radius),
+		Corner = corner(p.radius),
 		Spectrum = e("UIGradient", {
 			Rotation = -27,
 			Color = ColorSequence.new({
@@ -137,6 +191,10 @@ function Holo.sheen(radius, transparency)
 	})
 end
 
+function Holo.sheen(radius, transparency, sweep)
+	return e(Sheen, { radius = radius, transparency = transparency, sweep = sweep })
+end
+
 function Holo.back()
 	return e("ImageLabel", {
 		Image = backImage,
@@ -147,6 +205,11 @@ function Holo.back()
 		BorderSizePixel = 0,
 	}, {
 		Corner = corner(9),
+		FullResolution = e("ImageLabel", {
+			Image = backHD,
+			Size = UDim2.fromScale(1, 1),
+			BackgroundTransparency = 1,
+		}, { Corner = corner(9) }),
 		Sheen = Holo.sheen(9),
 	})
 end

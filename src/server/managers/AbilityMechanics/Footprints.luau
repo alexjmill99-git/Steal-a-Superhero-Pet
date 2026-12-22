@@ -32,8 +32,30 @@ local function clip(fp, params)
 	return fp
 end
 
-function Footprints.Place(spec, anchors, direction, route, params)
-	return clip(Tokens.Place(spec, anchors, direction, route), params)
+-- Extend only caster-local reach before clipping. Paths and target splashes
+-- already use the extended aim point. Never widen lanes or change the kit.
+local function extend(fp, spec, extra)
+	if fp.kind == "multi" then
+		for i, part in fp.parts do
+			extend(part, spec.parts[i], extra)
+		end
+	elseif not spec.anchor or spec.anchor == "caster" then
+		if fp.kind == "lane" then
+			fp.length += extra
+		elseif fp.kind == "fan" or fp.kind == "disc" then
+			fp.radius += extra
+		elseif fp.kind == "ring" then
+			fp.outer += extra
+		end
+	end
+end
+
+function Footprints.Place(spec, anchors, direction, route, params, reachBonus)
+	local fp = Tokens.Place(spec, anchors, direction, route)
+	if reachBonus and reachBonus > 0 then
+		extend(fp, spec, reachBonus)
+	end
+	return clip(fp, params)
 end
 
 -- The floor point a target-anchored shape lands on. With a target in reach it is the target's hull

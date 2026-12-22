@@ -51,9 +51,13 @@ if not (controllers and controllers:FindFirstChild("CastDirector")) and player t
 end
 local Director = optional(controllers, "CastDirector")
 local Pool = optional(controllers, "VfxMeshPool")
+local MeshKit = optional(ReplicatedStorage:FindFirstChild("Shared") and ReplicatedStorage.Shared:FindFirstChild("Vfx"), "MeshKit")
 local Flip = optional(controllers, "AbilityFlipbookPlayer")
 local Ground = optional(controllers, "GroundReaction")
 local SharedFolder = ReplicatedStorage:WaitForChild("Shared")
+local Sound = require(controllers.Parent.feedback.Sound)
+local CastAudio = require(SharedFolder.Pets.CastSoundPalettes)
+CastAudio.Register(Sound)
 local Vfx = SharedFolder:FindFirstChild("Vfx")
 local Species = optional(Vfx, "SevenbellNiagara") -- registers the species bakes (Species/S50) when present
 
@@ -97,7 +101,7 @@ end
 
 -- ── Small helpers ────────────────────────────────────────────────────────────────────────────────
 local function enabled()
-	return ReplicatedStorage:GetAttribute("AbilityOverhaul") == true
+	return true
 end
 
 local function serverNow()
@@ -218,7 +222,8 @@ local function mesh(st, name, opts, poolId)
 	opts = opts or {}
 	opts.castId = poolId or st.castId
 	opts.quality = st.quality
-	opts.lifetime = opts.lifetime or 12
+	-- The pool's real-time expiry is only a leak guard (120 s, past any gate hold sequence); casts end on the cast clock.
+	opts.lifetime = opts.lifetime or 120
 	local ok, h = pcall(Pool.Acquire, name, opts)
 	if not ok or not h then
 		stats.meshDenied += 1
@@ -334,6 +339,66 @@ end
 local HAMMER_HEAD = Vector3.new(0, 3.05, 0) -- local centre of the bell head
 local HAMMER_TOP = 4.1
 
+-- G09 retrofit (10 Dec): the same hammer from F4 kit meshes. Each bell is one Bell mesh (pivot at the mouth, crown
+-- toward the hub), standing in for the old waist, flare, lip and mouth-rim cylinders; the handle is a Metal
+-- BeamCylinder a third wider (it draws about 1/1.33 of its box); the pommel a SphereShell; wraps, glow bands and the
+-- dark mouths are RimDiscs. The hub stays a Part with the RivetedSteel texture tinted bronze (the smear trail rides
+-- it); its modelled studs are dropped. `cf` here is the kit mesh's pivot frame at k = 1.
+local HAMMER_KIT = {}
+do
+	local function add(name, kit, size, centre, color, material, glow, outline)
+		local cf = centre
+		if kit and MeshKit and MeshKit.Get(kit) then
+			cf = centre * CFrame.new(MeshKit.PivotLocal(kit, size))
+		end
+		table.insert(HAMMER_KIT, { name = name, kit = kit, size = size, cf = cf, color = color, material = material, glow = glow, outline = outline })
+	end
+	local AX = CFrame.fromMatrix(Vector3.zero, Vector3.yAxis, Vector3.xAxis) -- disc axis (mesh Y) along hammer X
+	add("Handle", "BeamCylinder", Vector3.new(0.42 * 1.33, 3.5, 0.42 * 1.33), CFrame.new(0, 0.95, 0), BRONZE_DARK, Enum.Material.Metal, nil, true)
+	add("Pommel", "SphereShell", Vector3.one * 0.62, CFrame.new(0, -0.85, 0), BRONZE, Enum.Material.Metal, nil, true)
+	add("WrapA", "RimDisc", Vector3.new(0.52, 0.16, 0.52), CFrame.new(0, -0.32, 0), INK, Enum.Material.SmoothPlastic, nil, false)
+	add("WrapB", "RimDisc", Vector3.new(0.52, 0.16, 0.52), CFrame.new(0, 0.22, 0), INK, Enum.Material.SmoothPlastic, nil, false)
+	add("Hub", nil, Vector3.new(1.35, 1.35, 1.35), CFrame.new(0, 3.05, 0), BRONZE, Enum.Material.Metal)
+	for _, sgn in { -1, 1 } do
+		local tag = if sgn < 0 then "L" else "R"
+		-- Bell: mouth at x = 2.05, crown reaching the hub face (x = 0.675); mouth 2.06 across like the old lip.
+		local bellUp = Vector3.new(-sgn, 0, 0)
+		local bellFrame = CFrame.fromMatrix(Vector3.new(sgn * 2.05, 3.05, 0), Vector3.zAxis, bellUp)
+		local bellSize = Vector3.new(2.06, 1.45, 2.06 * 0.98268 / 0.98989)
+		local box = bellFrame * CFrame.new(0, 1.45 / 2, 0) -- the mesh's box centre (pivot is at the mouth)
+		add("Bell" .. tag, "Bell", bellSize, box, BRONZE, Enum.Material.Metal, nil, true)
+		add("Band" .. tag, "RimDisc", Vector3.new(1.36, 0.14, 1.36), CFrame.new(sgn * 0.78, 3.05, 0) * AX, BLUE, Enum.Material.Neon, true, false)
+		add("Mouth" .. tag, "RimDisc", Vector3.new(1.62, 0.08, 1.62), CFrame.new(sgn * 1.98, 3.05, 0) * AX, INK, Enum.Material.SmoothPlastic, nil, false)
+	end
+end
+
+-- An F4 tiling texture on every face of a plain part, tinted with its colour and following its fade.
+local KIT_TEX = { RivetedSteel = { "rbxassetid://126628384904380", 8 } }
+local function kitTexture(p, name, perTile)
+	local spec = KIT_TEX[name]
+	for _, face in Enum.NormalId:GetEnumItems() do
+		local tx = Instance.new("Texture")
+		tx.Name = "G09Tex"
+		tx.Texture = spec[1]
+		tx.Face = face
+		tx.StudsPerTileU, tx.StudsPerTileV = perTile or spec[2], perTile or spec[2]
+		tx.Color3 = p.Color
+		tx.Parent = p
+	end
+	local function sync()
+		local want = 1 - (1 - p.Transparency) ^ 2
+		for _, tx in p:GetChildren() do
+			if tx:IsA("Texture") then
+				tx.Transparency = want
+				tx.Color3 = p.Color
+			end
+		end
+	end
+	p:GetPropertyChangedSignal("Transparency"):Connect(sync)
+	p:GetPropertyChangedSignal("Color"):Connect(sync)
+	sync()
+end
+
 local hammerFolder
 local function hammerParent()
 	if not hammerFolder or not hammerFolder.Parent then
@@ -346,26 +411,94 @@ end
 
 local Hammer = {}
 Hammer.__index = Hammer
+local hammerSerial = 0
+
+-- Each element is a Part (`p`) or a pooled kit mesh (`h`). The kit build is all or nothing: if the pool refuses any
+-- piece (overhaul off, budget, template), the old part hammer is built instead.
+local function newPart(spec, parent)
+	local p = Instance.new("Part")
+	p.Name = spec.name
+	p.Shape = spec.shape or Enum.PartType.Block
+	p.Color = spec.color
+	p.Material = spec.material
+	p.Anchored, p.CanCollide, p.CanQuery, p.CanTouch, p.CastShadow = true, false, false, false, false
+	p.TopSurface, p.BottomSurface = Enum.SurfaceType.Smooth, Enum.SurfaceType.Smooth
+	p.Parent = parent
+	return p
+end
 
 function Hammer.new(scale)
-	local self = setmetatable({ parts = {}, specs = HAMMER_PARTS, scale = 0, frame = CFrame.new(0, -4096, 0), glow = -1, alpha = -1 }, Hammer)
+	local self = setmetatable({ parts = {}, els = {}, points = {}, specs = HAMMER_PARTS, scale = 0, frame = CFrame.new(0, -4096, 0), glow = -1, alpha = -1 }, Hammer)
 	local model = Instance.new("Model")
 	model.Name = "SevenbellHammer"
-	for _, spec in HAMMER_PARTS do
-		local p = Instance.new("Part")
-		p.Name = spec.name
-		p.Shape = spec.shape
-		p.Color = spec.color
-		p.Material = spec.material
-		p.Anchored, p.CanCollide, p.CanQuery, p.CanTouch, p.CastShadow = true, false, false, false, false
-		p.TopSurface, p.BottomSurface = Enum.SurfaceType.Smooth, Enum.SurfaceType.Smooth
-		p.Parent = model
-		table.insert(self.parts, p)
+	hammerSerial += 1
+	self.poolId = "S50hammer#" .. hammerSerial
+	local kitOk = Pool ~= nil and MeshKit ~= nil
+	if kitOk then
+		for _, spec in HAMMER_KIT do
+			if spec.kit then
+				local h = Pool.Acquire(spec.kit, { castId = self.poolId, quality = "Full", lifetime = math.huge, color = spec.color,
+					outline = spec.outline, size = spec.size, cframe = CFrame.new(0, -4096, 0) })
+				if not h then
+					kitOk = false
+					break
+				end
+				h.Part.Material = spec.material
+				table.insert(self.els, { h = h })
+			else
+				local p = newPart(spec, model)
+				kitTexture(p, "RivetedSteel", 1.35 * (scale or 1))
+				table.insert(self.els, { p = p })
+				self.hub = p
+			end
+		end
+		if not kitOk then
+			pcall(Pool.ReleaseCast, self.poolId)
+			for _, el in self.els do
+				if el.p then
+					el.p:Destroy()
+				end
+			end
+			table.clear(self.els)
+			self.hub = nil
+		else
+			self.specs = HAMMER_KIT
+		end
+	end
+	if not kitOk then
+		for _, spec in HAMMER_PARTS do
+			local p = newPart(spec, model)
+			table.insert(self.els, { p = p })
+			if spec.name == "Hub" then
+				self.hub = p
+			end
+		end
+	end
+	for _, el in self.els do
+		if el.p then
+			table.insert(self.parts, el.p)
+		end
 	end
 	model.Parent = hammerParent()
 	self.model = model
 	self:SetScale(scale or 1)
 	return self
+end
+
+local function elColor(el, c)
+	if el.p then
+		el.p.Color = c
+	elseif not el.h.released then
+		el.h.Part.Color = c
+	end
+end
+
+local function elAlpha(el, a)
+	if el.p then
+		el.p.Transparency = a
+	elseif not el.h.released then
+		el.h:SetTransparency(a)
+	end
 end
 
 function Hammer:SetScale(k)
@@ -374,7 +507,19 @@ function Hammer:SetScale(k)
 	end
 	self.scale = k
 	for i, spec in self.specs do
-		self.parts[i].Size = spec.size * k
+		local el = self.els[i]
+		if el.p then
+			el.p.Size = spec.size * k
+			if el.p == self.hub and self.specs == HAMMER_KIT then
+				for _, tx in el.p:GetChildren() do
+					if tx:IsA("Texture") then
+						tx.StudsPerTileU, tx.StudsPerTileV = 1.35 * k, 1.35 * k
+					end
+				end
+			end
+		elseif not el.h.released then
+			el.h:SetSize(spec.size * k)
+		end
 	end
 	self:PivotTo(self.frame, true)
 end
@@ -385,12 +530,22 @@ function Hammer:PivotTo(frame, force)
 	end
 	self.frame = frame
 	local k = self.scale
-	local frames = table.create(#self.parts)
+	local parts, frames = {}, {}
 	for i, spec in self.specs do
 		local cf = spec.cf
-		frames[i] = frame * CFrame.new(cf.Position * k) * cf.Rotation
+		local world = frame * CFrame.new(cf.Position * k) * cf.Rotation
+		self.points[i] = world.Position
+		local el = self.els[i]
+		if el.p then
+			table.insert(parts, el.p)
+			table.insert(frames, world)
+		elseif not el.h.released then
+			el.h:PivotTo(world)
+		end
 	end
-	Workspace:BulkMoveTo(self.parts, frames, Enum.BulkMoveMode.FireCFrameChanged)
+	if #parts > 0 then
+		Workspace:BulkMoveTo(parts, frames, Enum.BulkMoveMode.FireCFrameChanged)
+	end
 end
 
 -- Head centre in world space.
@@ -406,8 +561,8 @@ function Hammer:SetGlow(g)
 	self.glow = g
 	for i, spec in self.specs do
 		if spec.glow then
-			self.parts[i].Color = BLUE:Lerp(CORE, g)
-			self.parts[i].Transparency = math.max(self.alpha, 0)
+			elColor(self.els[i], BLUE:Lerp(CORE, g))
+			elAlpha(self.els[i], math.max(self.alpha, 0))
 		end
 	end
 end
@@ -419,8 +574,8 @@ function Hammer:SetAlpha(a)
 		return
 	end
 	self.alpha = a
-	for _, p in self.parts do
-		p.Transparency = a
+	for _, el in self.els do
+		elAlpha(el, a)
 	end
 end
 
@@ -446,13 +601,26 @@ function Hammer:SetHot(hot)
 	self.hot = hot
 	for i, spec in self.specs do
 		if not spec.glow and spec.material == Enum.Material.Metal then
-			local p = self.parts[i]
-			p.Material = if hot > 0.5 then Enum.Material.Neon else Enum.Material.Metal
-			p.Color = spec.color:Lerp(BRONZE_LIGHT, hot * 0.75)
+			local el = self.els[i]
+			local mat = if hot > 0.5 then Enum.Material.Neon else Enum.Material.Metal
+			if el.p then
+				el.p.Material = mat
+			elseif not el.h.released then
+				el.h.Part.Material = mat
+			end
+			elColor(el, spec.color:Lerp(BRONZE_LIGHT, hot * 0.75))
+			if el.p and el.p == self.hub and self.specs == HAMMER_KIT then
+				-- A texture on a part that runs hot darkens the glow (S24): hide the plating while it is Neon.
+				for _, tx in el.p:GetChildren() do
+					if tx:IsA("Texture") then
+						tx.Transparency = if hot > 0.5 then 1 else 1 - (1 - el.p.Transparency) ^ 2
+					end
+				end
+			end
 		end
 	end
 	if hot > 0.05 and not self.trail then
-		local hub = self.parts[5]
+		local hub = self.hub
 		local a0, a1 = Instance.new("Attachment"), Instance.new("Attachment")
 		a0.Name, a1.Name = "SmearL", "SmearR"
 		a0.Parent, a1.Parent = hub, hub
@@ -477,6 +645,10 @@ function Hammer:SetHot(hot)
 end
 
 function Hammer:Destroy()
+	if self.poolId and Pool then
+		pcall(Pool.ReleaseCast, self.poolId)
+		self.poolId = nil
+	end
 	if self.model then
 		self.model:Destroy()
 		self.model = nil
@@ -502,6 +674,11 @@ local function findAttachment(model, name)
 	return if found and found:IsA("Attachment") then found else nil
 end
 
+-- A skinned rig's socket is a Bone: its posed frame is TransformedWorldCFrame (WorldCFrame is its rest frame).
+local function socketFrame(socket)
+	return if socket:IsA("Bone") then socket.TransformedWorldCFrame else socket.WorldCFrame
+end
+
 local function avatarParts(userId)
 	local owner = Players:GetPlayerByUserId(userId)
 	local character = owner and owner.Character
@@ -522,7 +699,7 @@ local function gripFrame(st)
 		end
 		local socket = findAttachment(model, "CastOrigin")
 		if socket then
-			return socket.WorldCFrame * rot(-48, 0, 0) * CFrame.new(0, -0.6, 0)
+			return socketFrame(socket) * rot(-48, 0, 0) * CFrame.new(0, -0.6, 0)
 		end
 		return nil
 	end
@@ -555,7 +732,7 @@ local function hoofPoints(st)
 		return nil
 	end
 	local function paw(side)
-		local folder = art:FindFirstChild("Fore" .. side)
+		local folder = art:FindFirstChild("Fore" .. side) or art:FindFirstChild("FrontPaw" .. side)
 		local part = folder and folder:FindFirstChild("Paw")
 		return part and part.Position
 	end
@@ -771,11 +948,56 @@ local function addLayer(st, fn)
 	table.insert(st.layers, fn)
 end
 
+-- One-shots use the same cast clock and world positions as the visible hammer and bolts.
+local audioCues = {
+	Swing = "PaletteMetalCharge", Finish = "PaletteMetalImpactTail", Whirl = "PaletteElecCharge",
+	Latch = "PaletteMetalRelease", Bolt = "EnemyStrikeZone7", Stamp = "PaletteMetalImpactTail",
+	Spark = "EnemyStrikeZone7", Cloud = "PaletteMetalCharge", Thunderhead = "PaletteEarthImpactTail",
+}
+local function soundAt(st, name, position, volume, pitch)
+	local camera = Workspace.CurrentCamera
+	if not camera or (position - camera.CFrame.Position).Magnitude > 145 then return end
+	local audioKey = audioCues[name]
+	local moving = name == "Whirl" or name == "Cloud"
+	local point
+	if moving then
+		point = Instance.new("Attachment")
+		point.Parent = Workspace.Terrain
+		point.WorldPosition = position
+	end
+	local _, speed = CastAudio.Timing("S50", st.slot)
+	local voice = CastAudio.StartVoice(Sound, audioKey, {
+		parent = point, origin = position,
+		duration = if name == "Cloud" then st.releaseAt - Workspace:GetServerTimeNow() else 5,
+		alignEnd = name == "Cloud", pitch = (pitch or 1) * (speed or 1),
+		volume = volume * (if st.userId == player.UserId then 1 else 0.6),
+		rollOffMin = 24, rollOffMax = 145,
+	})
+	if voice and not st.done then
+		st.audioVoices = st.audioVoices or {}
+		table.insert(st.audioVoices, voice)
+	end
+	if point then
+		if not voice then
+			point:Destroy()
+			return nil
+		end
+		point.Destroying:Once(voice.Stop)
+		game:GetService("Debris"):AddItem(point, 5)
+	end
+	return point
+end
+
 local function finishState(st)
 	if st.done then
 		return
 	end
 	st.done = true
+	if st.audioVoices then
+		CastAudio.Stop(st.audioVoices)
+	end
+	if st.whirlPoint then st.whirlPoint:Destroy() end
+	if st.cloudPoint then st.cloudPoint:Destroy() end
 	for h in st.meshes do
 		pcall(function()
 			h:Release()
@@ -798,9 +1020,9 @@ local function finishState(st)
 end
 
 -- Law 11: inside an active enemy warning, player ground layers keep 35% opacity.
-local function warningOpacity(position)
+local function warningOpacity(position, anyHeight)
 	if Ground and Ground.WarningFactor then
-		local ok, k = pcall(Ground.WarningFactor, position)
+		local ok, k = pcall(Ground.WarningFactor, position, anyHeight)
 		if ok and type(k) == "number" then
 			return k
 		end
@@ -834,7 +1056,9 @@ local function boltPiece(st, strike, height, width, t0, t1, opts, poolId)
 	end
 	function piece.step(t)
 		local visible = t >= piece.t0 and t <= piece.t1
-		piece.law11 = warningOpacity(piece.strike) -- law 11: inside a live enemy warning the bolt keeps 35% opacity
+		-- law 11: inside a live enemy warning the bolt keeps 35% opacity. Batch 1: also test the bolt's own centre at any
+		-- height (the gate found its hull opaque for 3 samples when only the strike point was tested).
+		piece.law11 = math.min(warningOpacity(piece.strike), warningOpacity(piece.strike + UP * (piece.height * 0.5), true))
 		if visible then
 			stamp(st, opts.layer or "bolt", piece.height * piece.width * clamp01((piece.t1 - t) / 0.12))
 		end
@@ -967,6 +1191,7 @@ function Moves.M1(st)
 		if t >= st.releaseAt - 0.02 and not tolled then
 			tolled = true
 			local head = holder.hammer:Head()
+			soundAt(st, if finisher then "Finish" else "Swing", head, if finisher then 0.53 else 0.34, if st.beat == 2 then 1.12 else 1)
 			bellToll(st, cameraFacing(head), if finisher then 14 else 10)
 			burst(st, "Energy", "SparkShower", { at = CFrame.new(head), size = 12, lifetime = 0.6 })
 		end
@@ -1124,6 +1349,7 @@ function Moves.E(st)
 				caught = true
 				if grip then
 					local head = hammer:Head()
+					soundAt(st, "Latch", head, 0.50)
 					bellToll(st, cameraFacing(head), 16)
 					burst(st, "Energy", "SparkShower", { at = CFrame.new(head), size = 20, lifetime = 0.8, brightness = 2 })
 					burst(st, "Energy", "Starburst", { at = cameraFacing(head), size = 16, lifetime = 0.45 })
@@ -1143,6 +1369,7 @@ function Moves.E(st)
 		if not st.launched then
 			st.launched = true
 			local g = grip or hammer.frame
+			st.whirlPoint = soundAt(st, "Whirl", g.Position, 0.50)
 			burst(st, "Energy", "Starburst", { at = cameraFacing(g.Position), size = 22, lifetime = 0.5 })
 			burst(st, "Impact", "SpeedCone", { at = CFrame.lookAlong(origin + UP * 6, dir), size = 34, lifetime = 0.55, direction = dir })
 			if not reduced then
@@ -1150,6 +1377,9 @@ function Moves.E(st)
 			end
 		end
 		front = frontAt(t)
+		if st.whirlPoint and st.whirlPoint.Parent then
+			st.whirlPoint.WorldPosition = origin + dir * front + UP * axisHeight
+		end
 		local lift = smooth(window(t, st.releaseAt, outStart + 0.08))
 		local onAxis = laneFrame * CFrame.new(0, axisHeight, -math.max(front, 1.5))
 		local spin = (t - st.releaseAt) * 22 * (if t < turnAt then 1 else -1)
@@ -1180,7 +1410,12 @@ function Moves.E(st)
 		local base = laneFrame * CFrame.new(0, axisHeight, -tailAt)
 		local d = 2 * radius
 		-- The helix skims the floor: fade it when either end of the trail is inside a live warning.
-		local law11 = math.min(warningOpacity((laneFrame * CFrame.new(0, 0, -front)).Position), warningOpacity((laneFrame * CFrame.new(0, 0, -tailAt)).Position))
+		-- Batch 1: sample the whole trail (ends, middle and the pivot) at any height; the gate found the coil opaque for
+		-- three samples when only its two ends were tested.
+		local law11 = 1
+		for _, z in { front, tailAt, headAt, (tailAt + headAt) * 0.5, tailAt + span * 0.25, tailAt + span * 0.75 } do
+			law11 = math.min(law11, warningOpacity((laneFrame * CFrame.new(0, axisHeight, -z)).Position, true))
+		end
 		if haze then
 			haze:SetSize(Vector3.new(d * 1.16, span, d * 1.16))
 			haze:PivotTo(base * CFrame.Angles(-math.pi / 2, (t * 6) % (2 * math.pi), 0))
@@ -1251,6 +1486,7 @@ function Moves.E(st)
 		if t >= turnAt - 0.06 and not turnBolt then
 			local head = hammer:Head()
 			local floor = floorBelow(head)
+			soundAt(st, "Spark", floor, 0.43)
 			turnBolt = boltPiece(st, floor, 34, 9, turnAt - 0.06, turnAt + 0.28, { layer = "turnBolt" })
 			burst(st, "Energy", "BoltStrike", { at = CFrame.new(floor), size = 40, lifetime = 0.55 })
 			burst(st, "Energy", "Starburst", { at = cameraFacing(head), size = 26, lifetime = 0.5 })
@@ -1322,6 +1558,7 @@ function Moves.F(st)
 		end
 		if t >= strikeAt - 0.03 and not bolt then
 			local floor = floorBelow(target)
+			soundAt(st, "Bolt", floor, 0.75)
 			bolt = boltPiece(st, floor, 40, 14, strikeAt - 0.03, strikeAt + 0.32)
 			burst(st, "Energy", "BoltStrike", { at = CFrame.new(floor), size = 46, lifetime = 0.55, brightness = 2 })
 			burst(st, "Energy", "Starburst", { at = cameraFacing(hover - UP * 4), size = 26, lifetime = 0.5 })
@@ -1385,14 +1622,20 @@ function Moves.R(st)
 	local crest = mesh(st, "RingWall", { material = Enum.Material.Neon, color = BLUE, outline = true, outlineColor = INK, size = Vector3.new(4, 2, 4) })
 	local band = mesh(st, "DiscRipple", { material = Enum.Material.Neon, color = PALE, outline = "highlight", outlineColor = BLUE, size = Vector3.new(4, 0.12, 4), transparency = 0.7 })
 	local stamped = false
+	local nextSoundHop = 1
 	addLayer(st, function(t)
 		local grip = gripFrame(st)
 		if grip and holder.owner == st.castId then
 			hammer:PivotTo(grip)
 			hammer:SetGlow(envelope(t, st.windupAt, s1, 0.3, 0.2))
 		end
+		if nextSoundHop <= 3 and t >= s0 + (nextSoundHop - 1) * sweep / 3 then
+			soundAt(st, "Spark", center + st.direction * radius * nextSoundHop / 3, 0.32, 0.9 + 0.1 * nextSoundHop)
+			nextSoundHop += 1
+		end
 		if t >= st.releaseAt and not stamped then
 			stamped = true
+			soundAt(st, "Stamp", center, 0.70)
 			local l, r = hoofPoints(st)
 			for _, p in { l, r } do
 				if p then
@@ -1489,11 +1732,26 @@ local function skyClumpPos(sk, clump, now, pile, tear)
 	return Vector3.new(center.X + math.cos(clump.angle) * r, y, center.Z + math.sin(clump.angle) * r)
 end
 
+local function attachStormGrade(sk)
+	if sk.grade then
+		return
+	end
+	local grade = Instance.new("ColorCorrectionEffect")
+	grade.Name = "S50StormGrade"
+	grade.Enabled = true
+	grade.Parent = game:GetService("Lighting")
+	sk.grade = grade
+end
+
 local function acquireSky(st, center, cloudY)
+	local ownerManual = st.kind == "avatar" and player ~= nil and st.userId == player.UserId
 	if stormSky and not stormSky.done then
 		if st.tailUntil > stormSky.untilAt then
 			stormSky.untilAt = st.tailUntil
 			stormSky.refresh = true
+		end
+		if ownerManual then
+			attachStormGrade(stormSky)
 		end
 		stormSky.reused = (stormSky.reused or 0) + 1
 		return stormSky
@@ -1509,11 +1767,9 @@ local function acquireSky(st, center, cloudY)
 	for i = 1, count do
 		sk.clumps[i] = { angle = (i - 1) / count * 2 * math.pi + hash(i) * 0.3, seed = hash(i * 11), horizon = i % 2 == 1, pos = center }
 	end
-	local grade = Instance.new("ColorCorrectionEffect")
-	grade.Name = "S50StormGrade"
-	grade.Enabled = true
-	grade.Parent = game:GetService("Lighting")
-	sk.grade = grade
+	if ownerManual then
+		attachStormGrade(sk)
+	end
 	stormSky = sk
 	return sk
 end
@@ -1592,10 +1848,12 @@ local function stepSky(now)
 	local near = 1 - clamp01((d - 70) / 60)
 	local storm = math.min(pile, 1 - fadeOut) * near
 	sk.storm = storm
-	sk.grade.Brightness = -0.2 * storm + 0.06 * tear * (1 - fadeOut) * near
-	sk.grade.Contrast = 0.15 * storm
-	sk.grade.Saturation = -0.3 * storm
-	sk.grade.TintColor = Color3.new(1, 1, 1):Lerp(Color3.fromRGB(160, 170, 235), storm)
+	if sk.grade then
+		sk.grade.Brightness = -0.2 * storm + 0.06 * tear * (1 - fadeOut) * near
+		sk.grade.Contrast = 0.15 * storm
+		sk.grade.Saturation = -0.3 * storm
+		sk.grade.TintColor = Color3.new(1, 1, 1):Lerp(Color3.fromRGB(160, 170, 235), storm)
+	end
 end
 
 function Moves.Q(st)
@@ -1622,6 +1880,7 @@ function Moves.Q(st)
 	-- The storm sky (clouds, rims, grade) is shared: one per client, extended by a second Q.
 	local sky = acquireSky(st, center, cloudY)
 	sky.tearAt = math.max(sky.tearAt or 0, eighth)
+	st.cloudPoint = soundAt(st, "Cloud", center + UP * 12, 0.52)
 	local discH = mesh(st, "SpiralDisc", { material = Enum.Material.Neon, color = CORE, outline = false, size = Vector3.new(6, 0.25, 6), transparency = 1 })
 	local discRim = mesh(st, "RingTorus", { material = Enum.Material.Neon, color = PALE, outline = false, size = Vector3.new(6, 0.4, 6), transparency = 1 })
 	local tearRing = mesh(st, "RingTorus", { material = Enum.Material.Neon, color = CORE, outline = false, size = Vector3.new(4, 0.4, 4) })
@@ -1712,7 +1971,7 @@ function Moves.Q(st)
 				local socket = findAttachment(st.model, name)
 				if socket then
 					local h = burst(st, "Energy", "ArcCrawl", { at = function()
-						return cameraFacing(socket.WorldPosition)
+						return cameraFacing(socketFrame(socket).Position)
 					end, size = 7, loopFor = eighth - t + 0.3 })
 					if h then
 						table.insert(antlerLoops, h)
@@ -1735,6 +1994,7 @@ function Moves.Q(st)
 				struck[k] = true
 				local pfp = parts[k]
 				local strike = floorBelow((pfp and pfp.origin) or center)
+				soundAt(st, "Spark", strike, 0.46, 0.91 + 0.035 * k)
 				local height = math.max(30, cloudY - strike.Y - 4)
 				table.insert(bolts, boltPiece(st, strike, height, 15, tolls[k] - 0.04, tolls[k] + 0.3, { layer = "tollBolt" }))
 				strikeColumn(strike, height, 15, tolls[k] - 0.04, tolls[k] + 0.32)
@@ -1806,6 +2066,7 @@ function Moves.Q(st)
 		end
 		if t >= eighth - 0.03 and not eighthDone then
 			eighthDone = true
+			soundAt(st, "Thunderhead", center, 0.90)
 			local slamHeight = math.max(40, cloudY - center.Y - 2)
 			table.insert(bolts, boltPiece(st, center, slamHeight, 22, eighth - 0.03, eighth + 0.45, { layer = "eighthBolt" }))
 			strikeColumn(center, slamHeight, 22, eighth - 0.03, eighth + 0.5)
@@ -1929,6 +2190,7 @@ local function stepField(f, now)
 		f.nextTick += 1
 		local top = f.hammer and f.hammer:Head() or (f.origin + UP * 4)
 		local strike = Vector3.new(top.X, f.origin.Y, top.Z)
+		if now - at < 0.18 then soundAt(st, "Spark", strike, 0.19, 1.16) end
 		table.insert(f.bolts, boltPiece(ghost, strike, 30, 6, at - 0.02, at + 0.22, nil, f.poolId))
 		burst(ghost, "Energy", "BoltStrike", { at = CFrame.new(strike), size = 34, lifetime = 0.55 }, f.poolId)
 		burst(ghost, "Energy", "SparkShower", { at = CFrame.new(top), size = 12, lifetime = 0.6 }, f.poolId)
@@ -1967,6 +2229,20 @@ local function stepField(f, now)
 end
 
 -- ── Event handling ───────────────────────────────────────────────────────────────────────────────
+-- Skinned companion pose (near5-1210): with AbilityOverhaul on, CastDirector poses only the avatar for a migrated
+-- kit, and the Articulation performance in this module needs the legacy block rig, so a pet cast asks PetController
+-- for this species' BodyPlanProfiles casts[action] pose on the server cast clock (the legacy path's pose).
+local petPoser
+local function posePetCaster(payload, st)
+	if petPoser == nil then
+		petPoser = optional(controllers, "PetController") or false -- required lazily: no load-order cycle
+	end
+	if petPoser and petPoser.Pose then
+		pcall(petPoser.Pose, st.userId, payload.action, st.windupAt, st.releaseAt, "Pet", payload.aim, payload.solo,
+			payload.targetId, st.slot, st.species or KIT_ID)
+	end
+end
+
 local function onAccepted(payload)
 	local kit = payload.abilityKit
 	if type(kit) ~= "table" or (kit.kitId or kit.speciesId) ~= KIT_ID or payload.replay then
@@ -1980,6 +2256,9 @@ local function onAccepted(payload)
 	local st = newState(payload)
 	casts[st.castId] = st
 	qualityOf(st)
+	if st.kind == "pet" then
+		posePetCaster(payload, st)
+	end
 	local script = Moves[st.slot]
 	if script then
 		local ok, err = pcall(script, st)
@@ -2084,7 +2363,8 @@ local function step()
 				table.remove(st.layers, i)
 			end
 		end
-		if (not alive and st.t > st.releaseAt) or st.t > st.tailUntil + 0.5 or (now > st.tailUntil + 3 and not S50.frozen) then
+		-- Ends on the cast clock only (batch 1, G19): a Director hold pauses st.t, so a frozen gate hold keeps every layer.
+		if (not alive and st.t > st.releaseAt) or st.t > st.tailUntil + 0.5 then
 			recent[id] = st
 			task.delay(8, function()
 				recent[id] = nil
@@ -2110,14 +2390,26 @@ local function step()
 		end
 	end
 	-- Law 11 for every live hammer (held, thrown, planted or lying): fade inside a live enemy warning.
+	-- Batch 1: every hammer part is tested at any height (the gate found the held hammer's flares, lips and studs
+	-- opaque for up to 11 samples: a hand-held head sits above the floor-band test the warning used by default).
+	local function hammerOpacity(hammer)
+		local o = math.min(warningOpacity(hammer:Head(), true), warningOpacity(hammer.frame.Position, true))
+		for _, pos in hammer.points do
+			if o < 1 then
+				break
+			end
+			o = math.min(o, warningOpacity(pos, true))
+		end
+		return o
+	end
 	for _, h in holders do
 		if h.hammer.model then
-			h.hammer:SetLaw11(1 - math.min(warningOpacity(h.hammer:Head()), warningOpacity(h.hammer.frame.Position)))
+			h.hammer:SetLaw11(1 - hammerOpacity(h.hammer))
 		end
 	end
 	for _, f in fields do
 		if f.hammer and f.hammer.model then
-			f.hammer:SetLaw11(1 - math.min(warningOpacity(f.hammer:Head()), warningOpacity(f.hammer.frame.Position)))
+			f.hammer:SetLaw11(1 - hammerOpacity(f.hammer))
 		end
 	end
 	-- Holders: a hammer not reclaimed by the next cast flies up and away.
@@ -2170,7 +2462,7 @@ function S50.Start()
 		end
 		S50.connections[#S50.connections + 1] = remote.OnClientEvent:Connect(function(kind, payload)
 			-- When the Director routes this kit's events through S50.Event, only CastVerb comes from here.
-			if not enabled() or (routed and kind ~= "CastVerb") then
+			if (routed and kind ~= "CastVerb") then
 				return
 			end
 			local ok, err = pcall(onEvent, kind, payload)
@@ -2184,10 +2476,11 @@ function S50.Start()
 	-- The player's Preload is gated on AbilityOverhaul, so warm again when the switch turns on.
 	local warmed = false
 	local function warm()
-		if warmed or not enabled() or not (Flip and Flip.Preload) then
+		if warmed or not (Flip and Flip.Preload) then
 			return
 		end
 		warmed = true
+		task.spawn(Sound.Preload, audioCues)
 		local list = { { "Energy", "BoltStrike" }, { "Energy", "RingPulse" }, { "Energy", "SparkShower" }, { "Energy", "Starburst" },
 			{ "Energy", "EnergyImpact" }, { "Energy", "ArcCrawl" }, { "Energy", "MuzzleFlare" }, { "Energy", "BoltStrip" },
 			{ "Energy", "EnergyMotes" }, { "Impact", "DustSkirt" }, { "Impact", "ShockRingGround" }, { "Impact", "CraterRim" },
@@ -2201,7 +2494,6 @@ function S50.Start()
 		end)
 	end
 	warm()
-	table.insert(S50.connections, ReplicatedStorage:GetAttributeChangedSignal("AbilityOverhaul"):Connect(warm))
 end
 
 function S50.Debug()

@@ -17,10 +17,10 @@
 --     and on each join. So everything it changes exists only in this Play session.
 --   * It changes the profile only through PetRoleManager.SeedStudio and PetRoleManager.StudioSupports, the
 --     Studio-only fixtures, whose commits are that same PetRoleProfile.Update. It calls no DataStore itself.
---   * The attributes it sets (ReplicatedStorage.AbilityOverhaul, the fixture attributes and
+--   * The attributes it sets (the fixture attributes and
 --     AbilityTestGrantSummary on the player) live in the Play DataModel only.
 --
--- On each join, once the player's profile is ready, it sets ReplicatedStorage.AbilityOverhaul = true and:
+-- On each join, once the player's profile is ready, it does the following:
 --   * gives every real species AbilityKits.IsMigrated reports (pilots S13, S50, S02 first, then the rest
 --     by ID), owned at max level: the first as primary, the next ones in the support slots, up to
 --     Team.MaxSlots in all;
@@ -130,8 +130,14 @@ end
 -- Each seed resets the team, so the primary is seeded last and the supports are added after it.
 local function grantMigrated(player, species)
 	local ok = true
+	-- Session-only inventory: keep just the migrated (updated-ability) pets.
+	local keepOnly = {}
+	for _, id in species do
+		keepOnly[id] = true
+	end
 	for index = #species, 1, -1 do
 		ok = seed(player, {
+			keepOnly = keepOnly,
 			species = species[index],
 			level = TestGrant.MAX_LEVEL,
 			count = 1,
@@ -139,7 +145,8 @@ local function grantMigrated(player, species)
 			clearCooldowns = index == 1,
 		}) and ok
 	end
-	local supports = table.move(species, 2, #species, 1, {})
+	-- Every migrated pet is owned; only the first Team.MaxSlots are equipped (primary plus supports).
+	local supports = table.move(species, 2, math.min(#species, Team.MaxSlots), 1, {})
 	if #supports > 0 then
 		ok = (host.roles.StudioSupports ~= nil and retry(host.roles.StudioSupports, player, supports)) and ok
 	end
@@ -228,15 +235,11 @@ function TestGrant.Run(player)
 	if not enabled then
 		return refuse(player, why, quiet)
 	end
-	ReplicatedStorage:SetAttribute("AbilityOverhaul", true)
 	local species = TestGrant.MigratedSpecies()
-	while #species > Team.MaxSlots do
-		table.remove(species)
-	end
 	local summary = if #species > 0 then grantMigrated(player, species) else grantFixture(player)
 	granted[player] = summary
 	player:SetAttribute("AbilityTestGrantSummary", ("%s|%s"):format(summary.mode, table.concat(summary.equipped, ",")))
-	local line = ("[AbilityTestGrant] Studio only, nothing is saved. AbilityOverhaul is on for this session; %s. On by default only in the cloud place; ReplicatedStorage attribute AbilityTestGrant = false turns it off, true turns it on in any Studio copy."):format(describe(summary))
+	local line = ("[AbilityTestGrant] Studio only, nothing is saved. %s. On by default only in the cloud place; ReplicatedStorage attribute AbilityTestGrant = false turns it off, true turns it on in any Studio copy."):format(describe(summary))
 	if summary.ok then
 		print(line)
 	else

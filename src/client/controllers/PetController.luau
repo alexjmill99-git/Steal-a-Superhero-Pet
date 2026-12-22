@@ -9,12 +9,15 @@ local RosterPoses = require(ReplicatedStorage.Shared.Pets.RosterCastPoses)
 local BodyPlanPose = require(ReplicatedStorage.Shared.Pets.BodyPlanPose)
 local AtlasPetRig = require(ReplicatedStorage.Shared.Pets.AtlasPetRig)
 local Kit7Poses = require(ReplicatedStorage.Shared.Pets.Kit7Poses)
+local Catalog = require(ReplicatedStorage.Shared.Pets.PackCatalog)
+local EvolutionScale = require(ReplicatedStorage.Shared.Pets.EvolutionScale)
 local blockArtModule = ReplicatedStorage.Shared.Pets:FindFirstChild("StarterBlockArt")
 local BlockArt = blockArtModule and require(blockArtModule)
 local Tuning = require(ReplicatedStorage.Shared.CompanionTuning)
 local Roles = require(script.Parent.PetRoleController)
 local PetNameplate = require(script.Parent.PetNameplate)
-local PetPassives = require(script.Parent.PetPassives)
+local PetLocomotionAudio = require(script.Parent.PetLocomotionAudio)
+local PetAura = require(script.Parent.PetAura)
 local Combat = require(script.Parent.BatCombatController)
 local AvatarCast = require(script.Parent.AvatarCastAnimator)
 
@@ -26,7 +29,7 @@ local tau, rad = math.pi * 2, math.rad
 local identity = CFrame.identity
 local waypoints = { Vector2.zero, Vector2.new(1.5, 1), Vector2.new(-1, 1.6), Vector2.new(-1.5, -1) }
 local shadowColor = Color3.fromRGB(75, 67, 72)
--- Pen resident label sizing and camera cutoff follow the world UI distance table.
+-- Pen resident label sizing and body range follow the world UI distance table.
 local PEN_RATE_CUTOFF = 32
 local PEN_RATE_SIZE = Vector2.new(4.2, 1.1)
 -- Inspected own resident: gate or station to the rear pen slot plus third-person camera.
@@ -58,13 +61,20 @@ local function roam(seconds, slot)
 end
 
 local function hide(r)
+	PetLocomotionAudio.Hide(r)
 	if r.model then
 		PetNameplate.unmount(r.nameplate)
 		r.nameplate = nil
+		PetAura.destroy(r.aura)
+		r.aura = nil
+		r.evoScale = nil
 		r.model:Destroy()
-		r.passives = nil
 		r.shadow:Destroy()
 		r.model, r.shadow, r.frame, r.nativeRig = nil, nil, nil, nil
+		-- Resident records survive unequipping. Release the destroyed rig's descendants
+		-- here instead of keeping them until this species is equipped again.
+		r.bones, r.sockets, r.sign, r.reading = nil, nil, nil, nil
+		r.blockArt, r.inkwakeArms, r.kit7State = nil, nil, nil
 	end
 end
 
@@ -82,7 +92,7 @@ local function penText(sign, y, height, font, color)
 	return label
 end
 
-local function spawnPet(r, pet)
+local function spawnPet(r, pet, evoScale)
 	-- A species whose BodyPlanProfiles entry names its converted rig spawns it ahead of its NextTen
 	-- native template and atlas body (template pilots, 29 Nov; S11 found the native won otherwise).
 	local planRig = BodyPlanPose.RigFor(pet.Id)
@@ -98,8 +108,32 @@ local function spawnPet(r, pet)
 		return false
 	end
 	local model = atlas or source:Clone()
+	-- Evolution size: grow the whole rig (parts, joints, bones, sockets) before anything binds to it,
+	-- so the aura, nameplate and shadow below measure and place themselves on the grown body.
+	r.baseScale = model:GetScale()
+	evoScale = evoScale or 1
+	if evoScale ~= 1 then
+		model:ScaleTo(model:GetScale() * evoScale)
+	end
+	r.evoScale = evoScale
+	-- Pets never collide (owner 11 Dec 2026): no part of a follower or resident blocks the player, a wall or a mob.
+	for _, part in model:GetDescendants() do
+		if part:IsA("BasePart") then
+			part.CanCollide, part.CanTouch = false, false
+		end
+	end
+	r.markings = {}
+	if Catalog.Rules.presentation then
+		for _, part in model:GetDescendants() do
+			local name = string.lower(part.Name)
+			if part:IsA("BasePart") and (part.Material == Enum.Material.Neon or name:find("eye")
+				or name:find("lens") or name:find("trim") or name:find("marking")) then
+				r.markings[part] = part.Color
+			end
+		end
+	end
 	r.species = pet.Id
-	r.body = BodyProfiles[pet.Id]
+	r.body = EvolutionScale.Profile(BodyProfiles[pet.Id], evoScale)
 	model.Name = (if native then pet.Id else (if planRig then planRig.Name else pet.Rig):gsub("Rig$", "")) .. "_" .. r.owner.UserId
 	model:SetAttribute("SpeciesId", pet.Id)
 	model:SetAttribute("OwnerUserId", r.owner.UserId)
@@ -126,6 +160,19 @@ local function spawnPet(r, pet)
 				r.sockets[bone.Name] = bone
 			end
 		end
+	end
+	if r.preview then
+		r.model = model
+		r.nativeRig = if native then NativePetRig.Bind(model) else nil
+		r.kit7 = model:FindFirstChild("PoseSet") and model.PoseSet.Value == "Kit7"
+		r.blockArt = if native then nil else BlockArt and BlockArt.Bind(model)
+		for _, part in model:GetDescendants() do
+			if part:IsA("BasePart") then
+				part.Anchored, part.CanQuery = true, false
+			end
+		end
+		model.Parent = if r.preview ~= true then r.preview else nil
+		return true
 	end
 	local shadow = Instance.new("Part")
 	shadow.Name = "HoverShadow"
@@ -161,8 +208,10 @@ local function spawnPet(r, pet)
 	reading.Name = "Income"
 	sign.Parent = model
 	r.sign, r.reading = sign, reading
-	r.nameplate = PetNameplate.mount(model, pet, sign.StudsOffsetWorldSpace)
-	r.passives = PetPassives.bind(model, pet.Id, (r.owner.UserId % 997 + (tonumber(pet.Id:sub(2)) or 0)*23)*0.618034)
+	r.nameplate = PetNameplate.mount(model, pet, sign.StudsOffsetWorldSpace, evoScale)
+	local seed = (r.owner.UserId % 997 + (tonumber(pet.Id:sub(2)) or 0)*23)*0.618034
+	-- A special pet whose fitted rig is live wears its aura. The legacy idle sprite and wake trail are gone (11 Dec).
+	r.aura = PetAura.bind(model, pet.Id, seed)
 	model.Parent = folder
 	return true
 end
@@ -401,15 +450,27 @@ local function animate(r, now, dt)
 			end
 		end
 		r.bodyPlan = r.bodyPlan or BodyPlanPose.State()
+		-- Horizontal ground travel this frame for BodyPlanPose's opt-in distance clock (cycle.stride_studs);
+		-- capped at 4 studs so a snap reads as one capped step.
+		local animPos = r.frame and r.frame.Position
+		local step = if animPos and r.animPos then (animPos - r.animPos) * Vector3.new(1, 0, 1) else Vector3.zero
+		local moved = math.min(step.Magnitude, 4)
+		local facing = r.frame and r.frame.LookVector * Vector3.new(1, 0, 1)
+		-- signed travel along the facing, for kinds that plant feet (bird walk.leg_len)
+		local advance = if facing and facing.Magnitude > 1e-3 then math.clamp(step:Dot(facing.Unit), -4, 4) else moved
+		r.animPos = animPos
 		BodyPlanPose.Apply(r.species, r.bodyPlan, {
 			now = now,
 			dt = dt,
 			travel = r.flight,
+			moved = moved,
+			advance = advance,
 			load = load,
 			release = release,
 			castName = phase and phase.action,
 			role = r.role,
 			look = r.frame and r.frame.LookVector,
+			scale = r.body and r.body.Scale, -- profile offsets are scaled by this (bird planted-talon drop)
 		}, function(name, delta)
 			setBone(r, name, delta)
 		end)
@@ -467,7 +528,8 @@ local function animate(r, now, dt)
 			setBone(r, "TailArc", CFrame.Angles(0, rad(12 * load - 30 * release), rad(-18 * load + 38 * release)))
 			setBone(r, "TailTip", CFrame.Angles(0, 0, rad(-24 * load + 46 * extension * release)))
 		else
-			setBone(r, "Head", CFrame.Angles(rad(-24 * load + 18 * release + 2.5 * listen), rad(3 * listen * plant), 0))
+			local headCycle = if r.species == "S03" then listen * f else listen
+			setBone(r, "Head", CFrame.Angles(rad(-24 * load + 18 * release + 2.5 * headCycle), rad(3 * headCycle * plant), 0))
 		end
 		return
 	end
@@ -492,6 +554,30 @@ local function animate(r, now, dt)
 	end
 end
 
+-- A display rig never enters the follower registry, team or combat systems.
+-- `scale` sizes the whole rig before it binds, as evolution growth does. A nil parent keeps it unparented.
+function PetController.DisplayRig(parent, id, scale)
+	local r = { owner = Players.LocalPlayer, preview = parent or true, role = "Primary", flight = 0, wingPhase = 0 }
+	if not spawnPet(r, Starters.ById[id], scale or 1) then return nil end
+	function r:Step(frame, now, dt)
+		self.frame = frame + Vector3.yAxis * self.body.GroundLift
+		if self.nativeRig then
+			animateNative(self, now, dt)
+			NativePetRig.Pose(self.nativeRig, self.frame, 0)
+		else
+			self.model:PivotTo(self.frame)
+			animate(self, now, dt)
+			if self.blockArt then BlockArt.Pose(self.blockArt, 0) end
+		end
+	end
+	function r:Socket(name)
+		local part = self.sockets[name]
+		if part then return if part:IsA("Bone") then part.TransformedWorldCFrame else part.WorldCFrame end
+		return self.frame * CFrame.new(self.body.CastOrigin)
+	end
+	return r
+end
+
 local function update(r, dt, now)
 	local goal, flying, ground, role = destination(r, now)
 	if not goal then
@@ -499,21 +585,51 @@ local function update(r, dt, now)
 		return
 	end
 	local pet = Starters.Get(r.resident or r.owner:GetAttribute("BatKit"))
+	-- Keep evolution growth when moving between the team and the pen.
+	local evoScale = if role == "Recovery" then 1 else EvolutionScale.ForPlayer(r.owner, pet.Id)
 	if r.model and r.species ~= pet.Id then
 		hide(r)
 	end
-	if not r.model and not spawnPet(r, pet) then
+	if not r.model and not spawnPet(r, pet, evoScale) then
 		return
+	end
+	-- Resize the existing follower in place so pose, kit state and active casts survive.
+	if r.evoScale ~= evoScale then
+		r.model:ScaleTo(r.baseScale * evoScale)
+		r.evoScale = evoScale
+		r.body = EvolutionScale.Profile(BodyProfiles[pet.Id], evoScale)
+		r.shadow.Size = Vector3.new(0.012, r.body.ShadowLength, r.body.ShadowWidth)
+		local rootOffset = r.model.PrimaryPart.Position.Y - r.model:GetPivot().Position.Y
+		r.sign.StudsOffsetWorldSpace = Vector3.new(0, r.body.BarHeight - rootOffset, 0)
+		PetNameplate.resize(r.nameplate, r.sign.StudsOffsetWorldSpace, evoScale)
+		if r.nativeRig then
+			r.nativeRig = NativePetRig.Bind(r.model)
+		end
+	end
+	if next(r.markings) and now >= (r.markAt or 0) then
+		r.markAt = now + 0.1
+		local stage = r.owner:GetAttribute("PetLevel" .. pet.Id) or 1
+		local intensity = (stage - 1) * 0.09
+		if stage >= 4 and not Players.LocalPlayer:GetAttribute("ReducedEffects") then
+			intensity += 0.055 * math.sin(now * 3)
+		end
+		for part, color in r.markings do
+			part.Color = color:Lerp(Color3.new(1,1,1), intensity)
+		end
 	end
 	local planHover = BodyPlanPose.Get(r.species)
 	planHover = planHover and planHover.hover and planHover.hover.studs
+	planHover = planHover and planHover * (r.evoScale or 1)
 	if planHover then -- a resting floater settles onto the floor in Recovery
 		goal = CFrame.new(goal.X, ground + (if role == "Recovery" then 0 else planHover), goal.Z) * goal.Rotation
 	elseif not r.body.Flying then
 		goal = CFrame.new(goal.X, ground + r.body.GroundLift, goal.Z) * goal.Rotation
 	end
 	local distance = if r.frame then (r.frame.Position - goal.Position).Magnitude else 0
-	local snap = not r.frame or distance > 18 or (role ~= r.role and distance > 12)
+	-- CompanionMotion bumps PetWarp when a blocked follower reappears beside its owner; fade it in there.
+	local warp = if role == "Primary" or role == "Support" then r.owner:GetAttribute("PetWarp" .. r.resident) else nil
+	local snap = not r.frame or distance > 18 or (role ~= r.role and distance > 12) or warp ~= r.warp
+	r.warp = warp
 	if snap then
 		r.frame, r.arrival = goal, now
 	else
@@ -526,20 +642,21 @@ local function update(r, dt, now)
 	local lift = penLift(r, now, flying)
 	local slot = r.resident and r.owner:GetAttribute("PenSlot" .. r.resident)
 	local inspected = role == "Pen" and r.owner == Players.LocalPlayer and Roles.InspectedSlot == slot
-	-- MaxDistance owns the camera cutoff. The resident the local owner is inspecting in the
-	-- pen panel stays readable across their own plot; every other resident uses 32.
+	-- Use the viewer's character for both residents and followers, including other players' pets.
+	local viewer = Players.LocalPlayer
+	local root = viewer.Character and viewer.Character:FindFirstChild("HumanoidRootPart")
+	local viewerDistance = if root then (root.Position - r.frame.Position).Magnitude else math.huge
 	local cutoff = if inspected then PEN_RATE_INSPECTED_CUTOFF else PEN_RATE_CUTOFF
-	if r.sign.MaxDistance ~= cutoff then
-		r.sign.MaxDistance = cutoff
-	end
-	r.sign.Enabled = role == "Pen"
+	r.sign:SetAttribute("BodyRange", cutoff)
+	r.sign.Enabled = role == "Pen" and viewerDistance <= cutoff
 	if r.sign.Enabled then
 		local level = r.owner:GetAttribute("PetLevel" .. pet.Id) or 1
 		r.reading.Text = string.format("Lv %d · +$%d/s", level, Starters.Rate(pet.Id, level))
 	end
-	local hp = r.owner:GetAttribute("PetHP" .. pet.Id) or Tuning.MaxHealth
+	local maximum = r.owner:GetAttribute("PetMaxHP" .. pet.Id) or Tuning.MaxHealth
+	local hp = r.owner:GetAttribute("PetHP" .. pet.Id) or maximum
 	local healing = role == "Recovery" and r.owner:GetAttribute("PetHealingAtHome") == true
-	PetNameplate.update(r.nameplate, role, hp, healing)
+	PetNameplate.update(r.nameplate, role, hp, healing, maximum, viewerDistance)
 	r.flight += ((if flying then 1 else 0) - r.flight) * math.min(1, dt / 0.12)
 	r.model.PrimaryPart.LocalTransparencyModifier = math.clamp(1 - (now - r.arrival) / 0.14, 0, 1)
 	local shown = if lift ~= 0 then r.frame + Vector3.new(0, lift, 0) else r.frame
@@ -557,8 +674,14 @@ local function update(r, dt, now)
 		r.model:PivotTo(shown)
 		animate(r, now, dt)
 	end
+	PetLocomotionAudio.Step(r, now, snap)
 	r.shadow.CFrame = CFrame.new(r.frame.X, ground + 0.018, r.frame.Z) * CFrame.Angles(0, 0, math.pi / 2)
-	PetPassives.step(r.passives, r.frame, flying, role, slot, snap, r.cast ~= nil, r.owner, now, dt)
+	if r.aura then
+		PetAura.step(r.aura, r.frame, flying == true, role, slot, snap, r.cast ~= nil, r.owner, now, dt, {
+			groundY = ground,
+			healthFraction = hp / maximum,
+		})
+	end
 end
 
 -- Pad centre (floor level) of one of the local player's pen places, for placement VFX.
@@ -599,8 +722,10 @@ function PetController.GetSocket(ownerId, name, species)
 end
 
 -- slot (optional): the caster's key slot 1-5 (MB1, E, F, R, Q) when the action is not a starter move.
-function PetController.Pose(ownerId, action, acceptedAt, releaseAt, actor, aimPoint, _solo, targetId, slot)
-	local r = records[ownerId]
+-- casterSpecies (optional): the resident pet a pet-turn pose belongs to (a migrated kit cast names its species;
+-- otherwise a starter action's species or the owner's BatKit pet).
+function PetController.Pose(ownerId, action, acceptedAt, releaseAt, actor, aimPoint, _solo, targetId, slot, casterSpecies, displayRig)
+	local r = if displayRig then { residents = { [casterSpecies] = displayRig } } else records[ownerId]
 	if not r then
 		return
 	end
@@ -641,7 +766,7 @@ function PetController.Pose(ownerId, action, acceptedAt, releaseAt, actor, aimPo
 		action = action,
 	}
 	if petTurn then
-		local caster = r.residents[if species then species.Id else r.owner:GetAttribute("BatKit")]
+		local caster = r.residents[casterSpecies or (if species then species.Id else r.owner:GetAttribute("BatKit"))]
 		if caster then
 			caster.cast = timing
 		end
@@ -752,13 +877,16 @@ function PetController.Init()
 end
 
 function PetController.Start()
+	PetLocomotionAudio.Start(records)
 	local function refresh(record, species)
 		local resident = record.residents[species]
 		if not resident then
 			return
 		end
 		local owner = record.owner
-		if (owner:GetAttribute("PetTeamSlot" .. species) or 0) > 0
+		local team = (owner:GetAttribute("PetTeamSlot" .. species) or 0) > 0
+		PetLocomotionAudio.Team(resident, team)
+		if team
 			or (owner:GetAttribute("PenSlot" .. species) or 0) > 0
 			or owner:GetAttribute("PetDown" .. species)
 		then
@@ -786,9 +914,9 @@ function PetController.Start()
 			refresh(record, id)
 		end
 		record.populationChanged = player.AttributeChanged:Connect(function(attribute)
-			local species = string.match(attribute, "^PetTeamSlot([SLF]%d%d)$")
-				or string.match(attribute, "^PenSlot([SLF]%d%d)$")
-				or string.match(attribute, "^PetDown([SLF]%d%d)$")
+			local species = string.match(attribute, "^PetTeamSlot([SLFEP]%d%d)$")
+				or string.match(attribute, "^PenSlot([SLFEP]%d%d)$")
+				or string.match(attribute, "^PetDown([SLFEP]%d%d)$")
 			if species then
 				refresh(record, species)
 			end

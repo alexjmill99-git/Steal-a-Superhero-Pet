@@ -3,10 +3,10 @@
 --
 -- The server owns the warning parts (tag EchowingCombatWarning under Workspace.EnemyWarnings) and
 -- every hit. This module never draws, moves or hides them. It adds:
---   * a quiet wind-up tell at the caster's CastSocket while EnemyCastMove/EnemyCastLockAt are set;
+--   * a posed wind-up tell at the caster's CastSocket while EnemyCastMove/EnemyCastLockAt are set;
 --   * per damaging beat (EnemyFX "Impact"), that move's `fx` family release along the locked
 --     footprint, for the footprints whose beat matches the event (misses play too);
---   * a positional wind-up and release sound per family (built-in rbxasset://sounds only).
+--   * a positioned warning, timed servo and per-zone release from the managed sound bank.
 -- "Canceled" clears the cast's tells and any pending anticipation immediately and blocks later
 -- releases for that (enemyId, seq). Events whose generation differs from the model's are ignored.
 --
@@ -24,6 +24,8 @@ local Enemies = ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Enemies")
 local Roster = require(Enemies:WaitForChild("Roster"))
 local Shapes = require(Enemies:WaitForChild("Shapes"))
 
+local Sound = require(script.Parent.Parent.feedback.Sound)
+
 local EnemyCastFx = {}
 
 -- Niagara sheets per Roster `fx` family (tools/niagara/bake_enemy_casts.py → pack_enemy_sheets.py).
@@ -31,7 +33,13 @@ local EnemyCastFx = {}
 -- upright billboard (cells 0-7 anticipation at CastSocket across the wind-up, cells 8-15 release
 -- crest), optional ground variants (ring band ratios). Values are rbxassetid:// ids once uploaded.
 local Motion = require(script.Parent:WaitForChild("EnemyCastMotion"))
+local Raid = require(script.Parent:WaitForChild("RaidEffects"))
+local X = { performance = require(script.Parent:WaitForChild("GuardianPerformance")) }
 EnemyCastFx.Textures = require(script.Parent:WaitForChild("EnemyCastFxSheets"))
+EnemyCastFx.Textures.guardianIris = {
+	crest = "rbxassetid://109196270193598",
+	files = { crest = "guardianIris/GuardianIrisCrest.png" },
+}
 -- Zones 8–10 authored families (tools/niagara/install_enemy_late.py); the zone 1–7 table stays untouched.
 do
 	local late = script.Parent:WaitForChild("EnemyCastLateSheets", 5)
@@ -52,7 +60,7 @@ local MAX_FX = 24 -- concurrent release/anticipation instances
 local PARTICLE_CAP = 220 -- live burst particles across all casts
 local LIMITS = {
 	Beam = 320, Block = 220, Ball = 72, Cylinder = 64, Wedge = 24, Shard = 40, Spike = 36,
-	Host = 28, Sound = 20, Print = 64, Crest = 64,
+	Host = 28, Print = 64, Crest = 64,
 }
 -- Contact burst (Niagara NS_<Family>Impact: flash, shock ring, separated ridges, decay motes).
 local IMPACT_TIME = { guardian = 0.95, field = 0.6 } -- visual tail only; damage stays on server beats
@@ -119,8 +127,8 @@ local started = false
 local folder, anchor
 local frameId = 0
 local registry = {} -- key -> pooled drawable touched this frame
-local free = { Beam = {}, Block = {}, Ball = {}, Cylinder = {}, Wedge = {}, Shard = {}, Spike = {}, Host = {}, Sound = {}, Print = {}, Crest = {} }
-local counts = { Beam = 0, Block = 0, Ball = 0, Cylinder = 0, Wedge = 0, Shard = 0, Spike = 0, Host = 0, Sound = 0, Print = 0, Crest = 0 }
+local free = { Beam = {}, Block = {}, Ball = {}, Cylinder = {}, Wedge = {}, Shard = {}, Spike = {}, Host = {}, Print = {}, Crest = {} }
+local counts = { Beam = 0, Block = 0, Ball = 0, Cylinder = 0, Wedge = 0, Shard = 0, Spike = 0, Host = 0, Print = 0, Crest = 0 }
 -- EditableMesh shapes for the authored zone 8–10 families (star shard, spike). Built once in preload;
 -- their pre-made MeshParts are the pool's stock. Until they exist, painters fall back to blocks/wedges.
 local meshStock = { Shard = {}, Spike = {} }
@@ -216,12 +224,33 @@ end
 
 -- ── Quality ─────────────────────────────────────────────────────────────────────────────────────
 
+local Settings = require(script.Parent.Parent.feedback.Settings)
+X.signal = require(script.Parent.MarshalSignal)
+X.Solar = require(script.Parent:WaitForChild("RegentSun"))
+X.Rime = require(script.Parent:WaitForChild("RimeEffects"))
+X.Forge = require(script.Parent:WaitForChild("ForgeFX"))
+X.Vapor = require(script.Parent:WaitForChild("PurgeVapor"))
+X.Gild = require(script.Parent:WaitForChild("ConductorStorm"))
+X.span = require(script.Parent:WaitForChild("SpanEffects"))
+X.Seer = require(script.Parent:WaitForChild("SeerSky"))
+X.seal = require(script.Parent:WaitForChild("SealEffects"))
+-- Resolve the original module once per move. The handlers retain their native
+-- bridge, contact and finish signatures, including the alternate beat clocks.
+X.byMove = {}
+for key in Roster.Moves do
+	for _, handler in { X.Solar, X.Rime, X.Forge, X.Vapor, X.Gild, X.span, X.Seer, X.seal } do
+		if handler.owns(key) then
+			assert(not X.byMove[key], key)
+			X.byMove[key] = handler
+		end
+	end
+end
 local function lowMode()
 	local player = Players.LocalPlayer
 	if not player then
 		return false
 	end
-	return player:GetAttribute("EffectsQuality") == "Low" or player:GetAttribute("ReducedEffects") == true
+	return Settings.Quality() == 1
 end
 
 local function cameraPosition()
@@ -280,6 +309,10 @@ local function root()
 		end
 		table.clear(registry)
 		table.clear(busyHosts)
+		for cast, voice in busySounds do
+			voice.Stop()
+			cast.windupSound = nil
+		end
 		table.clear(busySounds)
 		for kind in meshStock do
 			table.clear(meshStock[kind])
@@ -317,14 +350,6 @@ local function create(kind)
 		emitter.Parent = part
 		part.Parent = folder
 		entry.part, entry.emitter = part, emitter
-	elseif kind == "Sound" then
-		local attachment = Instance.new("Attachment")
-		attachment.Name = "EnemyCastSound"
-		attachment.Parent = anchor
-		local sound = Instance.new("Sound")
-		sound.RollOffMode = Enum.RollOffMode.InverseTapered
-		sound.Parent = attachment
-		entry.attachment, entry.sound = attachment, sound
 	elseif kind == "Print" or kind == "Crest" then
 		-- World-space flipbook (AGENTS "All world-space UI"): the print is a fixed-density
 		-- SurfaceGui on a footprint-sized plane, the crest a stud-sized BillboardGui with zero
@@ -606,7 +631,7 @@ local function cellAt(age, duration, first, count)
 	return first + math.floor(k * count)
 end
 
--- `grid` cells per side of a 1024 px sheet: 4 (256 px cells, default) or 8 (128 px, authored source sheets).
+-- Cells per side of a 1024 px sheet: 2 (512 px), 4 (256 px) or 8 (128 px).
 local function flip(entry, image, cell, transparency, grid)
 	local label = entry.label
 	grid = grid or 4
@@ -644,15 +669,40 @@ local function printPlane(key, cframe, sizeX, sizeZ, image, cell, transparency, 
 		entry.part.Size = size
 		entry.size = size
 	end
+	-- Small marks should retain their baked texels even from a close camera.
+	-- Keep long strips bounded by the existing surface budget.
+	local longest = math.max(size.X, size.Z)
+	local density = math.clamp(math.ceil(1024 / (grid or 4) / longest), PRINT_PPS, 64)
+	if entry.density ~= density then
+		entry.gui.PixelsPerStud = density
+		entry.density = density
+	end
 	flip(entry, image, cell, transparency or 0, grid)
 end
 
-local function crestBoard(key, position, size, image, cell, transparency, grid)
+local function crestBoard(key, position, size, image, cell, transparency, grid, tint)
 	local entry = take(key, "Crest")
 	if not entry then
 		return
 	end
 	entry.part.CFrame = CFrame.new(position)
+	entry.label.ImageColor3 = tint or WHITE
+	if grid == 4 and X.performance.HighDetail[image] then
+		image, cell, grid = X.performance.Detail(image, cell, position, size, lowMode())
+	end
+	-- Keep the cast in world space. When a camera cuts through a burst,
+	-- let the actual 3D front carry the hit instead of stretching a single
+	-- flipbook cell across the viewport. Never touch the floor or its warning.
+	local camera = workspace.CurrentCamera
+	if camera then
+		local depth = math.max(0.1, camera.CFrame.LookVector:Dot(position-camera.CFrame.Position))
+		local viewport = camera.ViewportSize
+		local pixels = size*viewport.Y / (2*depth*math.tan(math.rad(camera.FieldOfView)*0.5))
+		local limit = math.min(math.min(viewport.X,viewport.Y)*0.46, 1.52*1024/(grid or 4))
+		local over = math.clamp((pixels/math.max(1,limit)-1)*1.34, 0, 1)
+		local opacity = (1-(transparency or 0)) * (1-over*over*(3-2*over))
+		transparency = 1-opacity
+	end
 	if entry.size ~= size then
 		entry.gui.Size = UDim2.fromScale(size, size)
 		entry.size = size
@@ -1020,53 +1070,42 @@ local function updateHosts(clock)
 end
 
 -- ── Audio ───────────────────────────────────────────────────────────────────────────────────────
--- Built-in client sounds only (the same files EchowingAudio falls back to). Each family pairs a
--- file and pitch so releases stay distinguishable; wind-ups are quiet and low.
-
-local function playSound(cue, position, guardian, scale)
-	local entry = acquire("Sound")
-	if not entry then
-		return nil
+-- The authoritative move selects the zone even when the actor has streamed out.
+local strikeByMove = {}
+for _, zone in Roster.Zones do
+	local function indexTemplate(name)
+		for _, key in Roster.Templates[name].moves do
+			strikeByMove[key] = "EnemyStrikeZone" .. zone.index
+		end
 	end
-	local sound = entry.sound
-	entry.attachment.WorldPosition = position
-	sound.SoundId = "rbxasset://sounds/" .. cue[1]
-	sound.PlaybackSpeed = cue[2]
-	sound.Volume = (cue[3] or 0.4) * (scale or 1) * (if guardian then 1.25 else 1)
-	sound.RollOffMinDistance = if guardian then 16 else 10
-	sound.RollOffMaxDistance = if guardian then 170 else 110
-	sound.Looped = false
-	sound.TimePosition = 0
-	sound:Play()
-	local length = if sound.TimeLength > 0 then sound.TimeLength / cue[2] else 1.6
-	entry.untilClock = os.clock() + math.min(3, length) + 0.1
-	entry.token = (entry.token or 0) + 1
-	table.insert(busySounds, entry)
-	return entry
-end
-
--- `token` guards against stopping an entry that was recycled for another sound.
-local function stopSound(entry, token)
-	if entry and entry.token == token then
-		entry.untilClock = 0
+	indexTemplate(zone.guardian.template)
+	for _, pocket in zone.field.pockets do
+		for _, name in pocket.templates do
+			indexTemplate(name)
+		end
 	end
 end
 
-local function updateSounds(clock)
-	for index = #busySounds, 1, -1 do
-		local entry = busySounds[index]
-		if entry.follow then
-			local position = entry.follow()
-			if position then
-				entry.attachment.WorldPosition = position
-			end
-		end
-		if clock >= entry.untilClock then
-			table.remove(busySounds, index)
-			entry.sound:Stop()
-			entry.follow = nil
-			table.insert(free.Sound, entry)
-		end
+local function layer(cast, cue, origin, gain)
+	return {
+		cue = cue, origin = origin,
+		volume = (gain or 1) * (if cast.guardian then 1.25 else 1),
+		rollOffMin = if cast.guardian then 16 else 10,
+		rollOffMax = if cast.guardian then 170 else 110,
+	}
+end
+
+local function inRange(cast, point)
+	local character = Players.LocalPlayer.Character
+	return character and (character:GetPivot().Position - point).Magnitude <= (if cast.guardian then 170 else 110)
+end
+
+local function stopWindupAudio(cast)
+	local voice = cast.windupSound
+	if voice then
+		cast.windupSound = nil
+		busySounds[cast] = nil
+		voice.Stop()
 	end
 end
 
@@ -1169,27 +1208,11 @@ local function edgePulse(fx, age, peak)
 end
 
 -- ── Families ────────────────────────────────────────────────────────────────────────────────────
--- color: tell/edge tint. sound: release {file, pitch, volume}. windup: quiet cue. duration: release
--- life (s). lead: anticipation seconds before the beat (falling objects). byKind: delegate a shape.
 -- soundAt "socket" plays the release at the rig socket, otherwise at the footprint.
-
-local J, L, S, E, W, F =
-	"action_jump.mp3",
-	"action_jump_land.mp3",
-	"action_swim.mp3",
-	"impact_explosion_03.mp3",
-	"impact_water.mp3",
-	"action_footsteps_plastic.mp3"
-local G = "action_get_up.mp3"
-local WIND_LOW, WIND_MID, WIND_HIGH, WIND_GRIT =
-	{ S, 0.55, 0.14 }, { S, 0.75, 0.13 }, { S, 1.05, 0.12 }, { F, 0.5, 0.14 }
-
 local FAMILY = {}
 
 FAMILY.ceramicKnock = {
 	color = CREAM,
-	sound = { L, 0.72, 0.45 },
-	windup = WIND_GRIT,
 	duration = 0.42,
 	soundAt = "socket",
 	start = function(fx)
@@ -1209,8 +1232,6 @@ FAMILY.ceramicKnock = {
 
 FAMILY.lowArc = {
 	color = PALE,
-	sound = { J, 0.82, 0.4 },
-	windup = WIND_MID,
 	duration = 0.48,
 	start = function(fx)
 		burstDisc(fx, P.dust, fx.c, rMax(fx) * 0.8, rMax(fx) * 0.5, 8)
@@ -1225,8 +1246,6 @@ FAMILY.lowArc = {
 
 FAMILY.dustTrail = {
 	color = DUST,
-	sound = { F, 0.62, 0.5 },
-	windup = WIND_GRIT,
 	duration = 0.95,
 	paint = function(fx, age)
 		local progress = dashProgress(fx, age, 0.32)
@@ -1248,8 +1267,6 @@ FAMILY.dustTrail = {
 
 FAMILY.toolArc = {
 	color = TEAL,
-	sound = { J, 1.12, 0.4 },
-	windup = WIND_MID,
 	duration = 0.42,
 	soundAt = "socket",
 	paint = function(fx, age)
@@ -1266,8 +1283,6 @@ FAMILY.toolArc = {
 
 FAMILY.greenRipple = {
 	color = GREEN,
-	sound = { W, 1.45, 0.42 },
-	windup = WIND_HIGH,
 	duration = 0.55,
 	start = function(fx)
 		burstPoint(fx, sparkle(GREEN), sock(fx), 6)
@@ -1293,8 +1308,6 @@ FAMILY.greenRipple = {
 
 FAMILY.sandWake = {
 	color = SAND,
-	sound = { F, 0.48, 0.55 },
-	windup = WIND_GRIT,
 	duration = 0.85,
 	paint = function(fx, age)
 		local front = math.max(0.03, ease(age / 0.4) * tMax(fx))
@@ -1310,8 +1323,6 @@ FAMILY.sandWake = {
 
 FAMILY.dustRing = {
 	color = DUST,
-	sound = { E, 0.62, 0.42 },
-	windup = WIND_GRIT,
 	duration = 0.6,
 	start = function(fx)
 		burstDisc(fx, P.dust, fx.c, rMax(fx) * 0.9, rMax(fx) * 0.5, 14)
@@ -1324,8 +1335,6 @@ FAMILY.dustRing = {
 
 FAMILY.frostLine = {
 	color = FROST,
-	sound = { W, 1.85, 0.42 },
-	windup = WIND_HIGH,
 	duration = 0.8,
 	start = function(fx)
 		burstLane(fx, P.ice, 0.05, tMax(fx), 0.25, 14, 0.3)
@@ -1351,8 +1360,6 @@ FAMILY.frostLine = {
 
 FAMILY.iceTick = {
 	color = FROST,
-	sound = { L, 1.65, 0.42 },
-	windup = WIND_HIGH,
 	duration = 0.72,
 	start = function(fx)
 		burstPoint(fx, sparkle(ICE), fx.c + UP * 1, 8)
@@ -1370,8 +1377,6 @@ FAMILY.iceTick = {
 
 FAMILY.emberPuff = {
 	color = EMBER,
-	sound = { S, 0.62, 0.45 },
-	windup = WIND_LOW,
 	duration = 0.62,
 	soundAt = "socket",
 	start = function(fx)
@@ -1387,8 +1392,6 @@ FAMILY.emberPuff = {
 
 FAMILY.emberRing = {
 	color = EMBER_DULL,
-	sound = { E, 0.86, 0.42 },
-	windup = WIND_LOW,
 	duration = 0.9,
 	start = function(fx)
 		burstDisc(fx, P.ember, fx.c, rMax(fx) * 0.85, rMax(fx) * 0.3, 16)
@@ -1409,8 +1412,6 @@ FAMILY.emberRing = {
 
 FAMILY.greenJet = {
 	color = TOXIC,
-	sound = { S, 1.32, 0.45 },
-	windup = WIND_MID,
 	duration = 0.65,
 	soundAt = "socket",
 	paint = function(fx, age)
@@ -1428,8 +1429,6 @@ FAMILY.greenJet = {
 
 FAMILY.vaporBurst = {
 	color = VAPOR,
-	sound = { E, 1.12, 0.38 },
-	windup = WIND_MID,
 	duration = 1.4,
 	lead = 0.45,
 	leadPaint = function(fx, age)
@@ -1451,8 +1450,6 @@ FAMILY.vaporBurst = {
 
 FAMILY.sparkTrail = {
 	color = CYAN,
-	sound = { S, 1.9, 0.42 },
-	windup = WIND_HIGH,
 	duration = 0.6,
 	paint = function(fx, age)
 		local progress = math.max(0.05, dashProgress(fx, age, 0.3))
@@ -1492,8 +1489,6 @@ FAMILY.sparkTrail = {
 
 FAMILY.boltDown = {
 	color = VOLT,
-	sound = { E, 1.62, 0.45 },
-	windup = WIND_HIGH,
 	duration = 0.45,
 	start = function(fx)
 		burstPoint(fx, P.spark, fx.c + UP * 0.4, 12)
@@ -1524,8 +1519,6 @@ FAMILY.boltDown = {
 
 FAMILY.lightTrace = {
 	color = LIGHT,
-	sound = { J, 2.05, 0.38 },
-	windup = WIND_HIGH,
 	duration = 0.5,
 	soundAt = "socket",
 	paint = function(fx, age)
@@ -1547,8 +1540,6 @@ FAMILY.lightTrace = {
 
 FAMILY.bandPulse = {
 	color = VIOLET,
-	sound = { W, 0.82, 0.45 },
-	windup = WIND_MID,
 	duration = 0.62,
 	start = function(fx)
 		local lo, hi = fx.inner + INSET, rMax(fx)
@@ -1572,8 +1563,6 @@ FAMILY.bandPulse = {
 
 FAMILY.sealSurge = {
 	color = GOLD,
-	sound = { G, 0.7, 0.5 },
-	windup = WIND_LOW,
 	duration = 0.72,
 	paint = function(fx, age)
 		local side = math.min(fx.w * 0.6, 4, sideMax(fx) * 2)
@@ -1591,8 +1580,6 @@ FAMILY.sealSurge = {
 
 FAMILY.sealStamp = {
 	color = GOLD,
-	sound = { L, 0.52, 0.5 },
-	windup = WIND_LOW,
 	duration = 0.75,
 	lead = 0.2,
 	byKind = { lane = "sealSurge" },
@@ -1623,8 +1610,6 @@ FAMILY.sealStamp = {
 
 FAMILY.gaugeBeam = {
 	color = AMBER,
-	sound = { J, 0.68, 0.48 },
-	windup = WIND_MID,
 	duration = 0.45,
 	soundAt = "socket",
 	start = function(fx)
@@ -1645,8 +1630,6 @@ FAMILY.gaugeBeam = {
 
 FAMILY.shockRing = {
 	color = WHITE,
-	sound = { E, 1.0, 0.5 },
-	windup = WIND_MID,
 	duration = 0.55,
 	start = function(fx)
 		burstDisc(fx, P.dust, fx.c, rMax(fx) * 0.85, rMax(fx) * 0.6, 12)
@@ -1672,8 +1655,6 @@ FAMILY.shockRing = {
 
 FAMILY.signalBeam = {
 	color = SIGNAL,
-	sound = { W, 1.62, 0.48 },
-	windup = WIND_HIGH,
 	duration = 0.6,
 	soundAt = "socket",
 	paint = function(fx, age)
@@ -1702,8 +1683,6 @@ FAMILY.signalBeam = {
 
 FAMILY.lampFlash = {
 	color = WARM,
-	sound = { L, 2.25, 0.45 },
-	windup = WIND_HIGH,
 	duration = 0.3,
 	soundAt = "socket",
 	start = function(fx)
@@ -1720,8 +1699,6 @@ FAMILY.lampFlash = {
 
 FAMILY.brassRipple = {
 	color = BRASS,
-	sound = { W, 1.05, 0.48 },
-	windup = WIND_MID,
 	duration = 0.62,
 	start = function(fx)
 		burstDisc(fx, sparkle(BRASS), fx.c, rMax(fx), rMax(fx) * 0.7, 10)
@@ -1742,8 +1719,6 @@ FAMILY.brassRipple = {
 
 FAMILY.amberCore = {
 	color = AMBER,
-	sound = { S, 1.62, 0.48 },
-	windup = WIND_MID,
 	duration = 0.55,
 	soundAt = "socket",
 	paint = function(fx, age)
@@ -1763,8 +1738,6 @@ FAMILY.amberCore = {
 
 FAMILY.sandEruption = {
 	color = SAND,
-	sound = { E, 0.72, 0.42 },
-	windup = WIND_GRIT,
 	duration = 0.75,
 	start = function(fx)
 		burstLane(fx, P.sandUp, 0.08, tMax(fx), 0.6, 14, 0.2)
@@ -1796,8 +1769,6 @@ FAMILY.sandEruption = {
 
 FAMILY.whitePulse = {
 	color = WHITE,
-	sound = { W, 2.1, 0.45 },
-	windup = WIND_HIGH,
 	duration = 0.42,
 	paint = function(fx, age)
 		local head = math.max(0.04, ease(age / 0.18) * tMax(fx))
@@ -1818,8 +1789,6 @@ FAMILY.whitePulse = {
 
 FAMILY.orbitStrike = {
 	color = PALE_BLUE,
-	sound = { J, 0.58, 0.55 },
-	windup = WIND_LOW,
 	duration = 0.52,
 	paint = function(fx, age)
 		local head = math.max(0.05, ease(age / 0.2) * tMax(fx))
@@ -1835,8 +1804,6 @@ FAMILY.orbitStrike = {
 
 FAMILY.orbitCollapse = {
 	color = PALE_BLUE,
-	sound = { E, 1.32, 0.55 },
-	windup = WIND_LOW,
 	duration = 0.5,
 	lead = 0.3,
 	leadPaint = function(fx, age)
@@ -1860,8 +1827,6 @@ FAMILY.orbitCollapse = {
 
 FAMILY.flameSeam = {
 	color = FLAME,
-	sound = { S, 0.5, 0.55 },
-	windup = WIND_LOW,
 	duration = 0.9,
 	paint = function(fx, age)
 		local head = math.max(0.04, math.clamp(age / 0.2, 0, 1) * tMax(fx))
@@ -1886,8 +1851,6 @@ FAMILY.flameSeam = {
 
 FAMILY.pressureFront = {
 	color = ORANGE,
-	sound = { E, 0.78, 0.55 },
-	windup = WIND_LOW,
 	duration = 0.62,
 	start = function(fx)
 		burstDisc(fx, P.heat, fx.c, rMax(fx) * 0.8, rMax(fx) * 0.4, 12)
@@ -1902,8 +1865,6 @@ FAMILY.pressureFront = {
 
 FAMILY.slagDrop = {
 	color = SLAG,
-	sound = { L, 0.62, 0.55 },
-	windup = WIND_LOW,
 	duration = 0.95,
 	lead = 0.34,
 	leadPaint = function(fx, age)
@@ -1934,8 +1895,6 @@ FAMILY.slagDrop = {
 
 FAMILY.spikeCrown = {
 	color = TOXIC,
-	sound = { E, 0.55, 0.55 },
-	windup = WIND_LOW,
 	duration = 0.62,
 	start = function(fx)
 		burstDisc(fx, P.mist, fx.c, rMax(fx) * 0.75, rMax(fx) * 0.2, 10)
@@ -1976,8 +1935,6 @@ FAMILY.spikeCrown = {
 
 FAMILY.cloudSettle = {
 	color = TOXIC,
-	sound = { W, 0.55, 0.5 },
-	windup = WIND_LOW,
 	duration = 1.3,
 	lead = 0.6,
 	leadPaint = function(fx, age)
@@ -2000,8 +1957,6 @@ FAMILY.cloudSettle = {
 
 FAMILY.sparkBeam = {
 	color = GOLD,
-	sound = { J, 1.85, 0.5 },
-	windup = WIND_HIGH,
 	duration = 0.5,
 	soundAt = "socket",
 	paint = function(fx, age)
@@ -2030,8 +1985,6 @@ FAMILY.sparkBeam = {
 
 FAMILY.crownDischarge = {
 	color = VOLT,
-	sound = { E, 1.45, 0.55 },
-	windup = WIND_HIGH,
 	duration = 0.52,
 	start = function(fx)
 		burstDisc(fx, P.spark, fx.c, rMax(fx) * 0.85, rMax(fx) * 0.35, 16)
@@ -2054,8 +2007,6 @@ FAMILY.crownDischarge = {
 
 FAMILY.pressSlam = {
 	color = STEEL,
-	sound = { L, 0.45, 0.6 },
-	windup = WIND_LOW,
 	duration = 0.6,
 	start = function(fx)
 		burstLane(fx, P.dust, 0.05, tMax(fx), 0.7, 14, 0.3)
@@ -2069,8 +2020,6 @@ FAMILY.pressSlam = {
 
 FAMILY.markerFall = {
 	color = MARK,
-	sound = { L, 0.9, 0.5 },
-	windup = WIND_LOW,
 	duration = 1.3,
 	lead = 0.26,
 	leadPaint = function(fx, age)
@@ -2095,7 +2044,7 @@ FAMILY.markerFall = {
 }
 
 -- Unknown `fx` keys still get the edge pulse and a neutral release sound.
-local GENERIC = { color = PALE, sound = { L, 1, 0.4 }, windup = WIND_MID, duration = 0.35 }
+local GENERIC = { color = PALE, duration = 0.35 }
 
 for name, fam in FAMILY do
 	fam.name = name
@@ -2290,6 +2239,24 @@ local function impactPoints(fx)
 	return { { fx.c, size, 0 } }
 end
 
+-- A narrow colored fracture lives inside the dark expanding pressure wave.
+-- Both boards sample the same timed Niagara cell, including paged impacts.
+function X.impactBoard(fx, index, position, size, image, cell, t)
+	local key = fx.id .. "impact" .. index
+	if not fx.guardian then
+		crestBoard(key, position, size, image, cell, 0.02)
+		return
+	end
+	local inner = X.performance.Accent[fx.fam.name] or fx.fam.color
+	local shade = Color3.fromRGB(16, 7, 27):Lerp(inner, 0.043)
+	local cover = if t < 0.12 then inner:Lerp(shade,t/0.12) else shade
+	crestBoard(key, position, size, image, cell, if fx.q == 1 then 0.27 else 0.08, 4, cover)
+	if fx.q > 1 then
+		crestBoard(key.."rim", position + UP*(size*0.015), size*(0.67+0.23*t), image, cell,
+			0.19+0.36*t, 4, inner:Lerp(WHITE,0.16))
+	end
+end
+
 local function paintImpact(fx, age)
 	local duration = fx.impactTime
 	for i, point in fx.impactPoints do
@@ -2298,8 +2265,8 @@ local function paintImpact(fx, age)
 			local size = point[2]
 			-- Slight swell through the shock stage gives the board depth against the floor print.
 			local swell = size * (0.88 + 0.12 * ease(math.min(1, local_ / (duration * 0.5))))
-			crestBoard(fx.id .. "impact" .. i, point[1] + UP * (swell * IMPACT_LIFT), swell, fx.impact,
-				cellAt(local_, duration, 0, 16), 0.02)
+			X.impactBoard(fx, i, point[1] + UP * (swell * IMPACT_LIFT), swell, fx.impact,
+				cellAt(local_, duration, 0, 16), local_ / duration)
 		end
 	end
 end
@@ -2315,9 +2282,19 @@ local function paintMotion(fx, age)
 	local frame, width = Motion.Sample(fx, age)
 	local fade = 1 - easeIn((age - fx.strokeTime * 0.70) / (life - fx.strokeTime * 0.70))
 	local color = fx.fam.color
-	solid(fx.id .. "head", profile.shape, frame * CFrame.Angles(profile.tilt, 0, 0),
-		V3(width * profile.span, width * profile.height, width * profile.depth),
-		color:Lerp(DARK, 0.38), 0.68 * fade, Enum.Material.SmoothPlastic)
+	local pose = frame * CFrame.Angles(profile.tilt, 0, 0)
+	local headSize = V3(width * profile.span, width * profile.height, width * profile.depth)
+	if fx.guardian then
+		X.shardAt(fx.id .. "head", pose, headSize, color:Lerp(DARK, 0.9), 0.92 * fade, Enum.Material.SmoothPlastic)
+		X.performance.Front(fx, age, frame, width, fade, X.facet)
+		if fx.kind == "lane" then
+			X.performance.Signature(fx.id.."shade", fx.cast.move, frame, width*0.84,
+				math.min(1,age/fx.strokeTime), true, fade, fx.q == 1, solid, X.spikeAt, crestBoard)
+		end
+	else
+		X.shardAt(fx.id .. "head", pose, headSize, color:Lerp(DARK, 0.31), 0.68 * fade, Enum.Material.SmoothPlastic)
+		X.performance.FieldFront(fx, age, frame, width, fade, X.facet, crestBoard)
+	end
 	-- The near end stays at the actual launch point until enough stroke history exists.
 	-- Then it detaches. For a planted or split beat both ends lie on that individual mark.
 	local previousAge = math.max(0, age - fx.strokeTime * 0.45)
@@ -2330,12 +2307,13 @@ local function paintMotion(fx, age)
 		local segments = math.max(2, math.ceil((last - first) / 0.42))
 		-- A chord between two earlier positions could cross the safe hole.
 		arc(fx.id .. "bandWake", center, fx.d, fx.r, UP, radius, first, last,
-			segments, oldWidth * 0.03, width * 0.30, color, 0.57 * fade, true)
+			segments, oldWidth * 0.03, width * 0.30, if fx.guardian then DARK else color, (if fx.guardian then 0.85 else 0.57) * fade, true)
 	elseif separation > 0.12 then
 		local bend = separation * 0.24
 		local backTangent = if fx.freeFromSocket then (frame.Position - behind.Position).Unit else behind.LookVector
 		ribbon(fx.id .. "body", behind.Position, frame.Position, backTangent, frame.LookVector,
-			UP, bend, bend, oldWidth * 0.025, width * 0.32, color, 0.45 * fade, true)
+			UP, bend, bend, oldWidth * 0.025, width * (if fx.guardian then 0.51 else 0.32),
+			if fx.guardian then DARK else color, (if fx.guardian then 0.89 else 0.45) * fade, true)
 		if fx.q >= 2 then
 			local lift = UP * (width * 0.065)
 			ribbon(fx.id .. "filament", behind.Position + lift, frame.Position + lift, backTangent, frame.LookVector,
@@ -2361,7 +2339,8 @@ local function paintMotion(fx, age)
 	end
 	if fx.crest then
 		local size = width * (if fx.kind == "ring" then 1.0 else 1.32)
-		crestBoard(fx.id .. "crest", frame.Position, size, fx.crest, cellAt(age, life, 8, 8), 0.06 + 0.94 * (1 - fade))
+		crestBoard(fx.id .. "crest", frame.Position, size, fx.crest, cellAt(age, life, 8, 8), 1 - (if fx.guardian then 0.79 else 0.94) * fade, 4,
+			if fx.guardian then color else WHITE)
 	end
 end
 
@@ -2468,7 +2447,6 @@ end
 -- and every sheet; secondary pieces (chips, studs, splinters, ticks, motes) need medium quality.
 
 local K = {} -- authored palette and materials
-local X = {} -- authored helpers (kept in one table: this chunk is near Luau's local limit)
 K.IRON = rgb(62, 59, 58)
 K.IRON_LIT = rgb(96, 92, 88)
 K.SLATE = rgb(117, 111, 103)
@@ -2519,8 +2497,13 @@ function X.rootFrame(cast)
 	return nil
 end
 
--- A point along an R6 arm: along = 1 is the hand, -0.8 the shoulder guard.
+-- Follow the posed segment. Keep the old path for preview rigs.
 function X.limbPoint(cast, name, along)
+	local side = if name == "Left Arm" then "Left" else "Right"
+	local segment = cast.model and cast.model:FindFirstChild(side .. (if along > 0 then "Hand" else "UpperArm"))
+	if segment then
+		return segment.CFrame * V3(0, segment.Size.Y * (if along > 0 then -0.5 else 0.25), 0)
+	end
 	local limb = cast.model and cast.model:FindFirstChild(name)
 	if limb and limb:IsA("BasePart") then
 		return limb.CFrame:PointToWorldSpace(Vector3.new(0, -limb.Size.Y * 0.5 * along, 0))
@@ -2576,8 +2559,55 @@ function X.shardAt(key, frame, size, color, opacity, material)
 	if meshReady.Shard then
 		solid(key, "Shard", frame, size, color, opacity, material)
 	else
-		solid(key, "Block", frame * CFrame.Angles(0, math.pi / 4, 0), V3(size.X * 0.66, size.Y, size.Z * 0.66), color, opacity, material)
+		X.spikeAt(key, frame, size, color, opacity, material)
 	end
+end
+
+function X.facet(key, frame, size, color, opacity)
+	if meshReady.Shard then
+		X.shardAt(key, frame, size, color, opacity)
+	else
+		X.spikeAt(key, frame, size, color, opacity)
+	end
+end
+
+-- Niagara source contracts into the actual casting socket. The independent
+-- second half opens at contact, never between two disjoint footprints.
+function X.iris(key, position, size, family, progress, isImpact)
+	local tint = X.performance.Accent[family.name] or family.color
+	local cell = cellAt(progress, 1, if isImpact then 8 else 0, 8)
+	crestBoard(key, position, size, sheet("guardianIris", "crest"), cell, if isImpact then 0.27 else 0.19, 4, tint)
+end
+
+-- Light the perimeter of a planted strike above the feet. The heat and gas
+-- fronts use upright Niagara jets, while electrical tines discharge to ground.
+-- No chords cross the centre of a ring or span a pair of lanes.
+function X.edgeLight(fx, index, age, pos, tip, tint, alpha, span)
+	local key = fx.id .. "edge" .. index
+	local name = fx.fam.name
+	local bottom = pos * 2 - tip
+	local foot = Vector3.new(bottom.X, fx.c.Y + 0.35, bottom.Z)
+	local hot = tint:Lerp(WHITE, 0.56)
+	if name == "crownDischarge" or name == "boltDown" then
+		bolt(key .. "fork", foot, tip, 5, span * 0.052, span * 0.024, hot, alpha * 0.93,
+			fx.seed + 71 * index + math.floor(age * 14), 0.5)
+	else
+		local tangent = tip - foot
+		local curl = if name == "spikeCrown" then span * 0.38 else span * 0.14
+		ribbon(key .. "rib", foot, tip, UP, tangent, UP, curl, curl, 0.09, span * 0.027, hot, alpha * 0.83, true)
+	end
+	if not fx.crest or index % 2 == 0 then return end
+	local u = (age - (index % 3) * 0.044) / 0.64
+	if u < 0 or u >= 1 then return end
+	local soft = name == "pressureFront" or name == "spikeCrown" or name == "cloudSettle" or name == "slagDrop"
+	local size = span * (if soft then 0.62 else 0.38)
+	local where = pos:Lerp(tip, 0.45 + 0.55 * u)
+	local offset = horizontal(where - fx.c)
+	local limit = fx.outer - INSET - size * 0.5
+	if offset.Magnitude > limit then
+		where -= offset.Unit * (offset.Magnitude - limit)
+	end
+	crestBoard(key .. "jet", where, size, fx.crest, cellAt(u, 1, 8, 8), 1 - 0.88 * alpha)
 end
 
 function X.spikeAt(key, frame, size, color, opacity, material)
@@ -2585,7 +2615,7 @@ function X.spikeAt(key, frame, size, color, opacity, material)
 		solid(key, "Spike", frame, size, color, opacity, material)
 	else
 		local half = V3(size.X, size.Y, size.Z * 0.5)
-		solid(key .. "a", "Wedge", frame * CFrame.new(0, 0, -size.Z * 0.25), half, color, opacity, material)
+		solid(key, "Wedge", frame * CFrame.new(0, 0, -size.Z * 0.25), half, color, opacity, material)
 		solid(key .. "b", "Wedge", frame * CFrame.new(0, 0, size.Z * 0.25) * CFrame.Angles(0, math.pi, 0), half, color, opacity, material)
 	end
 end
@@ -2815,7 +2845,7 @@ function X.bandWake(fx, age, width, color)
 	local radius = (fx.inner + fx.outer) * 0.5
 	local first, last = Motion.BandAngle(fx, math.max(0, age - fx.strokeTime * 0.45)), Motion.BandAngle(fx, age)
 	if last - first > 0.05 then
-		arc(fx.id .. "wake1/1", fx.c + UP * 0.45 * fx.scale, fx.d, fx.r, UP, radius, first, last,
+		arc(fx.id .. "wake1/", fx.c + UP * 0.65 * fx.scale, fx.d, fx.r, UP, radius, first, last,
 			math.max(2, math.ceil((last - first) / 0.42)), width * 0.03, width * 0.32, color, 0.57 * fade, true)
 	end
 end
@@ -2866,7 +2896,7 @@ function X.lateImpact(fx, age)
 			local image, cell = X.paged(fx, "impact", local_, duration)
 			if image then
 				local size = point[2] * (0.9 + 0.1 * ease(math.min(1, local_ / (duration * 0.4))))
-				crestBoard(fx.id .. "impact" .. i, point[1] + UP * (size * IMPACT_LIFT), size, image, cell, 0.02)
+				X.impactBoard(fx, i, point[1] + UP * (size * IMPACT_LIFT), size, image, cell, local_ / duration)
 			end
 		end
 	end
@@ -2918,7 +2948,7 @@ local LATE = {}
 -- Zone 8 · Brace Warden ──────────────────────────────────────────────────────────────────────────
 LATE.braceRam = {
 	attach = "An amber bulwark pane projects off the warden's own TowerShield (left arm) and follows that arm every frame through the wind-up and the dash; chips fly free from behind it; furrows, the contact burst at the dash start and the bash burst at the stop are planted on the locked lane.",
-	color = K.AMBER8, sound = { F, 0.55, 0.55 }, windup = WIND_GRIT,
+	color = K.AMBER8,
 	duration = 1.0, printTime = 0.9, impactTime = 0.7, crestTime = 0.45, travel = 0.3, sourceSize = 2.0, sourcePush = 0.3,
 	sources = function(cast)
 		local boss = X.rigPart(cast, K.SHIELD_BOSS)
@@ -2974,7 +3004,7 @@ LATE.braceRam = {
 
 LATE.plateRebound = {
 	attach = "An amber bulwark pane rides the warden's TowerShield as it is hoisted overhead through the wind-up, then detaches and is planted rim-down in front of the warden; the flagstone heave ring and the slam burst are planted on the locked self disc.",
-	color = K.AMBER8, sound = { E, 0.58, 0.55 }, windup = WIND_GRIT,
+	color = K.AMBER8,
 	duration = 0.95, printTime = 1.0, impactTime = 0.8, crestTime = 0.45, sourceSize = 2.4, sourcePush = 0.3,
 	sources = function(cast)
 		local boss = X.rigPart(cast, K.SHIELD_BOSS)
@@ -3017,6 +3047,8 @@ LATE.plateRebound = {
 			local key = fx.id .. "slab" .. i
 			if i == 1 then
 				key = fx.id .. "head"
+				local edge = fx.c + outward * radius + UP * (lift*0.5 + 0.17*s)
+				X.headTrail(fx, age, edge, 1.9*s, K.AMBER8)
 			end
 			solid(key, "Block", CFrame.lookAlong(fx.c + outward * radius + UP * (lift * 0.5 - 0.05), outward) * CFrame.Angles(0.45 * (1 - k) + 0.12, 0, 0),
 				V3(1.6, 0.4, 1.1) * s, if i % 2 == 0 then K.SLATE else K.MORTAR, 0.97 * alpha, K.SMOOTH)
@@ -3042,7 +3074,7 @@ end
 
 LATE.buttressDrive = {
 	attach = "Both of the Colossus's TowerShields (or the shoulders on a rig without them) carry the wind-up source; the five-panel wall rises at the caster's lane start, then flies free down the locked lane and topples at the far end; furrows and three contact bursts are planted along the lane.",
-	color = K.AMBER8, sound = { F, 0.42, 0.65 }, windup = WIND_LOW,
+	color = K.AMBER8,
 	duration = 1.3, printTime = 1.1, impactTime = 1.0, crestTime = 0.5, travel = 0.42, sourceSize = 1.7, crestScale = 1.0,
 	sources = function(cast)
 		local out = {}
@@ -3101,7 +3133,7 @@ LATE.buttressDrive = {
 
 LATE.counterweight = {
 	attach = "The caster raises the heavier guard (source at the hand); the counterweight is independent: it hangs high over the locked mark, drops on its rope and lands exactly on the beat; floor shards, the crater print and the slam burst are planted at the mark centre; chunks and the snapped rope fly free.",
-	color = K.AMBER8, sound = { E, 0.45, 0.7 }, windup = WIND_LOW,
+	color = K.AMBER8,
 	duration = 1.3, printTime = 1.15, impactTime = 1.1, crestTime = 0.4, lead = 0.62, sourceSize = 1.8, wake = false,
 	leadPaint = function(fx, age)
 		local s = fx.scale
@@ -3149,7 +3181,7 @@ LATE.counterweight = {
 
 LATE.twinPress = {
 	attach = "Each hand carries a source; one ram forms at the start of each locked lane beside its hand, cocks back, then flies free down its own lane (never into the corridor) and thuds at the far end; each lane's furrow and bursts are planted on that lane.",
-	color = K.AMBER8, sound = { L, 0.4, 0.65 }, windup = WIND_LOW,
+	color = K.AMBER8,
 	duration = 1.1, printTime = 1.0, impactTime = 0.9, crestTime = 0.45, travel = 0.36, sourceSize = 1.6, crestScale = 1.1,
 	sources = X.bothHands,
 	windupGeo = function(cast, p, _now, s, q, fps)
@@ -3194,7 +3226,7 @@ end
 
 LATE.pointerCast = {
 	attach = "The brass telescope is held in the casting hand every frame and swings level with the locked aim; the beam is drawn from the live lens to the lane's far end; three facet prisms fly free along it; the far-end star, trail motes and contact burst are planted.",
-	color = K.CRYSTAL, sound = { J, 2.2, 0.42 }, windup = WIND_HIGH,
+	color = K.CRYSTAL,
 	duration = 0.85, printTime = 0.8, impactTime = 0.7, crestTime = 0.4, travel = 0.18, sourceSize = 1.5,
 	sources = function(cast)
 		local socket = socketPosition(cast)
@@ -3252,7 +3284,7 @@ LATE.pointerCast = {
 
 LATE.surveyRing = {
 	attach = "Brass beads orbit the tracing hand during the wind-up; the survey ring, its upright crystal shards and the surveyor's needle are planted on the band of the locked ring around the caster's floor point and never enter the safe hole.",
-	color = K.CRYSTAL, sound = { W, 1.15, 0.45 }, windup = WIND_HIGH,
+	color = K.CRYSTAL,
 	duration = 0.95, printTime = 0.95, impactTime = 0.7, crestTime = 0.45, sourceSize = 1.6,
 	windupGeo = function(cast, p, now, s)
 		local socket = socketPosition(cast)
@@ -3307,7 +3339,7 @@ end
 
 LATE.meridianSight = {
 	attach = "Two brass orbit rings circle the Seer's StaffOrb (its CastSocket) every frame through the wind-up and the beam; the beam is drawn from the live orb to the lane's far end; four meridian rings fly free along it; the end-star shards and three contact bursts are planted on the locked lane.",
-	color = K.CRYSTAL, sound = { J, 1.7, 0.55 }, windup = WIND_HIGH,
+	color = K.CRYSTAL,
 	duration = 1.1, printTime = 1.0, impactTime = 1.0, crestTime = 0.45, travel = 0.3, sourceSize = 1.5, sourcePush = 0.15,
 	windupGeo = function(cast, p, now, s, q)
 		local socket = socketPosition(cast)
@@ -3323,8 +3355,8 @@ LATE.meridianSight = {
 		local finish = LP(fx, tMax(fx), 0, 0.6 * s)
 		local tip = orb:Lerp(finish, ease(age / 0.16))
 		local thin = X.fadeOut(age, 0.16, 0.6)
-		X.cylBetween(fx.id .. "core", orb, tip, 0.3 * s * thin + 0.05, K.CRYSTAL_HOT, 0.95 * thin, K.NEON)
-		X.cylBetween(fx.id .. "sheath", orb, tip, 0.95 * s * thin + 0.1, K.CRYSTAL, 0.3 * thin, K.NEON)
+		X.cylBetween(fx.id .. "core", orb, tip, 0.62 * s * thin + 0.05, rgb(23, 6, 43), 0.99 * thin, Enum.Material.SmoothPlastic)
+		X.cylBetween(fx.id .. "sheath", orb, tip, 0.8 * s * thin + 0.1, K.CRYSTAL, 0.24 * thin, K.NEON)
 		local axis = (finish - orb).Unit
 		local u = axis:Cross(UP).Unit
 		local v = u:Cross(axis).Unit
@@ -3367,7 +3399,7 @@ end
 
 LATE.steppedOrbit = {
 	attach = "The StaffOrb (the Seer's CastSocket) carries the wind-up source while three small planets circle it; at release the planets step around the band of the locked ring in three jumps, each with its own arc trail, above a brass track planted on the band; the safe centre stays clear.",
-	color = K.CRYSTAL, sound = { W, 0.9, 0.5 }, windup = WIND_MID,
+	color = K.CRYSTAL,
 	duration = 1.1, printTime = 1.05, impactTime = 0.9, crestTime = 0.55, sourceSize = 1.6, wake = false, sourcePush = 0.15,
 	windupGeo = function(cast, p, now, s)
 		local orb = socketPosition(cast)
@@ -3428,7 +3460,7 @@ LATE.steppedOrbit = {
 
 LATE.fallingMarkers = {
 	attach = "The StaffOrb on the raised staff (the Seer's CastSocket) carries the wind-up source; each star shard is independent: it falls over its own locked mark (never re-aimed at the moving target), embeds and cools on its beat; splinters fly free; each scar and burst is planted at its own mark.",
-	color = K.CRYSTAL, sound = { L, 1.25, 0.55 }, windup = WIND_HIGH,
+	color = K.CRYSTAL,
 	duration = 1.4, printTime = 1.25, impactTime = 0.95, crestTime = 0.4, lead = 0.5, sourceSize = 1.6, wake = false, sourcePush = 0.15,
 	leadPaint = function(fx, age)
 		local s = fx.scale
@@ -3467,7 +3499,7 @@ LATE.fallingMarkers = {
 -- Zone 10 · Seal Bearer ──────────────────────────────────────────────────────────────────────────
 LATE.sealThrust = {
 	attach = "The lance and its seal guard ride the caster's body through wind-up and dash; the thrust extends at the dash stop; the seal mark at the stop and both contact bursts are planted on the locked lane.",
-	color = K.GOLD10, sound = { G, 0.85, 0.5 }, windup = WIND_MID,
+	color = K.GOLD10,
 	duration = 0.95, printTime = 0.85, impactTime = 0.7, crestTime = 0.45, travel = 0.3, sourceSize = 1.7,
 	sources = function(cast)
 		local body = X.rootFrame(cast)
@@ -3516,7 +3548,7 @@ LATE.sealThrust = {
 
 LATE.twinStamps = {
 	attach = "Both spread hands carry a source; each seal disc is independent: it descends over its own locked mark and stamps on the beat, holds with a glowing glyph, then lifts; the four-stud gap between the marks is never covered; each burst is planted at its own mark.",
-	color = K.GOLD10, sound = { L, 0.62, 0.55 }, windup = WIND_MID,
+	color = K.GOLD10,
 	duration = 1.0, printTime = 0.95, impactTime = 0.75, crestTime = 0.4, lead = 0.4, sourceSize = 1.6, wake = false,
 	sources = X.bothHands,
 	leadPaint = function(fx, age)
@@ -3532,7 +3564,12 @@ LATE.twinStamps = {
 		local thick = 0.5 * fx.scale * squash
 		local alpha = X.fadeOut(age, 0.45, 0.75)
 		local center = fx.c + UP * (thick * 0.5 + 0.05 + lift)
-		X.drawSeal(fx.id .. "seal", center, UP, diameter * (2 - squash), thick, fx.fam.lead * 2.5, alpha, fx.q)
+		local spin = fx.fam.lead*2.5 + ease(age/0.37)*1.73
+		local spread = math.min(2 - squash, 1.14)*diameter
+		X.drawSeal(fx.id .. "seal", center, UP, spread, thick, spin, alpha, fx.q)
+		-- Follow the outer endpoint of the first rotating gold ray on each seal.
+		local radial = V3(-math.sin(spin), 0, -math.cos(spin))
+		X.headTrail(fx, age, center + UP*thick*0.55 + radial*spread*0.47, diameter*0.29, K.SEAL_GLOW)
 		solid(fx.id .. "head", "Ball", CFrame.new(center + UP * 0.4), V3(1, 0.4, 1) * diameter * 0.2, K.SEAL_GLOW, 0.9 * X.fadeOut(age, 0.05, 0.3), K.NEON)
 		return center + UP * 0.6, diameter * 0.45
 	end,
@@ -3556,7 +3593,7 @@ end
 
 LATE.sealCleave = {
 	attach = "The seal blade is held overhead in the casting hand through the wind-up; at release it slams onto the lane start and the cleave plane flies free down the locked lane's centre; the seam, the seal tiles that pop up behind the plane and three bursts are planted on the lane.",
-	color = K.GOLD10, sound = { G, 0.55, 0.65 }, windup = WIND_LOW,
+	color = K.GOLD10,
 	duration = 1.4, printTime = 1.15, impactTime = 1.0, crestTime = 0.5, travel = 0.4, sourceSize = 1.8, crestScale = 1.0,
 	windupGeo = function(cast, p, _now, s, q)
 		local socket = socketPosition(cast)
@@ -3605,7 +3642,7 @@ LATE.sealCleave = {
 
 LATE.recedingCrown = {
 	attach = "A halo of gold beads circles above the caster's head through the wind-up (source at the crown); at release the crown of tines and its gold band are planted on the locked ring's outer band and recede toward, but never into, the safe centre.",
-	color = K.GOLD10, sound = { E, 1.2, 0.55 }, windup = WIND_MID,
+	color = K.GOLD10,
 	duration = 1.15, printTime = 1.1, impactTime = 0.95, crestTime = 0.5, sourceSize = 1.9, wake = false,
 	sources = function(cast)
 		local top = X.headTop(cast)
@@ -3660,7 +3697,7 @@ LATE.recedingCrown = {
 
 LATE.closingSeal = {
 	attach = "The seal is held overhead in both hands through the wind-up; the stamp seal is independent: it descends over the locked mark, stamps on beat one, holds, then closes up and away; its print and burst are planted at the mark. The lane beat is closingSealLane.",
-	color = K.GOLD10, sound = { L, 0.5, 0.65 }, windup = WIND_LOW,
+	color = K.GOLD10,
 	duration = 1.2, printTime = 1.1, impactTime = 1.0, crestTime = 0.45, lead = 0.45, sourceSize = 1.9, wake = false,
 	byKind = { lane = "closingSealLane" },
 	windupGeo = function(cast, p, now, s, q)
@@ -3691,7 +3728,7 @@ LATE.closingSeal = {
 
 LATE.closingSealLane = {
 	attach = "On beat two a seal wheel leaves the caster's hand and rolls free down the lane locked along the original aim, then tips over at the far end; its chevron track and two bursts are planted on that lane.",
-	color = K.GOLD10, sound = { G, 0.7, 0.55 }, windup = WIND_LOW,
+	color = K.GOLD10,
 	duration = 1.1, printTime = 1.0, impactTime = 0.9, crestTime = 0.45, travel = 0.36, sheetRow = "closingSeal", groundLook = "groundLane",
 	geo = function(fx, age)
 		local s = fx.scale
@@ -3732,6 +3769,9 @@ function X.lateWindup(cast, fam, now, p, socket, fps)
 	local s = X.castScale(cast)
 	local q = qualityAt(socket)
 	local points = if fam.sources then fam.sources(cast) else { socket }
+	if #points == 0 and cast.guardian then
+		points = { socket }
+	end
 	local image = sheet(fam.sheetRow or fam.name, "source")
 	local size = (fam.sourceSize or 2) * 1.7 * s * (0.75 + 0.45 * p)
 	-- A billboard is depth-tested at its centre: sit the source just in front of the body so the posed
@@ -3740,6 +3780,9 @@ function X.lateWindup(cast, fam, now, p, socket, fps)
 	local push = if body then Vector3.new(body.LookVector.X, 0, body.LookVector.Z) * ((fam.sourcePush or 0.75) * s) else Vector3.zero
 	for i, point in points do
 		point += push
+		if cast.guardian then
+			X.iris("w" .. cast.key .. "iris" .. i, point, size * 0.92, fam, p, false)
+		end
 		if image then
 			crestBoard("w" .. cast.key .. "b" .. i, point, size, image, cellAt(p, 1, 0, 32), 0.06, 8)
 		else
@@ -3787,6 +3830,13 @@ function X.paintLate(fx, age)
 		head, width = fam.geo(fx, age)
 	end
 	if head then
+		if fx.guardian and fx.kind == "lane" and age < fx.strokeTime + 0.18 then
+			local frame = CFrame.lookAlong(head, fx.d)
+			local fade = X.fadeOut(age, fx.strokeTime * 0.72, fx.strokeTime + 0.18)
+			X.performance.Front(fx, age, frame, fx.breadth, fade, X.facet)
+			X.performance.Signature(fx.id.."shade", fx.cast.move, frame, fx.breadth*0.78,
+				math.min(1,age/fx.strokeTime), true, fade, fx.q == 1, solid, X.spikeAt, crestBoard)
+		end
 		if fam.wake ~= false then
 			if fx.kind == "ring" then
 				X.bandWake(fx, age, width or 1.5, fam.color)
@@ -3897,6 +3947,7 @@ local function spawnFx(cast, fam, fp, mode, start)
 	if #fxList >= MAX_FX and not frozenAt then
 		local oldest = table.remove(fxList, 1)
 		oldest.dead = true
+		X.performance.ClearFloor(oldest)
 	end
 	fxSerial += 1
 	local direction = fp.direction
@@ -3923,7 +3974,9 @@ local function spawnFx(cast, fam, fp, mode, start)
 	fx.q = qualityAt(center)
 	local rig = socketPosition(cast)
 	local socket = rig
-	if not socket or (horizontal(socket - fp.origin)).Magnitude > 14 or math.abs(socket.Y - fp.origin.Y) > 16 then
+	-- The taller rigs can now raise a staff above the old 16-stud fallback.
+	local reach = if cast.guardian then math.max(16, (cast.model and cast.model:GetAttribute("EnemyHeight") or 14) * 1.6) else 16
+	if not socket or horizontal(socket - fp.origin).Magnitude > reach - 2 or math.abs(socket.Y - fp.origin.Y) > reach then
 		socket = if fp.kind == "lane" then LP(fx, 0, 0, 1.2) else fp.origin + UP * 3
 	end
 	fx.socket = socket
@@ -3961,8 +4014,39 @@ local function spawnFx(cast, fam, fp, mode, start)
 			end
 		end
 	end
+	local signal = X.signal.Kind(cast)
+	if mode == "release" and signal then
+		local tip = if cast.sampleAt == start and cast.error < .12 then cast.tip else nil
+		X.signal.Begin(fx, signal, tip)
+	end
 	table.insert(fxList, fx)
 	return fx
+end
+
+-- Stretch the servo's end to the revised deadline when a slow or stagger
+-- extends the warning. Server time continues to run during a Studio pose hold.
+local function updateSounds(now)
+	for cast, voice in busySounds do
+		local point = socketPosition(cast)
+		local left = cast.impactAt - now
+		if voice.stopped or left <= 0 or not point or not inRange(cast, point) then
+			stopWindupAudio(cast)
+		else
+			voice.SetPosition(point)
+			local sound = voice.sound
+			if sound.IsLoaded and sound.TimeLength > 0 and cast.audioDue ~= cast.impactAt then
+				cast.audioDue = cast.impactAt
+				local length = sound.TimeLength
+				sound.TimePosition = math.max(0, length - left)
+				voice.SetSpeed(math.min(1, length / left))
+			end
+			local move = Roster.Moves[cast.move]
+			if move and move.dash and left <= 0.08 and not cast.dashPlayed then
+				cast.dashPlayed = true
+				table.insert(cast.releaseSounds, Sound.PlayLayers({ layer(cast, "EnemyDash", point) }))
+			end
+		end
+	end
 end
 
 local function endWindup(cast)
@@ -3970,8 +4054,7 @@ local function endWindup(cast)
 		cast.windup = false
 		streamStop(cast.stream)
 		cast.stream = nil
-		stopSound(cast.windupSound, cast.windupToken)
-		cast.windupSound = nil
+		stopWindupAudio(cast)
 	end
 end
 
@@ -3984,17 +4067,24 @@ local function killLeads(cast)
 	end
 end
 
-local function cancelCast(key)
+local function cancelCast(key, interrupted)
 	canceled[key] = os.clock()
 	local cast = casts[key]
 	if cast then
 		cast.canceled = true
 		endWindup(cast)
 		killLeads(cast)
-		for entry, token in cast.releaseSounds do
-			stopSound(entry, token)
+		for _, stop in cast.releaseSounds do
+			stop()
 		end
 		table.clear(cast.releaseSounds)
+		if interrupted and not cast.fizzled then
+			cast.fizzled = true
+			local point = socketPosition(cast)
+			if point and inRange(cast, point) then
+				Sound.Play("EnemyCanceled", layer(cast, "EnemyCanceled", point))
+			end
+		end
 	end
 end
 
@@ -4007,19 +4097,21 @@ local function startWindup(cast, now)
 	end
 	cast.windup = true
 	cast.windupDone = true
-	local fam = familyFor(cast.move)
+	local info = modelInfo[cast.model]
+	if info and info.rig then
+		info.rig.wind = cast
+	end
 	local socket = socketPosition(cast)
-	if socket and now - (cast.lockAt or now) < 0.3 then
-		local entry = playSound(fam.windup or WIND_MID, socket, cast.guardian)
-		if entry then
-			local token = entry.token
-			entry.follow = function()
-				return if cast.windup and entry.token == token then socketPosition(cast) else nil
-			end
-			cast.windupToken = token
-			-- Never ring past the impact.
-			entry.untilClock = math.min(entry.untilClock, os.clock() + (cast.impactAt - now) + 0.05)
-			cast.windupSound = entry
+	if socket and inRange(cast, socket) then
+		if now - (cast.lockAt or now) < 0.3 then
+			table.insert(cast.releaseSounds, Sound.PlayLayers({ layer(cast, "EnemyTell", socket) }))
+		end
+		local voice = Sound.StartLoop("EnemyWindup", layer(cast, "EnemyWindup", socket))
+		if voice then
+			voice.sound.Looped = false
+			cast.windupSound = voice
+			busySounds[cast] = voice
+			updateSounds(now)
 		end
 	end
 end
@@ -4037,18 +4129,75 @@ local function paintWindup(cast, now)
 	local fam = familyFor(cast.move)
 	local span = math.max(0.1, (cast.impactAt or now + 0.5) - (cast.lockAt or now))
 	local p = math.clamp((now - (cast.lockAt or now)) / span, 0, 1)
+	local mode = X.signal.Kind(cast)
+	if mode then
+		X.signal.Cue(cast,mode,socket,aimDirection(cast),p,X.spikeAt,lowMode(),Settings.ReduceFlashes(),now,ribbon)
+		return
+	end
+	if X.byMove[cast.move] == X.Solar then
+		local list=footprints(cast)
+		X.Solar.wind(cast,list and list[1],socket,p,aimDirection(cast),lowMode(),X.shardAt,X.spikeAt,ribbon,now)
+		return
+	end
+	if X.byMove[cast.move] == X.Rime then
+		X.Rime.wind(cast,socket,p,aimDirection(cast),lowMode(),X.facet,ribbon)
+		return
+	end
+	if X.byMove[cast.move] == X.Forge then
+		local list = footprints(cast)
+		X.Forge.wind(cast, list and list[1], socket, p, aimDirection(cast), lowMode(), X.facet, ribbon)
+		return
+	end
+	if X.byMove[cast.move] == X.Vapor then
+		local list = footprints(cast)
+		X.Vapor.wind(cast,list and list[1],socket,p,aimDirection(cast),lowMode(),X.facet,ribbon)
+		return
+	end
+	if X.byMove[cast.move] == X.Gild then
+		X.Gild.wind(cast,socket,p,aimDirection(cast),lowMode(),X.facet,ribbon)
+		return
+	end
+	if X.byMove[cast.move] == X.span then
+		X.span.wind(cast, footprints(cast), socket, p, aimDirection(cast), lowMode(), strip, X.facet)
+		return
+	end
+	if X.byMove[cast.move] == X.Seer then
+		X.Seer.wind(cast,footprints(cast),socket,p,aimDirection(cast),lowMode(),X.facet,ribbon)
+		return
+	end
+	if X.byMove[cast.move] == X.seal then
+		X.seal.wind(cast,footprints(cast),socket,p,aimDirection(cast),lowMode(),X.facet,ribbon)
+		return
+	end
+	if Raid.owns(cast.move) then
+		local list=footprints(cast)
+		Raid.wind(cast,list and list[1],socket,p,aimDirection(cast),lowMode(),solid,X.facet,ribbon)
+		return
+	end
+	if cast.guardian then
+		local aim = aimDirection(cast)
+		local size = X.castScale(cast)*(1.29 + p*1.12)
+		X.performance.Signature("w"..cast.key.."shade", cast.move, CFrame.lookAlong(socket, aim),
+			size, p, false, math.min(1, 0.45+p), lowMode(), solid, X.spikeAt, crestBoard)
+	end
 	if fam.late then
 		X.lateWindup(cast, fam, now, p, socket, footprints(cast))
 		return
 	end
-	local scale = if cast.guardian then 2.1 else 1
+	local scale = if cast.guardian then X.castScale(cast) * 1.45 else 1
 	local crest = sheet(fam.name, "crest")
 	if crest then
 		-- Niagara anticipation (crest cells 0-7) stretched over this cast's wind-up.
-		local size = scale * (0.70 + 1.00 * p)
+		local size = scale * (if cast.guardian then 0.85 + 1.17*p else 0.91 + 1.21*p)
 		local aim = aimDirection(cast)
-		solid("w" .. cast.key .. "grip", "Ball", CFrame.lookAlong(socket, aim),
-			V3(size * 0.36, size * 0.30, size * 0.69), fam.color, 0.27 + 0.35 * p)
+		if cast.guardian then
+			X.iris("w" .. cast.key .. "iris1", socket, scale * (1.84 + 0.52 * p), fam, p, false)
+			X.facet("w" .. cast.key .. "grip", CFrame.lookAlong(socket, aim) * CFrame.Angles(-1.57, p * TAU, 0),
+				V3(size * 0.31, size * 0.72, size * 0.31), fam.color, 0.32 + 0.37 * p)
+		else
+			X.facet("w" .. cast.key .. "grip", CFrame.lookAlong(socket, aim) * CFrame.Angles(-1.57, p * TAU, 0),
+				V3(size * 0.31, size * 0.69, size * 0.31), fam.color, 0.38 + 0.35 * p)
+		end
 		crestBoard("w" .. cast.key .. "b", socket, size * 1.2, crest, cellAt(p, 1, 0, 8), 0.12)
 		return
 	end
@@ -4068,7 +4217,7 @@ local function paintWindup(cast, now)
 end
 
 local function scheduleLeads(cast, now)
-	if cast.canceled or not cast.move then
+	if cast.canceled or not cast.move or X.byMove[cast.move] then
 		return
 	end
 	local fam0 = familyFor(cast.move)
@@ -4094,7 +4243,7 @@ local function soundPoint(fp)
 	return fp.origin + UP * 0.5
 end
 
-local function releaseBeat(cast, requested, now, serverBeatAt, lockedParts)
+local function releaseBeat(cast, requested, now, serverBeatAt, lockedParts, hits)
 	local fam0, move = familyFor(cast.move)
 	if not move then
 		return
@@ -4127,6 +4276,14 @@ local function releaseBeat(cast, requested, now, serverBeatAt, lockedParts)
 	cast.released[beat] = true
 	endWindup(cast)
 	local sum, count = Vector3.zero, 0
+	local contact
+	for _, hit in hits or {} do
+		local player = hit.userId and Players:GetPlayerByUserId(hit.userId)
+		local body = player and player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+		if body and (not contact or player == Players.LocalPlayer) then
+			contact = body.Position
+		end
+	end
 	for _, fp in fps do
 		if math.abs(fp.beat - beat) < 0.02 then
 			local lead = cast.leads[fp.index]
@@ -4135,7 +4292,20 @@ local function releaseBeat(cast, requested, now, serverBeatAt, lockedParts)
 			end
 			cast.leads[fp.index] = true
 			local due = serverBeatAt or fp.due or now
-			spawnFx(cast, delegate(fam0, fp.kind), fp, "release", due)
+			local fx = spawnFx(cast, delegate(fam0, fp.kind), fp, "release", due)
+			if not fx.signal then fx.duration = math.max(fx.duration, if cast.guardian then 0.91 else 0.58) end
+			if X.byMove[cast.move] == X.Solar then
+				fx.socket = socketPosition(cast) or fx.socket
+				fx.duration = X.Solar.life(cast.move)
+				cast.sunDirection = if fp.kind == "lane" then fp.direction else Vector3.yAxis
+			elseif Raid.owns(cast.move) or X.byMove[cast.move] then
+				fx.duration=move.recover
+				fx.socket=socketPosition(cast) or fx.socket
+			end
+			if contact and Shapes.Contains(fp, contact) then
+				fx.contact = contact
+				contact = nil
+			end
 			if now - due < 0.35 then
 				sum += soundPoint(fp)
 				count += 1
@@ -4147,9 +4317,50 @@ local function releaseBeat(cast, requested, now, serverBeatAt, lockedParts)
 		if fam0.soundAt == "socket" then
 			position = socketPosition(cast) or position
 		end
-		local entry = playSound(fam0.sound, position, cast.guardian)
-		if entry then
-			cast.releaseSounds[entry] = entry.token
+		local info = modelInfo[cast.model]
+		if info and info.rig then
+			info.rig.pulse, info.rig.at = cast, serverBeatAt or now
+			local handler = X.byMove[cast.move]
+			if not Raid.owns(cast.move) and (not handler or handler == X.Solar or handler == X.seal) then
+				X.performance.Beat(cast, info.rig.at, position, move, beat)
+			end
+		end
+		local strike = strikeByMove[cast.move]
+		if strike and inRange(cast, position) then
+			-- One release per accepted beat, even on a miss or a multi-lane shape.
+			local layers = { layer(cast, strike, position), layer(cast, "Land", position, 0.65) }
+			if cast.guardian and beat == 0 and not lowMode() then
+				local bass = layer(cast, "PetStepHeavy", position, 0.9)
+				bass.pitch = if move.windup >= 1 then 0.56 else 0.72
+				bass.rollOffMax = 65
+				table.insert(layers, bass)
+				if Raid.owns(cast.move) or X.signal.Kind(cast) or X.Solar.owns(cast.move) or X.span.owns(cast.move) then
+					local rumble={}
+					for i,cue in {"PaletteEarthImpactTail","PaletteMechImpactTail"} do
+						if not Sound.Cues()[cue] then
+							Sound.Register(cue,{bus="WorldSFX",library=true,volume=.53,minGap=.22})
+						end
+						local tail=layer(cast,cue,position,if i==1 then .92 else .65)
+						tail.at=if i==1 then .035 else .125
+						tail.pitch=if i==1 then .57 else .68
+						tail.rollOffMax=78
+						table.insert(rumble,tail)
+					end
+					local stop=Sound.PlayLayers(rumble)
+					table.insert(cast.releaseSounds,stop)
+					task.delay(math.max(0,move.recover-.055-(now-(serverBeatAt or now))),stop)
+				end
+			end
+			if move.dash and not cast.dashPlayed then
+				cast.dashPlayed = true
+				table.insert(layers, layer(cast, "EnemyDash", socketPosition(cast) or position))
+			end
+			local stopLayers = Sound.PlayLayers(layers)
+			table.insert(cast.releaseSounds, stopLayers)
+			if X.signal.Kind(cast) then
+				local left = (serverBeatAt or now) + move.recover - now
+				task.delay(math.max(0,left-.055), stopLayers)
+			end
 		end
 	end
 end
@@ -4186,7 +4397,10 @@ local function onImpact(payload)
 	end
 	cast.generation = cast.generation or payload.generation
 	cast.move = payload.move or cast.move
-	releaseBeat(cast, payload.beat, workspace:GetServerTimeNow(), payload.beatAt, payload.footprints)
+	if not model and tostring(payload.enemyId):match("%.Guardian$") then
+		cast.guardian = true
+	end
+	releaseBeat(cast, payload.beat, workspace:GetServerTimeNow(), payload.beatAt, payload.footprints, payload.hits)
 end
 
 local function onCanceled(payload)
@@ -4194,7 +4408,7 @@ local function onCanceled(payload)
 		return
 	end
 	if payload.seq ~= nil then
-		cancelCast(castKey(payload.enemyId, payload.seq))
+		cancelCast(castKey(payload.enemyId, payload.seq), true)
 	end
 end
 
@@ -4252,7 +4466,9 @@ local function syncModel(model)
 		startWindup(cast, workspace:GetServerTimeNow())
 		-- Any other wind-up still showing on this model belongs to an older cast.
 		for _, other in casts do
-			if other ~= cast and other.enemyId == enemyId and other.windup then
+			if other ~= cast and other.enemyId == enemyId and X.span.owns(moveKey) and X.span.owns(other.move) and not other.canceled then
+				cancelCast(other.key)
+			elseif other ~= cast and other.enemyId == enemyId and other.windup then
 				endWindup(other)
 			end
 		end
@@ -4284,7 +4500,7 @@ local function addModel(model)
 	if not model:IsA("Model") or modelInfo[model] then
 		return
 	end
-	local info = { connections = {} }
+	local info = { connections = {}, rig = X.performance.Bind(model) }
 	modelInfo[model] = info
 	table.insert(
 		info.connections,
@@ -4313,6 +4529,7 @@ local function removeModel(model)
 	end
 	for _, cast in casts do
 		if cast.model == model then
+			if X.signal.Kind(cast) or X.Solar.owns(cast.move) then cancelCast(cast.key) end
 			endWindup(cast)
 			cast.model = nil
 		end
@@ -4330,6 +4547,7 @@ local function readWarning(part)
 	if typeof(origin) ~= "Vector3" then
 		return true
 	end
+	if X.seal.owns(part:GetAttribute("WarningMove")) then X.seal.rim(part) end
 	local shape = part:GetAttribute("WarningShape")
 	local direction = part:GetAttribute("WarningDirection")
 	direction = if typeof(direction) == "Vector3" then horizontal(direction) else Vector3.zero
@@ -4397,6 +4615,81 @@ local function paintFx(fx, age)
 	if fx.mode == "lead" then
 		fam.leadPaint(fx, age)
 		return
+	end
+	if X.byMove[fx.cast.move] == X.Solar then
+		X.Solar.release(fx,age,lowMode(),X.shardAt,X.spikeAt,ribbon,printPlane)
+		X.performance.Contact(fx,age,crestBoard,X.spikeAt)
+		return
+	end
+	if X.byMove[fx.cast.move] == X.Rime then
+		X.Rime.release(fx,age,lowMode(),X.facet,X.headTrail,ribbon)
+		X.performance.Contact(fx, age, crestBoard, X.spikeAt)
+		return
+	end
+	if X.byMove[fx.cast.move] == X.Forge then
+		if fx.print then
+			fx.printStep = 0
+			paintPrint(fx, age, fx.print)
+		end
+		X.Forge.release(fx, age, lowMode(), X.facet, ribbon)
+		X.performance.Contact(fx, age, crestBoard, X.spikeAt)
+		return
+	end
+	if X.byMove[fx.cast.move] == X.Vapor then
+		X.Vapor.release(fx,age,lowMode(),X.facet,ribbon,socketPosition(fx.cast))
+		return
+	end
+	if X.byMove[fx.cast.move] == X.Gild then
+		X.Gild.release(fx,age,lowMode(),X.facet,ribbon)
+		return
+	end
+	if X.byMove[fx.cast.move] == X.span then
+		X.span.release(fx, age, lowMode(), strip, X.facet, arc)
+		if fx.contact then X.performance.Contact(fx, age, crestBoard, X.spikeAt) end
+		return
+	end
+	if X.byMove[fx.cast.move] == X.Seer then
+		X.Seer.release(fx,age,lowMode(),X.facet,ribbon)
+		return
+	end
+	if X.byMove[fx.cast.move] == X.seal then
+		X.seal.release(fx,age,lowMode(),X.facet,ribbon,X.headTrail)
+		return
+	end
+	if Raid.owns(fx.cast.move) then
+		Raid.release(fx,age,lowMode(),solid,X.facet,crestBoard,X.headTrail,ribbon)
+		X.performance.Contact(fx, age, crestBoard, X.spikeAt)
+		return
+	end
+	if fx.signal then
+		X.signal.Draw(fx, age, X.spikeAt, crestBoard, X.headTrail, paintPrint, Settings.ReduceFlashes(),ribbon,lowMode())
+		return
+	end
+	X.performance.Floor(fx, age, crestBoard)
+	X.performance.Contact(fx, age, crestBoard, X.spikeAt)
+	if fx.guardian then
+		local tip = X.performance.Plant(fx, age, X.facet, X.stepAngle, X.edgeLight, X.spikeAt, crestBoard, solid)
+		if tip and fam.late and fam.wake == false then
+			if fx.kind == "ring" then
+				local delta = tip - fx.c
+				local angle = math.atan2(delta:Dot(fx.r), delta:Dot(fx.d))
+				local prior = fx.lastTipAngle or angle
+				local sweep = (angle - prior + math.pi) % TAU - math.pi
+				fx.lastTipAngle = angle
+				if math.abs(sweep) > 0.001 then
+					arc(fx.id .. "wake1/", fx.c + UP * delta.Y, fx.d, fx.r, UP, horizontal(delta).Magnitude,
+						angle - sweep, angle, 3, 0.08, 0.6, fam.color, 0.58, true)
+				end
+			else
+				X.headTrail(fx, age, tip, 2.6, fam.color)
+			end
+		end
+		if age < 0.48 and fx.impactPoints then
+			local point = fx.impactPoints[1]
+			local limit = if fx.kind == "lane" then fx.w - 1.1 elseif fx.kind == "ring" then fx.outer - fx.inner - 1.1 else fx.outer * 1.55
+			local diameter = math.min(limit, point[2])
+			X.iris(fx.id .. "iris", point[1] + UP * (diameter * 0.41), diameter, fam, age / 0.48, true)
+		end
 	end
 	if fam.late then
 		X.paintLate(fx, age)
@@ -4490,6 +4783,16 @@ end
 
 local function render()
 	frameId += 1
+	Raid.begin()
+	X.signal.Reset()
+	X.Solar.begin()
+	X.Rime.begin()
+	X.Forge.begin()
+	X.Vapor.begin()
+	X.Gild.begin()
+	X.span.begin()
+	X.Seer.begin()
+	X.seal.begin()
 	if RunService:IsStudio() then
 		local hold = workspace:GetAttribute("EnemyFxFrozenAt")
 		frozenAt = if type(hold) == "number" then hold else nil
@@ -4522,6 +4825,14 @@ local function render()
 	local now = frozenAt or workspace:GetServerTimeNow()
 	local clock = os.clock()
 	for _, cast in casts do
+		local handler = X.byMove[cast.move]
+		if not cast.canceled and (
+			(handler == X.Vapor and not cast.preview and X.Vapor.retired(cast))
+			or (handler ~= X.Vapor and (handler or Raid.owns(cast.move) or X.signal.Kind(cast))
+				and cast.model and Raid.retired(cast.model))
+		) then
+			cancelCast(cast.key)
+		end
 		local held = frozenAt ~= nil and not cast.canceled and cast.lockAt ~= nil and cast.impactAt ~= nil
 			and frozenAt >= cast.lockAt and frozenAt < cast.impactAt
 		if held then
@@ -4542,6 +4853,7 @@ local function render()
 		local fx = fxList[index]
 		local age = now - fx.start
 		if fx.dead or age > fx.duration or fx.cast.canceled then
+			X.performance.ClearFloor(fx)
 			table.remove(fxList, index)
 		else
 			if age >= 0 then
@@ -4557,9 +4869,23 @@ local function render()
 			index += 1
 		end
 	end
+	local eye, reduced = cameraPosition(), lowMode()
+	for model, info in modelInfo do
+		X.performance.Mantle(model, info.rig, now, eye, reduced, crestBoard, X.spikeAt)
+	end
+	Raid.finish()
+	X.signal.Finish()
+	X.Solar.finish()
+	X.Rime.finish()
+	X.Forge.finish()
+	X.Vapor.finish(now, reduced, ribbon)
+	X.Gild.finish()
+	X.span.finish()
+	X.Seer.finish()
+	X.seal.finish()
 	finishFrame()
 	updateHosts(clock)
-	updateSounds(clock)
+	updateSounds(workspace:GetServerTimeNow())
 	if clock - lastSweep > 1 then
 		lastSweep = clock
 		sweep(clock)
@@ -4567,19 +4893,23 @@ local function render()
 end
 
 local function preload()
+	X.performance.Warm()
 	task.spawn(function()
-		local assets = { TEX_SPARK, TEX_SMOKE, TEX_FIRE, TEX_EMBER }
-		for _, fam in FAMILY do
-			for _, cue in { fam.sound, fam.windup } do
-				local id = "rbxasset://sounds/" .. cue[1]
-				if not table.find(assets, id) then
-					table.insert(assets, id)
-				end
+		local assets = { TEX_SPARK, TEX_SMOKE, TEX_FIRE, TEX_EMBER, sheet("guardianIris", "crest") }
+		for _, image in X.performance.Sheets do
+			table.insert(assets, image)
+		end
+		for _,family in {"signalBeam", "lampFlash", "brassRipple"} do
+			for _,look in {"crest","ground","impact"} do
+				local image = sheet(family,look)
+				if image then table.insert(assets,image) end
 			end
 		end
-		pcall(function()
-			ContentProvider:PreloadAsync(assets)
-		end)
+		local names = { "EnemyTell", "EnemyWindup", "EnemyDash", "EnemyCanceled", "Land", "PetStepHeavy" }
+		for _, zone in Roster.Zones do
+			table.insert(names, "EnemyStrikeZone" .. zone.index)
+		end
+		Sound.Preload(names, assets)
 	end)
 	-- Authored zone 8–10 shapes as EditableMeshes: a faceted star shard (elongated octahedron) and a
 	-- four-sided spike (crown tine, lance tip). Vertices are centred on the origin, because a MeshPart
@@ -4608,7 +4938,12 @@ local function preload()
 						editable:AddTriangle(ids[1], ids[2], ids[3])
 					end
 				end
-				local content = Content.fromObject(editable)
+				-- The whole pool shares this immutable shape. Release the growable
+				-- buffer so other systems (especially pack opening) can build meshes.
+				local fixed = AssetService:CreateEditableMeshAsync(Content.fromObject(editable), { FixedSize = true })
+				editable:Destroy()
+				assert(fixed, "No mesh budget")
+				local content = Content.fromObject(fixed)
 				for _ = 1, LIMITS[kind] do
 					local part = AssetService:CreateMeshPartAsync(content, { CollisionFidelity = Enum.CollisionFidelity.Box })
 					part.Name = "EnemyCast" .. kind
@@ -4653,6 +4988,7 @@ function EnemyCastFx.Start()
 	for _, part in CollectionService:GetTagged("EchowingCombatWarning") do
 		addWarning(part)
 	end
+	RunService:BindToRenderStep("GuardianImpactCamera", Enum.RenderPriority.Camera.Value + 2, X.performance.Camera)
 	RunService:BindToRenderStep("EnemyCastFx", Enum.RenderPriority.Character.Value + 5, render)
 	if RunService:IsStudio() then
 		-- Studio tooling reaches this running instance (a require from another context gets a fresh copy).
@@ -4694,10 +5030,13 @@ function EnemyCastFx.Debug(key)
 		local result = { parts = {}, windup = false, canceled = cast and cast.canceled == true }
 		local source = registry["w" .. key .. "b"] or registry["w" .. key .. "b1"]
 		result.windup = source ~= nil and source.gui.Enabled and source.label.IsLoaded
+		local iris = registry["w" .. key .. "iris1"]
+		result.iris = iris ~= nil and iris.gui.Enabled and iris.label.IsLoaded
 		for _, fx in fxList do
 			if fx.cast == cast and fx.mode == "release" then
 				local head = registry[fx.id .. "head"]
-				local crest = registry[fx.id .. "crest"]
+				local crest = registry[fx.id .. "crest"] or registry[fx.id .. "crest1"]
+				local flash = registry[fx.id .. "iris"]
 				local print = registry[fx.id .. (if fx.kind == "lane" then "p0" else "p")]
 				local impact = registry[fx.id .. "impact1"]
 				local pieces = 0
@@ -4708,6 +5047,8 @@ function EnemyCastFx.Debug(key)
 				end
 				result.parts[fx.index] = {
 					family = fx.fam.name,
+					iris = flash ~= nil and flash.gui.Enabled and flash.label.IsLoaded,
+					facet = registry[fx.id .. "facet1"] ~= nil or registry[fx.id .. "facet1a"] ~= nil,
 					head = head ~= nil and head.part.Transparency < 0.98,
 					wake = registry[fx.id .. "wake1/1"] ~= nil,
 					crest = crest ~= nil and crest.gui.Enabled and crest.label.IsLoaded,
@@ -4762,8 +5103,10 @@ function EnemyCastFx.Debug(key)
 	table.sort(missing)
 	local sheetsBound, sheetsOpen = {}, {}
 	for _, name in families do
-		if sheet(name, "ground") or sheet(name, "ground1") then
-			table.insert(sheetsBound, name .. (if sheet(name, "crest") then "" else " (no crest)"))
+		local fam = FAMILY[name]
+		local row = fam.sheetRow or name
+		if sheet(row, "ground") or sheet(row, (fam.groundLook or "ground") .. "1") then
+			table.insert(sheetsBound, name .. (if sheet(row, if fam.late then "source" else "crest") then "" else " (no crest)"))
 		else
 			table.insert(sheetsOpen, name)
 		end
@@ -4781,7 +5124,13 @@ function EnemyCastFx.Debug(key)
 		emitterHosts = #busyHosts,
 		windupStreams = streams,
 		particles = live,
-		sounds = #busySounds,
+		sounds = (function()
+			local n = 0
+			for _ in busySounds do
+				n += 1
+			end
+			return n
+		end)(),
 		pooled = table.clone(counts),
 		limits = table.clone(LIMITS),
 		lowEffects = lowMode(),
@@ -4845,7 +5194,7 @@ end
 -- Studio only: cancel a preview (or any cast key) the same way an EnemyFX "Canceled" does.
 function EnemyCastFx.CancelPreview(key)
 	if RunService:IsStudio() and key then
-		cancelCast(key)
+		cancelCast(key, true)
 	end
 end
 

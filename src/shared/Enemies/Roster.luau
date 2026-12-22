@@ -75,6 +75,19 @@ end
 Roster.ZoneDamage = { [5] = 1000, [6] = 6000, [7] = 18000, [8] = 40000, [9] = 80000, [10] = 160000 }
 local D = Roster.ZoneDamage
 
+-- proposal: standard hit as a share of level HP plus half the aura bonus, before Health
+-- upgrades. Preserve move weights and a raw floor for underlevelled teams. At zone 10
+-- with a high aura and rank 30 a standard hit takes ~24% of avatar HP, ~18% of L1 pet HP.
+-- Proposal: allow several ordinary contacts during the longer fights (13 Dec balance brief).
+local standard = { 16, 52, 95, 170 }
+local pressure = { 0.24, 0.35, 0.4, 0.47, 0.68, 0.9, 1.15, 1.35, 1.55, 1.7 }
+function Roster.GuardianDamage(zoneIndex: number, raw: number, basis: number, pet: boolean): number
+	local weight = raw / (D[zoneIndex] or standard[zoneIndex])
+	local hit = math.max(raw * 1.25, basis * pressure[zoneIndex] * weight)
+	-- proposal: +10% to direct boss hits on players only (owner balance request, 15 Dec).
+	return math.round(hit * (if pet then 0.8 else 1.1))
+end
+
 local moves: { [string]: Move } = {}
 local function move(m: Move): Move
 	assert(not moves[m.key], m.key)
@@ -114,41 +127,56 @@ move({ key = "SealBearer.TwinStamps", name = "Twin stamps", parts = { mark(5, { 
 local function g(n: number): { number }
 	return { round(n) }
 end
-move({ key = "YardCustodian.GaugeLane", name = "Gauge lane", parts = { lane(7, 20) }, windup = 0.95, recover = 0.60, damage = g(16), pose = "leadThrust", fx = "gaugeBeam", source = "proposal" })
-move({ key = "YardCustodian.ArmStrike", name = "Arm strike", parts = { lane(6, 6) }, windup = 0.55, recover = 0.60, damage = g(7), pose = "plateKnock", fx = "ceramicKnock", source = "proposal" })
-move({ key = "YardCustodian.PlateShockwave", name = "Plate shockwave", parts = { mark(9) }, windup = 1.15, recover = 1.00, damage = g(12), pose = "clapOverhead", fx = "shockRing", source = "proposal" })
-move({ key = "RelayMarshal.SemaphoreLane", name = "Semaphore lane", parts = { lane(8, 32) }, windup = 0.80, recover = 0.60, damage = g(52), pose = "leadThrust", fx = "signalBeam", source = "proposal" })
-move({ key = "RelayMarshal.ShutterFlash", name = "Shutter flash", parts = { lane(6, 18) }, windup = 0.65, recover = 0.60, damage = g(32), pose = "chestFlash", fx = "lampFlash", source = "proposal" })
-move({ key = "RelayMarshal.RallyDisc", name = "Rally disc", parts = { mark(12) }, windup = 0.95, recover = 1.00, damage = g(40), pose = "spreadDrop", fx = "brassRipple", source = "proposal" })
-move({ key = "SunwellRegent.StaffSightline", name = "Staff sightline", parts = { lane(9, 40) }, windup = 0.85, recover = 0.60, damage = g(95), pose = "staffLevel", fx = "amberCore", source = "proposal" })
-move({ key = "SunwellRegent.DialStrike", name = "Dial strike", parts = { mark(14) }, windup = 1.10, recover = 1.00, damage = g(120), pose = "staffPlant", fx = "dustRing", source = "proposal" })
+-- Base seconds and dimensions below, before guardian speed and size scaling.
+-- At 30 studs/s the longest escape (23.1 studs from the centre of the mark)
+-- fits inside 3.2 seconds. Recovery includes the non-damaging storm tail.
+move({ key = "YardCustodian.GaugeLane", name = "Gauge lane", parts = { lane(16, 36) }, windup = 2.65, recover = 1.32, damage = g(16), pose = "leadThrust", fx = "gaugeBeam", source = "proposal" })
+move({ key = "YardCustodian.ArmStrike", name = "Arm strike", parts = { lane(17, 14) }, windup = 2.25, recover = 1.16, damage = g(7), pose = "plateKnock", fx = "ceramicKnock", source = "proposal" })
+move({ key = "YardCustodian.PlateShockwave", name = "Plate shockwave", parts = { mark(17) }, windup = 3.20, recover = 1.65, damage = g(12), pose = "clapOverhead", fx = "shockRing", source = "proposal" })
+-- proposal: Relay Grove only, 21 Dec 2026. v694 charge times and larger shapes before roster scaling.
+move({ key = "RelayMarshal.SemaphoreLane", name = "Semaphore lane", parts = { lane(17, 39) }, windup = 2.80, recover = 1.35, damage = g(52), pose = "leadThrust", fx = "signalBeam", source = "proposal" })
+move({ key = "RelayMarshal.ShutterFlash", name = "Shutter flash", parts = { lane(19, 17) }, windup = 2.25, recover = 1.16, damage = g(32), pose = "chestFlash", fx = "lampFlash", source = "proposal" })
+move({ key = "RelayMarshal.RallyDisc", name = "Rally disc", parts = { mark(17.5) }, windup = 3.20, recover = 1.60, damage = g(40), pose = "spreadDrop", fx = "brassRipple", source = "proposal" })
+-- Proposal: Sunwell v694 brief. Single guardian size pass gives a 23 x 60 beam,
+-- 23.4 radius dial and three contiguous 21.6 x 20 eruption sections.
+move({ key = "SunwellRegent.StaffSightline", name = "Staff sightline", parts = { lane(17, 48) }, windup = 2.75, recover = 1.35, damage = g(95), pose = "staffLevel", fx = "amberCore", source = "proposal" })
+move({ key = "SunwellRegent.DialStrike", name = "Dial strike", parts = { mark(18) }, windup = 3.10, recover = 1.55, damage = g(120), pose = "staffPlant", fx = "dustRing", source = "proposal" })
 move({ key = "SunwellRegent.ThreeEruptions", name = "Three eruptions", parts = {
-	lane(7, 10, { start = 0, beat = 0 }),
-	lane(7, 10, { start = 10, beat = 0.18 }),
-	lane(7, 10, { start = 20, beat = 0.36 }),
-}, windup = 0.95, recover = 1.20, damage = g(65), pose = "staffTip", fx = "sandEruption", source = "proposal" })
-move({ key = "RimeAstronomer.LensPulse", name = "Lens pulse", parts = { lane(8, 38) }, windup = 0.70, recover = 0.60, damage = g(147), pose = "leadThrust", fx = "whitePulse", source = "ref" })
-move({ key = "RimeAstronomer.OrbitLane", name = "Orbit lane", parts = { lane(10, 44) }, windup = 0.90, recover = 0.60, damage = g(369), pose = "ringsEdge", fx = "orbitStrike", source = "ref" })
-move({ key = "RimeAstronomer.OrbitCollapse", name = "Orbit collapse", parts = { mark(16) }, windup = 1.10, recover = 1.00, damage = g(170), pose = "clapOverhead", fx = "orbitCollapse", source = "ref" })
-move({ key = "FurnaceWarden.FurnaceLane", name = "Furnace lane", parts = { lane(10, 45) }, windup = 0.90, recover = 0.75, damage = g(1.00 * D[5]), pose = "leadThrust", fx = "flameSeam", source = "proposal" })
-move({ key = "FurnaceWarden.VentBurst", name = "Vent burst", parts = { selfDisc(15) }, windup = 1.05, recover = 1.00, damage = g(0.80 * D[5]), pose = "stamp", fx = "pressureFront", source = "proposal" })
-move({ key = "FurnaceWarden.SlagFall", name = "Slag fall", parts = { mark(12) }, windup = 1.10, recover = 1.20, damage = g(1.20 * D[5]), pose = "raiseOne", fx = "slagDrop", source = "proposal" })
-move({ key = "PurgeOverseer.FilterPurge", name = "Filter purge", parts = { lane(11, 48) }, windup = 0.95, recover = 0.80, damage = g(1.05 * D[6]), pose = "brace", fx = "greenJet", source = "proposal" })
-move({ key = "PurgeOverseer.PressureDome", name = "Pressure dome", parts = { selfDisc(17) }, windup = 1.15, recover = 1.15, damage = g(1.20 * D[6]), pose = "hunchRaise", fx = "spikeCrown", source = "proposal" })
-move({ key = "PurgeOverseer.SettlingCloud", name = "Settling cloud", parts = { mark(11) }, windup = 1.05, recover = 1.15, damage = g(0.70 * D[6]), pose = "raiseOne", fx = "cloudSettle", source = "proposal" })
-move({ key = "GildedConductor.ConductorLane", name = "Conductor lane", parts = { lane(10, 48) }, windup = 0.85, recover = 0.75, damage = g(1.00 * D[7]), pose = "leadThrust", fx = "sparkBeam", source = "proposal" })
-move({ key = "GildedConductor.GroundBolt", name = "Ground bolt", parts = { mark(12) }, windup = 0.95, recover = 1.00, damage = g(1.00 * D[7]), pose = "raiseOne", fx = "boltDown", source = "proposal" })
-move({ key = "GildedConductor.CrownDischarge", name = "Crown discharge", parts = { selfDisc(18) }, windup = 1.15, recover = 1.20, damage = g(1.30 * D[7]), pose = "spreadDrop", fx = "crownDischarge", source = "proposal" })
+	lane(16, 16, { start = 0, beat = 0 }),
+	lane(16, 16, { start = 16, beat = 0.18 }),
+	lane(16, 16, { start = 32, beat = 0.36 }),
+}, windup = 3.20, recover = 1.65, damage = g(65), pose = "staffTip", fx = "sandEruption", source = "proposal" })
+-- Owner: Yard v694 pacing and proposed Rime timings. Proposal: raw areas before guardian scale.
+-- Resolved lanes are 20.3 x 52 and 25.7 x 63 before wall clipping. Disc diameter 46.8.
+move({ key = "RimeAstronomer.LensPulse", name = "Lens pulse", parts = { lane(15, 42) }, windup = 2.30, recover = 1.16, damage = g(147), pose = "leadThrust", fx = "whitePulse", source = "proposal" })
+-- Proposal: an unboosted Orbit lane used to deal 1.35 times neutral HP at level 60.
+move({ key = "RimeAstronomer.OrbitLane", name = "Orbit lane", parts = { lane(19, 51) }, windup = 2.90, recover = 1.40, damage = g(210), pose = "ringsEdge", fx = "orbitStrike", source = "proposal" })
+move({ key = "RimeAstronomer.OrbitCollapse", name = "Orbit collapse", parts = { mark(18) }, windup = 3.20, recover = 1.65, damage = g(170), pose = "clapOverhead", fx = "orbitCollapse", source = "proposal" })
+-- Owner: Yard v694 pacing. Proposal: sizes below precede guardian scaling and enrage.
+move({ key = "FurnaceWarden.FurnaceLane", name = "Furnace lane", parts = { lane(19, 42) }, windup = 2.75, recover = 1.35, damage = g(1.00 * D[5]), pose = "leadThrust", fx = "flameSeam", source = "proposal" })
+move({ key = "FurnaceWarden.VentBurst", name = "Vent burst", parts = { selfDisc(20) }, windup = 2.95, recover = 1.45, damage = g(0.80 * D[5]), pose = "stamp", fx = "pressureFront", source = "proposal" })
+move({ key = "FurnaceWarden.SlagFall", name = "Slag fall", parts = { mark(17) }, windup = 3.20, recover = 1.65, damage = g(1.20 * D[5]), pose = "raiseOne", fx = "slagDrop", source = "proposal" })
+-- Proposal: floor 12 pressure cycle. Pre-scaling dimensions, one accepted beat each.
+move({ key = "PurgeOverseer.FilterPurge", name = "Filter purge", parts = { lane(18, 44) }, windup = 2.65, recover = 1.32, damage = g(1.05 * D[6]), pose = "brace", fx = "greenJet", source = "proposal" })
+move({ key = "PurgeOverseer.PressureDome", name = "Pressure dome", parts = { selfDisc(20) }, windup = 3.20, recover = 1.65, damage = g(1.20 * D[6]), pose = "hunchRaise", fx = "spikeCrown", source = "proposal" })
+move({ key = "PurgeOverseer.SettlingCloud", name = "Settling cloud", parts = { mark(15) }, windup = 3.05, recover = 1.50, damage = g(0.70 * D[6]), pose = "raiseOne", fx = "cloudSettle", source = "proposal" })
+-- proposal: Terrace v694 rehearsal, scaled once below. Keep the long lane for the 120-stud floor.
+move({ key = "GildedConductor.ConductorLane", name = "Conductor lane", parts = { lane(18, 48) }, windup = 2.85, recover = 1.35, damage = g(1.00 * D[7]), pose = "leadThrust", fx = "sparkBeam", source = "proposal" })
+move({ key = "GildedConductor.GroundBolt", name = "Ground bolt", parts = { mark(16) }, windup = 2.45, recover = 1.20, damage = g(1.00 * D[7]), pose = "raiseOne", fx = "boltDown", source = "proposal" })
+move({ key = "GildedConductor.CrownDischarge", name = "Crown discharge", parts = { selfDisc(21) }, windup = 3.20, recover = 1.65, damage = g(1.30 * D[7]), pose = "spreadDrop", fx = "crownDischarge", source = "proposal" })
 -- Zones 8–10 guardians (authored, owner decision 2026-11-28); footprints as verified in phases/14.
-move({ key = "ButtressColossus.ButtressDrive", name = "Buttress drive", parts = { lane(12, 34) }, windup = 1.00, recover = 0.80, damage = g(0.95 * D[8]), pose = "wallDrive", fx = "buttressDrive", source = "authored" })
-move({ key = "ButtressColossus.Counterweight", name = "Counterweight", parts = { mark(13) }, windup = 1.10, recover = 1.05, damage = g(1.10 * D[8]), pose = "overheadSlam", fx = "counterweight", source = "authored" })
-move({ key = "ButtressColossus.TwinPress", name = "Twin press", parts = { lane(7, 32, { side = -7 }), lane(7, 32, { side = 7 }) }, windup = 1.15, recover = 1.20, damage = g(1.25 * D[8]), pose = "twinPress", fx = "twinPress", source = "authored" })
-move({ key = "MeridianSeer.MeridianSight", name = "Meridian sight", parts = { lane(7, 50) }, windup = 0.85, recover = 0.75, damage = g(0.90 * D[9]), pose = "point", fx = "meridianSight", source = "authored" })
-move({ key = "MeridianSeer.SteppedOrbit", name = "Stepped orbit", parts = { ring(7, 17) }, windup = 1.10, recover = 1.05, damage = g(1.10 * D[9]), pose = "spreadDrop", fx = "steppedOrbit", source = "authored" })
-move({ key = "MeridianSeer.FallingMarkers", name = "Falling markers", parts = { mark(7, { beat = 0 }), mark(7, { forward = 16, beat = 0.30 }) }, windup = 1.05, recover = 1.20, damage = g(1.20 * D[9]), pose = "raiseOne", fx = "fallingMarkers", source = "authored" })
-move({ key = "SpireSealkeeper.SealCleave", name = "Seal cleave", parts = { lane(11, 48) }, windup = 0.90, recover = 0.75, damage = g(1.00 * D[10]), pose = "overheadSlam", fx = "sealCleave", source = "authored" })
-move({ key = "SpireSealkeeper.RecedingCrown", name = "Receding crown", parts = { ring(6, 18) }, windup = 1.15, recover = 1.10, damage = g(1.20 * D[10]), pose = "hunchRaise", fx = "recedingCrown", source = "authored" })
-move({ key = "SpireSealkeeper.ClosingSeal", name = "Closing seal", parts = { mark(12, { beat = 0 }), lane(8, 38, { beat = 0.40 }) }, windup = 1.10, recover = 1.30, damage = g(1.35 * D[10]), pose = "sealClose", fx = "closingSeal", source = "authored" })
+-- proposal: v694 pacing for the Span. Pre-scale dimensions. Preserve a 12.1-stud passage after scaling.
+move({ key = "ButtressColossus.ButtressDrive", name = "Buttress drive", parts = { lane(18, 40) }, windup = 2.75, recover = 1.35, damage = g(0.95 * D[8]), pose = "wallDrive", fx = "buttressDrive", source = "proposal" })
+move({ key = "ButtressColossus.Counterweight", name = "Counterweight", parts = { mark(18) }, windup = 3.05, recover = 1.55, damage = g(1.10 * D[8]), pose = "overheadSlam", fx = "counterweight", source = "proposal" })
+move({ key = "ButtressColossus.TwinPress", name = "Twin press", parts = { lane(11, 40, { side = -10 }), lane(11, 40, { side = 10 }) }, windup = 3.20, recover = 1.65, damage = g(1.25 * D[8]), pose = "twinPress", fx = "twinPress", source = "proposal" })
+-- Owner: Yard v694 guardian rework. Proposal: Seer timings and sizes before guardian scaling.
+move({ key = "MeridianSeer.MeridianSight", name = "Meridian sight", parts = { lane(18, 56) }, windup = 2.55, recover = 1.25, damage = g(0.90 * D[9]), pose = "point", fx = "meridianSight", source = "proposal" })
+move({ key = "MeridianSeer.SteppedOrbit", name = "Stepped orbit", parts = { ring(9, 25) }, windup = 3.10, recover = 1.55, damage = g(1.10 * D[9]), pose = "spreadDrop", fx = "steppedOrbit", source = "proposal" })
+move({ key = "MeridianSeer.FallingMarkers", name = "Falling markers", parts = { mark(11.5, { beat = 0 }), mark(11.5, { forward = 16, beat = 0.30 }) }, windup = 3.20, recover = 1.65, damage = g(1.20 * D[9]), pose = "raiseOne", fx = "fallingMarkers", source = "proposal" })
+-- Proposal for floor 20, Yard v694. Raw dimensions precede guardian scaling. Preserve both ClosingSeal offsets.
+move({ key = "SpireSealkeeper.SealCleave", name = "Seal cleave", parts = { lane(19, 52) }, windup = 2.85, recover = 1.40, damage = g(1.00 * D[10]), pose = "overheadSlam", fx = "sealCleave", source = "authored" })
+move({ key = "SpireSealkeeper.RecedingCrown", name = "Receding crown", parts = { ring(9, 25) }, windup = 3.20, recover = 1.60, damage = g(1.20 * D[10]), pose = "hunchRaise", fx = "recedingCrown", source = "authored" })
+move({ key = "SpireSealkeeper.ClosingSeal", name = "Closing seal", parts = { mark(17, { beat = 0 }), lane(16, 46, { beat = 0.40 }) }, windup = 3.20, recover = 1.65, damage = g(1.35 * D[10]), pose = "sealClose", fx = "closingSeal", source = "authored" })
 
 -- Footprint size pass (owner direction 2026-11-28: more range and size, still dodgeable at the
 -- zone's expected trail speed). Values in the tables above are the phases/11 sheet; these factors
@@ -176,9 +204,19 @@ for key, m in moves do
 	end
 end
 
--- Field recover scaling (FIELD_RECOVER_SCALE is declared with the AI timing below; keep in sync).
+-- Owner: triple boss cast speed, including projected follow-up hits and recovery.
+local GUARDIAN_CAST_SPEED = 3
 for key, m in moves do
-	if not guardianMove(key) then
+	if guardianMove(key) then
+		m.windup /= GUARDIAN_CAST_SPEED
+		m.recover /= GUARDIAN_CAST_SPEED
+		for _, part in m.parts do
+			if part.beat then
+				part.beat = part.beat / GUARDIAN_CAST_SPEED
+			end
+		end
+	else
+		-- Keep in sync with FIELD_RECOVER_SCALE below.
 		m.recover = math.floor(m.recover * 0.7 * 100 + 0.5) / 100
 	end
 end
@@ -285,73 +323,82 @@ zone({ index = 0, key = "CalibrationYard", dodgeSpeed = 30, title = "Calibration
 		{ count = 3, level = 1, hp = 12, templates = { "Charger", "Sweeper", "Pusher" } },
 		{ count = 4, level = 1, hp = 12, templates = { "Pusher", "Charger", "Pusher", "Sweeper" } },
 	} },
-	guardian = { template = "YardCustodian", level = 5, hp = 150, speed = 11, respawn = 100, markRange = 21 } })
+	-- proposal: Fresh 01:29 shows 150 HP. At 6,744 earned Power the avatar and Echowing can each
+	-- crit for 623. Let the Custodian survive both opening hits (owner, 12 Dec 2026).
+	guardian = { template = "YardCustodian", level = 5, hp = 1500, speed = 11, respawn = 100, markRange = 21 } })
+-- Proposal for zones 2–10: field HP follows entry damage at 1 / 1.45 / 2 pocket weights.
+-- Guardian HP uses earned team throughput and the 13 Dec owner fight windows.
+-- See tools/progression/world1_validation. Cash, Power and chest odds stay independent of HP.
 zone({ index = 0, key = "RelayGrove", dodgeSpeed = 38, title = "Relay Grove", guardianId = "W1.Marshal", requires = "W1.Custodian", source = "ref",
 	field = { speed = 30, aggro = 40, leash = 66, respawn = 11, markRange = 22, pockets = {
-		{ count = 4, level = 10, hp = 268, templates = { "RelayScout" } },
-		{ count = 4, level = 12, hp = 343, templates = { "RelayScout" } },
-		{ count = 4, level = 14, hp = 440, templates = { "RelayScout" } }, -- proposal interpolation
+		{ count = 4, level = 10, hp = 1100, templates = { "RelayScout" } },
+		{ count = 4, level = 12, hp = 1595, templates = { "RelayScout" } },
+		{ count = 4, level = 14, hp = 2200, templates = { "RelayScout" } },
 	} },
-	guardian = { template = "RelayMarshal", level = 18, hp = 4500, speed = 13, respawn = 100, markRange = 30 } })
+	guardian = { template = "RelayMarshal", level = 18, hp = 17000, speed = 13, respawn = 100, markRange = 30 } })
 zone({ index = 0, key = "SunwellBasin", dodgeSpeed = 45, title = "Sunwell Basin", guardianId = "W1.Regent", requires = "W1.Marshal", source = "ref",
 	field = { speed = 36, aggro = 44, leash = 72, respawn = 14, markRange = 22, pockets = {
-		{ count = 4, level = 25, hp = 1940, templates = { "DuneSalvager" } },
-		{ count = 4, level = 28, hp = 2940, templates = { "DuneSalvager" } }, -- proposal interpolation
-		{ count = 4, level = 31, hp = 4450, templates = { "DuneSalvager" } },
+		{ count = 4, level = 25, hp = 11500, templates = { "DuneSalvager" } },
+		{ count = 4, level = 28, hp = 16675, templates = { "DuneSalvager" } },
+		{ count = 4, level = 31, hp = 23000, templates = { "DuneSalvager" } },
 	} },
-	guardian = { template = "SunwellRegent", level = 35, hp = 46500, speed = 15, respawn = 100, markRange = 38 } })
+	guardian = { template = "SunwellRegent", level = 35, hp = 420000, speed = 15, respawn = 100, markRange = 38 } })
 zone({ index = 0, key = "RimeArray", dodgeSpeed = 52, title = "Rime Array", guardianId = "W1.Astronomer", requires = "W1.Regent", source = "ref",
 	field = { speed = 42, aggro = 46, leash = 76, respawn = 18, markRange = 22, pockets = {
-		{ count = 4, level = 45, hp = 31300, templates = { "RimeAcolyte" } },
-		{ count = 4, level = 50, hp = 62900, templates = { "RimeAcolyte" } },
-		{ count = 5, level = 54, hp = 110000, templates = { "RimeAcolyte" } },
+		{ count = 4, level = 45, hp = 260000, templates = { "RimeAcolyte" } },
+		{ count = 4, level = 50, hp = 377000, templates = { "RimeAcolyte" } },
+		{ count = 5, level = 54, hp = 520000, templates = { "RimeAcolyte" } },
 	} },
-	guardian = { template = "RimeAstronomer", level = 60, hp = 1520000, speed = 17, respawn = 100, markRange = 42 } })
--- Zones 5–7: recorded guardian level/HP (Fresh); mob HP beyond Fresh 19:06 (2.07M) are proposals.
+	guardian = { template = "RimeAstronomer", level = 60, hp = 15e6, speed = 17, respawn = 100, markRange = 42 } })
+-- Historical field HP references before the balance pass. Fresh Cinder Works 19:06.4, 19:45, 20:04.
 zone({ index = 0, key = "CinderWorks", dodgeSpeed = 60, title = "Cinder Works", guardianId = "W1.Infernus", requires = "W1.Astronomer", source = "ref",
 	field = { speed = 48, aggro = 46, leash = 78, respawn = 20, markRange = 22, pockets = {
-		{ count = 4, level = 75, hp = 2070000, templates = { "VentStoker" } },
-		{ count = 4, level = 80, hp = 3600000, templates = { "VentStoker" } },
-		{ count = 4, level = 85, hp = 6200000, templates = { "VentStoker" } },
+		{ count = 4, level = 75, hp = 6e6, templates = { "VentStoker" } },
+		{ count = 4, level = 80, hp = 8.7e6, templates = { "VentStoker" } },
+		{ count = 4, level = 85, hp = 1.2e7, templates = { "VentStoker" } },
 	} },
-	guardian = { template = "FurnaceWarden", level = 95, hp = 203e6, speed = 18, respawn = 100, markRange = 45 } })
+	guardian = { template = "FurnaceWarden", level = 95, hp = 575e6, speed = 18, respawn = 100, markRange = 45 } })
+-- Historical HP: Fresh 26:03, 35:34 and 35:47.6.
 zone({ index = 0, key = "ReclaimYard", dodgeSpeed = 70, title = "Reclamation Yard", guardianId = "W1.Vespertilio", requires = "W1.Infernus", source = "ref",
 	field = { speed = 54, aggro = 46, leash = 78, respawn = 20, markRange = 22, pockets = {
-		{ count = 4, level = 110, hp = 1.1e9, templates = { "FilterScavenger" } },
-		{ count = 4, level = 118, hp = 2.3e9, templates = { "FilterScavenger" } },
-		{ count = 4, level = 126, hp = 4.8e9, templates = { "FilterScavenger" } },
+		{ count = 4, level = 115, hp = 3.6e8, templates = { "FilterScavenger" } },
+		{ count = 4, level = 120, hp = 5.22e8, templates = { "FilterScavenger" } },
+		{ count = 4, level = 125, hp = 7.2e8, templates = { "FilterScavenger" } },
 	} },
-	guardian = { template = "PurgeOverseer", level = 140, hp = 109e9, speed = 19, respawn = 100, markRange = 45 } })
+	guardian = { template = "PurgeOverseer", level = 140, hp = 690e9, speed = 19, respawn = 100, markRange = 40 } })
+-- Historical HP: Fresh 37:09, 38:21 and 38:48.3.
 zone({ index = 0, key = "ConductorTerrace", dodgeSpeed = 80, title = "Conductor Terrace", guardianId = "W1.Aureus", requires = "W1.Vespertilio", source = "ref",
 	field = { speed = 60, aggro = 46, leash = 80, respawn = 20, markRange = 22, pockets = {
-		{ count = 4, level = 165, hp = 2.6e12, templates = { "SurgeLineman" } },
-		{ count = 4, level = 172, hp = 5.4e12, templates = { "SurgeLineman" } },
-		{ count = 4, level = 180, hp = 11e12, templates = { "SurgeLineman" } },
+		{ count = 4, level = 165, hp = 1.85e12, templates = { "SurgeLineman" } },
+		{ count = 4, level = 170, hp = 2.6825e12, templates = { "SurgeLineman" } },
+		{ count = 4, level = 175, hp = 3.7e12, templates = { "SurgeLineman" } },
 	} },
-	guardian = { template = "GildedConductor", level = 195, hp = 238e12, speed = 20, respawn = 100, markRange = 45 } })
--- Zones 8–10: authored under the owner decision of 2026-11-28. Levels, HP and speeds keep the earlier
+	guardian = { template = "GildedConductor", level = 195, hp = 4.7e15, speed = 20, respawn = 100, markRange = 45 } })
+-- Zones 8–10: authored under the owner decision of 2026-11-28. Levels and speeds keep the earlier
 -- engineering values; reference parity stays Open until footage exists.
 zone({ index = 0, key = "BulwarkSpan", dodgeSpeed = 80, title = "Bulwark Span", guardianId = "W1.Formidulosus", requires = "W1.Aureus", source = "authored",
 	field = { speed = 62, aggro = 46, leash = 80, respawn = 20, markRange = 22, pockets = {
-		{ count = 4, level = 210, hp = 30e12, templates = { "BraceWarden" } },
-		{ count = 4, level = 218, hp = 60e12, templates = { "BraceWarden" } },
-		{ count = 4, level = 226, hp = 120e12, templates = { "BraceWarden" } },
+		{ count = 4, level = 210, hp = 5.7e15, templates = { "BraceWarden" } },
+		{ count = 4, level = 218, hp = 8.265e15, templates = { "BraceWarden" } },
+		{ count = 4, level = 226, hp = 1.14e16, templates = { "BraceWarden" } },
 	} },
-	guardian = { template = "ButtressColossus", level = 245, hp = 1.1e15, speed = 20, respawn = 100, markRange = 45 } })
+	guardian = { template = "ButtressColossus", level = 245, hp = 8.4e18, speed = 20, respawn = 100, markRange = 45 } })
 zone({ index = 0, key = "MeridianReach", dodgeSpeed = 92, title = "Meridian Reach", guardianId = "W1.Astra", requires = "W1.Formidulosus", source = "authored",
 	field = { speed = 66, aggro = 46, leash = 80, respawn = 20, markRange = 22, pockets = {
-		{ count = 4, level = 260, hp = 250e12, templates = { "SightSurveyor" } },
-		{ count = 4, level = 268, hp = 500e12, templates = { "SightSurveyor" } },
-		{ count = 4, level = 276, hp = 1e15, templates = { "SightSurveyor" } },
+		{ count = 4, level = 260, hp = 1.8e19, templates = { "SightSurveyor" } },
+		{ count = 4, level = 268, hp = 2.61e19, templates = { "SightSurveyor" } },
+		{ count = 4, level = 276, hp = 3.6e19, templates = { "SightSurveyor" } },
 	} },
-	guardian = { template = "MeridianSeer", level = 295, hp = 3.4e15, speed = 21, respawn = 100, markRange = 45 } })
+	guardian = { template = "MeridianSeer", level = 295, hp = 2.5e22, speed = 21, respawn = 100, markRange = 45 } })
 zone({ index = 0, key = "SealSpire", dodgeSpeed = 92, title = "Seal Spire", guardianId = "W1.Empyreus", requires = "W1.Astra", source = "authored",
 	field = { speed = 68, aggro = 46, leash = 80, respawn = 20, markRange = 22, pockets = {
-		{ count = 4, level = 310, hp = 1.5e15, templates = { "SealBearer" } },
-		{ count = 4, level = 318, hp = 2.4e15, templates = { "SealBearer" } },
-		{ count = 4, level = 326, hp = 3.6e15, templates = { "SealBearer" } },
+		{ count = 4, level = 310, hp = 3.6e22, templates = { "SealBearer" } },
+		{ count = 4, level = 318, hp = 5.22e22, templates = { "SealBearer" } },
+		{ count = 4, level = 326, hp = 7.2e22, templates = { "SealBearer" } },
 	} },
-	guardian = { template = "SpireSealkeeper", level = 345, hp = 8.8e15, speed = 22, respawn = 100, markRange = 45 } })
+	-- proposal: the final field's Power payouts support a sustained fight without skipping
+	-- the final guardian's rotation. Game 3 shows the ninth guardian at 24:00; tenth HP is open.
+	guardian = { template = "SpireSealkeeper", level = 345, hp = 7.5e25, speed = 22, respawn = 100, markRange = 45 } })
 
 Roster.Zones = zones
 Roster.ZoneByKey = {} :: { [string]: Zone }
@@ -399,10 +446,10 @@ function Roster.NextMove(t: Template, castCount: number): (Move, number)
 	return moves[t.moves[1]], 1
 end
 
--- Compact K/M/B/T/Qa formatting for plates and tallies (HudFixtures.short extended).
+-- Match Progression.Short through the finale. Progression requires Roster, so avoid a cycle.
 function Roster.Short(n: number): string
 	n = math.max(0, n)
-	for _, unit in { { 1e15, "Qa" }, { 1e12, "T" }, { 1e9, "B" }, { 1e6, "M" }, { 1e3, "K" } } do
+	for _, unit in { { 1e33, "Dc" }, { 1e30, "No" }, { 1e27, "Oc" }, { 1e24, "Sp" }, { 1e21, "Sx" }, { 1e18, "Qn" }, { 1e15, "Qa" }, { 1e12, "T" }, { 1e9, "B" }, { 1e6, "M" }, { 1e3, "K" } } do
 		if n >= unit[1] then
 			local digits = string.format("%.2f", n / unit[1]):gsub("0+$", ""):gsub("%.$", "")
 			return digits .. unit[2]

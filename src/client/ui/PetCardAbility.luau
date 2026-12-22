@@ -36,7 +36,7 @@ local editionLooks = {
 	P01 = cardLight(Sparks.RareLight, 8, 0.68, 0.67, 0.27, 0, "FFCA84"), -- star between paws
 	P02 = cardLight(Sheets.NeedleNote, 6, 0.43, 0.25, 0.24, -42, "FFD97A"), -- descending spear
 	E01 = cardLight(Sparks.LegendaryLight, 8, 0.81, 0.22, 0.23, 0, "AAFF65"), -- lantern
-	E02 = cardLight(Sheets.FacetHinge, 6, 0.83, 0.16, 0.20, -18, "FFA97A"), -- floating brick
+	E02 = cardLight(Sheets.FacetHinge, 6, 0.83, 0.16, 0.20, -18, "EC965C"), -- floating brick; kit palette.core mortar amber (12 Dec)
 	E03 = cardLight(Sparks.RareLight, 8, 0.58, 0.12, 0.29, 0, "FFF889"), -- atomic charge
 	E04 = cardLight(Sheets.PressureWave, 6, 0.67, 0.83, 0.23, -48, "FF5849"), -- fractured limb
 	E05 = cardLight(Sparks.CommonSparks, 8, 0.66, 0.24, 0.16, 0, "E2F3FF"), -- pinlights
@@ -78,7 +78,11 @@ function Ability.pose(layer, level, age, reduced)
 	if not layer then
 		return
 	end
-	local sprite = layer.Sprite
+	-- React may unmount the children before the passive effect disconnects.
+	local sprite = layer:FindFirstChild("Sprite")
+	if not sprite then
+		return
+	end
 	local duration = 0.72 + (level - 1) * 0.09
 	local t = if age and not reduced and Settings.Quality() > 1 then math.clamp(age / duration, 0, 1) else 1
 	local pulse = if t > 0 and t < 1 then math.sin(t * math.pi) else 0
@@ -89,7 +93,10 @@ function Ability.pose(layer, level, age, reduced)
 		sprite.ImageRectOffset = frameOffset(if t < 1 then math.floor(t * 16) else restingFrame)
 		return
 	end
-	local accent = layer.Accent
+	local accent = layer:FindFirstChild("Accent")
+	if not accent then
+		return
+	end
 	accent.Visible = pulse > 0
 	if accent.Visible then
 		accent.ImageRectOffset = frameOffset(math.floor(t * 16))
@@ -117,6 +124,10 @@ function Ability.View(p)
 		local started = os.clock()
 		local connection
 		connection = RunService.RenderStepped:Connect(function()
+			if not layer.Parent or ref.current ~= layer then
+				connection:Disconnect()
+				return
+			end
 			local age = os.clock() - started
 			Ability.pose(layer, level, age, false)
 			if age >= 1.1 then

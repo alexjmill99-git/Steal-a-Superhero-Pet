@@ -1,22 +1,7 @@
 -- U1 review data. Runtime progression and marketplace quotes belong to later phases.
 local Fixtures = {}
 Fixtures.order = { "First plot", "Training", "Field", "Guardian", "Carrying", "Mature", "High Power", "Solo" }
-Fixtures.steps = {
-	"Train with your pet",
-	"Reach Level 2",
-	"Defeat enemies in the Yard",
-	"Reach Level 10",
-	"Defeat the Yard guardian",
-	"Collect the guardian pack",
-	"Bank the pack at home",
-	"Open your first pack",
-	"Assign a pet to the pen",
-	"Upgrade your training station",
-	"Claim your health upgrade",
-	"Equip your first trail",
-	"Equip your first aura",
-	"Collect your daily reward",
-}
+-- `step` indexes shared/Tutorial.Steps (1 Train, 2 Level10, 3 Guardian, 5 Bank); 0 shows none.
 local fresh = {
 	level = 1,
 	xp = 0,
@@ -35,10 +20,10 @@ local fresh = {
 }
 
 local changes = {
-	Training = { power = 85, xp = 85, step = 2, progress = 0.85 },
-	Field = { level = 7, power = 1080, xp = 115, goal = 220, hp = 150, maxHp = 172, step = 4, progress = 0.7 },
-	Guardian = { level = 10, power = 2200, xp = 35, goal = 350, hp = 140, maxHp = 208, step = 5, progress = 0.4 },
-	Carrying = { level = 10, power = 2500, xp = 134, goal = 350, hp = 208, maxHp = 208, step = 7, cargo = 1 },
+	Training = { power = 85, xp = 85, step = 1, progress = 0.85 },
+	Field = { level = 7, power = 1080, xp = 115, goal = 220, hp = 150, maxHp = 172, step = 2, progress = 0.7 },
+	Guardian = { level = 10, power = 2200, xp = 35, goal = 350, hp = 140, maxHp = 208, step = 3, progress = 0.4 },
+	Carrying = { level = 10, power = 2500, xp = 134, goal = 350, hp = 208, maxHp = 208, step = 5, cargo = 1 },
 	Mature = {
 		level = 27,
 		xp = 1120,
@@ -90,14 +75,13 @@ function Fixtures.read(name)
 	return state
 end
 
+local Progression = require(game.ReplicatedStorage.Shared.Progression)
+
 function Fixtures.short(n)
-	for _, unit in { { 1e12, "T" }, { 1e9, "B" }, { 1e6, "M" }, { 1e3, "K" } } do
-		if n >= unit[1] then
-			local digits = string.format("%.2f", n / unit[1]):gsub("0+$", ""):gsub("%.$", "")
-			return digits .. unit[2]
-		end
+	if n < 1000 then
+		return tostring(n)
 	end
-	return tostring(n)
+	return Progression.Short(n)
 end
 
 Fixtures.routes = { "Rebirth", "Shop", "Upgrades", "Pets", "Worlds", "Rewards" }

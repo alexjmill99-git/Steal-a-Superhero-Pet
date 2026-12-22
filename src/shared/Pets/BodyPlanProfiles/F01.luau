@@ -1,0 +1,127 @@
+-- AbilitySpecies owns cast poses. Keep locomotion independent.
+return {
+	kind = "quadruped_jointed",
+	note = "Batch b06-1210. A shoulder-heavy feral lynx: it prowls low with a rolling shoulder gait, head level and fixed on the target, the bobtail flicking late and the black-tufted ears pinning back before it strikes. Idle accent: it lifts the striking paw, flexes the claws and growls with a mane-tossing head shake.",
+	lead_joint = "Head",
+	cycle = {
+		idle_s = 0.9,
+		travel_s = 0.48,
+	},
+	breath = {
+		amp = 0.03,
+		period_s = 2.3,
+	},
+	bob = {
+		travel = 0.03,
+	},
+	gait = {
+		front_swing_deg = 15.0,
+		hind_swing_deg = 15.0,
+		front_lower_flex_deg = 37.5,
+		front_paw_flex_deg = 0.0,
+		front_toe_off_deg = 0.0,
+		hind_lower_flex_deg = -15.0,
+		hind_paw_flex_deg = 4.0,
+		hind_toe_off_deg = 0.0,
+		front_stance_comp = 2.4,
+		hind_stance_comp = 1.1,
+		paw_flat = 1.0,
+	},
+	secondary = { {
+			bone = "Body",
+			angles = { 0, 0, 2.6 },
+			source = "stride",
+			mirror = false,
+		}, {
+			bone = "Body",
+			angles = { 1.5, 0, 0 },
+			source = "travel_listen",
+		}, {
+			bone = "Head",
+			angles = { 2.5, 0, -2.2 },
+			source = "step",
+			mirror = false,
+		}, {
+			bone = "Head",
+			angles = { 2, 7, 2 },
+			source = "listen",
+		}, {
+			bone = "Head",
+			angles = { -5, 0, 0 },
+			source = "travel",
+		}, {
+			bone = "TailBase",
+			angles = { 0, 14, 0 },
+			source = "step",
+			mirror = false,
+		}, {
+			bone = "TailBase",
+			angles = { 10, 18, 0 },
+			source = "listen",
+		}, {
+			bone = "TailBase",
+			angles = { -12, 0, 0 },
+			source = "travel",
+		}, {
+			bone = "EarL",
+			angles = { -9, 0, 6 },
+			source = "listen",
+		}, {
+			bone = "EarR",
+			angles = { -4, 0, -9 },
+			source = "listen",
+		}, {
+			bone = "EarL",
+			angles = { -16, 0, 8 },
+			source = "travel",
+		}, {
+			bone = "EarR",
+			angles = { -16, 0, -8 },
+			source = "travel",
+		} },
+	secondary_note = "Shoulders roll with each stride, the head counters and stays on the target, ears sit back at speed, the bobtail flicks.",
+	turn = {
+		style = "head_first",
+		full_rate = 2.8,
+		lean_deg = 8,
+		head_lead_deg = 18,
+		tail_counter_deg = 24,
+	},
+	idle_accent = {
+		name = "claw flex and growl",
+		period_s = 6.0,
+		delay_s = 1.6,
+		duration_s = 1.6,
+		pose = {
+			FrontR = { 30, 0, 0 },
+			FrontLowerR = { -34, 0, 0 },
+			FrontPawR = { -26, 0, 0 },
+			Head = { 8, -8, 7 },
+			Body = { 3, 0, -2 },
+			TailBase = { 18, 14, 0 },
+			EarL = { -22, 0, 12 },
+			EarR = { -22, 0, -12 },
+		},
+	},
+	recovery = {
+		body_drop = 0.8,
+		breath_amp = 0.04,
+		breath_period_s = 3.4,
+		pose = {
+			Head = { -8, 14, 8 },
+			["Front{S}"] = { 34, 0, 0 },
+			["FrontLower{S}"] = { -36, 0, 0 },
+			["FrontPaw{S}"] = { 2, 0, 0 },
+			["Hind{S}"] = { -34, 0, 0 },
+			["HindLower{S}"] = { -14, 0, 0 },
+			["HindPaw{S}"] = { 46, 0, 0 },
+			TailBase = { -18, 28, 0 },
+			EarL = { -10, 0, 6 },
+			EarR = { -4, 0, -4 },
+		},
+		note = "crouches onto its forearms like a resting lynx, haunches folded, chin tilted to one side, tail flicked over",
+	},
+	casts = {},
+	drives = { "Body", "Head", "FrontL", "FrontLowerL", "FrontPawL", "FrontR", "FrontLowerR", "FrontPawR", "HindL", "HindLowerL", "HindPawL", "HindR", "HindLowerR", "HindPawR", "TailBase", "TailArc", "TailTip", "EarL", "EarR" },
+	rig = "RazorlynxRig",
+}

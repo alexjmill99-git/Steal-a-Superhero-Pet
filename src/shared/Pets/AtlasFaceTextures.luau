@@ -40,7 +40,6 @@ return {
 	S32 = "rbxassetid://97430669640214",
 	S33 = "rbxassetid://126958170288488",
 	S34 = "rbxassetid://74302216686408",
-	S35 = "rbxassetid://75369140472766",
 	S36 = "rbxassetid://75684732900026",
 	S37 = "rbxassetid://96896991304369",
 	S38 = "rbxassetid://120368049553507",

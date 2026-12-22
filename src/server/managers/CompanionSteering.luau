@@ -62,9 +62,7 @@ local function steer(pet, candidates, delta, speed, dt, params, bodyRadius, dodg
 			return false
 		end
 		local step = path * tickFraction
-		if workspace:Spherecast(pet.Position, 0.55, step, params) then
-			return false
-		end
+		-- Pets pass through walls (owner 11 Dec 2026): detours only avoid enemy bodies, never walls.
 		bestRisk, bestCost, bestStep = danger, cost, step
 		return danger == 0
 	end

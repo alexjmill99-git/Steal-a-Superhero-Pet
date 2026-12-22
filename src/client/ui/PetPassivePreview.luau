@@ -7,8 +7,7 @@ local Atlas = require(R.Shared.Pets.AtlasPetRig)
 local Native = require(R.Shared.Pets.NativePetRig)
 local Recipes = require(R.Shared.Pets.AtlasBodyRecipes)
 local Catalog = require(R.Shared.Pets.PetPassiveCatalog)
-local Passives = require(script.Parent.Parent.controllers.PetPassives)
-local Settings = require(script.Parent.Parent.feedback.Settings)
+local PetAura = require(script.Parent.Parent.controllers.PetAura)
 local K = require(script.Parent.HudKit)
 local center = Vector2.new(0.5, 0.5)
 local e = React.createElement
@@ -22,7 +21,7 @@ local function sprite(parent, name, image)
 	return item
 end
 
-local function physical(panel, viewport, id, style)
+local function physical(panel, viewport, id)
 	local model = Atlas.Build(id)
 	if not model then
 		return
@@ -31,7 +30,10 @@ local function physical(panel, viewport, id, style)
 	world.Parent = viewport
 	model.Parent = world
 	local rig = Native.Bind(model)
-	local fx = Passives.bind(model, id, 0, world)
+	-- A special pet wears its aura here too (design special-pet-auras.md 4.6). The legacy idle sprite and wake
+	-- trail were removed for every pet on 11 Dec 2026.
+	local aura = PetAura.bind(model, id, 0, world)
+	local auraSprites = {}
 	local cam = Instance.new("Camera")
 	cam.FieldOfView = 35
 	cam.Parent = viewport
@@ -41,23 +43,6 @@ local function physical(panel, viewport, id, style)
 	local aim = Vector3.yAxis * recipe.height * 0.48
 	cam.CFrame = CFrame.lookAt(aim + Vector3.new(0.57, 0.31, -1).Unit * extent * 2.18, aim)
 	local travel = cam.CFrame.RightVector * extent * 0.62
-	local mirrors = {}
-	local function project(source, point, width)
-		local view = cam.CFrame:PointToObjectSpace(point)
-		local scale = 1 / (2 * math.tan(math.rad(cam.FieldOfView * 0.5)) * -view.Z)
-		local aspect = viewport.AbsoluteSize.Y / math.max(1, viewport.AbsoluteSize.X)
-		local item = mirrors[source]
-		if not item then
-			item = sprite(panel, source.gui.Name, style.sheet)
-			mirrors[source] = item
-		end
-		item.Position = UDim2.fromScale(0.5 + view.X * scale * aspect, 0.5 - view.Y * scale)
-		item.Size = UDim2.fromScale(width * scale * aspect, width * scale)
-		item.Rotation = source.image.Rotation
-		item.ImageRectSize, item.ImageRectOffset = source.image.ImageRectSize, source.image.ImageRectOffset
-		item.ImageTransparency, item.Visible = source.image.ImageTransparency, true
-	end
-	local lastProgress = 0
 	local function update(t, progress, moving, dt, elapsed)
 		local wave = math.sin(progress * math.pi * 4)
 		local bank = if recipe.flying then 0.14 * wave else 0
@@ -74,45 +59,43 @@ local function physical(panel, viewport, id, style)
 		end
 		rig.motion.Tail = CFrame.Angles(0, 0.24 * wave, 0)
 		Native.Pose(rig, root, 0, world)
-		Passives.step(
-			fx,
-			root,
-			moving,
-			"Preview",
-			0,
-			progress < lastProgress,
-			false,
-			Players.LocalPlayer,
-			elapsed,
-			dt,
-			cam
-		)
-		lastProgress = progress
-		for _, item in mirrors do
-			item.Visible = false
-		end
-		for i, source in fx.images do
-			project(source, fx.idle[i].WorldPosition + source.gui.StudsOffsetWorldSpace, source.gui.Size.X.Scale)
-		end
-		for i, source in fx.accents do
-			if source.gui.Enabled then
-				project(source, fx.idle[i].WorldPosition + source.gui.StudsOffsetWorldSpace, source.gui.Size.X.Scale)
+		if aura then
+			PetAura.step(aura, root, moving, "Preview", 0, false, false, Players.LocalPlayer, elapsed, dt, {
+				camera = cam,
+				preview = true,
+				groundY = 0,
+			})
+			for _, item in auraSprites do
+				item.Visible = false
 			end
-		end
-		for _, mark in fx.marks do
-			project(mark, mark.part.Position, mark.gui.Size.X.Scale)
-		end
-		for source, item in mirrors do
-			if not source.gui.Parent then
-				item:Destroy()
-				mirrors[source] = nil
+			for _, s in PetAura.previewSprites(aura, elapsed) do
+				local view = cam.CFrame:PointToObjectSpace(s.position)
+				if view.Z < -0.1 then
+					local scale = 1 / (2 * math.tan(math.rad(cam.FieldOfView * 0.5)) * -view.Z)
+					local aspect = viewport.AbsoluteSize.Y / math.max(1, viewport.AbsoluteSize.X)
+					local item = auraSprites[s.key]
+					if not item then
+						item = sprite(panel, "AuraPreviewLayer", s.texture)
+						item.ImageRectSize = Vector2.new(128, 128)
+						auraSprites[s.key] = item
+					end
+					item.Image = s.texture
+					item.ImageColor3 = s.color
+					item.ImageTransparency = s.transparency
+					item.ImageRectOffset = Vector2.new(s.frame % 8 * 128, math.floor(s.frame / 8) * 128)
+					item.Position = UDim2.fromScale(0.5 + view.X * scale * aspect, 0.5 - view.Y * scale)
+					item.Size = UDim2.fromScale(s.size * scale * aspect, s.size * scale * (if s.flat then 0.35 else 1))
+					item.ZIndex = if s.z < 0 then 3 else 5
+					item.Visible = true
+				end
 			end
 		end
 	end
 	return update, function()
-		for _, item in mirrors do
+		for _, item in auraSprites do
 			item:Destroy()
 		end
+		PetAura.destroy(aura)
 		world:Destroy()
 		cam:Destroy()
 	end
@@ -122,69 +105,18 @@ local function printed(panel, style)
 	local actor = sprite(panel, "IllustratedPose", style.print)
 	actor.ZIndex = 3
 	actor.ImageRectSize = Vector2.new(192, 240)
-	local idle, marks = {}, {}
-	local previous, lastTime = -1, -1
-	local function update(_t, progress, moving, _dt, elapsed)
+	local function update(_t, progress, moving)
 		local aspect = panel.AbsoluteSize.Y / math.max(panel.AbsoluteSize.X, 1)
 		local w, h = 0.68 * aspect, 0.85
 		local f = if moving then math.floor(progress * 32) % 16 else 0
-		local pose = style.poses[f + 1]
 		local x = 0.38 + 0.24 * progress
 		local y = 0.53 - 0.025 * math.abs(math.sin(progress * 4 * math.pi))
 		actor.Position, actor.Size = UDim2.fromScale(x, y), UDim2.fromScale(w, h)
 		actor.ImageRectOffset = Vector2.new(f % 4 * 192, math.floor(f / 4) * 240)
-		local function posed(pt)
-			return UDim2.fromScale(x + (pt.X - 0.5) * w, y + (pt.Y - 0.5) * h)
-		end
-		local reduced = Settings.Quality() == 1
-		local frame = if reduced then 4 else math.floor((elapsed % 4) * 4)
-		local function paint(item, isWake, n)
-			item.ImageRectSize = Vector2.new(128, 128)
-			item.ImageRectOffset =
-				Vector2.new((if isWake then 512 else 0) + n % 4 * 128, style.row + math.floor(n / 4) * 128)
-		end
-		for i, pt in pose.idle do
-			if not idle[i] then
-				idle[i] = sprite(panel, "PrintedAura", style.sheet)
-			end
-			local item = idle[i]
-			item.Position, item.Size = posed(pt), UDim2.fromScale(0.24 * aspect, 0.24)
-			paint(item, false, frame)
-		end
-		if moving and progress > previous and elapsed - lastTime > (if reduced then 0.15 else 0.085) then
-			lastTime = elapsed
-			for _, pt in pose.wake do
-				local item = sprite(panel, "PrintedWake", style.sheet)
-				item.Position, item.Size = posed(pt), UDim2.fromScale(0.20 * aspect, 0.20)
-				item.ZIndex = 2
-				table.insert(marks, { image = item, born = elapsed, origin = progress })
-			end
-		end
-		for i = #marks, 1, -1 do
-			local m = marks[i]
-			local age = math.max(
-				(elapsed - m.born) / (style.band.life * (if reduced then 0.5 else 1)),
-				(progress - m.origin) / (if reduced then 0.15 else 0.3)
-			)
-			if age >= 1 or progress < previous then
-				m.image:Destroy()
-				table.remove(marks, i)
-			else
-				paint(m.image, true, math.clamp(math.floor(age * 16), 0, 15))
-				m.image.ImageTransparency = age
-			end
-		end
-		previous = progress
 	end
 	return update,
 		function()
 			actor:Destroy()
-			for _, item in idle do
-				item:Destroy()
-			end
-			for _, m in marks do
-				m.image:Destroy()
-			end
 		end
 end
 
@@ -199,7 +131,7 @@ return function(p)
 		if style.print then
 			update, cleanup = printed(stage.current, style)
 		else
-			update, cleanup = physical(stage.current, view.current, p.id, style)
+			update, cleanup = physical(stage.current, view.current, p.id)
 		end
 		if not update then
 			return

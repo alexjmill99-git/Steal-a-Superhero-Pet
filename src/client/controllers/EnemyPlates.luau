@@ -4,11 +4,7 @@
 --
 -- Contract: reference-analysis/build/phases/12-enemy-runtime-contract.md
 -- Plate anatomy and measurements: phases/10-enemy-ui-measurements.md · hierarchy: phases/09 §4
--- World UI rule (AGENTS.md, phases/03 "World UI distance and sizing"): every billboard here has a
--- stud-sized root (`UDim2.fromScale(studsW, studsH)`, zero pixel offsets), an explicit finite
--- `MaxDistance`, `AlwaysOnTop = false`, `LightInfluence = 0` and no distance compensation. Children
--- are proportional rectangles with TextScaled text; outlines use TextStroke, which scales with
--- the glyph. Pooled transients re-apply size and cutoff every time they are acquired.
+-- WorldUI converts layout units to fixed pixels and measures range from the actor body.
 
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
@@ -22,6 +18,7 @@ local Starters = require(ReplicatedStorage.Shared.Pets.Starters)
 local VfxPlayer = require(script.Parent.VfxPlayer)
 local feedback = script.Parent.Parent:WaitForChild("feedback")
 local Settings = require(feedback:WaitForChild("Settings"))
+local Sound = require(feedback:WaitForChild("Sound"))
 local World = require(feedback:WaitForChild("World")) -- ring shells and ground probe for the guardian K.O.
 
 local player = Players.LocalPlayer
@@ -46,6 +43,9 @@ local FILL_GREEN = hex("55D578")
 local FILL_YELLOW = hex("F5C451")
 local FILL_RED = hex("EA596F")
 local CRIT_ORANGE = hex("FF9A2E")
+local HIT_GOLD = hex("FFDA82")
+-- Alternate sides before reusing the centre so consecutive hits remain legible.
+local HIT_LANES = { 0, -1, 1 }
 local KO_RED_ORANGE = hex("FF5C33") -- catalog F3: red-orange italic "K.O.!"
 local PARCHMENT = hex("F3E5C9") -- build/03 parchment (guardian K.O. shock ring)
 local BOSS_KO_SCALE_HEIGHT = 8.5 -- guardian height the BossKOFlash template is tuned to
@@ -399,7 +399,8 @@ local function spawnNumber(kind, position, text, w, h, color, maxDistance, life,
 	local entry = acquire()
 	entry.kind, entry.text = kind, (text:gsub("<[^>]+>", ""))
 	entry.start = os.clock()
-	entry.life, entry.rise, entry.w, entry.h = life, rise, w, h
+	entry.calm = Settings.Reduced()
+	entry.life, entry.rise, entry.w, entry.h = life, if entry.calm then rise * 0.35 else rise, w, h
 	entry.part.Position = position
 	entry.gui.Size = UDim2.fromScale(w, h)
 	entry.gui.SizeOffset = Vector2.zero
@@ -425,7 +426,7 @@ local function updatePool(clock)
 				entry.gui.Enabled = false
 			else
 				-- Pop 0.6 → 1.15 → 1 in 0.16 of life, ease upward, fade over the last 40%.
-				local pop = if t < 0.08
+				local pop = if entry.calm then 1 elseif t < 0.08
 					then 0.6 + 0.55 * (t / 0.08)
 					elseif t < 0.16 then 1.15 - 0.15 * ((t - 0.08) / 0.08)
 					else 1
@@ -575,8 +576,7 @@ local function buildPresentation(record)
 
 	-- Notice: separate stud-sized alert above the title, same cutoff as the plate.
 	local notice = billboard("Notice", w * NOTICE_W, w * NOTICE_H, cutoff, anchor, anchor)
-	notice.SizeOffset = Vector2.new(0, 0.5)
-	notice.StudsOffset = Vector3.new(0, boardH + w * NOTICE_GAP, 0)
+	notice.SizeOffset = Vector2.new(0, 0.5 + (boardH + w * NOTICE_GAP) / (w * NOTICE_H))
 	notice.Enabled = false
 	label("Mark", notice, {
 		Size = UDim2.fromScale(1, 1),
@@ -590,8 +590,7 @@ local function buildPresentation(record)
 	-- HitTally: left edge 0.04 W beyond the track's right end, centred on the track.
 	local tallyW, tallyH = w * TALLY_W, w * TALLY_H
 	local tally = billboard("HitTally", tallyW, tallyH, transientCutoff(record), anchor, anchor)
-	tally.SizeOffset = Vector2.new(0.5, 0)
-	tally.StudsOffset = Vector3.new(w / 2 + w * TALLY_GAP, h / 2, 0)
+	tally.SizeOffset = Vector2.new(0.5 + (w / 2 + w * TALLY_GAP) / tallyW, h / (2 * tallyH))
 	tally.Enabled = false
 	record.tallyCountLabel = label("Count", tally, {
 		Position = UDim2.fromScale(0, 0),
@@ -739,6 +738,56 @@ local function showRespawn(id, generation, respawnAt, model)
 	}
 end
 
+-- Lifecycle sounds follow replicated events, not presentation rebuilds or debug HP previews.
+local function nearby(cue, point, guardian, limit, pitch)
+	local far = limit or (if guardian then 170 else 110)
+	local character = player.Character
+	if not character or (character:GetPivot().Position - point).Magnitude > far then
+		return
+	end
+	Sound.Play(cue, {
+		origin = point, pitch = pitch, volume = if guardian then 1.25 else 1,
+		rollOffMin = if guardian then 16 else 10, rollOffMax = far,
+	})
+end
+
+local function actorAudio(record, cue, limit, pitch)
+	nearby(cue, record.model:GetPivot().Position, record.guardian, limit, pitch)
+end
+
+local function healthAudio(record)
+	local hp = record.model:GetAttribute("EnemyHP")
+	local previous = record.audioHP
+	record.audioHP = hp
+	if not previous or not hp or hp >= previous or hp <= 0 or record.defeated then return end
+	actorAudio(record, "EnemyHurt")
+	local maximum = record.model:GetAttribute("EnemyMaxHP")
+	if record.guardian and maximum and maximum > 0 and math.ceil(hp * 3 / maximum) < math.ceil(previous * 3 / maximum) then
+		actorAudio(record, "GuardianPhase")
+	end
+end
+
+local function chaseAudio(record, clock)
+	local position = record.model:GetPivot().Position
+	local last = record.stepPosition
+	record.stepPosition = position
+	local dt = clock - (record.stepAt or clock)
+	record.stepAt = clock
+	if not last or dt <= 0 then return end
+	local delta = position - last
+	local distance = Vector3.new(delta.X, 0, delta.Z).Magnitude
+	local speed = distance / dt
+	if speed < 1 or speed >= 150 then return end
+	-- Use the EnemyAnimator stride and count a footfall for each half cycle.
+	local scale = record.stepScale
+	local halfStride = 2.1 * scale * (1 + math.max(0, speed / scale - 12) / 18)
+	record.stepPhase = (record.stepPhase or 0) + distance / halfStride
+	if record.stepPhase >= 1 then
+		record.stepPhase %= 1
+		nearby("EnemyStep", position, record.guardian, 40)
+	end
+end
+
 local function updateRespawns(serverNow)
 	for id, plate in respawns do
 		local remaining = plate.respawnAt - serverNow
@@ -756,6 +805,10 @@ local function updateRespawns(serverNow)
 			hideRespawn(id)
 		else
 			local seconds = math.max(0, math.ceil(remaining))
+			if seconds >= 1 and seconds <= 5 and plate.soundSecond ~= seconds then
+				plate.soundSecond = seconds
+				nearby("RespawnPlateTick", plate.part.Position, true, 20)
+			end
 			-- F7: "Respawns in M:SS" in white italic.
 			plate.timer.Text = ("<i>Respawns in %d:%02d</i>"):format(seconds // 60, seconds % 60)
 			plate.track.set(math.clamp(remaining / plate.duration, 0, 1), GUARDIAN_NAME)
@@ -807,6 +860,10 @@ local function rebuild(record)
 	record.guardian = model:GetAttribute("EnemyGuardian") == true
 		or (record.template and record.template.guardian) == true
 	record.preview = nil
+	record.audioHP = model:GetAttribute("EnemyHP")
+	record.stepPosition, record.stepPhase = nil, 0
+	record.stepScale = math.max(0.1, tonumber(model:GetAttribute("EnemyRigScale")) or model:GetScale())
+	record.lastStagger = nil
 	byId[record.id] = record
 	buildPresentation(record)
 	if record.guardian then
@@ -832,15 +889,27 @@ local function onAttribute(record, name)
 		return
 	end
 	if name == "EnemyGeneration" or name == "EnemyId" then
-		local oldId = record.id
+		local oldId, life = record.id, record.generation
 		rebuild(record)
+		if oldId == record.id and record.generation > life and not record.guardian then
+			actorAudio(record, "EnemyRespawn")
+		end
 		if oldId ~= record.id and byId[oldId] == record then
 			byId[oldId] = nil
 		end
 	elseif PLATE_ATTRIBUTES[name] then
 		buildPresentation(record)
 		refreshDefeat(record)
+	elseif name == "EnemyStaggerAt" and record.guardian then
+		local at = record.model:GetAttribute(name)
+		if at and at - (record.lastStagger or -math.huge) >= 8 then
+			record.lastStagger = at
+			actorAudio(record, "GuardianStagger")
+		end
 	elseif name == "EnemyHP" or name == "EnemyMaxHP" then
+		if name == "EnemyHP" then
+			healthAudio(record)
+		end
 		record.preview = nil
 		bindHealth(record)
 	elseif name == "EnemyDisplayName" or name == "EnemyLevel" then
@@ -950,7 +1019,15 @@ local function updateNotice(record, serverNow)
 			state == "Notice"
 			or (record.guardian and state == "Windup" and serverNow - stateAt < GUARDIAN_NOTICE_WINDUP)
 		)
+	if state == "Chase" and not record.defeated then
+		chaseAudio(record, os.clock())
+	else
+		record.stepPosition = nil
+	end
 	if show and not record.noticeShown then
+		if record.guardian and state == "Notice" and serverNow - stateAt <= Roster.NOTICE_TIME then
+			actorAudio(record, "GuardianRoar", nil, 0.8)
+		end
 		record.noticeAt = os.clock()
 	end
 	record.noticeShown = show
@@ -1001,6 +1078,55 @@ local function updateShakes(clock)
 	end
 end
 
+-- Reserve screen space from the bottom upwards. Zoom changes the projected
+-- anchor positions, never the dimensions or the set of eligible actors.
+local visiblePlates = {}
+local function separatePlates()
+	local camera = Workspace.CurrentCamera
+	if not camera then
+		return
+	end
+	table.clear(visiblePlates)
+	for _, record in records do
+		local plate = record.plate
+		if plate and plate.Enabled and not plate.PlayerToHideFrom and record.anchor.Parent then
+			local point, visible = camera:WorldToViewportPoint(record.anchor.WorldPosition)
+			if visible and plate.AbsoluteSize.Y > 0 then
+				record.screenPoint = point
+				table.insert(visiblePlates, record)
+			end
+		end
+	end
+	table.sort(visiblePlates, function(a, b)
+		if a.screenPoint.Y == b.screenPoint.Y then
+			return tostring(a.id) < tostring(b.id)
+		end
+		return a.screenPoint.Y > b.screenPoint.Y
+	end)
+	for index, record in visiblePlates do
+		local point, bounds = record.screenPoint, record.plate.AbsoluteSize
+		local bottom = point.Y
+		for previous = 1, index - 1 do
+			local other = visiblePlates[previous]
+			if math.abs(point.X - other.screenPoint.X) < (bounds.X + other.plate.AbsoluteSize.X) / 2 then
+				bottom = math.min(bottom, other.top - 3)
+			end
+		end
+		local lift = math.max(0, point.Y - math.max(bounds.Y, bottom))
+		record.top = point.Y - lift - bounds.Y
+		record.plate.SizeOffset = Vector2.new(0, 0.5 + lift / bounds.Y)
+		if record.notice.Enabled then
+			local gap = bounds.Y * record.width * NOTICE_GAP / record.boardHeight
+			record.notice.SizeOffset = Vector2.new(0, 0.5 + (bounds.Y + gap + lift) / math.max(1, record.notice.AbsoluteSize.Y))
+			record.top -= gap + record.notice.AbsoluteSize.Y
+		end
+		if record.tally.Enabled then
+			record.tally.SizeOffset = Vector2.new(record.tally.SizeOffset.X,
+				record.height / (2 * record.width * TALLY_H) + lift / math.max(1, record.tally.AbsoluteSize.Y))
+		end
+	end
+end
+
 local function step()
 	local clock, serverNow = os.clock(), now()
 	if next(shakes) then
@@ -1012,6 +1138,7 @@ local function step()
 			clearTally(record)
 		end
 	end
+	separatePlates()
 	updateRespawns(serverNow)
 	updatePool(clock)
 	updateFlashes(clock)
@@ -1076,7 +1203,7 @@ local function onCastResolved(payload)
 			-- so this owner-only duplicate stays off unless SHOW_OWN_HIT_NUMBERS is set.
 			local starter = Starters.ByAction[payload.action]
 			if (SHOW_OWN_HIT_NUMBERS or (starter and starter.Id ~= "S02")) and anchor and anchor.Parent then
-				local jitter = cameraRight() * ((math.random() - 0.5) * 0.5 * w)
+				local jitter = cameraRight() * HIT_LANES[(record.hitIndex - 1) % 3 + 1] * 0.38 * w
 				local stack = (record.hitIndex % 3) * 0.1 * w
 				local origin = anchor.WorldPosition + Vector3.new(0, record.boardHeight + 0.1 * w + stack, 0) + jitter
 				local scale = if target.crit then 1.4 else 1
@@ -1086,7 +1213,7 @@ local function onCastResolved(payload)
 					short(damage),
 					w * 0.8 * scale,
 					w * 0.2 * scale,
-					if target.crit then CRIT_ORANGE else WHITE,
+					if target.crit then CRIT_ORANGE else HIT_GOLD,
 					transientCutoff(record),
 					0.8,
 					w * 0.3
@@ -1140,7 +1267,7 @@ local function onImpact(payload)
 		local damage = tonumber(hit.damage) or 0
 		if hit.userId == player.UserId and damage > 0 then
 			avatarHits += 1
-			local jitter = cameraRight() * ((math.random() - 0.5) * 1.2)
+			local jitter = cameraRight() * HIT_LANES[(avatarHits - 1) % 3 + 1] * 0.92
 			local origin = head.Position + Vector3.new(0, 1.3 + (avatarHits % 3) * 0.3, 0) + jitter
 			spawnNumber("Avatar", origin, "-" .. short(damage), 3.2, 0.8, RUST_TEXT, AVATAR_DAMAGE_CUTOFF, 0.9, 1.1)
 			flashCharacter(character)
@@ -1201,6 +1328,14 @@ local function onEnemyDefeated(payload)
 	end
 	local record = byId[payload.enemyId]
 	if record and record.generation == payload.generation then
+		if record.audioKO ~= record.generation then
+			record.audioKO = record.generation
+			actorAudio(record, "EnemyKO")
+			if record.guardian then
+				-- GuardianDefeat already includes its half-second lead into the jingle.
+				actorAudio(record, "GuardianDefeat")
+			end
+		end
 		onDefeated(record)
 	end
 	if payload.guardian then
@@ -1216,9 +1351,6 @@ function EnemyPlates.Init() end
 -- Ability overhaul (package 5): shake one enemy's plate (studs, seconds). No-op unless
 -- ReplicatedStorage.AbilityOverhaul is true.
 function EnemyPlates.Shake(enemyId, amplitude, duration)
-	if ReplicatedStorage:GetAttribute("AbilityOverhaul") ~= true then
-		return false
-	end
 	local record = byId[enemyId]
 	if not record or not record.plate then
 		return false
@@ -1228,6 +1360,14 @@ function EnemyPlates.Shake(enemyId, amplitude, duration)
 end
 
 function EnemyPlates.Start()
+	game:GetService("ProximityPromptService").PromptTriggered:Connect(function(prompt, who)
+		local anchor = prompt.Parent
+		local actors = Workspace:FindFirstChild("EnemyActors")
+		if who == player and actors and anchor and anchor:IsA("BasePart") and anchor.Name == "ChallengeAnchor"
+			and anchor:IsDescendantOf(actors) and prompt.ActionText == "Challenge" then
+			nearby("GuardianChallenge", anchor.Position, true)
+		end
+	end)
 	for _, model in CollectionService:GetTagged(TAG) do
 		addModel(model)
 	end

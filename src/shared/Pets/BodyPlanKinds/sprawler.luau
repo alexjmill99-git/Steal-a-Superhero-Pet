@@ -88,6 +88,56 @@ local function sprawler(p, state, input, add)
 		tip = w
 	end
 
+	-- Gill fans and jaw (claude-batch-b03-sprawler-1129, S16 Verdigris). Optional region bones
+	-- GillL/GillR and Jaw, driven only when the profile has `sprawl.gill` / `sprawl.jaw`.
+	-- Idle: the two fans lift one after the other (right lags left by `stagger` of a period) and
+	-- tuck back on the exhale. Travel: they sweep back and flutter behind the pelvis wave. Turn:
+	-- the inside fan tilts up so its blades clear the forefoot reaching forward. The blades point
+	-- back from a root at the front, so pitch < 0 lifts their tips (roll < 0 on L helps lift) and
+	-- yaw > 0 folds an L fan in. Jaw pitch < 0 opens the mouth.
+	local gill = g.gill
+	if gill and gill.branches then
+		-- Branched external gills (claude-batch-stuck4-1210-s46, S46 Mendgill): three bones per cheek, listed in
+		-- `branches` with `spread` (-1 upper, 0 middle, 1 lower). Idle: the fan opens and closes, the branches ripple
+		-- one after the other and the cheeks run half a stagger apart. Travel: they sweep back and flutter. Turn: the
+		-- inside fan flares toward the new heading. For an L branch roll < 0 lifts a sideways stalk and yaw > 0 folds it back.
+		local period = gill.period_s or 3.2
+		for _, side in { "L", "R" } do
+			local m = if side == "L" then 1 else -1
+			local base = now * tau / period - (if side == "L" then 0 else (gill.stagger or 0.2) * tau)
+			local inside = math.max(0, turn * m)
+			for i, branch in gill.branches do
+				local wave = math.sin(base - (i - 1) * (gill.branch_lag_rad or 0.9))
+				local open = (0.5 + 0.5 * math.sin(base)) * (1 - f)
+				local flutter = math.sin(state.phase - (gill.travel_lag_rad or 1.1) - (i - 1) * 0.8 - (if side == "L" then 0 else math.pi))
+				local roll = branch.spread * (gill.idle_splay_deg or 8) * open + (gill.idle_wave_deg or 4) * wave * (1 - f)
+				local yaw = -(gill.idle_flare_deg or 6) * open
+					+ ((gill.travel_sweep_deg or 12) + (gill.travel_flutter_deg or 6) * flutter) * amp
+					- (gill.turn_flare_deg or 12) * inside
+				local pitch = (gill.travel_flutter_deg or 6) * 0.5 * flutter * amp
+				add(branch.bone .. side, CFrame.Angles(rad(pitch), rad(m * yaw), rad(m * roll)))
+			end
+		end
+	elseif gill then
+		local period = gill.period_s or 3.2
+		for _, side in { "L", "R" } do
+			local m = if side == "L" then 1 else -1
+			local at = now * tau / period - (if side == "L" then 0 else (gill.stagger or 0.3) * tau)
+			local rise = math.max(0, math.sin(at)) * (1 - f)
+			local exhale = math.max(0, -listen) * (1 - f)
+			local flutter = math.sin(state.phase - (gill.travel_lag_rad or 1.1) * 1 + (if side == "L" then 0 else math.pi))
+			local lift = -(gill.idle_lift_deg or 10) * rise - (gill.turn_lift_deg or 14) * math.max(0, turn * m)
+			local fold = (gill.idle_tuck_deg or 8) * exhale
+				+ ((gill.travel_sweep_deg or 10) + (gill.travel_flutter_deg or 6) * flutter) * amp
+			add("Gill" .. side, CFrame.Angles(rad(lift), rad(m * fold), rad(m * lift * 0.5)))
+		end
+	end
+	local jaw = g.jaw
+	if jaw then
+		local open = (jaw.idle_open_deg or 4) * math.max(0, listen) * (1 - f) + (jaw.travel_open_deg or 2) * math.abs(s) * amp
+		add("Jaw", CFrame.Angles(rad(-open), 0, 0))
+	end
+
 	finish(p, add, {
 		listen = listen * plant,
 		step = s,

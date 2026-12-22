@@ -59,7 +59,7 @@ local azure = printStyle("BEECFF", "183555", "57BBFA", "EDFFFF")
 local jade = printStyle("D4FFBB", "0C3E36", "74DD85", "ECFFF4")
 local prism = printStyle("FDE7B4", "5A365D", "54DDD7", "ECA8FF")
 local byId = {
-	F01 = goldInk,
+	F01 = gold,
 	P01 = prism,
 	P02 = goldInk,
 	L01 = gold,
@@ -267,7 +267,10 @@ return function(p)
 			foil.Offset = Vector2.new(-1.08 + sheenT * 2.16, 0)
 			local target = if hover then pointer * 3.5 else 0
 			lean = if reduced then 0 else lean + (target - lean) * (1 - math.exp(-13 * dt))
-			plate.Rotation = lean
+			-- Float the print inside its fixed button. The percentage stays on the button.
+			local drift = if reduced or p.h < 78 then 0 else math.sin(now * 1.95 + seed * math.pi * 2)
+			plate.Position = UDim2.new(0.5, 0, 0.5, drift * (if featured then 3.5 else 2.25))
+			plate.Rotation = lean + drift * (if featured then 2.2 else 1.15)
 			if sparkle then
 				local light = if reduced then 0.21 else (math.max(0, 1 - math.abs(sheenT - 0.8) * 5))
 				sparkle.ImageTransparency = 1 - light * 0.88

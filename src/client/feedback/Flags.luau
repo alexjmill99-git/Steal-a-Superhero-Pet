@@ -15,10 +15,10 @@ local Flags = {}
 local isStudio = RunService:IsStudio()
 local defaults: { [string]: boolean } = {}
 for _, name in Contract.Flags do
-	defaults[name] = false
+	defaults[name] = true
 end
 for _, name in Contract.Options do
-	defaults[name] = false
+	defaults[name] = true
 end
 
 local changed = Instance.new("BindableEvent")

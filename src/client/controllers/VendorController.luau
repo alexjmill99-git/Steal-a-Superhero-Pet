@@ -11,6 +11,11 @@ local RunService = game:GetService("RunService")
 
 local GearFx = require(script.Parent.GearFx)
 local Roles = require(script.Parent.PetRoleController)
+local Progression = require(game.ReplicatedStorage.Shared.Progression)
+local VfxPlayer = require(script.Parent.VfxPlayer)
+local VfxTemplates = require(script.Parent.Parent.feedback.VfxTemplates)
+local Settings = require(script.Parent.Parent.feedback.Settings)
+local Sound = require(script.Parent.Parent.feedback.Sound)
 
 local VendorController = {}
 local player = Players.LocalPlayer
@@ -21,8 +26,94 @@ local RING_HEIGHT = 8 -- proposal: feet within 8 studs above the ring count as s
 
 -- ── Counters ────────────────────────────────────────────────────────────────────────────────────
 
-type Counter = { ring: BasePart, route: string, inside: boolean, prompt: ProximityPrompt }
+type Counter = {
+	ring: BasePart,
+	route: string,
+	inside: boolean,
+	prompt: ProximityPrompt,
+	stock: TextLabel?,
+	loop: any,
+	quality: number?,
+}
 local counters: { [Instance]: Counter } = {}
+
+local function stopRing(counter: Counter)
+	if counter.loop then
+		VfxTemplates.SetLooping(counter.loop, false)
+		counter.loop:Stop()
+		counter.loop = nil
+	end
+end
+
+local function showRing(counter: Counter, root: BasePart)
+	local ring = counter.ring
+	local quality = Settings.Quality()
+	if (root.Position - ring.Position).Magnitude > 55 then
+		stopRing(counter)
+		return
+	end
+	if counter.loop and counter.quality == quality then
+		return
+	end
+	stopRing(counter)
+	local handle = VfxPlayer.Play("FB_World_VendorRing", CFrame.new(ring.Position + Vector3.yAxis * 0.15), {
+		manual = true,
+		quality = quality,
+		scale = math.max(ring.Size.X, ring.Size.Z) / 7,
+	})
+	if handle then
+		for _, emitter in handle:Model():GetDescendants() do
+			if emitter:IsA("ParticleEmitter") then
+				emitter.Color = ColorSequence.new(ring.Color)
+			end
+		end
+		VfxTemplates.SetLooping(handle, true, quality)
+		counter.loop, counter.quality = handle, quality
+	end
+end
+
+local function stockSign(anchor: BasePart): TextLabel
+	local sign = Instance.new("BillboardGui")
+	sign.Name = "SupplyStock"
+	sign.Size = UDim2.fromScale(7.5, 1.25)
+	-- Hang the stock strip between the keeper's hair and the awning.
+	sign.StudsOffsetWorldSpace = Vector3.new(0, anchor.Size.Y * 0.5 + 4.42, 0)
+	sign.MaxDistance = 55
+	sign.AlwaysOnTop = false
+	sign.Adornee = anchor
+	local label = Instance.new("TextLabel")
+	label.Name = "Availability"
+	label.Size = UDim2.fromScale(1, 1)
+	label.BackgroundColor3 = Color3.fromRGB(41, 24, 61)
+	label.BackgroundTransparency = 0.1
+	label.Font = Enum.Font.GothamBlack
+	label.TextScaled = true
+	label.TextColor3 = Color3.fromRGB(255, 215, 100)
+	label.TextStrokeTransparency = 0.25
+	label.Text = ""
+	label.Visible = false
+	label.Parent = sign
+	sign.Parent = anchor
+	return label
+end
+
+local function updateStock(label: TextLabel)
+	local view = Roles.Snapshot()
+	if not view.ready then
+		return
+	end
+	local remaining, total = 0, 0
+	local now = math.floor(workspace:GetServerTimeNow())
+	for _, tonic in Progression.Potions do
+		remaining += Progression.PotionStock(view.potions, tonic.id, now)
+		total += tonic.stock
+	end
+	local message = if remaining == 0 then "Sold out!" else ("LIMITED! %d/%d LEFT"):format(remaining, total)
+	if label.Text ~= message then
+		label.Text = message
+	end
+	label.Visible = true
+end
 
 local function bindCounter(model: Instance)
 	local route = COUNTERS[model.Name]
@@ -40,11 +131,19 @@ local function bindCounter(model: Instance)
 		Roles.Open(route)
 	end)
 	local hull = model:FindFirstChild("CounterHull")
-	prompt.Parent = if hull and hull:IsA("BasePart") then hull else ring
-	counters[model] = { ring = ring, route = route, inside = false, prompt = prompt }
+	local anchor = if hull and hull:IsA("BasePart") then hull else ring
+	prompt.Parent = anchor
+	local stock = if route == "Potions" then stockSign(anchor) else nil
+	local counter: Counter =
+		{ ring = ring, route = route, inside = false, prompt = prompt, stock = stock, loop = nil, quality = nil }
+	counters[model] = counter
 	model.AncestryChanged:Connect(function()
 		if not model:IsDescendantOf(workspace) then
 			prompt:Destroy()
+			stopRing(counter)
+			if stock and stock.Parent then
+				stock.Parent:Destroy()
+			end
 			counters[model] = nil
 		end
 	end)
@@ -72,11 +171,19 @@ local function stepCounters()
 	local root = character and character:FindFirstChild("HumanoidRootPart")
 	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
 	if not root or not root:IsA("BasePart") or not humanoid or humanoid.Health <= 0 then
+		for _, counter in counters do
+			stopRing(counter)
+		end
 		return
 	end
 	for _, counter in counters do
+		showRing(counter, root)
+		if counter.stock then
+			updateStock(counter.stock)
+		end
 		local inside = standingOn(counter.ring, root)
-		if inside and not counter.inside and Roles.Snapshot().ready then
+		if inside and not counter.inside and Roles.Snapshot().ready and game:GetService("ProximityPromptService").Enabled then
+			Sound.Play("VendorEnter", { origin = counter.ring.Position })
 			Roles.Open(counter.route)
 		end
 		counter.inside = inside

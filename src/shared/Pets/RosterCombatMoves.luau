@@ -89,11 +89,11 @@ return {
 		Power = "Radar sense and acrobatics",
 		Priority = 6,
 		Moves = {
-			fan("ForkFlick", "Fork flick", 18, 0.10, 0.58, 1.02),
-			beat(disc("TremoloBurst", "Tremolo burst", 16, 34, 0.31, 18, 1.18), { 0, 0.24, 0.58 }, 0.32),
-			beat(disc("SilentInterval", "Silent interval", 14, 25, 0.23, 7, 1.9), { 0 }, 0.51),
-			lane("Countertone", "Countertone", 18, 36, 0.30, 11, 2.15, { sweep("forward", 0.57, 0.15) }),
-			beat(disc("StandingChoir", "Standing choir", 20, 34, 0.40, 30, 2.3), { 0, 0.47 }, 0.56),
+			fan("ForkFlick", "Ear flick", 18, 0.10, 0.58, 1.02),
+			beat(disc("TremoloBurst", "Blind fury", 16, 34, 0.31, 18, 1.18), { 0, 0.24, 0.58 }, 0.32),
+			beat(disc("SilentInterval", "Ricochet baton", 14, 25, 0.23, 7, 1.9), { 0 }, 0.51),
+			lane("Countertone", "Sound map", 18, 36, 0.30, 11, 2.15, { sweep("forward", 0.57, 0.15) }),
+			beat(disc("StandingChoir", "World on fire", 20, 34, 0.40, 30, 2.3), { 0, 0.47 }, 0.56),
 		},
 	},
 	S07 = {
@@ -161,11 +161,11 @@ return {
 		Power = "Thrown shield",
 		Priority = 3,
 		Moves = {
-			fan("KeelShove", "Keel shove", 18, 0.14, 0.59, 1.04),
-			beat(disc("Bowbreaker", "Bowbreaker", 17, 28, 0.39, 20, 3.65), { 0 }, 0.41),
-			lane("BilgeSurge", "Bilge surge", 16, 32, 0.21, 8.5, 1.95, { sweep("reverse", 0.49, 0.36) }),
-			lane("HullRoll", "Hull roll", 20, 40, 0.32, 12, 2.3, { sweep("lateral", 0.53, 0.18) }),
-			beat(disc("DryDock", "Dry dock", 21, 31, 0.44, 30, 4.7), { 0 }, 0.70),
+			fan("KeelShove", "Shell bash", 18, 0.14, 0.59, 1.04),
+			beat(disc("Bowbreaker", "Ricochet throw", 17, 28, 0.39, 20, 3.65), { 0 }, 0.41),
+			lane("BilgeSurge", "Shell slide", 16, 32, 0.21, 8.5, 1.95, { sweep("reverse", 0.49, 0.36) }),
+			lane("HullRoll", "Hold the line", 20, 40, 0.32, 12, 2.3, { sweep("lateral", 0.53, 0.18) }),
+			beat(disc("DryDock", "Shell game", 21, 31, 0.44, 30, 4.7), { 0 }, 0.70),
 		},
 	},
 	S13 = {

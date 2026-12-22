@@ -1,0 +1,155 @@
+return {
+	kind = "serpent",
+	note = "S51 Crownfang Indian cobra motion profile: upright swaying hood, hypnotic head tracking, compact ground coil wave and lunging fang strikes.",
+	lead_joint = "Head",
+	cycle = {
+		idle_s = 2.4,
+		travel_s = 0.95,
+	},
+	wave = {
+		chain = { "Spine1", "Spine2", "Spine3", "Spine4", "TailBase", "TailTip" },
+		idle_amp_deg = 4,
+		travel_amp_deg = 12,
+		lag = 0.85,
+		taper = 0.45,
+		pitch_deg = 2.5,
+		body_sway_deg = 5,
+		head_stab = 0.85,
+		head_listen_deg = 4,
+		cast_calm = 0.75,
+		turn_tc_s = 0.08,
+		turn_tc_step_s = 0.06,
+	},
+	turn = {
+		style = "hood weave",
+		full_rate = 2.6,
+		lean_deg = 8,
+		head_lead_deg = 16,
+		body_bend_deg = 10,
+	},
+	idle_accent = {
+		name = "royal hood sway",
+		period_s = 5.6,
+		delay_s = 1.8,
+		duration_s = 1.6,
+		pose = {
+			Body = { 4, 10, -4 },
+			Head = { -4, -12, 4 },
+			Spine1 = { 0, 8, 0 },
+		},
+	},
+	recovery = {
+		body_drop = 0.06,
+		breath_amp = 0.028,
+		breath_period_s = 2.9,
+		pose = {
+			Body = { -6, 0, 0 },
+			Head = { -10, 6, 0 },
+			Spine1 = { 0, -10, 0 },
+			Spine2 = { 0, -10, 0 },
+		},
+	},
+	casts = {
+		S51FangSpark = {
+			slot = 1,
+			lead = "Head",
+			socket = "CastOrigin",
+			timing = {
+				clock = "server",
+				note = "M1 Swaying strike: rear hood back and coil, then snap head forward in fang lunge",
+			},
+			windup = {
+				Body = { 10, -8, 0 },
+				Head = { 10, 8, 0 },
+				Spine1 = { 0, -10, 0 },
+			},
+			follow = {
+				Body = { -12, 10, 0 },
+				Head = { -14, -8, 0 },
+				Spine1 = { 0, 12, 0 },
+			},
+		},
+		S51CrownCircuit = {
+			slot = 2,
+			lead = "Head",
+			socket = "CastOrigin",
+			timing = {
+				clock = "server",
+				note = "E Look into my eyes: rise tall and flare hood wide, then lock gaze forward",
+			},
+			windup = {
+				Body = { 12, 0, 6 },
+				Head = { 8, -10, -4 },
+				Spine1 = { 0, 10, 0 },
+			},
+			follow = {
+				Body = { -8, 0, -6 },
+				Head = { -10, 12, 4 },
+				Spine1 = { 0, -10, 0 },
+			},
+		},
+		S51CoilCapacitor = {
+			slot = 3,
+			lead = "Body",
+			socket = "CastOrigin",
+			timing = {
+				clock = "server",
+				note = "F Sleep: tighten coil low then release hypnotic wave forward",
+			},
+			windup = {
+				Body = { -10, 12, 0 },
+				Head = { 8, -8, 0 },
+				Spine1 = { 0, -12, 0 },
+				Spine2 = { 0, -10, 0 },
+			},
+			follow = {
+				Body = { 10, -12, 0 },
+				Head = { -10, 8, 0 },
+				Spine1 = { 0, 12, 0 },
+				Spine2 = { 0, 10, 0 },
+			},
+		},
+		S51HoodShutter = {
+			slot = 4,
+			lead = "Head",
+			socket = "CastOrigin",
+			timing = {
+				clock = "server",
+				note = "R Puppet strings: weave hood side to side with sharp lateral snap",
+			},
+			windup = {
+				Body = { 6, -14, -6 },
+				Head = { 4, 12, 6 },
+				Spine1 = { 0, -12, 0 },
+			},
+			follow = {
+				Body = { -6, 14, 6 },
+				Head = { -6, -12, -6 },
+				Spine1 = { 0, 12, 0 },
+			},
+		},
+		S51CrownedInduction = {
+			slot = 5,
+			lead = "Body",
+			socket = "CastOrigin",
+			timing = {
+				clock = "server",
+				note = "Q All hail the king: full royal rear-up with flared hood, then commanding downward strike",
+			},
+			windup = {
+				Body = { 14, 0, 0 },
+				Head = { 12, 0, 0 },
+				Spine1 = { 0, -12, 0 },
+				Spine2 = { 0, 12, 0 },
+			},
+			follow = {
+				Body = { -14, 0, 0 },
+				Head = { -16, 0, 0 },
+				Spine1 = { 0, 14, 0 },
+				Spine2 = { 0, -14, 0 },
+			},
+		},
+	},
+	drives = { "Body", "Head", "Spine1", "Spine2", "Spine3", "Spine4", "TailBase", "TailTip", "FinL", "FinR" },
+	rig = "CrownfangRig",
+}

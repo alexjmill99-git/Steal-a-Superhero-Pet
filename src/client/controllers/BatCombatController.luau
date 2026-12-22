@@ -10,6 +10,8 @@ local Workspace = game:GetService("Workspace")
 local Starters = require(ReplicatedStorage.Shared.Pets.Starters)
 local Moves = require(ReplicatedStorage.Shared.BatMoves)
 local Targeting = require(ReplicatedStorage.Shared.BatTargeting)
+local AbilityKits = require(ReplicatedStorage.Shared.Pets.AbilityKits)
+local Sound = require(script.Parent.Parent.feedback.Sound)
 local player = Players.LocalPlayer
 local changed = Instance.new("BindableEvent")
 local predicted = Instance.new("BindableEvent")
@@ -151,6 +153,9 @@ function Controller.HitStop(duration, rate)
 	if GuiService.ReducedMotionEnabled then
 		return
 	end
+	if duration > 0 and os.clock() >= hitStopUntil then
+		Sound.Play("HitStop")
+	end
 	hitStopUntil = math.max(hitStopUntil, os.clock() + duration)
 	hitStopRate = rate
 end
@@ -176,7 +181,9 @@ function Controller.GetSharedLock()
 	return math.max(player:GetAttribute("BatSharedLock") or 0, sharedLock)
 end
 
-function Controller.Cast(slot)
+-- `hold` (optional): seconds the key was held before release, sent only for a migrated row with a `stretch` op
+-- (S14 Stretch). Every other cast leaves it nil, so its request is unchanged.
+function Controller.Cast(slot, hold)
 	local pet = Starters.Get(player:GetAttribute("BatKit"))
 	local move = pet.Moves[slot]
 	local token = player:GetAttribute("BatCombatSession")
@@ -217,6 +224,7 @@ function Controller.Cast(slot)
 		revision = player:GetAttribute("BatRevision") or 0,
 		lifeGeneration = player:GetAttribute("BatLifeGeneration"),
 		zoneGeneration = player:GetAttribute("BatZoneGeneration"),
+		hold = hold,
 	})
 	if legal then
 		predicted:Fire({
@@ -242,6 +250,78 @@ function Controller.Cast(slot)
 	return true
 end
 
+-- Hold-to-stretch (S14 Stretch, batch 2; owner decision pending). A manual E/F/R/Q whose migrated kit row carries a
+-- `stretch` op with from = "hold" starts a hold on press instead of casting, when the press would be legal now. It
+-- casts on release, or when the op's `hold` seconds run out, with `hold` = seconds held; the server clamps it. Losing
+-- focus or the character releases at once; a menu opening cancels. While a hold runs the local player carries the
+-- attribute StretchHold = "<slot>:<server start time>" so the species module can draw the stretch. Rows without the op
+-- cast on press exactly as before.
+local holds = {} -- [slot] = { input, started (os.clock), cap }
+
+local function manualKitId()
+	if RunService:IsStudio() then
+		local fixture = player:GetAttribute("AbilityFixtureKit")
+		if type(fixture) == "string" and fixture ~= "" then
+			return fixture
+		end
+	end
+	return player:GetAttribute("BatKit")
+end
+
+local function stretchCap(slot)
+	if slot == 1 or not AbilityKits.Enabled() then
+		return nil
+	end
+	local ok, kit = pcall(AbilityKits.Get, manualKitId())
+	local row = ok and kit and AbilityKits.Row(kit, slot)
+	for _, op in (row and row.hookOps) or {} do
+		if op.op == "stretch" and op.from ~= "target" then
+			return math.max(0.05, tonumber(op.hold) or 1)
+		end
+	end
+	return nil
+end
+
+local function publishHold()
+	local slot, record = next(holds)
+	player:SetAttribute("StretchHold", if record then string.format("%d:%.3f", slot, record.serverStart) else nil)
+end
+
+local function beginHold(slot, input)
+	if holds[slot] then
+		return true
+	end
+	local cap = stretchCap(slot)
+	if not cap then
+		return false
+	end
+	local now = Workspace:GetServerTimeNow()
+	if now < Controller.GetDeadline(slot) or now < Controller.GetSharedLock() then
+		return false -- not castable yet: press behaves as before (the server answers)
+	end
+	holds[slot] = { input = input, started = os.clock(), serverStart = now, cap = cap }
+	publishHold()
+	return true
+end
+
+local function releaseHold(slot, send)
+	local record = holds[slot]
+	if not record then
+		return
+	end
+	holds[slot] = nil
+	publishHold()
+	if send then
+		Controller.Cast(slot, math.clamp(os.clock() - record.started, 0, record.cap))
+	end
+end
+
+local function releaseHolds(send)
+	for slot in table.clone(holds) do
+		releaseHold(slot, send)
+	end
+end
+
 local function clearHeld()
 	held = false
 	heldInput = nil
@@ -262,6 +342,7 @@ function Controller.SetMenuOpen(value)
 	menuOpen = value == true
 	if menuOpen then
 		clearHeld()
+		releaseHolds(false)
 	end
 end
 
@@ -346,12 +427,122 @@ local function updateGateBarrier(barrier)
 end
 
 function Controller.Init()
+	task.spawn(require(script.Parent.PersonalEnemies).Start)
 	local folder = ReplicatedStorage:WaitForChild("EchowingNet")
 	requestRemote = folder:WaitForChild("RequestCast")
 	castFX = folder:WaitForChild("CastFX")
 end
 
+local avatarCues = { "AvatarM1", "AvatarE", "AvatarF", "AvatarR", "AvatarQ" }
+local chargeSounds = {}
+local pendingHit, pendingCrit = false, false
+
+local function hitFeedback(targets)
+	local hit = false
+	for _, target in targets or {} do
+		if (target.damage or 0) > 0 then
+			hit = true
+			pendingCrit = pendingCrit or target.crit == true
+		end
+	end
+	if not hit or pendingHit then
+		return
+	end
+	pendingHit = true
+	RunService.Heartbeat:Once(function()
+		local crit = pendingCrit
+		pendingHit, pendingCrit = false, false
+		Sound.Play("HitConfirm")
+		if crit then
+			Sound.Play("CritHit")
+		end
+	end)
+end
+
+local function combatSound(kind, payload)
+	local castId = payload.castId
+	if not castId or payload.replay then
+		return
+	end
+	local slot = payload.slot
+	if kind == "CastAccepted" and payload.actor == "Player" and (slot == 2 or slot == 5) then
+		-- E and Q have their charge and release in a single take. Align the authored
+		-- release with this move's actual wind-up, including longer evolved casts.
+		if not chargeSounds[castId] then
+			local delay = math.max(0, payload.releaseAt - Workspace:GetServerTimeNow() - 0.45)
+			chargeSounds[castId] = Sound.PlayLayers({ { cue = avatarCues[slot], origin = payload.origin, at = delay } })
+		end
+	elseif kind == "CastReleased" and payload.actor == "Player" and (slot == 1 or slot == 3 or slot == 4) then
+		Sound.Play(avatarCues[slot], { origin = payload.origin })
+	elseif kind == "CastPulse" and payload.ownerId == player.UserId then
+		hitFeedback(payload.targets)
+	elseif kind == "CastResolved" then
+		local stop = chargeSounds[castId]
+		chargeSounds[castId] = nil
+		if payload.outcome == "canceled" then
+			if stop then
+				stop()
+			end
+		elseif payload.ownerId == player.UserId and not payload.hitsAlreadyShown then
+			hitFeedback(payload.targets)
+		end
+	end
+end
+
+local function watchCombatState()
+	local pets = require(script.Parent.PetController)
+	local downs = {}
+	for key, down in player:GetAttributes() do
+		local species = string.match(key, "^PetDown(.+)$")
+		if species then
+			downs[species] = down
+		end
+	end
+	player.AttributeChanged:Connect(function(key)
+		local species = string.match(key, "^PetDown(.+)$")
+		if not species then
+			return
+		end
+		local before, down = downs[species], player:GetAttribute(key)
+		downs[species] = down
+		if before == nil or down == nil or before == down or (player:GetAttribute("PetTeamSlot" .. species) or 0) < 1 then
+			return
+		end
+		local socket = pets.GetSocket(player.UserId, "CastOrigin", species)
+		local root = liveRoot()
+		Sound.Play(if down then "PetDowned" else "PetHealed", { origin = if socket then socket.Position else root and root.Position })
+	end)
+
+	local function streakWindow(playTick)
+		local count = player:GetAttribute("KillStreak") or 0
+		local endsAt = player:GetAttribute("KillStreakEndsAt")
+		if count < 2 or not endsAt then
+			return
+		end
+		local remaining = endsAt - Workspace:GetServerTimeNow()
+		if remaining <= 0 then
+			return
+		end
+		if playTick then
+			local voice = Sound.Play("StreakTick")
+			if voice then
+				voice.PlaybackSpeed = 2 ^ (math.min(count - 1, 12) / 12)
+			end
+		end
+		task.delay(remaining, function()
+			if player:GetAttribute("KillStreakEndsAt") == endsAt and player:GetAttribute("KillStreak") == count then
+				Sound.Play("StreakLost")
+			end
+		end)
+	end
+	streakWindow(false)
+	player:GetAttributeChangedSignal("KillStreakEndsAt"):Connect(function()
+		streakWindow(true)
+	end)
+end
+
 function Controller.Start()
+	watchCombatState()
 	for slot in Moves do
 		player:GetAttributeChangedSignal("BatCooldown" .. slot):Connect(function()
 			changed:Fire(slot)
@@ -374,6 +565,7 @@ function Controller.Start()
 		changed:Fire()
 	end)
 	castFX.OnClientEvent:Connect(function(kind, payload)
+		combatSound(kind, payload)
 		if not payload.sequence or (kind ~= "CastAccepted" and kind ~= "CastRejected") then
 			return
 		end
@@ -384,6 +576,9 @@ function Controller.Start()
 			pendingBasic = nil
 		end
 		if kind == "CastRejected" then
+			if not payload.replay then
+				Sound.Play("CastRejected")
+			end
 			predictionCanceled:Fire(payload.sequence)
 			sharedLock = math.min(sharedLock, payload.lockExpiresAt or 0)
 		end
@@ -433,16 +628,25 @@ function Controller.Start()
 		updateGateBarrier(barrier)
 	end
 	UserInputService.InputBegan:Connect(function(input, captured)
-		if captured or menuOpen or UserInputService:GetFocusedTextBox() then
+		if captured or menuOpen or GuiService.SelectedObject or GuiService.MenuIsOpen or UserInputService:GetFocusedTextBox() then
 			return
 		end
 		if isBasicInput(input) then
 			Controller.SetBasicHeld(true, input)
 		elseif keyboard[input.KeyCode] then
-			Controller.Cast(keyboard[input.KeyCode])
+			local slot = keyboard[input.KeyCode]
+			if not beginHold(slot, input) then
+				Controller.Cast(slot)
+			end
 		end
 	end)
 	UserInputService.InputEnded:Connect(function(input)
+		for slot, record in holds do
+			if record.input == input or record.input.KeyCode == input.KeyCode then
+				releaseHold(slot, true)
+				break
+			end
+		end
 		if
 			input == heldInput
 			or (not heldInput and (isBasicInput(input) or input.UserInputType == Enum.UserInputType.Touch))
@@ -450,10 +654,26 @@ function Controller.Start()
 			clearHeld()
 		end
 	end)
+	UserInputService.GamepadDisconnected:Connect(function()
+		clearHeld()
+		releaseHolds(false)
+	end)
 	UserInputService.WindowFocusReleased:Connect(clearHeld)
 	UserInputService.TextBoxFocused:Connect(clearHeld)
 	GuiService.MenuOpened:Connect(clearHeld)
 	player.CharacterRemoving:Connect(clearHeld)
+	UserInputService.WindowFocusReleased:Connect(function()
+		releaseHolds(true)
+	end)
+	UserInputService.TextBoxFocused:Connect(function()
+		releaseHolds(false)
+	end)
+	GuiService.MenuOpened:Connect(function()
+		releaseHolds(false)
+	end)
+	player.CharacterRemoving:Connect(function()
+		releaseHolds(false)
+	end)
 	RunService:BindToRenderStep("BatAutoTarget", Enum.RenderPriority.Input.Value + 1, function(dt)
 		selectTarget()
 		if os.clock() < hitStopUntil then
@@ -463,6 +683,11 @@ function Controller.Start()
 		end
 	end)
 	RunService.Heartbeat:Connect(function()
+		for slot, record in holds do
+			if os.clock() - record.started >= record.cap then
+				releaseHold(slot, true) -- the stretch is full: let go
+			end
+		end
 		if not held or (pendingBasic and os.clock() - lastBasicSend < 0.4) then
 			return
 		end

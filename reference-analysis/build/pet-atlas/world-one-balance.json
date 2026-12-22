@@ -3,8 +3,9 @@
   "status": "Provisional design, base luck. See world-one-pet-drops.md for evidence, open measurements and modifiers.",
   "provenance": {
     "index": "ref: Fresh 02:45–03:01, including the 44 Exclusive silhouettes.",
-    "apprentice": "derived: each displayed Rookie percentage at Fresh 02:11–02:18 multiplied by 10,000 and normalized by the resulting weight total.",
-    "otherStandardPacks": "proposal: per-species weights; selected source tooltips at Fresh 02:52.5 and 28:38 and observed single-pack reveals constrain some entries.",
+    "apprentice": "derived: each displayed Rookie percentage at Fresh 02:11–02:18, plus the God and Secret rows from the owner recording of 1 Dec 2026, multiplied by 10,000 and normalized by the resulting weight total.",
+    "referencePanels": "derived: Relay, Warden and Horizon use each displayed Hero, Champion and Legend percentage from the owner recording of 1 Dec 2026 multiplied by 10,000 and normalized by the resulting weight total.",
+    "otherStandardPacks": "proposal: per-species weights for Field and for Meridian onward; selected source tooltips at Fresh 02:52.5 and 28:38 and observed single-pack reveals constrain some entries.",
     "draws": "ref: Fresh and A single openings for tiers 1–6. proposal: three draws at tiers 7–10.",
     "bossChests": "proposal: matches the ten personal tier distributions and first-clear rule in src/server/managers/EncounterRewards.luau. Percent per wrapper with carry space.",
     "exclusivePacks": "ref: A 01:29–01:45 for the first four wrappers' odds and one-card yields. proposal: original species assignments and five additional rotating packs.",
@@ -13,8 +14,8 @@
   "starterChoices": ["S01", "S02", "S03"],
   "indexBonusPercent": {"Common": 5, "Uncommon": 5, "Rare": 10, "Epic": 10, "Legendary": 15, "Mythic": 20, "God": 25, "Secret": 30, "Cosmic": 40, "Ancient": 50},
   "ordinaryPets": [
-    {"id": "S01", "name": "Springback", "rarity": "Common", "penCashPerSecond": 5, "baseCoefficient": 1},
-    {"id": "S02", "name": "Echowing", "rarity": "Common", "penCashPerSecond": 5, "baseCoefficient": 1},
+    {"id": "S01", "name": "Springback", "rarity": "Common", "penCashPerSecond": 6, "baseCoefficient": 1},
+    {"id": "S02", "name": "Echowing", "rarity": "Common", "penCashPerSecond": 6, "baseCoefficient": 1},
     {"id": "S03", "name": "Prismhorn", "rarity": "Common", "penCashPerSecond": 6, "baseCoefficient": 1},
     {"id": "S04", "name": "Zipjack", "rarity": "Common", "penCashPerSecond": 6, "baseCoefficient": 1},
     {"id": "S05", "name": "Mistcloak", "rarity": "Uncommon", "penCashPerSecond": 14, "baseCoefficient": 1.25},
@@ -52,30 +53,35 @@
       "key": "Apprentice",
       "referencePack": "Rookie",
       "draws": 3,
-      "weightTotal": 999801,
-      "starredIds": ["S21", "S22", "S23"],
+      "weightTotal": 999834,
+      "starredIds": ["S21", "S22", "S23", "S47", "S25", "S32", "S27", "S28", "S29"],
       "groups": [
         {"ids": ["S01", "S02", "S03", "S04"], "weightEach": 175000},
         {"ids": ["S05", "S06", "S07", "S08"], "weightEach": 55000},
         {"ids": ["S09", "S10", "S11", "S12"], "weightEach": 16200},
         {"ids": ["S13", "S14", "S15", "S16"], "weightEach": 3000},
         {"ids": ["S17", "S18", "S19", "S20"], "weightEach": 700},
-        {"ids": ["S21", "S22", "S23"], "weightEach": 67}
+        {"ids": ["S21", "S22", "S23"], "weightEach": 67},
+        {"ids": ["S47", "S25", "S32"], "weightEach": 10},
+        {"ids": ["S27", "S28", "S29"], "weightEach": 1}
       ]
     },
     {
       "key": "Relay",
       "referencePack": "Hero",
       "draws": 3,
-      "weightTotal": 6000,
-      "starredIds": ["S21", "S22", "S23"],
+      "weightTotal": 999832,
+      "starredIds": ["S21", "S22", "S23", "S47", "S25", "S32", "S27", "S28", "S29", "S41", "S48"],
       "groups": [
-        {"ids": ["S01", "S02", "S03", "S04"], "weightEach": 660},
-        {"ids": ["S05", "S06", "S07", "S08"], "weightEach": 465},
-        {"ids": ["S09", "S10", "S11", "S12"], "weightEach": 270},
-        {"ids": ["S13", "S14", "S15", "S16"], "weightEach": 84},
-        {"ids": ["S17", "S18", "S19", "S20"], "weightEach": 18},
-        {"ids": ["S21", "S22", "S23"], "weightEach": 4}
+        {"ids": ["S01", "S02", "S03", "S04"], "weightEach": 112500},
+        {"ids": ["S05", "S06", "S07", "S08"], "weightEach": 75000},
+        {"ids": ["S09", "S10", "S11", "S12"], "weightEach": 40000},
+        {"ids": ["S13", "S14", "S15", "S16"], "weightEach": 16200},
+        {"ids": ["S17", "S18", "S19", "S20"], "weightEach": 5500},
+        {"ids": ["S21", "S22", "S23"], "weightEach": 830},
+        {"ids": ["S47", "S25", "S32"], "weightEach": 170},
+        {"ids": ["S27", "S28", "S29"], "weightEach": 10},
+        {"ids": ["S41", "S48"], "weightEach": 1}
       ]
     },
     {
@@ -98,29 +104,35 @@
       "key": "Warden",
       "referencePack": "Champion",
       "draws": 3,
-      "weightTotal": 1000,
-      "starredIds": ["S47", "S25"],
+      "weightTotal": 999932,
+      "starredIds": ["S47", "S25", "S32", "S27", "S28", "S29", "S41", "S48", "S37", "S58"],
       "groups": [
-        {"ids": ["S05", "S06", "S07", "S08"], "weightEach": 75},
-        {"ids": ["S09", "S10", "S11", "S12"], "weightEach": 90},
-        {"ids": ["S13", "S14", "S15", "S16"], "weightEach": 60},
-        {"ids": ["S17", "S18", "S19", "S20"], "weightEach": 20},
-        {"ids": ["S21", "S22", "S23"], "weightEach": 6},
-        {"ids": ["S47", "S25"], "weightEach": 1}
+        {"ids": ["S05", "S06", "S07", "S08"], "weightEach": 75000},
+        {"ids": ["S09", "S10", "S11", "S12"], "weightEach": 87500},
+        {"ids": ["S13", "S14", "S15", "S16"], "weightEach": 57500},
+        {"ids": ["S17", "S18", "S19", "S20"], "weightEach": 22500},
+        {"ids": ["S21", "S22", "S23"], "weightEach": 8300},
+        {"ids": ["S47", "S25", "S32"], "weightEach": 1500},
+        {"ids": ["S27", "S28", "S29"], "weightEach": 170},
+        {"ids": ["S41", "S48"], "weightEach": 10},
+        {"ids": ["S37", "S58"], "weightEach": 1}
       ]
     },
     {
       "key": "Horizon",
       "referencePack": "Legend",
       "draws": 4,
-      "weightTotal": 1200,
-      "starredIds": ["S47", "S25", "S32"],
+      "weightTotal": 1000132,
+      "starredIds": ["S47", "S25", "S32", "S27", "S28", "S29", "S41", "S48", "S37", "S58"],
       "groups": [
-        {"ids": ["S09", "S10", "S11", "S12"], "weightEach": 84},
-        {"ids": ["S13", "S14", "S15", "S16"], "weightEach": 108},
-        {"ids": ["S17", "S18", "S19", "S20"], "weightEach": 75},
-        {"ids": ["S21", "S22", "S23"], "weightEach": 40},
-        {"ids": ["S47", "S25", "S32"], "weightEach": 4}
+        {"ids": ["S09", "S10", "S11", "S12"], "weightEach": 75000},
+        {"ids": ["S13", "S14", "S15", "S16"], "weightEach": 95000},
+        {"ids": ["S17", "S18", "S19", "S20"], "weightEach": 55000},
+        {"ids": ["S21", "S22", "S23"], "weightEach": 26700},
+        {"ids": ["S47", "S25", "S32"], "weightEach": 6000},
+        {"ids": ["S27", "S28", "S29"], "weightEach": 670},
+        {"ids": ["S41", "S48"], "weightEach": 10},
+        {"ids": ["S37", "S58"], "weightEach": 1}
       ]
     },
     {

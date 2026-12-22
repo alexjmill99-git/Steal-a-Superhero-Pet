@@ -1,23 +1,16 @@
 --!strict
 
--- Settings hooks (build/phases/15a §9). Reads LocalPlayer attributes; the Settings panel is
--- outside this phase and Studio sets the attributes directly. EffectsQuality and ReducedEffects
--- are the names PetCard and EnemyCastFx already read.
+-- Durable preferences replicate as player attributes. Device accessibility also applies locally.
 
 local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
+local Preferences = require(game:GetService("ReplicatedStorage").Shared.PlayerPreferences)
 
 local Settings = {}
 
-local DEFAULTS: { [string]: any } = {
-	SettingMusic = true,
-	SettingSoundEffects = true,
-	SettingCameraShake = true,
-	SettingOthersCosmetics = true,
-	EffectsQuality = "Auto", -- "Low" | "Medium" | "High" | "Auto"
-	ReducedEffects = false,
-	ReduceFlashes = false, -- unset follows the OS reduced-motion flag; read it through Settings.ReduceFlashes()
-}
+local DEFAULTS: { [string]: any } = table.clone(Preferences.Defaults)
+DEFAULTS.SettingOthersCosmetics = true
+DEFAULTS.ReduceFlashes = false -- unset follows the OS preference in Settings.ReduceFlashes()
 local QUALITY = { Low = 1, Medium = 2, High = 3, Auto = 3 }
 
 local changed = Instance.new("BindableEvent")
@@ -80,11 +73,11 @@ function Settings.Snapshot(): { [string]: any }
 end
 
 function Settings.Start()
-	if started then
+	local player = Players.LocalPlayer
+	if started or not player then
 		return
 	end
 	started = true
-	local player = Players.LocalPlayer
 	player.AttributeChanged:Connect(function(name)
 		if DEFAULTS[name] ~= nil then
 			changed:Fire(name)

@@ -131,7 +131,18 @@ local function quadrupedCore(p, state, input, add)
 	if p.turn.tail_counter_deg then
 		add("TailBase", CFrame.Angles(0, rad(-p.turn.tail_counter_deg * turn), 0))
 	end
-	return { listen = listen * plant, step = step, travel = f, idle = 1 - f, accent = acc, turn = turn }, plant
+	return {
+		listen = listen * plant,
+		-- secondary "step" follows the walk only: at rest the phase keeps turning at idle_s, so an ungated
+		-- step sway rocked standing pets at walk tempo (owner 11 Dec)
+		step = step * f,
+		stride = step * f,
+		travel_listen = listen * plant * f,
+		travel = f,
+		idle = 1 - f,
+		accent = acc,
+		turn = turn,
+	}, plant
 end
 
 Core.tau = tau

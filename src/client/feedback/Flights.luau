@@ -4,11 +4,11 @@
 -- FeedbackDirector for Banked, Placed and Evolved. The server has already applied every result;
 -- this module only presents it.
 --
---   L6  Banked   N pack sprites swoosh from the avatar to the Pets nav button (0.5 s each, 0.25–0.3 s
+--   L6  Banked   N pack sprites swoosh from the tracker to the Pets nav button (0.5 s each, 0.25–0.3 s
 --               apart). Each arrival plays BankArrival (pitch climbs in Sound), fires
 --               Store "flight" { phase = "arrive", target, index, total } and keeps a brass
 --               "+N PACKS!" label beside the button for ~1 s with a bobbing side arrow for ~2 s.
---   P7/P8 Placed  PlacementLand VFX and PlacementThunk at each pen pad (0.06 s apart for AssignBest);
+--   P7/P8 Placed  PlacementLand VFX and PenPlace at each pen pad (0.06 s apart for AssignBest);
 --               the pet rises onto its pedestal in PetController. The info toast is the server Notice.
 --   P9/P10 Evolved  triple ascending FusionConfirm and an in-place tile update (Store "flight"
 --               { phase = "evolve" }); EvolveBurst flag adds the burst VFX and a "banner" event.
@@ -34,7 +34,6 @@ local STAGGER = 0.28
 local LABEL_HOLD = 1.0
 local ARROW_HOLD = 2.0
 local PLACE_STAGGER = 0.06
-local EVOLVE_STEP = 0.25
 local PACK_SIZE = Vector2.new(30, 44)
 
 local client = script.Parent.Parent
@@ -47,7 +46,6 @@ local labels = {} -- [control] = { total, shownAt, visibleUntil, arrowUntil, fra
 local connection
 local counts = { launched = 0, arrived = 0, snapped = 0, placed = 0, evolved = 0, banked = 0 }
 local lastControl
-local lastEvolve = -10
 
 local function safeRequire(container: Instance, name: string)
 	local module = container:FindFirstChild(name)
@@ -160,7 +158,7 @@ end
 
 -- ── Sprites ────────────────────────────────────────────────────────────────────────────────────
 
-local function acquireSprite(image: string)
+local function acquireSprite(image: string, offset: Vector2?, rect: Vector2?)
 	local sprite = table.remove(sprites)
 	if not sprite then
 		sprite = Instance.new("ImageLabel")
@@ -170,6 +168,8 @@ local function acquireSprite(image: string)
 		sprite.ZIndex = 5
 	end
 	sprite.Image = image
+	sprite.ImageRectOffset = offset or Vector2.zero
+	sprite.ImageRectSize = rect or Vector2.zero
 	sprite.ImageTransparency = 0
 	sprite.Rotation = 0
 	sprite.Size = UDim2.fromOffset(PACK_SIZE.X, PACK_SIZE.Y)
@@ -350,7 +350,15 @@ local function step()
 			sprite.Visible = true
 			sprite.Position = UDim2.fromOffset(position.X, position.Y)
 			local size = if calm then 1 else 1.15 - 0.45 * eased
-			sprite.Size = UDim2.fromOffset(PACK_SIZE.X * size, PACK_SIZE.Y * size)
+			if flight.control == "Wallet" then
+				if not calm then
+					local angle = flight.index * 2.4
+					sprite.Position += UDim2.fromOffset(math.cos(angle) * math.sin(t * math.pi) * 74, math.sin(angle) * math.sin(t * math.pi) * 62)
+				end
+				sprite.Size = UDim2.fromOffset(34 * size, 34 * size)
+			else
+				sprite.Size = UDim2.fromOffset(PACK_SIZE.X * size, PACK_SIZE.Y * size)
+			end
 			sprite.Rotation = if calm then 0 else flight.spin * eased
 			sprite.ImageTransparency = math.clamp((t - 0.85) / 0.15, 0, 1) * 0.6
 		end
@@ -404,7 +412,7 @@ function Flights.ToControl(fromWorldPosition: Vector3?, controlName: string, opt
 			label = opts.label,
 			sound = opts.sound,
 			onArrive = opts.onArrive,
-			sprite = acquireSprite(image),
+			sprite = acquireSprite(image, opts.offset, opts.rect),
 		}
 		flight.sprite.Visible = false
 		table.insert(active, flight)
@@ -450,10 +458,21 @@ end
 local function presentBanked(receipt)
 	counts.banked += 1
 	local count = math.max(1, math.floor(tonumber(receipt.count) or 1))
+	local hud = Players.LocalPlayer.PlayerGui:FindFirstChild("ExpeditionHUD")
+	local tracker = hud and hud:FindFirstChild("PackTracker", true)
+	local wrapper = tracker and tracker:FindFirstChild("Wrapper")
+	local from = wrapper and wrapper.AbsolutePosition + wrapper.AbsoluteSize / 2
+	Store.Fire("flight", { phase = "bankLaunch", target = "PackTracker", hold = 1 + math.min(1.2, (count - 1) * STAGGER) })
 	Flights.ToControl(nil, "Pets", {
+		from = from,
 		count = count,
 		total = count,
 		label = packsLabel,
+		onArrive = function(index, total)
+			if index == total then
+				Sound.Play("BankSeal")
+			end
+		end,
 	})
 end
 
@@ -481,11 +500,15 @@ local function presentPlaced(receipt)
 				local part = character and character:FindFirstChild("HumanoidRootPart")
 				pad = part and CFrame.new(part.Position - Vector3.new(0, 2.5, 0))
 			end
+			if index == 1 then
+				-- One soft foundation per receipt, leaving the rising PenPlace streak intact.
+				Sound.Play("PlacementThunk", { origin = pad and pad.Position, volume = 0.4 })
+			end
 			if pad then
 				playVfx("FB_Collection_PlacementLand", pad)
-				Sound.Play("PlacementThunk", { origin = pad.Position })
+				Sound.Play("PenPlace", { origin = pad.Position })
 			else
-				Sound.Play("PlacementThunk")
+				Sound.Play("PenPlace")
 			end
 		end)
 	end
@@ -494,16 +517,8 @@ end
 local function presentEvolved(receipt)
 	counts.evolved += 1
 	local species = receipt.species
-	-- EvolveAll sends one receipt per species: one triple cue for the whole batch.
-	local clock = os.clock()
-	if clock - lastEvolve > 0.9 then
-		lastEvolve = clock
-		for tick = 0, 2 do
-			task.delay(tick * EVOLVE_STEP, function()
-				Sound.Play("FusionConfirm", { pitch = 1 + 0.122 * tick })
-			end)
-		end
-	end
+	-- The server selects one featured row for the entire committed batch.
+	Sound.Play("EvolveBurst")
 	-- In-place tile update: the binder blinks the tile and refills it from the snapshot.
 	Store.Fire("flight", {
 		phase = "evolve",

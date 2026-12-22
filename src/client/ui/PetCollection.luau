@@ -1,9 +1,12 @@
 -- Local U1 review inventory. The mature lineup reproduces A 08:06–08:15.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Catalog = require(ReplicatedStorage.Shared.Pets.PackCatalog)
+local Evolution = require(ReplicatedStorage.Shared.Pets.Evolution)
 local Starters = require(ReplicatedStorage.Shared.Pets.Starters)
 local moves = require(script.Parent.PetMoveNames)
 local Collection = { species = {}, order = {}, bands = {}, packOrder = table.clone(Catalog.PackOrder) }
+local catalogPosition = {}
+local rarityRank = {}
 Collection.rims = {
 	Common = "D7DDE8", Uncommon = "67E29D", Rare = "6ACBFF", Epic = "BC96FF", Legendary = "FFDC85",
 	Mythic = "FF9AAA", God = "FFECA2", Secret = "CF91E5", Cosmic = "89BBFF", Ancient = "E9AC78",
@@ -18,16 +21,20 @@ for _, id in Catalog.Order do
 	local kit = Starters.ById[id]
 	-- The featured shop design has its own display names while its new kit is in production.
 	if kit and id ~= "F01" then
-		names = { kit.Moves[1].name, kit.Moves[2].name }
+		-- A release placeholder (no kit yet) shows one line instead of move names.
+		names = if kit.Moves[1] then { kit.Moves[1].name, kit.Moves[2].name } else { "Abilities in development" }
 	end
 	Collection.species[key] = { id = id, name = pet.name, rarity = pet.rarity, color = color, accent = color,
 		rate = pet.penCashPerSecond, power = pet.baseCoefficient, moves = names }
 	table.insert(Collection.order, key)
+	catalogPosition[key] = #Collection.order
 end
-for _, name in Catalog.BandNames do
+for rank, name in Catalog.BandNames do
 	local keys = {}
 	for _, id in Catalog.Bands[name] do
-		table.insert(keys, Catalog.ViewKey(id))
+		local key = Catalog.ViewKey(id)
+		table.insert(keys, key)
+		rarityRank[key] = rank
 	end
 	table.insert(Collection.bands, keys)
 end
@@ -65,11 +72,11 @@ function Collection.new(s)
 end
 
 function Collection.rate(id, level)
-	return math.floor(Collection.species[id].rate * (1 + 0.5 * (level - 1)) + 0.5)
+	return Catalog.Rate(Collection.species[id].id, level)
 end
 
 function Collection.power(id, level)
-	return Collection.species[id].power * (1 + 0.25 * (level - 1))
+	return Catalog.Coefficient(Collection.species[id].id, level)
 end
 
 function Collection.income(data)
@@ -82,22 +89,45 @@ function Collection.income(data)
 	return total * (1 + (data.bonus or 0) / 100)
 end
 
+function Collection.ownedOrder(data)
+	local pets = data.pets
+	local order, groups, scores = {}, {}, {}
+	for _, id in data.order do
+		local row = pets[id]
+		if row then
+			table.insert(order, id)
+			groups[id] = if id == data.primary then 1 elseif row.support then 2 else 3
+			-- Use the same role-specific combat score as Equip Best. A display sort
+			-- must never reassign actual slots, change a pen or remove a downed pet.
+			local species = row.species or Collection.species[id].id
+			local role = if row.support then "Support" else "Primary"
+			scores[id] = Starters.Score(species, row.level, role) or 0
+		end
+	end
+	table.sort(order, function(a, b)
+		if groups[a] ~= groups[b] then
+			return groups[a] < groups[b]
+		end
+		if scores[a] ~= scores[b] then
+			return scores[a] > scores[b]
+		end
+		if groups[a] == 2 and pets[a].support ~= pets[b].support then
+			return pets[a].support < pets[b].support
+		end
+		if rarityRank[a] ~= rarityRank[b] then
+			return rarityRank[a] > rarityRank[b]
+		end
+		if pets[a].level ~= pets[b].level then
+			return pets[a].level > pets[b].level
+		end
+		return catalogPosition[a] < catalogPosition[b]
+	end)
+	return order
+end
+
 function Collection.equip(data, id)
 	local nextData = table.clone(data)
 	nextData.primary = id
-	local order = {}
-	if id then
-		table.insert(order, id)
-	end
-	for _, other in data.order do
-		if other ~= id and other ~= data.primary then
-			table.insert(order, other)
-		end
-	end
-	if data.primary and data.primary ~= id then
-		table.insert(order, data.primary)
-	end
-	nextData.order = order
 	if id then
 		nextData.pets = table.clone(data.pets)
 		nextData.pets[id] = table.clone(data.pets[id])
@@ -106,12 +136,25 @@ function Collection.equip(data, id)
 	return nextData
 end
 
-function Collection.best(data)
-	local owned = {}
+function Collection.bestTeam(data)
+	local owned, places, vitality, supports = {}, {}, {}, {}
 	for key, row in data.pets do
-		owned[row.species or Collection.species[key].id] = row
+		local id = row.species or Collection.species[key].id
+		owned[id] = row
+		supports[id] = row.support
+		if row.pen then
+			table.insert(places, id)
+		end
+		if game.Players.LocalPlayer and game.Players.LocalPlayer:GetAttribute("PetDown" .. id) then
+			vitality[id] = { down = true }
+		end
 	end
-	local best = Starters.Best(owned)
+	return Starters.BestTeam(owned, data.primary and Collection.species[data.primary].id,
+		places, vitality, data.teamCapacity or 1, supports)
+end
+
+function Collection.best(data)
+	local best = Collection.bestTeam(data)[1]
 	return if best then Catalog.ViewKey(best) else nil
 end
 
@@ -119,8 +162,10 @@ function Collection.evolve(data, which)
 	local result = table.clone(data)
 	result.pets = table.clone(data.pets)
 	for id, row in data.pets do
-		if (which == "All" or which == id) and row.count >= 5 and row.level < 5 then
-			result.pets[id] = { level = row.level + 1, count = row.count - 4, pen = row.pen }
+		if (which == "All" or which == id) and Evolution.Ready(row) then
+			result.pets[id] = table.clone(row)
+			result.pets[id].level += 1
+			result.pets[id].count -= Evolution.Cost(row.level)
 		end
 	end
 	return result

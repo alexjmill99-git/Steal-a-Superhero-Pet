@@ -723,7 +723,10 @@ local function sheetFor(system: string)
 		specs = { { key = "Body", file = system, id = entry } }
 	end
 	local useLocal = false
-	if installed and RunService:IsStudio() then
+	-- The chest's approved take-04 uploads are available in Studio too.
+	-- Local preview paths disappear when Studio installs a new version.
+	local chest = system == "ChestBeam" or system == "ChestBurst" or system == "ChestOpen"
+	if installed and not chest and RunService:IsStudio() then
 		local net = ReplicatedStorage:FindFirstChild(Contract.Folder)
 		useLocal = net ~= nil and net:GetAttribute("FeedbackVfxLocalSheets") == true
 	end

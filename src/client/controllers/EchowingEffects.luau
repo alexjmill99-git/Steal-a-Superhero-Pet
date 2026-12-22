@@ -1,5 +1,5 @@
 local CollectionService = game:GetService("CollectionService")
-local GuiService = game:GetService("GuiService")
+local Settings = require(script.Parent.Parent.feedback.Settings)
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
@@ -598,7 +598,8 @@ local function render(dt)
 	updateFlashes()
 	local location = camera.CFrame.Position
 	local now = workspace:GetServerTimeNow()
-	local reduced = owner:GetAttribute("ReducedEffects") == true
+	local reduced = Settings.Reduced()
+	local qualityLimit = Settings.Quality()
 	local graphics = UserSettings():GetService("UserGameSettings").SavedQualityLevel.Value
 	local lowGraphics = graphics > 0 and graphics <= 4
 	local priorities = {}
@@ -634,7 +635,7 @@ local function render(dt)
 	local lightUsed = false
 	local movement = Vector3.zero
 	for _, item in priorities do
-		local s, quality = item.s, item.quality
+		local s, quality = item.s, math.min(item.quality, qualityLimit)
 		if quality == 3 then
 			fullCount += 1
 			if fullCount > 2 then
@@ -659,6 +660,8 @@ local function render(dt)
 		s.canLight = not lightUsed
 			and not reduced
 			and quality == 3
+			and s.localOwner
+			and s.accept.actor == "Player"
 			and ((strongContact and impactAge >= 0 and impactAge < 0.21) or charging)
 		lightUsed = lightUsed or s.canLight
 		if
@@ -666,7 +669,7 @@ local function render(dt)
 			and s.localOwner
 			and s.accept.actor == "Player"
 			and not reduced
-			and not GuiService.ReducedMotionEnabled
+			and Settings.Get("SettingCameraShake")
 			and not VRService.VREnabled
 		then
 			local heavy = hit.slot == 5
@@ -691,7 +694,7 @@ local function render(dt)
 		G.Begin(s)
 		Score.Render(s, clock)
 		G.Finish(s)
-		if quality >= 2 then
+		if item.quality >= 2 then
 			Audio.Update(s, now, dt)
 		else
 			Audio.Clear(s)
@@ -712,7 +715,7 @@ function Effects.RenderFixture(accepted, released, resolved, sampleTime, quality
 	s.hit = resolved
 	s.quality = quality or 3
 	s.secondary = 1
-	s.canLight = s.quality == 3
+	s.canLight = s.quality == 3 and s.localOwner and s.accept.actor == "Player"
 	s.warnings = warningsAt(sampleTime)
 	G.Begin(s)
 	Score.Render(s, sampleTime)

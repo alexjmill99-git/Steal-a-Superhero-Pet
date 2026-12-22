@@ -12,7 +12,7 @@
 -- enemy reactions belong to package 5; shared meshes to package 3; Niagara flipbooks to package
 -- 4. All four are optional requires with a native stand-in, so the Director runs alone.
 --
--- Gating: nothing here runs unless ReplicatedStorage.AbilityOverhaul is true. The three effect
+-- The director handles kit casts in all environments. The three effect
 -- controllers call Event() only for casts whose CastAccepted payload carries an abilityKit table
 -- (version 1). The existing kit field stays the species string on every cast; see Wants().
 --
@@ -31,11 +31,14 @@
 -- CastDirectorWorldDim, CastDirectorBanner. Reduce flashes overrides the first two per player.
 
 local CollectionService = game:GetService("CollectionService")
+local GuiService = game:GetService("GuiService")
 local Lighting = game:GetService("Lighting")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
-local SoundService = game:GetService("SoundService")
+local Sound = require(script.Parent.Parent.feedback.Sound)
+local CastAudio = require(ReplicatedStorage.Shared.Pets.CastSoundPalettes)
+CastAudio.Register(Sound)
 local UserInputService = game:GetService("UserInputService")
 local VRService = game:GetService("VRService")
 local Workspace = game:GetService("Workspace")
@@ -157,15 +160,7 @@ local TEX = {
 	spark = "rbxasset://textures/particles/sparkles_main.dds",
 }
 
--- Audio envelope placeholders. ReplicatedStorage attribute CastDirectorSound<Cue> (asset id or
--- content string) overrides each cue; a later sourcing worker binds the real sounds there.
-local SOUNDS = {
-	Riser = { id = "rbxasset://sounds/action_swim.mp3", volume = 0.32, pitch = 0.95 },
-	Crack = { id = "rbxasset://sounds/impact_explosion_03.mp3", volume = 0.42, pitch = 1.6 },
-	Thump = { id = "rbxasset://sounds/action_jump_land.mp3", volume = 0.85, pitch = 0.42 },
-	Tail = { id = "rbxasset://sounds/impact_water.mp3", volume = 0.28, pitch = 0.55 },
-	Sting = { id = "rbxasset://sounds/impact_explosion_03.mp3", volume = 0.7, pitch = 0.62 },
-}
+local phaseVolume = { Riser = 0.58, Crack = 0.75, Thump = 0.88, Tail = 0.60, Sting = 0.76 }
 
 local DEFAULT_PALETTE = {
 	core = Color3.fromRGB(255, 252, 240),
@@ -987,9 +982,14 @@ local function stepVignette()
 	end
 end
 
--- Ultimate banner sits in the lower band between the caster's feet and the hotbar at the default camera, so it
--- never covers the caster (Phase 2 review: at 0.63 it sat across the avatar).
-local BANNER_Y = 0.855
+-- Ultimate banner placement (29 Nov follow-up). A fixed 0.855 of the screen sat over the Power label and level bar
+-- in short windows (1568x671). The banner is placed each time it is shown: just above the top of the bottom HUD
+-- stack (move row, Power label and level bar) and below the caster's feet on screen, clamped to the screen, so it
+-- covers neither (Phase 2 review: at 0.63 it sat across the avatar).
+local BANNER_Y = 0.855 -- fallback only: no camera or screen size yet
+local BANNER_MARGIN = 8 -- px kept clear of the HUD and the caster
+local BANNER_TILT = 2 -- degrees; the slab's rotated corners need this much extra height
+local BANNER_HUD = "ExpeditionHUD"
 
 local function ensureBanner()
 	if bannerGui and bannerGui.Parent then
@@ -1004,16 +1004,18 @@ local function ensureBanner()
 	bannerGui.DisplayOrder = 4
 	bannerGui.ResetOnSpawn = false
 	bannerGui.Enabled = false
+	-- Same screen area as the HUD, so the placement works in one coordinate space.
+	bannerGui.ScreenInsets = Enum.ScreenInsets.DeviceSafeInsets
 	local slab = Instance.new("Frame")
 	slab.Name = "Slab"
 	slab.AnchorPoint = Vector2.new(0.5, 0.5)
 	slab.Position = UDim2.fromScale(0.5, BANNER_Y)
 	slab.Size = UDim2.new(0.44, 0, 0, 48)
-	slab.Rotation = -2
+	slab.Rotation = -BANNER_TILT
 	slab.BorderSizePixel = 0
 	slab.Parent = bannerGui
 	local limit = Instance.new("UISizeConstraint")
-	limit.MinSize = Vector2.new(300, 44)
+	limit.MinSize = Vector2.new(220, 30)
 	limit.MaxSize = Vector2.new(680, 56)
 	limit.Parent = slab
 	local accent = Instance.new("Frame")
@@ -1048,6 +1050,151 @@ local function ensureBanner()
 	return bannerGui
 end
 
+-- Rectangles (GUI space) of the HUD's visible pieces.
+local function bannerHudRects(area)
+	local rects = {}
+	local pg = playerGui()
+	local hud = pg and pg:FindFirstChild(BANNER_HUD)
+	if not (hud and hud:IsA("LayerCollector") and hud.Enabled) then
+		return rects
+	end
+	local function shows(obj)
+		if obj:IsA("TextLabel") or obj:IsA("TextButton") or obj:IsA("TextBox") then
+			if obj.Text ~= "" and obj.TextTransparency < 0.9 then
+				return true
+			end
+		elseif obj:IsA("ImageLabel") or obj:IsA("ImageButton") then
+			if obj.Image ~= "" and obj.ImageTransparency < 0.9 then
+				return true
+			end
+		end
+		return obj.BackgroundTransparency < 0.9
+	end
+	local function walk(parent)
+		for _, child in parent:GetChildren() do
+			if child:IsA("GuiObject") then
+				if child.Visible then
+					local size = child.AbsoluteSize
+					local full = size.X > area.X * 0.8 and size.Y > area.Y * 0.8
+					if size.X >= 2 and size.Y >= 2 and not full and shows(child) then
+						local pos = child.AbsolutePosition
+						table.insert(rects, { x0 = pos.X, y0 = pos.Y, x1 = pos.X + size.X, y1 = pos.Y + size.Y })
+					end
+					walk(child)
+				end
+			elseif child:IsA("Folder") then
+				walk(child)
+			end
+		end
+	end
+	walk(hud)
+	return rects
+end
+
+-- The caster's on-screen box (GUI space), or nil when it is off camera.
+local function bannerCasterRect(cast, camera)
+	local model = cast.casterModel
+	if not (camera and model and model.Parent and model:IsA("Model")) then
+		return nil
+	end
+	local ok, cf, size = pcall(model.GetBoundingBox, model)
+	if not ok then
+		return nil
+	end
+	local rect = nil
+	for _, sx in { -0.5, 0.5 } do
+		for _, sy in { -0.5, 0.5 } do
+			for _, sz in { -0.5, 0.5 } do
+				local v = camera:WorldToScreenPoint(cf:PointToWorldSpace(Vector3.new(sx * size.X, sy * size.Y, sz * size.Z)))
+				if v.Z > 0 then
+					rect = rect or { x0 = math.huge, y0 = math.huge, x1 = -math.huge, y1 = -math.huge }
+					rect.x0, rect.x1 = math.min(rect.x0, v.X), math.max(rect.x1, v.X)
+					rect.y0, rect.y1 = math.min(rect.y0, v.Y), math.max(rect.y1, v.Y)
+				end
+			end
+		end
+	end
+	return rect
+end
+
+-- Centre, width and height (banner-GUI offsets) for this showing.
+local function placeBanner(cast, gui)
+	local camera = Workspace.CurrentCamera
+	local origin, area = gui.AbsolutePosition, gui.AbsoluteSize
+	if area.X < 50 or area.Y < 50 then
+		if not camera then
+			return nil
+		end
+		local inset = GuiService:GetGuiInset()
+		origin, area = Vector2.new(0, -inset.Y), camera.ViewportSize
+	end
+	local guiOrigin = origin
+	-- Studio review only: Workspace attribute CastDirectorBannerArea (a Rect in GUI space) stands in for the screen,
+	-- so a window size the review machine cannot open can be checked inside a larger viewport.
+	if IS_STUDIO then
+		local stand = Workspace:GetAttribute("CastDirectorBannerArea")
+		if typeof(stand) == "Rect" then
+			origin, area = stand.Min, stand.Max - stand.Min
+		end
+	end
+	local tilt = math.rad(BANNER_TILT)
+	local h = math.clamp(math.floor(area.Y * 0.07), 34, 52)
+	local w0 = math.clamp(area.X * 0.44, 260, 680)
+	local top, bottom = origin.Y, origin.Y + area.Y
+	local caster = bannerCasterRect(cast, camera)
+	-- The banner's top edge may not rise above this line (the caster's feet, or mid-screen when off camera).
+	local ceiling = if caster then math.max(top, caster.y1) + BANNER_MARGIN else top + area.Y * 0.5
+	local rects = bannerHudRects(area)
+	local function hudTopFor(x0, x1)
+		local t = bottom
+		for _, r in rects do
+			if r.x1 > x0 - BANNER_MARGIN and r.x0 < x1 + BANNER_MARGIN and r.y1 > ceiling then
+				t = math.min(t, r.y0)
+			end
+		end
+		return t
+	end
+	local best = nil
+	local wide, narrow = w0, math.max(260, w0 * 0.8)
+	local low = math.max(34, math.floor(h * 0.8))
+	-- Preference: centred (full width, 80% width, then 80% and lower), then stepped sideways, then a short banner.
+	local tries = {
+		{ wide, 0, 0, h }, { narrow, 0, 0, h }, { narrow, 0, 0, low },
+		{ wide, 1, 24, h }, { narrow, 1, 24, low }, { 240, 0, 24, low },
+	}
+	for _, try in tries do
+		local w, hh = try[1], try[4]
+		local tall = hh * math.cos(tilt) + w * math.sin(tilt)
+		for k = try[2], try[3] do
+			-- Alternating steps right and left of centre.
+			local shift = (if k % 2 == 1 then 1 else -1) * math.ceil(k / 2) * area.X * 0.03
+			local cx = origin.X + area.X * 0.5 + shift
+			local x0, x1 = cx - w / 2, cx + w / 2
+			if x0 >= origin.X + BANNER_MARGIN and x1 <= origin.X + area.X - BANNER_MARGIN then
+				local hudTop = hudTopFor(x0, x1)
+				local room = hudTop - BANNER_MARGIN - ceiling
+				if room >= tall then
+					return {
+						x = cx - guiOrigin.X, y = hudTop - BANNER_MARGIN - tall / 2 - guiOrigin.Y, w = w, h = hh,
+						hudTop = hudTop, ceiling = ceiling, fits = true,
+					}
+				end
+				if not best or room > best.room then
+					best = { cx = cx, w = w, hudTop = hudTop, room = room }
+				end
+			end
+		end
+	end
+	if not best then
+		return nil
+	end
+	-- No gap is tall enough: the roomiest slot, height shrunk to the gap (30 px at least), kept above the HUD.
+	local hh = math.max(30, best.room - best.w * math.sin(tilt))
+	local tall = hh * math.cos(tilt) + best.w * math.sin(tilt)
+	local y = math.clamp(best.hudTop - BANNER_MARGIN - tall / 2, top + tall / 2, bottom - tall / 2)
+	return { x = best.cx - guiOrigin.X, y = y - guiOrigin.Y, w = best.w, h = hh, hudTop = best.hudTop, ceiling = ceiling, fits = false }
+end
+
 local function showBanner(cast)
 	local gui = ensureBanner()
 	if not gui then
@@ -1059,7 +1206,17 @@ local function showBanner(cast)
 	slab.Rule.BackgroundColor3 = cast.palette.core
 	slab.MoveName.Text = string.upper(tostring(cast.spec.moveName or cast.slot or "Ultimate"))
 	slab.MoveName.UIStroke.Color = cast.palette.dark
-	banner = { start = vclock(), cast = cast }
+	local at = placeBanner(cast, gui)
+	if at then
+		slab.Size = UDim2.fromOffset(at.w, at.h)
+		cast.log.bannerAt = {
+			x = math.floor(at.x + 0.5), y = math.floor(at.y + 0.5), w = math.floor(at.w + 0.5), h = math.floor(at.h + 0.5),
+			hudTop = math.floor(at.hudTop + 0.5), ceiling = math.floor(at.ceiling + 0.5), fits = at.fits,
+		}
+	else
+		slab.Size = UDim2.new(0.44, 0, 0, 48)
+	end
+	banner = { start = vclock(), cast = cast, at = at }
 	cast.log.banner = true
 	return true
 end
@@ -1081,16 +1238,20 @@ local function stepBanner()
 	end
 	gui.Enabled = true
 	local slab = gui.Slab
+	local at = banner.at
+	local function place(dx)
+		slab.Position = if at then UDim2.fromOffset(at.x + dx, at.y) else UDim2.new(0.5, dx, BANNER_Y, 0)
+	end
 	local alpha
 	if age < 0.1 then
 		alpha = ease(age / 0.1)
-		slab.Position = UDim2.new(0.5, -46 * (1 - alpha), BANNER_Y, 0)
+		place(-46 * (1 - alpha))
 	elseif age > 0.62 then
 		alpha = 1 - ease((age - 0.62) / 0.18)
-		slab.Position = UDim2.new(0.5, 30 * (1 - alpha), BANNER_Y, 0)
+		place(30 * (1 - alpha))
 	else
 		alpha = 1
-		slab.Position = UDim2.fromScale(0.5, BANNER_Y)
+		place(0)
 	end
 	slab.BackgroundTransparency = 1 - 0.9 * alpha
 	slab.Accent.BackgroundTransparency = 1 - alpha
@@ -1280,6 +1441,15 @@ local function applySky(color, k)
 	atmosphere.Color = skyState.baseColor:Lerp(tint:Lerp(BLACK, 0.35), 0.55 * k)
 	atmosphere.Decay = skyState.baseDecay:Lerp(tint:Lerp(BLACK, 0.55), 0.5 * k)
 	skyState.appliedColor = atmosphere.Color
+end
+
+-- The untinted Atmosphere Color and Decay while the sky tint is live (nil otherwise), so SkySetPiece never captures the
+-- tint as a base (batch 7 merged check, 11 Dec).
+function CastDirector.SkyBase()
+	if skyState.managing and skyState.atmosphere and skyState.atmosphere.Parent then
+		return skyState.baseColor, skyState.baseDecay
+	end
+	return nil, nil
 end
 
 local function stepDim(dt)
@@ -1671,6 +1841,134 @@ local function floorColorAt(position)
 	return hit.Instance.Color
 end
 
+-- Law 11 for the expanding rings (enemy warnings always win). A ring is one mesh, so it cannot fade in part:
+-- the whole ring drops to the warning fade on any frame its centre or any of eight points on its band lies inside
+-- a live enemy warning, whenever that warning appeared, and eases back over 0.15 s once it is clear.
+local RING_WARNING_SAMPLES = 8
+local function ringWarningTarget(center, radius)
+	if next(CollectionService:GetTagged("EchowingCombatWarning")) == nil then
+		return 1
+	end
+	local f = warningFactor(center)
+	if f < 1 then
+		return f
+	end
+	for k = 0, RING_WARNING_SAMPLES - 1 do
+		local a = k * math.pi * 2 / RING_WARNING_SAMPLES
+		f = math.min(f, warningFactor(center + Vector3.new(math.cos(a) * radius, 0, math.sin(a) * radius)))
+		if f < 1 then
+			return f
+		end
+	end
+	return f
+end
+
+-- One fade state per ring, shared by its mesh and beam layers. It runs on real time, not the cast clock, which
+-- stands still through hit-stop.
+local function ringFade(state, center, radius)
+	local now = os.clock()
+	local dt = if state.at then math.clamp(now - state.at, 0, 0.1) else 0
+	state.at = now
+	local target = ringWarningTarget(center, radius)
+	if target < state.f then
+		state.f = target
+	else
+		state.f = math.min(target, state.f + dt / 0.15)
+	end
+	return state.f
+end
+
+-- A warning can replicate after this frame's layers ran: live ring meshes re-check on its arrival (deferred so
+-- package 5 has registered it) instead of one frame later.
+local liveRingFades = {}
+CollectionService:GetInstanceAddedSignal("EchowingCombatWarning"):Connect(function()
+	if next(liveRingFades) == nil then
+		return
+	end
+	task.defer(function()
+		for state in liveRingFades do
+			pcall(state.reapply)
+		end
+	end)
+end)
+
+-- Law 10 on lanes and cones (batch 1, S35 gap G22): the rings, the core flash and the dust skirt must stay inside
+-- the damaging shape. A caster-centred ring on a lane that starts at the caster put half its band behind the caster,
+-- where no damage lands. fitRing keeps the ring's centre on the impact point when a ring of the wanted radius fits
+-- there, and otherwise moves it to the spot on the lane spine or cone axis where it fits best, shrinking the radius
+-- to the room left. `margin` is the band's outer spill (beam width and dark under-ring) kept inside the edge.
+-- Discs and rings keep the caster- or impact-centred rings unchanged.
+local RING_EDGE_MARGIN = 1.6
+local function laneRoom(fp, origin, dir, point)
+	local rel = point - origin
+	rel = Vector3.new(rel.X, 0, rel.Z)
+	local along = rel:Dot(dir)
+	local side = math.abs(rel:Dot(Vector3.new(-dir.Z, 0, dir.X)))
+	return math.min(fp.width * 0.5 - side, along, fp.length - along)
+end
+local function fanRoom(fp, origin, dir, point)
+	local rel = point - origin
+	rel = Vector3.new(rel.X, 0, rel.Z)
+	local dist = rel.Magnitude
+	if dist < 1e-3 then
+		return 0
+	end
+	local half = math.rad(math.clamp(fp.angle, 1, 359) * 0.5)
+	local room = fp.radius - dist
+	if half < math.pi * 0.5 then
+		-- Distance to each edge ray: perpendicular where the foot lies on the ray, else to the vertex.
+		for _, s in { -1, 1 } do
+			local edge = (CFrame.Angles(0, s * half, 0) * CFrame.lookAlong(Vector3.zero, dir)).LookVector
+			edge = Vector3.new(edge.X, 0, edge.Z).Unit
+			local foot = rel:Dot(edge)
+			local d = if foot > 0 then (rel - edge * foot).Magnitude else dist
+			-- Outside the sector: no room at this point.
+			local inside = math.acos(math.clamp(rel.Unit:Dot(dir), -1, 1)) <= half
+			room = math.min(room, if inside then d else -d)
+		end
+	else
+		local inside = math.acos(math.clamp(rel.Unit:Dot(dir), -1, 1)) <= half
+		room = math.min(room, if inside then dist else -dist)
+	end
+	return room
+end
+local function fitRing(cast, center, radius)
+	local fp = cast.footprint
+	if fp.kind ~= "lane" and fp.kind ~= "fan" then
+		return center, radius, false
+	end
+	local origin = fp.origin or cast.origin
+	local dir = fp.direction or cast.direction
+	if typeof(origin) ~= "Vector3" or typeof(dir) ~= "Vector3" or dir.Magnitude < 1e-3 then
+		return center, radius, false
+	end
+	dir = Vector3.new(dir.X, 0, dir.Z).Unit
+	local room = if fp.kind == "lane" then laneRoom else fanRoom
+	local function fit(point)
+		return math.max(0, room(fp, origin, dir, point) - RING_EDGE_MARGIN)
+	end
+	local here = fit(center)
+	if here >= radius then
+		return center, radius, true
+	end
+	-- Best point on the spine or axis (coarse search, 24 steps), at the impact's height.
+	local reach = if fp.kind == "lane" then fp.length else fp.radius
+	local best, bestRoom = center, here
+	for k = 1, 24 do
+		local p = origin + dir * (reach * k / 25)
+		p = Vector3.new(p.X, center.Y, p.Z)
+		local r = fit(p)
+		if r > bestRoom then
+			best, bestRoom = p, r
+		end
+	end
+	-- Keep the impact centre when it holds at least 70% of the best room (the ring stays on the hit).
+	if here >= bestRoom * 0.7 and here > 0 then
+		best, bestRoom = center, here
+	end
+	return best, math.max(1.5, math.min(radius, bestRoom)), true
+end
+
 local function spawnRings(cast, center, clock)
 	local tier = cast.tier
 	if tier.ringsFinisherOnly and not cast.finisher then
@@ -1680,6 +1978,9 @@ local function spawnRings(cast, center, clock)
 	if tier.ringsFinisherOnly then
 		radius *= 0.6
 	end
+	local fitted
+	center, radius, fitted = fitRing(cast, center, radius)
+	cast.log.ringFit = if fitted then { radius = math.floor(radius * 10 + 0.5) / 10, center = center } else nil
 	local floor = floorBelow(center, 30)
 	local factor = warningFactor(floor)
 	local count = if cast.quality == "Reduced" then 1 else tier.rings
@@ -1693,10 +1994,12 @@ local function spawnRings(cast, center, clock)
 	local wallAllowed = factor >= 1
 	for i = 1, count do
 		local life = tier.ringLife * (1 + (i - 1) * 0.15)
-		local r = if tier.rings > 1 then math.max(8, radius * scales[i]) else radius * scales[i]
+		-- The 8-stud floor on the inner rings never pushes a ring past a fitted lane or cone edge.
+		local r = if tier.rings > 1 then math.max(math.min(8, radius), radius * scales[i]) else radius * scales[i]
 		local start = clock + delays[i]
 		local s0 = startScale[i]
-		local peakAlpha = (if i == 1 then 1 else 0.85) * factor
+		local peakAlpha = if i == 1 then 1 else 0.85
+		local fadeState = { f = factor }
 		local wallHeight = tier.ringWall * wallScale[i]
 		local core, sat, dark = cast.palette.core, cast.palette.saturated, cast.palette.dark
 		-- A soft glow particle under the hero ring (Full only).
@@ -1748,6 +2051,26 @@ local function spawnRings(cast, center, clock)
 				if poolWall then
 					poolWall:Spin(if i % 2 == 0 then -2.4 else 2.4)
 				end
+				-- Re-applied when a warning arrives between frames (see liveRingFades).
+				fadeState.reapply = function()
+					local last = fadeState.last
+					if not last then
+						return
+					end
+					local target = ringWarningTarget(floor, last.rr)
+					if target >= fadeState.f then
+						return
+					end
+					fadeState.f = target
+					local fade = 1 - (1 - t0) * last.alphaBase * target
+					if poolDisc then
+						poolDisc:SetTransparency(fade)
+					end
+					if poolWall then
+						poolWall:SetTransparency(1 - (1 - fade) * 0.92)
+					end
+				end
+				liveRingFades[fadeState] = true
 				addLayer(cast, function(now)
 					local u = (now - start) / life
 					if u < 0 then
@@ -1757,7 +2080,9 @@ local function spawnRings(cast, center, clock)
 					end
 					local grow = 1 - (1 - u) ^ 3
 					local rr = r * (s0 + (1 - s0) * grow)
-					local alpha = peakAlpha * (1 - ease((u - 0.5) / 0.5))
+					local alphaBase = peakAlpha * (1 - ease((u - 0.5) / 0.5))
+					local alpha = alphaBase * ringFade(fadeState, floor, rr)
+					fadeState.last = { rr = rr, alphaBase = alphaBase }
 					-- Neon blooms toward white on its own, so the meshes take the saturated colour early.
 					local color = core:Lerp(sat, math.clamp(u * 6, 0, 1))
 					local fade = 1 - (1 - t0) * alpha
@@ -1774,6 +2099,7 @@ local function spawnRings(cast, center, clock)
 					end
 					return true
 				end, function()
+					liveRingFades[fadeState] = nil
 					for _, h in { poolDisc, poolWall } do
 						if h then
 							call(pool, "Release", h)
@@ -1818,7 +2144,7 @@ local function spawnRings(cast, center, clock)
 				end
 				local grow = 1 - (1 - u) ^ 3
 				local rr = r * (s0 + (1 - s0) * grow)
-				local alpha = peakAlpha * (1 - ease((u - 0.5) / 0.5))
+				local alpha = peakAlpha * ringFade(fadeState, floor, rr) * (1 - ease((u - 0.5) / 0.5))
 				local color = core:Lerp(sat, math.clamp(u * 2.5, 0, 1))
 				local width = math.clamp(r * (0.1 - 0.06 * u), 0.5, 2.6)
 				if flatRing then
@@ -1849,6 +2175,7 @@ local function spawnRings(cast, center, clock)
 			ball.Color = cast.palette.core
 			local start = clock
 			local size = math.clamp(radius * 0.45, 3, 16)
+			local ballFade = { f = factor }
 			addLayer(cast, function(now)
 				local u = (now - start) / 0.16
 				if u >= 1 then
@@ -1858,7 +2185,7 @@ local function spawnRings(cast, center, clock)
 				local d = size * (0.45 + 0.55 * ease(u))
 				ball.Size = Vector3.one * d
 				ball.CFrame = CFrame.new(floor + UP * d * 0.3)
-				ball.Transparency = 1 - (1 - u * u) * 0.9 * factor
+				ball.Transparency = 1 - (1 - u * u) * 0.9 * ringFade(ballFade, floor, d * 0.5)
 				return true
 			end, function()
 				ball.Shape = Enum.PartType.Block
@@ -1873,11 +2200,25 @@ local function spawnRings(cast, center, clock)
 	if flipbook then
 		local n = if cast.quality == "Reduced" then math.ceil(dustCount * 0.5) else dustCount
 		n = take(cast, "particles", n)
+		-- The skirt's dark pass is the floor's own colour shaded toward the palette dark, so it stays a dark accent.
+		-- The bare palette dark (which the player darkens a further 55% on dark passes) read as black blobs round
+		-- the caster on bright floors (S13 review, 29 Nov).
+		local floorTint = floorColorAt(floor)
+		local ground = optionalModule("GroundReaction")
+		if ground then
+			local okSample, sample = call(ground, "Sample", floor)
+			if okSample and type(sample) == "table" and typeof(sample.color) == "Color3" then
+				floorTint = sample.color
+			end
+		end
 		local ok, h = call(flipbook, "Burst", FLIPBOOK_NAMES.dust[1], FLIPBOOK_NAMES.dust[2], {
 			at = CFrame.new(floor),
 			count = n,
 			size = radius * 0.3,
-			color = cast.palette.dark,
+			color = {
+				dark = floorTint:Lerp(cast.palette.dark, 0.35):Lerp(Color3.new(0, 0, 0), 0.2),
+				emissive = cast.palette.dark,
+			},
 			lifetime = 1.1,
 			-- AbilityFlipbookPlayer takes velocity as a Vector3 drift (it read .Magnitude of a number and errored);
 			-- the skirt scatters across `spread` and drifts up off the floor.
@@ -1899,6 +2240,9 @@ local function spawnRings(cast, center, clock)
 	end
 	local dust = floorColorAt(floor):Lerp(Color3.fromRGB(128, 120, 108), 0.3):Lerp(cast.palette.dark, 0.1)
 	local skirtRadius = math.max(4, radius * (if tier.rings >= 3 then 0.42 elseif tier.rings == 2 then 0.55 else 0.8))
+	if fitted then
+		skirtRadius = math.min(skirtRadius, radius / 1.6) -- the skirt rolls out 1.6x its radius: keep it inside the lane or cone
+	end
 	local e, part = makeEmitter(cast, {
 		Texture = TEX.smoke,
 		Lifetime = NumberRange.new(0.6, 1.0),
@@ -2199,18 +2543,7 @@ local function startAura(cast, start, finish)
 end
 
 -- ── Audio envelope hooks ────────────────────────────────────────────────────────────────────────
-local function soundId(cue)
-	local override = ReplicatedStorage:GetAttribute("CastDirectorSound" .. cue)
-	if typeof(override) == "number" and override > 0 then
-		return "rbxassetid://" .. override
-	elseif typeof(override) == "string" and override ~= "" then
-		return override
-	end
-	return SOUNDS[cue].id
-end
-
-local function playCue(cast, cue, position, follow, opts)
-	opts = opts or {}
+local function playCue(cast, cue, position, follow)
 	cast.log.audio[cue] = (cast.log.audio[cue] or 0) + 1
 	if audioHook then
 		local ok, handled = pcall(audioHook, cue, {
@@ -2225,39 +2558,42 @@ local function playCue(cast, cue, position, follow, opts)
 			return nil
 		end
 	end
-	if Settings.Get("SettingSoundEffects") == false then
-		return nil
-	end
-	local row = SOUNDS[cue]
-	local sound = track(cast, Instance.new("Sound"))
-	sound.Name = "Cast" .. cue
-	sound.SoundId = soundId(cue)
-	sound.Volume = row.volume * cast.tier.volume * (if cast.viewer == "Other" then 0.7 else 1) * (opts.volume or 1)
-	sound.PlaybackSpeed = row.pitch * (opts.pitch or 1)
-	sound.RollOffMode = Enum.RollOffMode.InverseTapered
-	sound.RollOffMinDistance = 14
-	sound.RollOffMaxDistance = 160
-	if opts.global then
-		sound.Parent = SoundService
-	else
-		local part = acquirePart(cast, "CastSound")
-		if not part then
-			sound.Parent = SoundService
-		else
-			part.Position = position
-			sound.Parent = part
-			if follow then
-				addLayer(cast, function()
-					if sound.IsPlaying then
-						part.Position = follow()
-					end
-					return sound.IsPlaying
-				end, function() end)
-			end
+	-- Sevenbell's timed, posed sounds supply its themed cues. Its owner-only Q
+	-- sting still belongs to the director. All other species use the shared layers.
+	local sevenbell = (cast.spec.audioKit or cast.spec.speciesId) == "S50"
+	local owner = cast.viewer ~= "Other"
+	local id, slot = cast.spec.audioKit or cast.spec.speciesId, cast.slot
+	local total, speed = CastAudio.Timing(id, slot)
+	if not total or not Settings.Get("SettingSoundEffects") then return end
+	local now = castNow(cast)
+	local finish = math.min(cast.tailUntil, cast.windupAt + total)
+	local duration = if cue == "Riser" then cast.releaseAt - now else finish - now
+	local scale = phaseVolume[cue] * cast.tier.volume * (if owner then 1 else 0.7)
+	for layer, name in CastAudio.Resolve(id, slot, cue, owner) do
+		if sevenbell and layer > 1 then break end
+		if cue == "Thump" and cast.tailAudio and cast.tailAudio[name] then continue end
+		if cue == "Tail" then
+			cast.tailAudio = cast.tailAudio or {}
+			cast.tailAudio[name] = true
+		end
+		local voice = CastAudio.StartVoice(Sound, name, {
+			origin = if cue == "Sting" then nil else position,
+			duration = duration, pitch = speed, rollOffMax = 90,
+			volume = scale * (if layer == 1 then 0.8 else 1),
+			alignEnd = cue == "Riser",
+			sustain = cue == "Tail" and layer > 1,
+			fade = if cue == "Tail" then 0.12 else 0,
+		})
+		if voice then
+			addLayer(cast, function()
+				if voice.stopped or (cue == "Riser" and cast.released) then return false end
+				if follow then
+					voice.SetPosition(follow())
+				end
+				return true
+			end, voice.Stop)
 		end
 	end
-	sound:Play()
-	return sound
 end
 
 -- ── Cast lifecycle ──────────────────────────────────────────────────────────────────────────────
@@ -2362,37 +2698,32 @@ local function doRelease(cast)
 	end
 	cast.released = true
 	stamp(cast, "release")
-	if cast.riser then
-		cast.riser:Stop()
-	end
 	if cast.far then
 		return
 	end
 	local tier = cast.tier
 	local socket = socketFrame(cast)
 	local palette = cast.palette
-	-- Light at release. Light and Medium have one light in total; it lands here. When this cast's
-	-- impact frame is due less than a third of a second later, the release light is ducked so the
-	-- impact frame (with its contact light) stays the one full-screen brightness change.
-	if tier.lights >= 1 then
+	-- Light at release (owner's manual cast only: pet and other-player casts never add scene lights).
+	-- Light and Medium have one light in total; it lands here. When this cast's impact frame is due
+	-- less than a third of a second later, the release light is ducked so the impact frame (with its
+	-- contact light) stays the one full-screen brightness change.
+	if cast.viewer == "OwnerManual" and tier.lights >= 1 then
 		local framesDue = switchOn("CastDirectorImpactFrames")
 			and not Settings.Reduced()
 			and not Settings.ReduceFlashes()
-			and ((cast.viewer == "OwnerManual" and tier.impactFrames > 0) or (cast.viewer == "OwnerPet" and cast.isQ))
+			and tier.impactFrames > 0
 		local duck = framesDue and cast.contactAt ~= nil and cast.contactAt - castNow(cast) < FLASH_MIN_GAP
 		flashLight(cast, socket.Position + cast.direction * 1.5, function()
 			return socketFrame(cast).Position + cast.direction * 1.5
 		end, 0.15, tier.lightRange, tier.lightBrightness, palette.core, "release", duck)
 	end
-	if tier.glow then
+	if cast.viewer == "OwnerManual" and tier.glow then
 		sustainedGlow(cast)
 	end
 	playCue(cast, "Crack", socket.Position)
-	if tier.audioThump then
-		playCue(cast, "Thump", socket.Position)
-	end
 	if tier.audioSting then
-		playCue(cast, "Sting", socket.Position, nil, { global = cast.viewer == "OwnerManual" })
+		playCue(cast, "Sting", socket.Position)
 	end
 	-- Camera at release: the field-of-view punch (owner's manual cast only).
 	if cast.viewer == "OwnerManual" then
@@ -2413,14 +2744,10 @@ local function cameraPeak(cast, center, targets)
 	local direction = if cast.footprint.kind == "lane" then cast.direction else nil
 	addShake(cast, tier.shake * scale, tier.shakeTime, direction)
 	local frames = 0
-	-- Reduced Effects drops screen overlays: no impact frame (or its vignette stand-in). The
-	-- three-Full ranking only trims budgets, so a ranked-down pet Q keeps its impact frame.
-	if switchOn("CastDirectorImpactFrames") and not Settings.Reduced() then
-		if cast.viewer == "OwnerManual" then
-			frames = tier.impactFrames
-		elseif cast.viewer == "OwnerPet" and cast.isQ then
-			frames = 2
-		end
+	-- Reduced Effects drops screen overlays: no impact frame (or its vignette stand-in).
+	-- Owner's manual casts only: pet and other-player casts never flash full-screen lighting/grades.
+	if switchOn("CastDirectorImpactFrames") and not Settings.Reduced() and cast.viewer == "OwnerManual" then
+		frames = tier.impactFrames
 	end
 	if frames > 0 then
 		if reduceFlashes then
@@ -2444,7 +2771,7 @@ local function impactMoment(cast, points, targets)
 	local center = (points and points[1]) or footprintCenter(cast)
 	cast.impactCenter = center
 	local tier = cast.tier
-	local ground = optionalModule("GroundReaction")
+	local ground = if cast.spec.preview then nil else optionalModule("GroundReaction")
 	if tier.mark > 0 and ground then
 		local ok = call(ground, "Mark", {
 			position = center,
@@ -2498,18 +2825,24 @@ local function impactMoment(cast, points, targets)
 	else
 		cameraPeak(cast, center, targets)
 	end
-	-- Light at contact (Heavy and Ultimate have their second light here).
-	if tier.lights >= 2 then
+	-- Light at contact (owner's manual cast only; Heavy and Ultimate have their second light here).
+	if cast.viewer == "OwnerManual" and tier.lights >= 2 then
 		-- Contact lights start at brightness 6 on every tier (Phase 2 review: 8.5-10 washed the screen).
 		flashLight(cast, center + UP * 4, nil, 0.15, tier.lightRange, math.min(tier.lightBrightness, CONTACT_LIGHT_BRIGHTNESS), cast.palette.saturated:Lerp(WHITE, 0.4), "contact")
 	end
 	if cast.cutAura then
 		cast.cutAura()
 	end
-	spawnRings(cast, center, clock)
+	-- Needle Note reacts along the lane. A fitted shock disc otherwise lands under the caster.
+	if not (cast.slot == "F" and (cast.spec.speciesId == "S02" or cast.spec.audioKit == "S02")) then
+		spawnRings(cast, center, clock)
+	end
+	-- The themed impact and tail sometimes use the same recording. Give that
+	-- recording a single sustained voice, even on the first contact frame.
 	if tier.audioTail then
 		playCue(cast, "Tail", center)
 	end
+	playCue(cast, "Thump", center)
 	local enemy = optionalModule("EnemyReaction")
 	if enemy and targets then
 		for _, model in targets do
@@ -2703,21 +3036,9 @@ local function stepCast(cast, dt)
 	end
 	if not cast.riserStarted and not cast.far and cast.tier.audioRiser and clock >= cast.windupAt and clock < cast.releaseAt then
 		cast.riserStarted = true
-		cast.riser = playCue(cast, "Riser", socketFrame(cast).Position, function()
+		playCue(cast, "Riser", socketFrame(cast).Position, function()
 			return socketFrame(cast).Position
 		end)
-		if cast.riser then
-			local riser = cast.riser
-			local span = math.max(0.1, cast.releaseAt - clock)
-			riser.PlaybackSpeed = SOUNDS.Riser.pitch * 0.9
-			addLayer(cast, function(t)
-				if not riser.IsPlaying then
-					return false
-				end
-				riser.PlaybackSpeed = SOUNDS.Riser.pitch * (0.9 + 0.8 * ease((t - cast.windupAt) / span))
-				return true
-			end, function() end)
-		end
 	end
 	if not cast.released and now >= cast.releaseAt then
 		doRelease(cast)
@@ -2772,7 +3093,7 @@ end
 
 -- ── Public API ──────────────────────────────────────────────────────────────────────────────────
 function CastDirector.Enabled()
-	return ReplicatedStorage:GetAttribute("AbilityOverhaul") == true
+	return true
 end
 
 function CastDirector.ReduceFlashes()
@@ -2810,7 +3131,7 @@ function CastDirector.Begin(spec)
 		slot = slot,
 		tierName = tierName,
 		tier = tier,
-		viewer = viewerClass(spec),
+		viewer = if spec.preview then "Preview" else viewerClass(spec),
 		palette = normalizePalette(spec.palette),
 		casterModel = spec.casterModel,
 		socket = if type(spec.socket) == "function" then spec.socket else function()
@@ -3003,11 +3324,11 @@ function CastDirector.SkipsLegacyPrediction(payload)
 	return ok and migrated == true
 end
 
--- True only while AbilityOverhaul is on, for a CastAccepted whose payload.abilityKit ~= nil (a
+-- True for a CastAccepted whose payload.abilityKit ~= nil (a
 -- migrated cast) or for a later event of a cast the Director already tracks. Every un-migrated
 -- cast has no abilityKit, answers false here and keeps its current path.
 function CastDirector.Wants(kind, payload)
-	if ReplicatedStorage:GetAttribute("AbilityOverhaul") ~= true or type(payload) ~= "table" then
+	if type(payload) ~= "table" then
 		return false
 	end
 	local wanted
@@ -3118,6 +3439,7 @@ function CastDirector.Event(kind, payload, context)
 		CastDirector.Begin({
 			castId = payload.castId,
 			speciesId = speciesId,
+			audioKit = if CastAudio.Profile(kit.kitId) then kit.kitId else speciesId,
 			slot = kit.slot or payload.slot,
 			beat = kit.beat,
 			tier = kit.tier,
@@ -3281,9 +3603,6 @@ end
 -- its log), noOutline.
 function CastDirector.Test(tierName, opts)
 	assert(IS_STUDIO, "CastDirector.Test runs in Studio only")
-	if not CastDirector.Enabled() then
-		return { error = "Set ReplicatedStorage AbilityOverhaul = true first" }
-	end
 	opts = opts or {}
 	local tier = TIERS[normalizeTier(tierName, nil)]
 	local root = avatarRoot()
@@ -3473,9 +3792,6 @@ end
 -- 120 studs. Returns per-cast logs and the frame-time sample.
 function CastDirector.CrowdTest(opts)
 	assert(IS_STUDIO, "CastDirector.CrowdTest runs in Studio only")
-	if not CastDirector.Enabled() then
-		return { error = "Set ReplicatedStorage AbilityOverhaul = true first" }
-	end
 	opts = opts or {}
 	local samples, baseline = {}, {}
 	local sampling = "baseline"
@@ -3623,7 +3939,7 @@ if IS_STUDIO and player then
 end
 
 -- Phase 2: species hero layers. controllers/AbilitySpecies/<ID> modules listen to CastFX themselves
--- (gated on AbilityOverhaul and their own migrated kit) and draw that species' hero shapes and cast performance.
+-- (filtered by their own kit) and draw that species' hero shapes and cast performance.
 function CastDirector.HandleFor(castId)
 	local cast = casts[castId]
 	return cast and cast.handle or nil

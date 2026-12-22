@@ -1,5 +1,6 @@
 local RunService = game:GetService("RunService")
 
+local Roster = require(game.ReplicatedStorage.Shared.Enemies.Roster)
 local Geometry = {}
 
 Geometry.Ice = Color3.fromRGB(241, 255, 252)
@@ -9,9 +10,9 @@ Geometry.Shadow = Color3.fromRGB(23, 48, 97)
 
 local folder
 local anchor
-local free = { Membrane = {}, Spar = {}, Beam = {}, Ball = {}, Kite = {}, Light = {}, Sound = {}, Number = {} }
-local counts = { Membrane = 0, Spar = 0, Beam = 0, Ball = 0, Kite = 0, Light = 0, Sound = 0, Number = 0 }
-local limits = { Membrane = 192, Spar = 160, Beam = 680, Ball = 64, Kite = 72, Light = 1, Sound = 32, Number = 36 }
+local free = { Membrane = {}, Spar = {}, Beam = {}, Ball = {}, Kite = {}, Light = {}, Number = {} }
+local counts = { Membrane = 0, Spar = 0, Beam = 0, Ball = 0, Kite = 0, Light = 0, Number = 0 }
+local limits = { Membrane = 192, Spar = 160, Beam = 680, Ball = 64, Kite = 72, Light = 1, Number = 36 }
 -- Combat-number camera cutoffs in studs (03 world UI table). A transient is capped at
 -- its target's own plate cutoff when that is shorter. Pool entries move between targets,
 -- so the cutoff is restated on every acquisition, never only at creation.
@@ -84,12 +85,6 @@ local function acquire(kind, createOnly)
 			entry.light.Enabled = false
 			entry.light.Color = Geometry.Aqua
 			entry.light.Parent = part
-		elseif kind == "Sound" then
-			entry.sound = Instance.new("Sound")
-			entry.sound.RollOffMode = Enum.RollOffMode.InverseTapered
-			entry.sound.RollOffMinDistance = 10
-			entry.sound.RollOffMaxDistance = 90
-			entry.sound.Parent = part
 		elseif kind == "Number" then
 			local gui = Instance.new("BillboardGui")
 			gui.AlwaysOnTop = false
@@ -117,9 +112,6 @@ local function release(entry)
 		entry.beam.Enabled = false
 	elseif entry.light then
 		entry.light.Enabled = false
-	elseif entry.sound then
-		entry.sound:Stop()
-		entry.sound.TimePosition = 0
 	elseif entry.gui then
 		entry.gui.Enabled = false
 	else
@@ -410,16 +402,6 @@ function Geometry.Light(draw, position, range, brightness)
 	end
 end
 
-function Geometry.AudioSource()
-	local entry = acquire("Sound")
-	if not entry then
-		return nil, nil, nil
-	end
-	return entry.part, entry.sound, function()
-		release(entry)
-	end
-end
-
 local function numberCutoff(target)
 	if type(target) == "number" then
 		return target
@@ -466,8 +448,8 @@ function Geometry.DamageNumber(draw, key, point, amount, critical, opacity, scal
 		entry.scale = scale
 	end
 	entry.part.Position = point
-	entry.label.Text = tostring(amount)
-	entry.label.TextColor3 = if critical then Color3.fromRGB(255, 236, 170) else Geometry.Ice
+	entry.label.Text = Roster.Short(math.max(1, amount))
+	entry.label.TextColor3 = if critical then Color3.fromRGB(255, 154, 46) else Color3.fromRGB(255, 218, 130)
 	entry.label.TextTransparency = 1 - opacity
 	entry.label.TextStrokeTransparency = 1 - opacity * 0.82
 	entry.gui.Enabled = true

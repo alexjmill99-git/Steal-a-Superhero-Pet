@@ -4,7 +4,7 @@ local Collection = require(script.Parent.PetCollection)
 local Card = require(script.Parent.PetCard)
 local Holo = require(script.Parent.PetHolo)
 local Foil = require(script.Parent.DispatchFoil)
-local Textures = require(script.Parent.PackTextures)
+local Print = require(script.Parent.PrintFallback)
 local Fx = require(script.Parent.PackRevealFx)
 
 local Art = {}
@@ -68,61 +68,188 @@ local function texture(file, x, y, w, h, color, opacity, z)
 	})
 end
 
+Art.observatory = "rbxassetid://71555218375632"
+Art.sections = {
+	"rbxassetid://135883329669745", "rbxassetid://83495239997087",
+	"rbxassetid://130962540163806", "rbxassetid://131040588195144",
+}
+
 function Art.backdrop(w, h)
-	local radius = math.sqrt(w * w + h * h) * 0.59
-	local rays = {}
-	for i = 1, 12 do
-		local angle = i * 30 + 7
-		local rad = math.rad(angle)
-		rays[i] = e("ImageLabel", {
-			AnchorPoint = center,
-			Position = UDim2.fromOffset(-math.sin(rad) * radius / 2, math.cos(rad) * radius / 2),
-			Size = UDim2.fromOffset(radius * 0.245, radius + 2),
-			Rotation = angle,
+	-- Crop symmetrically. The two crystal mounts share the horizontal centreline.
+	local aspect = (w / h) / (1672 / 940)
+	local sections = {}
+	for i, uri in Art.sections do
+		sections["Tile" .. i] = e("ImageLabel", {
 			BackgroundTransparency = 1,
-			Image = "rbxasset://textures/triangle.png",
-			ImageColor3 = white,
-		}, { Fade = gradient(rgb("266076"), rgb("14213F"), 90) })
+			Image = uri,
+			Position = unit((i - 1) % 2 / 2, math.floor((i - 1) / 2) / 2),
+			Size = unit(0.5, 0.5),
+		})
 	end
 	local parts = {
 		Sky = gradient(rgb("152E49"), rgb("0C1027"), 75),
-		Rays = plate(0.5, 0.52, 0, 0, navy, 1, rays, { BackgroundTransparency = 1 }),
-		Light = texture("glow.png", 0.5, 0.52, h * 1.65 / w, 1.65, rgb("47BABA"), 0.36, 2),
+		Observatory = e("ImageLabel", {
+			AnchorPoint = center,
+			Position = unit(0.5, 0.5),
+			Size = unit(1.02, 1.02),
+			BackgroundTransparency = 1,
+			Image = Art.observatory,
+			ScaleType = Enum.ScaleType.Crop,
+			ClipsDescendants = true,
+			ZIndex = 1,
+		}, {
+			FullResolution = e("Frame", {
+				BackgroundTransparency = 1,
+				AnchorPoint = center,
+				Position = unit(0.5, 0.5),
+				Size = unit(math.max(1, 1 / aspect), math.max(1, aspect)),
+			}, sections),
+		}),
+		Light = texture("glow.png", 0.5, 0.52, h * 1.25 / w, 1.25, mint, 0.24, 2),
 	}
-	for i = 1, 24 do
-		local x, y = (i * 0.618034) % 1, (i * i * 0.141421) % 1
-		local size = h * (if i % 4 == 0 then 0.016 else 0.008)
-		parts["Star" .. i] = texture("sparkle.png", x, y, size / w, size / h, mint, 0.48, 3)
+	for side = 1, 2 do
+		local x = 0.5 + (side * 2 - 3) * 0.416 * math.max(1, 1 / aspect) * 1.02
+		parts["Gem" .. side] = texture("glow.png", x, 0.47, h * 0.48 / w, 0.48, mint, 0.22, 2)
 	end
 	return plate(0, 0, 1, 1, white, 1, parts)
 end
 
-local function foil(image, height, z, visible, offset, rect)
+-- Light the painted scenery from the same beats as the Niagara sheets above it.
+function Art.illuminate(stage, clock, tension, pulse, focus, color, reduced)
+	local breathe = if reduced then 0 else 0.06 * math.sin(clock * 1.7)
+	local power = (0.28 * tension + pulse) * (if reduced then 0.35 else 1)
+	local light = stage.Light
+	light.Position = unit(focus, 0.52 - 0.19 * tension)
+	light.ImageColor3 = color
+	light.ImageTransparency = 1 - math.clamp(0.24 + breathe + power * 0.68, 0, 1)
+	local alpha = 1 - math.clamp(0.18 + breathe + power * 0.78, 0, 1)
+	stage.Gem1.ImageTransparency = alpha
+	stage.Gem2.ImageTransparency = alpha
+	stage.Gem1.ImageColor3 = color
+	stage.Gem2.ImageColor3 = color
+end
+
+local function foil(image, height, z, visible)
 	return e("ImageLabel", {
 		Size = unit(1, height),
 		BackgroundTransparency = 1,
 		Image = image,
-		ImageRectOffset = offset,
-		ImageRectSize = rect,
 		BorderSizePixel = 0,
 		ZIndex = z,
 		Visible = visible,
 	})
 end
 
-function Art.wrapper(key)
-	local uri, offset, rect = Textures.wrapper(key)
-	return {
-		Body = foil(uri, 1, 3, true, offset, rect),
-		Seal = foil(Foil.seal, Foil.sealHeight, 4, true),
-		Curl = foil(Foil.curl, Foil.sealHeight, 5, false),
-		SeamLight = Fx.seamSprite(),
-		Flare = plate(0, 0.116, 0.026, 0.018, gold, 6, nil, {
+-- A soft drop shadow from three stacked plates.
+function Art.shadow(radius)
+	local function layer(grow, opacity)
+		return e("Frame", {
 			AnchorPoint = center,
-			Rotation = 45,
+			Position = unit(0.5, 0.5),
+			Size = UDim2.new(1, grow, 1, grow),
+			BackgroundColor3 = rgb("050912"),
+			BackgroundTransparency = 1 - opacity,
+			BorderSizePixel = 0,
+		}, { Round = Kit.corner(radius + grow / 2) })
+	end
+	return e("Frame", {
+		AnchorPoint = center,
+		Position = unit(0.5, 0.5),
+		Size = unit(1, 1),
+		BackgroundTransparency = 1,
+		ZIndex = 1,
+	}, { Core = layer(-6, 0.26), Mid = layer(6, 0.16), Soft = layer(20, 0.09) })
+end
+
+-- The rarity rim: three strokes that fall off outward. PackRevealMotion drives their opacity.
+function Art.glow(color, ch)
+	local function ring(thickness)
+		return e("Frame", { Size = unit(1, 1), BackgroundTransparency = 1 }, {
+			Round = Kit.corner(9),
+			Edge = e("UIStroke", { Color = color, Thickness = thickness, Transparency = 1 }),
+		})
+	end
+	return e("Frame", { Size = unit(1, 1), BackgroundTransparency = 1, ZIndex = 2, Visible = false }, {
+		Near = ring(ch * 0.012),
+		Mid = ring(ch * 0.03),
+		Far = ring(ch * 0.058),
+	})
+end
+
+-- Light escaping past a card that is edge-on to the viewer.
+function Art.slit()
+	return e("Frame", {
+		AnchorPoint = center,
+		Position = unit(0.5, 0.5),
+		BackgroundColor3 = rgb("FFF7E2"),
+		BorderSizePixel = 0,
+		Visible = false,
+		ZIndex = 7,
+	}, {
+		Round = e("UICorner", { CornerRadius = UDim.new(1, 0) }),
+		Fade = e("UIGradient", {
+			Rotation = 90,
+			Transparency = NumberSequence.new({
+				NumberSequenceKeypoint.new(0, 1),
+				NumberSequenceKeypoint.new(0.5, 0),
+				NumberSequenceKeypoint.new(1, 1),
+			}),
+		}),
+	})
+end
+
+function Art.wrapper(key)
+	local parts = {
+		Shadow = e("Frame", {
+			AnchorPoint = center,
+			Position = unit(0.53, 0.56),
+			Size = unit(0.98, 0.9),
 			BackgroundTransparency = 1,
+			ZIndex = 1,
+		}, { Cast = Art.shadow(10) }),
+		Body = e(Print.Body, { pack = key, z = 3, fades = true }),
+		Seal = e(Print.Seal, { pack = key, z = 4, fades = true }),
+		Finish = e(require(script.Parent.PackAura).Layer, { pack = key, z = 5 }),
+		SeamLight = Fx.seamSprite(),
+		Leak = Fx.leakSprite(),
+		Sparks = Fx.tipSprite(),
+		-- Covers the printed face below the seal; the gradient band is the moving glint.
+		Sheen = e("Frame", {
+			Position = unit(0.012, 0.118),
+			Size = unit(0.976, 0.822),
+			BackgroundColor3 = white,
+			BackgroundTransparency = 1,
+			BorderSizePixel = 0,
+			ZIndex = 6,
+		}, {
+			Spectrum = e("UIGradient", {
+				Rotation = -24,
+				Transparency = NumberSequence.new({
+					NumberSequenceKeypoint.new(0, 1),
+					NumberSequenceKeypoint.new(0.36, 1),
+					NumberSequenceKeypoint.new(0.5, 0.25),
+					NumberSequenceKeypoint.new(0.64, 1),
+					NumberSequenceKeypoint.new(1, 1),
+				}),
+			}),
+		}),
+		-- Whites the wrapper out for the hit-stop frames.
+		Flash = e("Frame", {
+			Position = unit(0.012, 0.03),
+			Size = unit(0.976, 0.94),
+			BackgroundColor3 = white,
+			BackgroundTransparency = 1,
+			BorderSizePixel = 0,
+			ZIndex = 8,
 		}),
 	}
+	for page, image in Foil.curls do
+		parts["Curl" .. page] = foil(image, Foil.sealHeight, 5, false)
+	end
+	for i = 1, 2 do
+		parts["Ghost" .. i] = foil(Foil.curls[Foil.lastPage], Foil.sealHeight, 4, false)
+	end
+	return parts
 end
 
 function Art.rays(color)
@@ -142,17 +269,70 @@ function Art.rays(color)
 	return rays
 end
 
-function Art.rarityLetters(draw, ch)
-	local word = string.upper(draw.rarity) .. "!"
-	local rim = rgb(Collection.rims[draw.rarity] or Collection.rims.Common)
-	local letters = {}
-	for i = 1, #word do
-		letters["Letter" .. i] = label(string.sub(word, i, i), 0, 0, 1, 1, rim, ch * 0.13, {
-			AnchorPoint = center,
-			Size = UDim2.fromOffset(ch * 0.14, ch * 0.16),
+-- A continuous word preserves the display face's kerning. The lower impression
+-- stays dark even when the forward face catches the moving highlight.
+local function headline(text, tint, height)
+	local edge = math.clamp(height * 0.047, 1.5, 5)
+	local function stamp(depth)
+		return e("TextLabel", {
+			Position = unit(0, if depth then 0.065 else 0),
+			Size = unit(1, 1),
+			Text = text,
+			TextScaled = true,
+			Font = Enum.Font.Bangers,
+			TextColor3 = if depth then tint:Lerp(navy, 0.68) else white,
+			BackgroundTransparency = 1,
+			ZIndex = if depth then 1 else 2,
+		}, {
+			Ink = e("UIStroke", { Color = rgb("110F29"), Thickness = if depth then edge * 1.45 else edge * 0.76 }),
+			Face = if depth then nil else e("UIGradient", {
+				Rotation = 88,
+				Color = ColorSequence.new({
+					ColorSequenceKeypoint.new(0, white),
+					ColorSequenceKeypoint.new(0.43, white:Lerp(tint, 0.26)),
+					ColorSequenceKeypoint.new(0.49, tint),
+					ColorSequenceKeypoint.new(0.92, tint:Lerp(rgb("894076"), 0.18)),
+					ColorSequenceKeypoint.new(1, white),
+				}),
+			}),
 		})
 	end
-	return letters
+	return { Depth = stamp(true), Print = stamp(false), Punch = e("UIScale") }
+end
+
+function Art.heading(text, h, completed)
+	local tint = if completed then gold else mint
+	local parts = headline(text, tint, h)
+	-- Gold diamond stops and tapered rules bracket the actual rendered word.
+	for _, side in { -1, 1 } do
+		local children = {}
+		for j = 1, 2 do
+			children["Rule" .. j] = plate(0.5, if j == 1 then 0.44 else 0.56, 1, 1, tint, 1, {
+				Fade = e("UIGradient", {
+					Rotation = if side == 1 then 0 else 180,
+					Transparency = NumberSequence.new(0, 1),
+				}),
+			}, {
+				AnchorPoint = Vector2.new(if side == 1 then 0 else 1, 0.5),
+				Size = UDim2.fromOffset(h * (if j == 1 then 1.44 else 0.9), math.max(1, h * 0.043)),
+			})
+		end
+		children.Jewel = plate(0.5, 0.5, 0.19, 0.19, gold, 2, {
+			Gleam = gradient(white, rgb("FF9D28"), 45),
+			Rim = Kit.stroke(navy, math.max(1, h * 0.023)),
+		}, { AnchorPoint = center, Rotation = 45 })
+		parts[if side == 1 then "Right" else "Left"] = plate(0.5, 0.5, 1, 1, navy, 1, children, {
+			AnchorPoint = center, Size = UDim2.fromOffset(h, h), BackgroundTransparency = 1,
+		})
+	end
+	return parts
+end
+
+function Art.rarityLetters(draw, ch)
+	local tint = rgb(Collection.rims[draw.rarity] or Collection.rims.Common)
+	if draw.rarity == "Legendary" then tint = rgb("FFB325") end
+	if draw.rarity == "Epic" then tint = rgb("C372FF") end
+	return headline(string.upper(draw.rarity) .. "!", tint, ch * 0.21)
 end
 
 function Art.back(cw, ch)
@@ -220,11 +400,11 @@ function Art.front(draw, cw, ch)
 		Rarity = label(string.upper(draw.rarity), 0.07, 0.824, 0.86, 0.067, rarityColor, ch * 0.054),
 		Stats = label(stats, 0.07, 0.894, 0.86, 0.065, white, ch * 0.045),
 		New = if draw.new
-			then plate(0.76, -0.032, 0.24, 0.075, rgb("E44667"), 7, {
+			then plate(0.88, 0.0055, 0.24, 0.075, rgb("E44667"), 7, {
 				Round = Kit.corner(4),
 				Edge = Kit.stroke(navy, 2),
 				Word = label("NEW", 0.04, 0.02, 0.92, 0.96, white, ch * 0.047),
-			}, { Rotation = 10 })
+			}, { Rotation = 10, AnchorPoint = center, Visible = false })
 			else nil,
 	})
 end
@@ -260,6 +440,82 @@ function Art.burst(draw)
 		)
 	end
 	return sparks
+end
+
+-- Use the follower's source even for a first pull, before the player has equipped it.
+local Pets = game.ReplicatedStorage.Shared.Pets
+local BodyPlan = require(Pets.BodyPlanPose)
+local Native = require(Pets.NativePetRig)
+local Atlas = require(Pets.AtlasPetRig)
+
+function Art.encore(view, key)
+	local id = Collection.species[key].id
+	local source = BodyPlan.RigFor(id)
+	local templates = game.ReplicatedStorage:FindFirstChild("NextTenPets")
+	if not source and templates then
+		for _, model in templates:GetChildren() do
+			if model:IsA("Model") and model:GetAttribute("SpeciesId") == id then
+				source = model
+				break
+			end
+		end
+	end
+	if not source and id == "L05" then
+		source = game.ReplicatedStorage:FindFirstChild("DuskbellRig")
+	end
+	local model = if source then source:Clone() else Atlas.Build(id)
+	if not model then
+		return nil
+	end
+	for _, item in model:GetDescendants() do
+		if item:IsA("LayerCollector") or item:IsA("LuaSourceContainer") or item:IsA("Sound") then
+			item:Destroy()
+		end
+	end
+	local world = Instance.new("WorldModel")
+	world.Parent = view
+	model.Parent = world
+	local camera = Instance.new("Camera")
+	camera.FieldOfView = 32
+	camera.Parent = world
+	view.CurrentCamera = camera
+	local rig = Native.Bind(model)
+	if rig then
+		Native.Pose(rig, CFrame.identity, 0, world)
+	else
+		model:PivotTo(CFrame.identity)
+	end
+	local bounds, size = model:GetBoundingBox()
+	local extent = math.max(size.X, size.Y, size.Z, 0.1)
+	return {
+		world = world, camera = camera, aim = bounds.Position, extent = extent, rig = rig,
+		theme = Fx.theme(view.Parent, model, id, world),
+	}
+end
+
+function Art.showcase(h)
+	local diameter = h * 0.92
+	local light, sparks = Fx.cardSprites("Legendary", 0, 0, diameter)
+	local _, aura = Fx.heavySprites("Legendary", 0, 0, h * 0.65)
+	return e("Frame", {
+		BackgroundTransparency = 1, Size = unit(1, 1), Visible = false, Interactable = false, ZIndex = 8,
+	}, {
+		Shade = plate(0, 0, 1, 1, rgb("090622"), 1),
+		Halo = texture("glow.png", 0.5, 0.5, 1, 1, gold, 0.8, 2),
+		Corona = React.cloneElement(aura, { ZIndex = 2 }),
+		Title = plate(0.5, 0.78, 0.7, 0.075, navy, 7, headline("", gold, h * 0.075), {
+			BackgroundTransparency = 1, AnchorPoint = center,
+		}),
+		Rays = light,
+		Stars = sparks,
+		Pet = e("ViewportFrame", {
+			AnchorPoint = center, BackgroundTransparency = 1, ZIndex = 4,
+			Size = UDim2.fromOffset(diameter, diameter),
+			Ambient = Color3.fromRGB(199, 197, 213),
+			LightColor = Color3.fromRGB(255, 243, 206),
+			LightDirection = Vector3.new(-0.5, -1, 0.7),
+		}),
+	})
 end
 
 return Art

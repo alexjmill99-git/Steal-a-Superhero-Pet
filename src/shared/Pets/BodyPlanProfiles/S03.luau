@@ -1,0 +1,116 @@
+-- AbilitySpecies owns cast poses. Keep locomotion independent.
+return {
+	kind = "quadruped_jointed",
+	note = "S03 rig-only rework (10 Dec). Rocky Mountain bighorn: head and horns lead and ride low into travel, the heavy hindquarters drive the gait and rock the back, the short tail answers late. Translations are in StarterBodyProfile units: PetController multiplies them by S03 Scale 2.85.",
+	lead_joint = "Head",
+	cycle = {
+		idle_s = 1.2,
+		travel_s = 0.68,
+	},
+	breath = {
+		amp = 0.025,
+		period_s = 3.2,
+	},
+	bob = {
+		travel = 0.025,
+	},
+	gait = {
+		front_swing_deg = 10.0,
+		hind_swing_deg = 11.0,
+		front_lower_flex_deg = -11.5,
+		front_paw_flex_deg = 10.0,
+		front_toe_off_deg = 0.0,
+		hind_lower_flex_deg = -9.0,
+		hind_paw_flex_deg = 4.0,
+		hind_toe_off_deg = -11.5,
+		front_stance_comp = 0.8,
+		hind_stance_comp = 0.8,
+		paw_flat = 1.0,
+	},
+	secondary = { {
+			bone = "Body",
+			angles = { 2.2, 0, 0 },
+			source = "stride",
+			mirror = false,
+		}, {
+			bone = "Body",
+			angles = { 0, 0, 1.6 },
+			source = "stride",
+			mirror = false,
+		}, {
+			bone = "Body",
+			angles = { 1.2, 0, 0 },
+			source = "travel_listen",
+		}, {
+			bone = "Head",
+			angles = { -11, 0, 0 },
+			source = "travel",
+		}, {
+			bone = "Head",
+			angles = { -4, 0, 0 },
+			source = "stride",
+			mirror = false,
+		}, {
+			bone = "Head",
+			angles = { 3, 6, 2 },
+			source = "travel_listen",
+		}, {
+			bone = "TailBase",
+			angles = { 16, 0, 0 },
+			source = "travel",
+		}, {
+			bone = "TailBase",
+			angles = { 0, 12, 0 },
+			source = "step",
+			mirror = false,
+		}, {
+			bone = "TailArc",
+			angles = { 0, 9, 0 },
+			source = "step",
+			mirror = false,
+		}, {
+			bone = "TailBase",
+			angles = { 8, 10, 0 },
+			source = "listen",
+		} },
+	secondary_note = "The hind drive rocks the back each stride while the horns stay low and forward; at rest the horns settle while the hind hoof scrapes and the tail flicks.",
+	turn = {
+		style = "head_first",
+		full_rate = 2.4,
+		lean_deg = 5,
+		head_lead_deg = 22,
+		tail_counter_deg = 14,
+	},
+	idle_accent = {
+		name = "hind hoof scrape",
+		period_s = 7.5,
+		delay_s = 2.2,
+		duration_s = 1.7,
+		pose = {
+			HindL = { 16, 0, 0 },
+			HindLowerL = { -30, 0, 0 },
+			HindPawL = { 16, 0, 0 },
+			TailBase = { 14, 12, 0 },
+		},
+	},
+	recovery = {
+		body_drop = 0.561,
+		breath_amp = 0.018,
+		breath_period_s = 4.0,
+		pose = {
+			Head = { -12, 14, -4 },
+			["Front{S}"] = { 20, 0, 0 },
+			["FrontLower{S}"] = { -110, 0, 0 },
+			["FrontPaw{S}"] = { 88, 0, 0 },
+			["Hind{S}"] = { -30, 0, 0 },
+			["HindLower{S}"] = { -36, 0, 0 },
+			["HindPaw{S}"] = { 64, 0, 0 },
+			TailBase = { 6, 14, 0 },
+		},
+		note = "stuck4-1210 S03/rig-1210 fold_search + recovery_search, drop 1.6 studs (0.561 x Scale 2.85): lies down with the forelegs folded under the chest and hocks tucked, head lowered and turned to listen",
+	},
+	casts = {},
+	spring_cast_boost = 2.2,
+	drives = { "Body", "Head", "FrontL", "FrontLowerL", "FrontPawL", "FrontR", "FrontLowerR", "FrontPawR", "HindL", "HindLowerL", "HindPawL", "HindR", "HindLowerR", "HindPawR", "TailBase", "TailArc", "TailTip" },
+	rig = "PrismhornJointedRig",
+}

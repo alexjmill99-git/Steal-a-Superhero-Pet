@@ -5,15 +5,16 @@
 --   Loot.Present(receipt)   KillReward, ChestReady, ChestOpened (routed by FeedbackDirector)
 --   Loot.DebugState()       pool, stream, card and carry counts for captures
 --
--- L1 KillReward   15-30 pieces (8 when reduced) burst out of receipt.origin into a loose 2-4 stud
---                 ring: brass coins (cash, restyle of the reference's green bundles) and flat violet
---                 Power stars (camera-facing 12-point sprites with an ink outline and soft glow). Each
---                 piece hops 1-2.5 studs, bounces once or twice, rests 0.25-0.7 s spinning (stars bob
---                 and pulse), then homes onto the moving HumanoidRootPart with an accelerating,
---                 curving seek and shrinks into the torso. Pickups are staggered (A 02:15.1-02:16.0).
---                 Each arrival releases its share of the Store hold, pops FB_Loot_PickupPop and (flag
---                 PickupSounds only) ticks. After the last piece, or 2 s, ReleaseAll.
--- L3 ChestReady   After CHEST_DELAY: FB_Loot_ChestBeam and the ChestReveal cue at origin.
+-- L1 KillReward   15-30 pieces (8 when reduced) burst out of receipt.origin into a loose 2.4-4.8 stud
+--                 ring: bold gold-brass coins (ink outline + Neon emblem) and flat violet Power stars
+--                 (camera-facing 12-point sprites with ink outline and soft glow). Each piece hops,
+--                 bounces once or twice, rests 0.22-0.62 s spinning and bobbing, then homes onto the
+--                 moving torso along a smooth quadratic Bezier arc with a decoupled non-rotating
+--                 tapered trail that fades out cleanly after shrink-in. Pickups are staggered
+--                 (A 02:15.1-02:16.0). Each arrival releases its share of the Store hold, pops
+--                 FB_Loot_PickupPop at the torso. RewardHud scores the first arrival and flights. After the last
+--                 piece, or 2 s, ReleaseAll.
+-- L3 ChestReady   After CHEST_DELAY: FB_Loot_ChestBeam and the landing thud at origin. The latch follows on the crack beat.
 -- L3 ChestOpened  FB_Loot_ChestBeam again with FB_Loot_ChestOpen, 10-18 gem pieces that spill and
 --                 magnetize (presentation only, full bag too), and one pack card per wrapper. The card
 --                 is a SurfaceGui of the pack's wrapper art on a small transparent block: it is tossed
@@ -24,8 +25,7 @@
 --                 05:57.2 at the avatar → 05:57.4 label; A 02:44.2 → 02:45.6 → 02:45.9.
 -- L4 carry        Carried pack cards orbit the avatar at torso height, evenly spaced and facing out
 --                 (edge-on at the sides), one lap per 3.6 s (ref Fresh 06:08-06:12, 2 cards at 2/5),
---                 and a "carried/capacity" Carry label hangs overhead while CarriedPacks +
---                 ReservedPacks > 0 (player attributes).
+--                 while the HUD shows revealed packs and where to secure them.
 -- L5 capacity     ChestOpened with no new wrappers while BagFull leaves a spinning violet-blue orb
 --                 on the ground for ORB_LIFE seconds. The warning text is the server Notice.
 --
@@ -40,12 +40,13 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
 local Contract = require(ReplicatedStorage.Shared.Net.FeedbackContract)
-local Flags = require(script.Parent.Flags)
+local RewardHud = require(script.Parent.RewardHud)
 local Pools = require(script.Parent.Pools)
 local Settings = require(script.Parent.Settings)
 local Sound = require(script.Parent.Sound)
 local Store = require(script.Parent.Store)
 local VfxPlayer = require(script.Parent.Parent.controllers.VfxPlayer)
+local BossChest = require(script.Parent.BossChest)
 local VfxTemplates = require(script.Parent.VfxTemplates)
 local WorldText = require(script.Parent.WorldText)
 
@@ -58,47 +59,49 @@ local MIN_PIECES, MAX_PIECES, REDUCED_PIECES = 15, 30, 8
 local POWER_SHARE = 0.4 -- reference A 02:14.4: roughly two bundles per star
 
 -- Burst (A 02:14.0-02:14.6): a low, close ring around the kill.
-local SPAWN_HEIGHT = 0.8 -- studs above the floor at the origin
+local SPAWN_HEIGHT = 0.9 -- studs above the floor at the origin
 local SPAWN_JITTER = 0.35
-local LAUNCH_UP = { 8, 14 } -- studs/s, peak 0.8-2.5 studs above the spawn
-local LAUNCH_REACH = { 2, 4 } -- studs radial
-local GRAVITY = 40 -- studs/s²
-local DRAG = 4 -- horizontal, 1/s: most of the spread lands in the first 0.2 s
-local BURST_TIME_SCALE = 1.6 -- sim runs faster than real time so the hop reads snappy (~0.35-0.5 s)
-local BOUNCE = 0.35 -- vertical restitution
+local LAUNCH_UP = { 10, 16 } -- studs/s, lively arc above the spawn
+local LAUNCH_REACH = { 2.4, 4.8 } -- studs radial
+local GRAVITY = 44 -- studs/s²
+local DRAG = 3.8 -- horizontal, 1/s: most of the spread lands in the first 0.25 s
+local BURST_TIME_SCALE = 1.45 -- sim runs faster than real time so the hop reads snappy (~0.35-0.5 s)
+local BOUNCE = 0.38 -- vertical restitution
 local BOUNCE_MIN = 1.6 -- studs/s: a slower rebound settles instead
 local MAX_BOUNCES = 2
 local GROUND_SLIDE = 0.45 -- horizontal speed kept per bounce
-local SPAWN_POP = 0.1 -- scale-in time
-local POP_FROM = 0.35
+local SPAWN_POP = 0.14 -- scale-in time with punchy overshoot
+local POP_FROM = 0.2
+local LAND_PULSE = 0.14 -- brief squash/bounce feel on landing
 
 -- Rest and collection (A 02:14.6-02:16.0).
-local REST_TIME = { 0.25, 0.7 }
-local COLLECT_BY = 1.5 -- latest seek start after spawn, keeps arrivals inside Store.HoldMax
-local SEEK_SPEED = { 6, 45 } -- studs/s, ramps over SEEK_RAMP
-local SEEK_RAMP = { 0.35, 0.5 }
-local SEEK_TURN = { 5, 28 } -- steering rate 1/s, ramps with speed
-local SEEK_LIFT = 7 -- upward kick at seek start: slight arc
-local SEEK_SWAY = 2.5 -- sideways kick so paths curve differently
-local SEEK_MAX = 0.9
-local CATCH_RADIUS = 1.2
-local SHRINK_TIME = 0.06
+local REST_TIME = { 0.22, 0.62 }
+local COLLECT_BY = 1.45 -- latest seek start after spawn, keeps arrivals inside Store.HoldMax
+local SEEK_TIME_BASE = 0.28 -- seconds at zero distance
+local SEEK_TIME_PER_STUD = 0.013 -- extra flight time per stud of distance
+local SEEK_TIME_RANGE = { 0.30, 0.58 } -- clamped Bezier flight duration
+local SEEK_ARC_UP = { 1.8, 3.4 } -- upward Bezier control-point lift
+local SEEK_ARC_SIDE = 2.4 -- sideways Bezier arc spread so pieces fan cleanly
+local SEEK_POP_SCALE = 0.16 -- brief lift-off pop before zooming in
+local SEEK_SHRINK_FROM = 0.80 -- normalized u where piece shrinks into torso
+local SEEK_TRAIL_CUT = 0.88 -- normalized u where trail stops emitting to fade cleanly
 local TARGET_OFFSET = Vector3.new(0, 0.4, 0) -- torso
 local MAX_DT = 1 / 20
-local POP_GAP = 0.06
+local POP_GAP = 0.09
 
 -- Coin (restyle: "Cash icons tumble as brass coins").
-local COIN_DIAMETER, COIN_THICK = 1.0, 0.17
-local COIN_LIFT = 0.56 -- centre above the floor at rest (upright coin, radius 0.5 + outline)
+local COIN_DIAMETER, COIN_THICK = 1.22, 0.24
+local COIN_LIFT = 0.68 -- centre above the floor at rest (upright coin, radius + outline)
 local COIN_TILT = math.rad(14)
-local COIN_SPIN = { air = 13, rest = 3.2, seek = 16 } -- yaw rad/s
-local COIN_FLIP = { 8, 13 } -- end-over-end rad/s while airborne
-local COIN_SETTLE = 9
+local COIN_SPIN = { air = 12, rest = 4.2, seek = 14 } -- yaw rad/s
+local COIN_FLIP = { 7, 11 } -- end-over-end rad/s while airborne
+local COIN_SETTLE = 10
+local COIN_BOB, COIN_BOB_RATE = 0.10, 5.5
 
 -- Power star sprite.
-local STAR_SIZE = 0.9 -- studs (BillboardGui scale size)
+local STAR_SIZE = 1.0 -- studs (BillboardGui scale size)
 local STAR_MAX_DISTANCE = 60
-local STAR_LIFT = 0.6
+local STAR_LIFT = 0.65
 local STAR_SPIN = { air = 420, rest = 80, seek = 300 } -- degrees/s, screen plane
 local STAR_BOB, STAR_BOB_RATE = 0.12, 5
 local STAR_PULSE, STAR_PULSE_RATE = 0.08, 9
@@ -107,7 +110,8 @@ local STAR_POINTS = 12
 local STAR_TIP, STAR_INNER, STAR_OUTLINE = 0.8, 0.44, 0.085 -- normalized to the half-size
 local SPIN_EASE = 6
 
-local TRAIL_LIFE = 0.12
+local TRAIL_LIFE = 0.20
+local TRAIL_FADE_HOLD = 0.22 -- lets the ribbon finish fading out after arrival with no hard cut
 
 local GEM_SIZE = Vector3.new(0.5, 0.5, 0.5)
 local GEM_LIFT = 0.3
@@ -145,15 +149,23 @@ local ORBIT_TILT = math.rad(6)
 local ORBIT_EASE = 6 -- 1/s: slots slide to their new spacing when the count changes
 local MAX_ORBIT_CARDS = 10
 local ORB_LIFE = 6
-local CARRY_OFFSET = Vector3.new(0, 3.6, 0)
 
 local C = Contract.Colors
 local BLUE_VIOLET = Color3.fromRGB(122, 112, 255)
-local CARD_EDGE = Color3.fromHex("FFF6DE")
-local INK = Color3.fromHex("172738")
-local BRASS = C.Brass -- #DDA944
-local BRASS_LIGHT = Color3.fromHex("F5C451")
-local EMBLEM = Color3.fromHex("FFF0B8")
+local INK = Color3.fromHex("122030")
+local BRASS = Color3.fromHex("E59A18")
+local BRASS_LIGHT = Color3.fromHex("FFD43B")
+local EMBLEM = Color3.fromHex("FFF8CC")
+local COIN_TRAIL_COLOR = ColorSequence.new({
+	ColorSequenceKeypoint.new(0, Color3.fromHex("FFFDF0")),
+	ColorSequenceKeypoint.new(0.35, Color3.fromHex("FFE066")),
+	ColorSequenceKeypoint.new(1, Color3.fromHex("F5A623")),
+})
+local STAR_TRAIL_COLOR = ColorSequence.new({
+	ColorSequenceKeypoint.new(0, Color3.new(1, 1, 1)),
+	ColorSequenceKeypoint.new(0.35, Color3.fromRGB(226, 184, 255)),
+	ColorSequenceKeypoint.new(1, Color3.fromRGB(165, 92, 255)),
+})
 local POWER = C.Power -- #A57AEB
 local POWER_LIGHT = Color3.fromRGB(226, 206, 255)
 local POWER_GLOW = Color3.fromRGB(198, 160, 255)
@@ -170,10 +182,7 @@ local pool
 local streams = {} -- kill streams awaiting arrivals
 local flows = {} -- chest pack cards: toss, rest, seek
 local orbitCards = {} -- { part, offset } carried pack cards circling the avatar
-local carryHandle
-local carryText = ""
 local backHolders = 0 -- cards still on the ground or in flight (not yet orbiting)
-local lastCarried = 0
 local lastPop = 0
 local started = false
 local packTextures: any = nil
@@ -271,11 +280,6 @@ local function groundY(at: Vector3, fallback: number?): number
 	return fallback or at.Y - 2
 end
 
-local function feetCFrame(root: BasePart, humanoid): CFrame
-	local drop = root.Size.Y / 2 + (if humanoid then humanoid.HipHeight else 2)
-	return CFrame.new(root.Position - Vector3.new(0, drop, 0))
-end
-
 local function playVfx(name: string, frame: CFrame, options)
 	options = options or {}
 	options.quality = options.quality or quality()
@@ -283,7 +287,7 @@ local function playVfx(name: string, frame: CFrame, options)
 	return if ok then handle else nil
 end
 
-local function pop(root: BasePart?, humanoid)
+local function pop(root: BasePart?, _humanoid)
 	if not root then
 		return
 	end
@@ -292,10 +296,7 @@ local function pop(root: BasePart?, humanoid)
 		return
 	end
 	lastPop = clock
-	playVfx("FB_Loot_PickupPop", feetCFrame(root, humanoid))
-	if Flags.Get("PickupSounds") then
-		Sound.Play("Pickup")
-	end
+	playVfx("FB_Loot_PickupPop", CFrame.new(root.Position + TARGET_OFFSET), { scale = 0.65 })
 end
 
 -- ── Star art ───────────────────────────────────────────────────────────────────────────────────
@@ -493,7 +494,7 @@ local function newPart(name: string): Part
 	return part
 end
 
-local function addTrail(part: BasePart, half: number): Trail
+local function addTrail(part: BasePart, half: number, colorSeq: ColorSequence): Trail
 	local a0 = Instance.new("Attachment")
 	a0.Position = Vector3.new(0, half, 0)
 	a0.Parent = part
@@ -504,28 +505,62 @@ local function addTrail(part: BasePart, half: number): Trail
 	trail.Attachment0 = a0
 	trail.Attachment1 = a1
 	trail.Lifetime = TRAIL_LIFE
-	trail.MinLength = 0.05
-	trail.Color = ColorSequence.new(Color3.new(1, 1, 1))
+	trail.MinLength = 0.02
+	trail.MaxLength = 0
+	trail.Color = colorSeq
 	trail.Transparency = NumberSequence.new({
-		NumberSequenceKeypoint.new(0, 0.15),
+		NumberSequenceKeypoint.new(0, 0.08),
+		NumberSequenceKeypoint.new(0.3, 0.28),
+		NumberSequenceKeypoint.new(0.75, 0.72),
 		NumberSequenceKeypoint.new(1, 1),
 	})
-	trail.WidthScale = NumberSequence.new(1, 0.15)
-	trail.LightEmission = 0.7
+	trail.WidthScale = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.9),
+		NumberSequenceKeypoint.new(0.25, 0.65),
+		NumberSequenceKeypoint.new(0.7, 0.22),
+		NumberSequenceKeypoint.new(1, 0),
+	})
+	trail.LightEmission = 1
+	trail.LightInfluence = 0
+	trail.Brightness = 2
 	trail.FaceCamera = true
 	trail.Enabled = false
 	trail.Parent = part
 	return trail
 end
 
--- Concentric cylinders sharing one CFrame: an ink outline shell (the reference bundles carry a
--- dark cel outline), a bright brass rim, a lighter face and a pale raised emblem. Reflectance stays 0:
--- reflecting the sky darkened the first coins to a dull bronze in Studio Play.
+-- Concentric cylinders sharing one CFrame: a bold dark cel outline, rich gold rim, bright gold face
+-- and a luminous Neon inner emblem so coins pop clearly against bright grass. A separate invisible
+-- non-rotating trail carrier prevents the coin's spin from twisting or kinking the ribbon.
 local COIN_LAYERS = {
-	{ name = "Outline", thick = COIN_THICK - 0.04, diameter = COIN_DIAMETER + 0.12, color = INK, reflect = 0 },
-	{ name = "Rim", thick = COIN_THICK, diameter = COIN_DIAMETER, color = BRASS, reflect = 0 },
-	{ name = "Face", thick = COIN_THICK + 0.03, diameter = COIN_DIAMETER * 0.78, color = BRASS_LIGHT, reflect = 0 },
-	{ name = "Emblem", thick = COIN_THICK + 0.06, diameter = COIN_DIAMETER * 0.36, color = EMBLEM, reflect = 0 },
+	{
+		name = "Outline",
+		thick = COIN_THICK - 0.05,
+		diameter = COIN_DIAMETER + 0.18,
+		color = INK,
+		material = Enum.Material.SmoothPlastic,
+	},
+	{
+		name = "Rim",
+		thick = COIN_THICK,
+		diameter = COIN_DIAMETER,
+		color = BRASS,
+		material = Enum.Material.SmoothPlastic,
+	},
+	{
+		name = "Face",
+		thick = COIN_THICK + 0.03,
+		diameter = COIN_DIAMETER * 0.78,
+		color = BRASS_LIGHT,
+		material = Enum.Material.SmoothPlastic,
+	},
+	{
+		name = "Emblem",
+		thick = COIN_THICK + 0.06,
+		diameter = COIN_DIAMETER * 0.42,
+		color = EMBLEM,
+		material = Enum.Material.Neon,
+	},
 }
 
 local function buildCoin()
@@ -533,14 +568,22 @@ local function buildCoin()
 	for _, spec in COIN_LAYERS do
 		local part = newPart("LootCoin" .. spec.name)
 		part.Shape = Enum.PartType.Cylinder
-		part.Material = Enum.Material.SmoothPlastic
+		part.Material = spec.material
 		part.Size = Vector3.new(spec.thick, spec.diameter, spec.diameter)
 		part.Color = spec.color
-		part.Reflectance = spec.reflect
+		part.Reflectance = 0
 		table.insert(parts, part)
 		table.insert(sizes, part.Size)
 	end
-	return { parts = parts, sizes = sizes, trail = addTrail(parts[1], 0.12), visible = true }
+	local carrier = newPart("LootCoinTrail")
+	carrier.Size = Vector3.new(0.1, 0.1, 0.1)
+	return {
+		parts = parts,
+		sizes = sizes,
+		trailCarrier = carrier,
+		trail = addTrail(carrier, 0.20, COIN_TRAIL_COLOR),
+		visible = true,
+	}
 end
 
 local function buildStar()
@@ -573,7 +616,7 @@ local function buildStar()
 		gui = gui,
 		scale = scale,
 		spin = spin,
-		trail = addTrail(carrier, 0.12),
+		trail = addTrail(carrier, 0.16, STAR_TRAIL_COLOR),
 		visible = false, -- the carrier stays invisible; the sprite draws the star
 	}
 end
@@ -607,6 +650,9 @@ local function parkRig(rig)
 		part.Size = rig.sizes[index]
 		part.CFrame = park
 	end
+	if rig.trailCarrier then
+		rig.trailCarrier.CFrame = park
+	end
 	if rig.gui then
 		rig.gui.Enabled = false
 		rig.scale.Scale = 1
@@ -618,11 +664,29 @@ local function parkRig(rig)
 	end
 end
 
+local function hideRigBody(rig)
+	local park = parkFrame()
+	for index, part in rig.parts do
+		part.Transparency = 1
+		part.Size = rig.sizes[index]
+		part.CFrame = park
+	end
+	if rig.gui then
+		rig.gui.Enabled = false
+	end
+	if rig.trail then
+		rig.trail.Enabled = false
+	end
+end
+
 local function rigAlive(rig): boolean
 	for _, part in rig.parts do
 		if not part:IsDescendantOf(workspace) then
 			return false
 		end
+	end
+	if rig.trailCarrier and not rig.trailCarrier:IsDescendantOf(workspace) then
+		return false
 	end
 	return true
 end
@@ -663,15 +727,35 @@ local function resetPiece(piece)
 	piece.value = 0
 	piece.collectAt = nil
 	piece.restAt = nil
+	piece.landAt = nil
 	piece.shown = nil
+	piece.fadeUntil = nil
+	piece.seekP0 = nil
+	piece.seekDur = nil
+	piece.arcUp = nil
+	piece.arcSide = nil
+	piece.arcPerp = nil
+	piece.trailCut = nil
 end
 
-local function finishPiece(piece, silent: boolean?)
+local function showPayout(rec)
+	if rec.receipt then
+		local receipt = rec.receipt
+		rec.receipt = nil
+		require(script.Parent.Floaters).RewardArrived(receipt)
+	end
+end
+
+local function settlePiece(piece, silent: boolean?)
 	local rec = piece.rec
 	local kind = piece.kind
+	piece.rec = nil
 	if rec then
 		if not rec.closed and piece.value > 0 then
-			Store.Release(if kind == "power" then "Power" else "Cash", piece.value)
+			if not silent then
+				showPayout(rec)
+			end
+			Store.Release(if kind == "power" then "Power" else "Cash", piece.value, rec.id)
 		end
 		rec.pending -= 1
 	end
@@ -680,11 +764,9 @@ local function finishPiece(piece, silent: boolean?)
 		local root, humanoid = avatar()
 		pop(root, humanoid)
 	end
-	pool:Release(piece)
 	if rec and rec.pending <= 0 and not rec.closed then
 		rec.closed = true
-		Store.ReleaseAll("Cash")
-		Store.ReleaseAll("Power")
+		showPayout(rec)
 		local index = table.find(streams, rec)
 		if index then
 			table.remove(streams, index)
@@ -692,13 +774,28 @@ local function finishPiece(piece, silent: boolean?)
 	end
 end
 
+local function finishPiece(piece, silent: boolean?)
+	if piece.phase ~= "fade" then
+		settlePiece(piece, silent)
+	end
+	pool:Release(piece)
+end
+
 local function evictPiece(_oldest, owner)
-	-- Over the cap: the oldest resting piece arrives now. Prefer resting, then any non-orb.
+	-- Over the cap: prefer an already-settled fading trail, then oldest resting piece, then any non-orb.
 	local chosen
 	for _, piece in owner:Live() do
-		if piece.phase == "rest" then
+		if piece.phase == "fade" then
 			chosen = piece
 			break
+		end
+	end
+	if not chosen then
+		for _, piece in owner:Live() do
+			if piece.phase == "rest" then
+				chosen = piece
+				break
+			end
 		end
 	end
 	if not chosen then
@@ -764,15 +861,29 @@ local function spawnBurst(
 	return piece
 end
 
-local function startSeek(piece, clock: number)
+local function startSeek(piece, clock: number, target: Vector3)
 	piece.phase = "seek"
 	piece.seekT0 = clock
-	piece.seekRamp = range(SEEK_RAMP)
-	piece.pos = piece.shown or piece.pos
-	local side = Vector3.new(random:NextNumber(-1, 1), 0, random:NextNumber(-1, 1))
-	piece.vel = Vector3.new(0, SEEK_LIFT, 0) + side * SEEK_SWAY
-	local trail = piece.rig.trail
+	piece.seekP0 = piece.shown or piece.pos
+	piece.pos = piece.seekP0
+	piece.trailCut = false
+	local delta = target - piece.seekP0
+	local dist = delta.Magnitude
+	piece.seekDur = math.clamp(SEEK_TIME_BASE + dist * SEEK_TIME_PER_STUD, SEEK_TIME_RANGE[1], SEEK_TIME_RANGE[2])
+	piece.arcUp = range(SEEK_ARC_UP)
+	local flat = Vector3.new(delta.X, 0, delta.Z)
+	if flat.Magnitude > 0.05 then
+		piece.arcPerp = Vector3.new(-flat.Z, 0, flat.X).Unit
+	else
+		piece.arcPerp = Vector3.xAxis
+	end
+	piece.arcSide = random:NextNumber(-SEEK_ARC_SIDE, SEEK_ARC_SIDE)
+	local rig = piece.rig
+	local trail = rig.trail
 	if trail and not reducedNow and (piece.kind == "cash" or piece.kind == "power") then
+		if rig.trailCarrier then
+			rig.trailCarrier.CFrame = CFrame.new(piece.pos)
+		end
 		trail:Clear()
 		trail.Enabled = true
 	end
@@ -810,10 +921,21 @@ local function pose(piece, clock: number, dt: number)
 	local age = clock - piece.t0
 	if age < SPAWN_POP then
 		scale = POP_FROM + (1 - POP_FROM) * backOut(age / SPAWN_POP)
+	elseif piece.landAt then
+		local sinceLand = clock - piece.landAt
+		if sinceLand < LAND_PULSE then
+			local u = sinceLand / LAND_PULSE
+			scale *= 1 + 0.14 * math.sin(u * math.pi) * (1 - u)
+		end
 	end
-	if phase == "catch" then
-		local alpha = math.clamp((clock - piece.catchT0) / SHRINK_TIME, 0, 1)
-		scale = 1 - alpha
+	if phase == "seek" and piece.seekDur then
+		local u = math.clamp((clock - piece.seekT0) / piece.seekDur, 0, 1)
+		if u < 0.2 then
+			scale *= 1 + SEEK_POP_SCALE * math.sin((u / 0.2) * math.pi)
+		elseif u > SEEK_SHRINK_FROM then
+			local s = (u - SEEK_SHRINK_FROM) / (1 - SEEK_SHRINK_FROM)
+			scale *= math.max(0.05, 1 - s * s)
+		end
 	end
 	local mode = if phase == "rest" then "rest" elseif phase == "burst" then "air" else "seek"
 
@@ -826,7 +948,7 @@ local function pose(piece, clock: number, dt: number)
 				local settle = math.clamp(since / 0.2, 0, 1)
 				pos += Vector3.new(0, STAR_BOB * settle * math.sin(since * STAR_BOB_RATE), 0)
 			end
-			if phase ~= "catch" then
+			if phase ~= "seek" or (piece.seekDur and (clock - piece.seekT0) / piece.seekDur < SEEK_SHRINK_FROM) then
 				scale *= 1 + STAR_PULSE * math.sin(clock * STAR_PULSE_RATE + piece.seed)
 			end
 		end
@@ -846,12 +968,20 @@ local function pose(piece, clock: number, dt: number)
 			local goal = math.round((piece.roll - COIN_TILT) / math.pi) * math.pi + COIN_TILT
 			piece.roll += (goal - piece.roll) * (1 - math.exp(-COIN_SETTLE * dt))
 		end
+		if kind == "cash" and phase == "rest" and not reducedNow then
+			local since = clock - piece.restAt
+			local settle = math.clamp(since / 0.2, 0, 1)
+			pos += Vector3.new(0, COIN_BOB * settle * math.sin(since * COIN_BOB_RATE + piece.seed), 0)
+		end
 		local frame = CFrame.new(pos) * CFrame.Angles(0, piece.yaw, 0) * CFrame.Angles(0, 0, piece.roll)
 		if kind == "gem" then
 			frame = CFrame.new(pos) * CFrame.Angles(piece.roll * 0.5, piece.yaw, piece.roll)
 		end
 		for _, part in rig.parts do
 			queue(part, frame)
+		end
+		if rig.trailCarrier then
+			queue(rig.trailCarrier, CFrame.new(pos))
 		end
 	end
 	piece.shown = pos
@@ -869,6 +999,9 @@ local function stepBurst(piece, clock: number, dt: number)
 	if pos.Y <= ground and vy < 0 then
 		pos = Vector3.new(pos.X, ground, pos.Z)
 		piece.bounces += 1
+		if piece.bounces == 1 then
+			piece.landAt = clock
+		end
 		if -vy * BOUNCE >= BOUNCE_MIN and piece.bounces <= MAX_BOUNCES then
 			vy = -vy * BOUNCE
 			vx *= GROUND_SLIDE
@@ -895,38 +1028,44 @@ local function stepPiece(piece, clock: number, dt: number, target: Vector3?): bo
 		stepBurst(piece, clock, dt)
 	elseif phase == "rest" then
 		if collectable and target and piece.collectAt and clock >= piece.collectAt then
-			startSeek(piece, clock)
+			startSeek(piece, clock, target)
 		end
 	elseif phase == "seek" then
 		if not target then
 			finishPiece(piece, true)
 			return false
 		end
-		local age = clock - piece.seekT0
-		local ramp = math.clamp(age / piece.seekRamp, 0, 1)
-		local speed = SEEK_SPEED[1] + (SEEK_SPEED[2] - SEEK_SPEED[1]) * ramp * ramp
-		local turn = SEEK_TURN[1] + (SEEK_TURN[2] - SEEK_TURN[1]) * ramp
-		local offset = target - piece.pos
-		local dist = offset.Magnitude
-		if dist <= CATCH_RADIUS + piece.vel.Magnitude * dt or age >= SEEK_MAX then
-			piece.phase = "catch"
-			piece.catchT0 = clock
-			piece.catchFrom = piece.pos
-		else
-			piece.vel = piece.vel:Lerp(offset / dist * speed, 1 - math.exp(-turn * dt))
-			piece.pos += piece.vel * dt
+		local u = math.clamp((clock - piece.seekT0) / piece.seekDur, 0, 1)
+		-- Smooth ease-in-out acceleration: gentle lift-off, crisp arrival, zero velocity kink.
+		local t = u * u * (2.2 - 1.2 * u)
+		local p0 = piece.seekP0
+		local p1 = p0:Lerp(target, 0.38) + Vector3.new(0, piece.arcUp, 0) + piece.arcPerp * piece.arcSide
+		local inv = 1 - t
+		piece.pos = p0 * (inv * inv) + p1 * (2 * inv * t) + target * (t * t)
+		if not piece.trailCut and u >= SEEK_TRAIL_CUT then
+			piece.trailCut = true
+			if piece.rig.trail then
+				piece.rig.trail.Enabled = false
+			end
 		end
-	elseif phase == "catch" then
-		if not target then
-			finishPiece(piece, true)
+		if u >= 1 then
+			settlePiece(piece, piece.kind == "gem")
+			if piece.rig.trail and not reducedNow and (piece.kind == "cash" or piece.kind == "power") then
+				hideRigBody(piece.rig)
+				piece.phase = "fade"
+				piece.fadeUntil = clock + TRAIL_FADE_HOLD
+				return true
+			end
+			pool:Release(piece)
 			return false
 		end
-		local alpha = math.clamp((clock - piece.catchT0) / SHRINK_TIME, 0, 1)
-		if alpha >= 1 then
-			finishPiece(piece, piece.kind == "gem")
+	elseif phase == "fade" then
+		-- Coin mesh is hidden while its trail ribbon finishes fading out smoothly.
+		if clock >= (piece.fadeUntil or 0) then
+			pool:Release(piece)
 			return false
 		end
-		piece.pos = piece.catchFrom:Lerp(target, alpha)
+		return true
 	elseif phase == "hold" then
 		-- Capacity orb (L5): spins in place until it expires.
 		if clock >= piece.restUntil then
@@ -985,52 +1124,30 @@ local function cardFace(card: BasePart, face: Enum.NormalId, key: string?)
 	gui.LightInfluence = 0
 	gui.Brightness = 1.4
 	gui.MaxDistance = CARD_MAX_DISTANCE
-	gui.ClipsDescendants = true
-	local frame = Instance.new("Frame")
-	frame.Name = "Card"
-	frame.AnchorPoint = Vector2.new(0.5, 0.5)
-	frame.Position = UDim2.fromScale(0.5, 0.5)
-	frame.Size = UDim2.new(1, -8, 1, -8)
-	frame.BackgroundColor3 = C.Navy
-	frame.BorderSizePixel = 0
-	frame.Parent = gui
-	local corner = Instance.new("UICorner")
-	corner.CornerRadius = UDim.new(0.08, 0)
-	corner.Parent = frame
-	local rim = Instance.new("UIStroke")
-	rim.Name = "Rim"
-	rim.Thickness = 4
-	rim.Color = packColor(key)
-	rim.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-	rim.Parent = frame
+	gui.ClipsDescendants = false
+	local aura = require(script.Parent.Parent.ui.PackAura)
 	local art = Instance.new("ImageLabel")
 	art.Name = "Art"
 	art.BackgroundTransparency = 1
 	art.AnchorPoint = Vector2.new(0.5, 0.5)
 	art.Position = UDim2.fromScale(0.5, 0.5)
-	art.Size = UDim2.new(1, -6, 1, -6)
-	art.ScaleType = Enum.ScaleType.Crop
+	art.Size = UDim2.fromScale(1, 1)
 	local textures = loadTextures()
 	if textures then
-		local ok, image, offset, size = pcall(textures.wrapper, key)
-		if ok and image then
-			art.Image = image
-			art.ImageRectOffset = offset
-			art.ImageRectSize = size
-		end
+		local image, offset, size = textures.wrapper(key)
+		art.Image = image
+		art.ImageRectOffset = offset
+		art.ImageRectSize = size
+		local seal = Instance.new("ImageLabel")
+		seal.Name = "Seal"
+		seal.Size = UDim2.fromScale(1, 120 / 944)
+		seal.BackgroundTransparency = 1
+		seal.Image = aura.seal(key)
+		seal.Parent = art
 	end
-	art.Parent = frame
-	local artCorner = Instance.new("UICorner")
-	artCorner.CornerRadius = UDim.new(0.07, 0)
-	artCorner.Parent = art
-	-- Pale foil edge over the art so the card reads as a card at combat distance.
-	local edge = Instance.new("UIStroke")
-	edge.Thickness = 2
-	edge.Color = CARD_EDGE
-	edge.Transparency = 0.25
-	edge.Parent = art
+	art.Parent = gui
 	gui.Parent = card
-	return rim
+	aura.watch(art, key, 2)
 end
 
 -- A pack card: a small transparent block carrying the wrapper art on both faces.
@@ -1086,37 +1203,20 @@ local function addOrbitCard(part: Part)
 end
 
 local function syncCarry()
-	local carried, reserved, capacity = carryNumbers()
-	local total = carried + reserved
+	local carried = carryNumbers()
 	local root = avatar()
-	if total > 0 and root then
-		local text = ("%d/%d"):format(total, capacity)
-		local color = if player:GetAttribute("BagFull") == true then C.Warning else C.Info
-		local stale = not carryHandle or not carryHandle:Alive() or carryHandle.floater.gui.Adornee ~= root
-		if stale then
-			carryHandle = WorldText.Spawn("Carry", root, { { text = text, color = color } }, {
-				hold = true,
-				offset = CARRY_OFFSET,
-				replaceKey = "LootCarry",
-			})
-			carryText = text
-		elseif text ~= carryText then
-			carryText = text
-			carryHandle:Update({ { text = text, color = color } })
+	-- Attributes can arrive before the chest receipt. Replace any temporary
+	-- stand-ins as soon as their actual cards start flying.
+	local limit = if root and player:GetAttribute("RunId") then math.min(carried, MAX_ORBIT_CARDS) else 0
+	local want = math.clamp(carried - backHolders, 0, limit)
+	for i = #orbitCards, 1, -1 do
+		if #orbitCards <= want then
+			break
 		end
-	elseif carryHandle then
-		carryHandle:Release()
-		carryHandle = nil
-		carryText = ""
-	end
-	-- Orbiting cards: revealed packs not still on the ground or in flight from a chest. Cards only
-	-- leave when the carried count drops (bank, death) or the avatar is gone: the chest receipt can
-	-- land a frame before CarriedPacks, and trimming on that gap would blink a card.
-	local want = if root then math.clamp(carried - backHolders, 0, MAX_ORBIT_CARDS) else 0
-	local shrink = not root or carried < lastCarried
-	lastCarried = carried
-	while shrink and #orbitCards > want do
-		table.remove(orbitCards).part:Destroy()
+		-- If the receipt leads the count, preserve earlier, already-revealed cards.
+		if #orbitCards > limit or not orbitCards[i].part:GetAttribute("PackKey") then
+			table.remove(orbitCards, i).part:Destroy()
+		end
 	end
 	while #orbitCards < want do
 		-- Packs that never came out of a chest here (rejoin, respawn, Studio credit) appear in place.
@@ -1180,15 +1280,21 @@ local function stopShimmer(flow)
 	end
 end
 
+local function currentRun(flow)
+	return flow.runId ~= nil and flow.runId == player:GetAttribute("RunId")
+end
+
 local function finishFlow(flow, landed: boolean)
 	stopShimmer(flow)
 	backHolders = math.max(0, backHolders - 1)
 	flow.done = true
-	if landed and avatar() then
+	if landed and currentRun(flow) and avatar() then
 		addOrbitCard(flow.card)
 		local root = avatar()
 		task.delay(CARD_LABEL_DELAY, function()
-			if root and root.Parent then
+			if root and root.Parent and avatar() == root and currentRun(flow) then
+				Sound.Play("PackCarried")
+				RewardHud.Pack(flow.tier)
 				WorldText.Spawn("Pickup", root, { { text = "+" .. flow.name, color = flow.color } }, {
 					offset = Vector3.new(0, 4.6, 0),
 					rise = 0.9,
@@ -1216,6 +1322,9 @@ local function stepFlows(clock: number)
 		if flow.phase == "wait" then
 			if clock >= flow.tossAt then
 				flow.phase = "toss"
+				if avatar() and currentRun(flow) then
+					Sound.Play("PackToss", { origin = flow.from })
+				end
 				-- Place it before parenting so the trail never streaks from the world origin.
 				card.CFrame = CFrame.new(flow.from) * CFrame.Angles(0, flow.yaw, 0)
 				card.Parent = container()
@@ -1298,8 +1407,7 @@ local function closeStream(rec)
 		return
 	end
 	rec.closed = true
-	Store.ReleaseAll("Cash")
-	Store.ReleaseAll("Power")
+	Store.ReleaseStream(rec.id)
 	local index = table.find(streams, rec)
 	if index then
 		table.remove(streams, index)
@@ -1330,6 +1438,7 @@ local function onFrame(dt: number)
 		else
 			for _, rec in table.clone(streams) do
 				if clock - rec.t0 >= Store.HoldMax then
+					showPayout(rec)
 					closeStream(rec)
 				end
 			end
@@ -1399,8 +1508,7 @@ local function presentKill(receipt)
 	local root = avatar()
 	local origin = receipt.origin or (root and root.Position)
 	if not (root and origin) or (cash <= 0 and power <= 0) then
-		Store.ReleaseAll("Cash")
-		Store.ReleaseAll("Power")
+		Store.ReleaseStream(receipt.id)
 		return
 	end
 	reducedNow = reduced()
@@ -1416,7 +1524,7 @@ local function presentKill(receipt)
 	end
 	refreshRayFilter()
 	local floor = groundY(origin)
-	local rec = { t0 = os.clock(), pending = nCash + nPower, closed = false }
+	local rec = { t0 = os.clock(), pending = nCash + nPower, closed = false, receipt = receipt, id = receipt.id }
 	table.insert(streams, rec)
 	playVfx("FB_Loot_LootSpark", CFrame.new(origin.X, floor, origin.Z))
 	local kinds = {}
@@ -1438,16 +1546,58 @@ local function presentKill(receipt)
 	end
 end
 
+-- A new drop replaces only this court's sequence. Opening is authoritative, even on a full bag.
+local chestSounds = {}
+local held = 0 -- packs the tower chest has yet to hand over
+local function clearChests()
+	for _, stop in chestSounds do
+		stop()
+	end
+	table.clear(chestSounds)
+end
+player.CharacterRemoving:Connect(clearChests)
+player:GetAttributeChangedSignal("RunId"):Connect(function()
+	-- Banking or death may precede the toss, shimmer or final seek. Retire
+	-- obsolete cards together before reconciling the new run's orbit.
+	for index = #flows, 1, -1 do
+		local flow = flows[index]
+		if not currentRun(flow) then
+			stopShimmer(flow)
+			flow.card:Destroy()
+			table.remove(flows, index)
+		end
+	end
+	backHolders, held = #flows, 0
+	syncCarry()
+	if not player:GetAttribute("RunId") then
+		clearChests()
+	end
+end)
+
 local function presentChestReady(receipt)
 	counts.chestReady += 1
+	-- The tower's own chest presents its award. Its packs join the orbit when they reach the counter.
+	if BossChest.Ready(receipt) then
+		held = #(receipt.wrappers or {})
+		backHolders += held
+		syncCarry()
+		return
+	end
 	local origin = receipt.origin
 	if typeof(origin) ~= "Vector3" then
 		return
 	end
+	local zone = receipt.zoneKey or "local"
+	if chestSounds[zone] then
+		chestSounds[zone]()
+	end
+	chestSounds[zone] = Sound.PlayLayers({
+		{ cue = "ChestDrop", at = CHEST_DELAY, origin = origin },
+		{ cue = "ChestRattle", at = CHEST_DELAY + 0.6, origin = origin },
+	})
 	task.delay(CHEST_DELAY, function()
 		refreshRayFilter()
 		playVfx("FB_Loot_ChestBeam", CFrame.new(origin.X, groundY(origin), origin.Z))
-		Sound.Play("ChestReveal", { origin = origin })
 	end)
 end
 
@@ -1465,7 +1615,32 @@ local function spawnOrb(origin: Vector3)
 	piece.value = 0
 end
 
+-- Reconcile the orbiting cards with the packs that were kept, including old ties.
+local function settleOrbit(receipt)
+	for i = #orbitCards, 1, -1 do
+		local old = orbitCards[i]
+		if receipt.haul[i] and old.part:GetAttribute("PackKey") ~= receipt.haul[i] then
+			local part = makeCard(receipt.haul[i])
+			part.CFrame = old.part.CFrame
+			old.part:Destroy()
+			old.part = part
+		end
+	end
+	local root = avatar()
+	for i = #orbitCards + 1, math.min(MAX_ORBIT_CARDS, #receipt.haul) do
+		local part = makeCard(receipt.haul[i])
+		part.CFrame = CFrame.new((if root then root.Position else receipt.origin) + Vector3.new(0, 3, 0))
+		addOrbitCard(part)
+	end
+end
+
 local function presentChestOpened(receipt)
+	-- EncounterRewards prefixes both open and full receipts with the run ID.
+	local runId = player:GetAttribute("RunId")
+	local sourceRun = string.match(receipt.id or "", "^([^:]+):open:") or string.match(receipt.id or "", "^([^:]+):full:")
+	if sourceRun and sourceRun ~= runId then
+		return
+	end
 	counts.chestOpened += 1
 	local root = avatar()
 	local origin = receipt.origin
@@ -1476,6 +1651,22 @@ local function presentChestOpened(receipt)
 		return
 	end
 	local wrappers = receipt.wrappers or {}
+	if receipt.award then
+		require(script.Parent.Toasts).Award(receipt)
+	end
+	if BossChest.Opened(receipt, function()
+		if player:GetAttribute("RunId") == runId then
+			backHolders = math.max(0, backHolders - held)
+			held = 0
+			settleOrbit(receipt)
+		end
+	end) then
+		if #wrappers == 0 and player:GetAttribute("BagFull") == true then
+			refreshRayFilter()
+			spawnOrb(origin)
+		end
+		return
+	end
 	refreshRayFilter()
 	local floor = groundY(origin)
 	local ground = Vector3.new(origin.X, floor, origin.Z)
@@ -1483,6 +1674,16 @@ local function presentChestOpened(receipt)
 	-- full bag included (Fresh 21:32.4 at 5/5).
 	playVfx("FB_Loot_ChestBeam", CFrame.new(ground))
 	playVfx("FB_Loot_ChestOpen", CFrame.new(ground))
+	-- Fresh 21:01 and 34:32: this is the guardian coffer spilling its rewards.
+	playVfx("FB_Loot_ChestBurst", CFrame.new(ground))
+	local zone = receipt.zoneKey or "local"
+	if chestSounds[zone] then
+		chestSounds[zone]()
+	end
+	chestSounds[zone] = Sound.PlayLayers({
+		{ cue = "ChestIgnition", origin = ground },
+		{ cue = "ChestReveal", at = 0.09, origin = ground },
+	})
 	-- Gem spill: presentation only, it carries no grant.
 	local gems = if reduced() then GEM_REDUCED else random:NextInteger(GEM_COUNT[1], GEM_COUNT[2])
 	local from = ground + Vector3.new(0, 1, 0)
@@ -1491,6 +1692,10 @@ local function presentChestOpened(receipt)
 		local piece =
 			spawnBurst("gem", from, random:NextNumber(0, math.pi * 2), range(GEM_REACH), range(GEM_UP), floor, nil, 0)
 		piece.collectAt = clock + range(GEM_STREAM_AT)
+	end
+	if receipt.haul and receipt.award then
+		settleOrbit(receipt)
+		return
 	end
 	if #wrappers == 0 then
 		-- L5: nothing new fits. The uncollectable pack stays on the ground as a spinning orb.
@@ -1513,12 +1718,14 @@ local function presentChestOpened(receipt)
 		table.insert(flows, {
 			phase = "wait",
 			card = card,
+			tier = tier,
 			name = packName(tier),
 			color = packColor(tier),
 			order = order - 1,
 			from = ground + Vector3.new(0, 3, 0),
 			land = Vector3.new(spot.X, groundY(spot, floor), spot.Z),
 			yaw = angle + math.pi / 2 + random:NextNumber(-0.3, 0.3),
+			runId = runId,
 			tossAt = clock + (order - 1) * CARD_STAGGER,
 		})
 		backHolders += 1
@@ -1558,7 +1765,7 @@ function Loot.DebugState()
 		flows = #flows,
 		orbitCards = #orbitCards,
 		backHolders = backHolders,
-		carry = { carried = carried, reserved = reserved, capacity = capacity, text = carryText },
+		carry = { carried = carried, reserved = reserved, capacity = capacity, text = if carried > 0 then ("%d/%d"):format(carried, capacity) else "" },
 		chestDelay = CHEST_DELAY,
 		counts = table.clone(counts),
 		store = Store.State(),

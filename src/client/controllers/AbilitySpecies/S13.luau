@@ -26,6 +26,19 @@ local Pool = require(controllers:WaitForChild("VfxMeshPool"))
 local Flip = require(controllers:WaitForChild("AbilityFlipbookPlayer"))
 local Ground = require(controllers:WaitForChild("GroundReaction"))
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+-- soft-hero retrofit G04 (9 Dec): the soft helpers and the kit, each optional (the old parts stay without them)
+local function optionalModule(parent, name)
+	local m = parent and parent:FindFirstChild(name)
+	if not (m and m:IsA("ModuleScript")) then
+		return nil
+	end
+	local ok, r = pcall(require, m)
+	return if ok then r else nil
+end
+local Line = optionalModule(controllers, "AbilitySoftLine")
+local Orb = optionalModule(controllers, "AbilitySoftOrb")
+local MeshKit = optionalModule(Shared:WaitForChild("Vfx"), "MeshKit")
+local NEON, PLASTIC = Enum.Material.Neon, Enum.Material.SmoothPlastic
 local Library = require(Shared:WaitForChild("Vfx"):WaitForChild("AbilityLibrary"))
 local Perform = require(Shared:WaitForChild("Pets"):WaitForChild("HaildrumCast"))
 
@@ -80,10 +93,6 @@ local folder
 local partFree = {}
 local stats = { casts = 0, active = 0, peakOwnParts = 0, ownParts = 0, poseMicros = 0, poseFrames = 0, poseMaxMicros = 0, poseCasts = 0 }
 Species.Stats = stats
-
-local function enabled()
-	return ReplicatedStorage:GetAttribute("AbilityOverhaul") == true
-end
 
 local function serverNow()
 	return Workspace:GetServerTimeNow()
@@ -156,6 +165,78 @@ local function warnFactor(p)
 	return if ok and type(f) == "number" then f else 1
 end
 
+-- Law 11 (batch 1 pilot touch-up; the gate tool found S13's floor layers opaque inside warnings: 1,100 samples):
+-- every frame, after the elements have posed this cast, each pooled mesh and own part whose centre lies inside a
+-- live enemy warning and whose bottom is below floor + LAW11_LOW keeps at most GroundReaction's warning opacity.
+-- The element sets the unfaded value each frame; a part its element left alone gets its unfaded value back first.
+local LAW11_LOW = 4
+local law11Own = setmetatable({}, { __mode = "k" }) -- own part -> { base, applied }
+
+local function bottomOf(part)
+	local cf, s = part.CFrame, part.Size
+	local hy = math.abs(cf.RightVector.Y) * s.X + math.abs(cf.UpVector.Y) * s.Y + math.abs(cf.LookVector.Y) * s.Z
+	-- The lower of the true bottom and the gate's own test (centre minus half the unrotated Size.Y).
+	return math.min(part.Position.Y - hy * 0.5, part.Position.Y - s.Y * 0.5)
+end
+
+local function law11Factor(p, floorY)
+	-- GroundReaction ignores points more than 3 studs under the warning's floor, but a spike or slab sinking back
+	-- into the floor still shows its top: test its column at no lower than the floor.
+	if floorY and p.Y < floorY then
+		p = Vector3.new(p.X, floorY, p.Z)
+	end
+	local ok, f = pcall(Ground.WarningFactor, p, true)
+	return if ok and type(f) == "number" then f else 1
+end
+
+local function law11Handle(h, floorY)
+	if not h or h.released or not h.Part then
+		return
+	end
+	local part = h.Part
+	local f = if bottomOf(part) < floorY + LAW11_LOW then law11Factor(part.Position, floorY) else 1
+	if h.law11Applied ~= nil and h.transparency == h.law11Applied then
+		h.transparency = h.law11Base or h.transparency
+	end
+	if f < 1 and h.transparency < 1 then
+		local base = h.transparency
+		local faded = 1 - (1 - base) * f
+		h:SetTransparency(faded)
+		h.law11Base, h.law11Applied = base, faded
+		stats.law11Faded = (stats.law11Faded or 0) + 1
+	elseif h.law11Applied ~= nil then
+		h:SetTransparency(h.law11Base or h.transparency)
+		h.law11Base, h.law11Applied = nil, nil
+	end
+end
+
+local function law11Part(part, floorY)
+	local rec = law11Own[part]
+	if rec and part.Transparency == rec.applied then
+		part.Transparency = rec.base -- its element did not set it this frame
+	end
+	local f = if part.Transparency < 1 and bottomOf(part) < floorY + LAW11_LOW then law11Factor(part.Position, floorY) else 1
+	if f < 1 then
+		local base = part.Transparency
+		local faded = 1 - (1 - base) * f
+		part.Transparency = faded
+		law11Own[part] = { base = base, applied = faded }
+		stats.law11Faded = (stats.law11Faded or 0) + 1
+	elseif rec then
+		law11Own[part] = nil
+	end
+end
+
+local function law11Pass(cast)
+	local floorY = cast.floorY or 0
+	for _, h in cast.handles do
+		law11Handle(h, floorY)
+	end
+	for _, part in cast.own do
+		law11Part(part, floorY)
+	end
+end
+
 -- ── Folder and own parts (crack lines, the pit hole) ────────────────────────────────────────────────
 local function getFolder()
 	if folder and folder.Parent then
@@ -172,10 +253,210 @@ end
 
 local PARK = CFrame.new(0, -4096, 0)
 
-local function ownPart(cast, shape)
+
+-- ── Kit stand-ins (soft-hero retrofit G04, 9 Dec; L03's G05 stand-in with L11's line and orb kinds) ───────────────
+-- ownPart(cast, shape, kit) returns a stand-in with the Part fields the elements write (Size, CFrame, Transparency,
+-- Color, Material) and the law 11 pass reads (Position), forwarded to a soft helper or a pooled GlassPane fitted to the
+-- same box. A stand-in starts visible (Transparency 0), as ownPart's Part did. A line is made at its first draw, after the element has set its colour. No motion code changes.
+--   line  a straight light line (AbilitySoftLine body on Energy/BeamStrip) down the box's longest axis
+--   beam  Neon BeamCylinder down the box's longest axis, a third wider (a solid bar that stands out of the slabs
+--         as the old block did; a flat Line ribbon at its centre was buried in the ridge, r1)
+--   pane  GlassPane, the box's thinnest axis its thickness (Neon, or SmoothPlastic for a dark or glass plate)
+--   orb   a Ball as a Neon SphereShell orb with its glow sheet; bead: the same without the glow (white cores)
+local Stand = {}
+local KIT_FIELDS = { Size = true, CFrame = true, Transparency = true, Color = true, Material = true }
+local LINE_SETTINGS = { bodyTaper = 1, overlap = 0.1, bodySolid = 0.9, bodyBrightness = 1.6 } -- L02/L11 (G04)
+
+local function lineSetOf(cast)
+	if cast.lineSet == nil then
+		cast.lineSet = false
+		if Line then
+			local ok, set = pcall(Line.New, { castId = cast.id, quality = qualityOf(cast), speciesId = KIT_ID, library = "Energy",
+				strip = "BeamStrip", colour = { emissive = cast.palette.saturated, core = cast.palette.core }, settings = LINE_SETTINGS })
+			cast.lineSet = ok and set or false
+		end
+	end
+	return cast.lineSet or nil
+end
+
+local function orbSetOf(cast)
+	if cast.orbSet == nil then
+		cast.orbSet = false
+		if Orb then
+			local pal = cast.palette
+			local ok, set = pcall(Orb.New, { castId = cast.id, quality = qualityOf(cast), speciesId = KIT_ID, colour = pal.saturated,
+				core = pal.core, tint = { emissive = pal.saturated, core = pal.core, dark = pal.dark } })
+			cast.orbSet = ok and set or false
+		end
+	end
+	return cast.orbSet or nil
+end
+
+local function longY(cf, size)
+	if size.Y >= size.X and size.Y >= size.Z then
+		return cf, size
+	elseif size.X >= size.Z then
+		return cf * CFrame.Angles(0, 0, math.pi / 2), Vector3.new(size.Y, size.X, size.Z)
+	end
+	return cf * CFrame.Angles(math.pi / 2, 0, 0), Vector3.new(size.X, size.Z, size.Y)
+end
+
+local function thinZ(cf, size)
+	if size.Z <= size.X and size.Z <= size.Y then
+		return cf, size
+	elseif size.Y <= size.X then
+		return cf * CFrame.Angles(math.pi / 2, 0, 0), Vector3.new(size.X, size.Z, size.Y)
+	end
+	return cf * CFrame.Angles(0, math.pi / 2, 0), Vector3.new(size.Z, size.Y, size.X)
+end
+
+local function standApply(self)
+	local d = rawget(self, "_d")
+	local cf, size, t = d.CFrame, d.Size, d.Transparency
+	local off = t >= 0.995 or cf == PARK
+	if d.kit == "line" then
+		if off then
+			if d.bolt then
+				Line.Hide(d.bolt)
+			end
+			return
+		end
+		if not d.bolt then
+			local c = d.Color
+			local ok, bolt = pcall(Line.Bolt, d.set, { body = 1, bodyLegs = 1, colour = { emissive = c, core = c:Lerp(Color3.new(1, 1, 1), 0.3) } })
+			if not ok or not bolt then
+				return
+			end
+			d.bolt = bolt
+		end
+		local mcf, msize = longY(cf, size)
+		local half = msize.Y * 0.5
+		local w = math.max(msize.X, msize.Z)
+		Line.Pose(d.bolt, (mcf * CFrame.new(0, -half, 0)).Position, (mcf * CFrame.new(0, half, 0)).Position,
+			{ alpha = 1 - t, width = w * 1.3, body = w * 1.3, amp = 0 })
+		return
+	end
+	if d.orb then
+		if off then
+			Orb.Hide(d.orb)
+			return
+		end
+		Orb.Place(d.orb, cf.Position, math.max(size.X, size.Y, size.Z), 1 - t)
+		return
+	end
+	local h = d.h
+	if h.released then
+		return
+	end
+	if off then
+		h:SetTransparency(1)
+		return
+	end
+	local name, mcf, msize = "GlassPane", nil, nil
+	if d.kit == "beam" then
+		name = "BeamCylinder"
+		mcf, msize = longY(cf, size)
+		local w = math.max(msize.X, msize.Z) * 1.33
+		msize = Vector3.new(w, msize.Y, w)
+	else
+		mcf, msize = thinZ(cf, size)
+		msize = Vector3.new(msize.X, msize.Y, math.max(0.3, msize.Z))
+	end
+	h:SetSize(msize)
+	h:PivotTo(mcf * CFrame.new(MeshKit.PivotLocal(name, msize)))
+	h:SetTransparency(t)
+end
+
+Stand.__index = function(self, k)
+	local d = rawget(self, "_d")
+	if k == "Position" then
+		return d.CFrame.Position
+	elseif KIT_FIELDS[k] then
+		return d[k]
+	end
+	return Stand[k]
+end
+
+Stand.__newindex = function(self, k, v)
+	local d = rawget(self, "_d")
+	if not KIT_FIELDS[k] or d[k] == v then
+		return
+	end
+	d[k] = v
+	if k == "Color" then
+		if d.orb then
+			d.orb.body.Part.Color = v
+		elseif d.h and not d.h.released then
+			d.h.Part.Color = v
+		end
+		return
+	elseif k == "Material" then
+		if d.h and not d.h.released then
+			d.h.Part.Material = if v == PLASTIC then PLASTIC else NEON
+		end
+		return
+	end
+	standApply(self)
+end
+
+function Stand.Destroy(self)
+	local d = rawget(self, "_d")
+	if d.bolt then
+		pcall(Line.Hide, d.bolt)
+	elseif d.orb then
+		pcall(Orb.Hide, d.orb)
+	elseif d.h and not d.h.released then
+		pcall(function()
+			d.h:Release()
+		end)
+	end
+end
+
+local function kitOwn(cast, kit)
+	local d = { kit = kit, Size = Vector3.one, CFrame = PARK, Transparency = 0, Color = cast.palette.saturated, Material = NEON }
+	if kit == "line" then
+		d.set = lineSetOf(cast)
+		if not d.set then
+			return nil
+		end
+	elseif kit == "orb" or kit == "bead" then
+		local set = orbSetOf(cast)
+		if not set then
+			return nil
+		end
+		local ok, orb = pcall(Orb.Add, set, { core = false, shell = 0, glow = if kit == "orb" then 3 else false, hero = kit == "orb" })
+		if not ok or not orb then
+			return nil
+		end
+		d.orb = orb
+	else
+		local name = if kit == "beam" then "BeamCylinder" else "GlassPane"
+		if not (MeshKit and MeshKit.Get(name)) then
+			return nil
+		end
+		local ok, h = pcall(Pool.Acquire, name, { castId = cast.id, quality = qualityOf(cast), lifetime = 120, cframe = PARK,
+			color = d.Color, material = NEON, outline = false, transparency = 1 })
+		if not ok or not h then
+			return nil
+		end
+		d.h = h
+		h:SetTransparency(1)
+	end
+	return setmetatable({ _d = d }, Stand)
+end
+
+local function ownPart(cast, shape, kit)
 	local cap = if qualityOf(cast) == "Reduced" then 40 else 90
 	if cast.ownCount >= cap then
 		return nil
+	end
+	if kit then
+		local k = kitOwn(cast, kit)
+		if k then
+			cast.ownCount += 1
+			table.insert(cast.own, k)
+			return k
+		end
 	end
 	local list = partFree[shape]
 	local part = list and table.remove(list)
@@ -197,6 +478,12 @@ end
 
 local function freeOwn(cast)
 	for _, part in cast.own do
+		if getmetatable(part) == Stand then
+			law11Own[part] = nil
+			part:Destroy()
+			continue
+		end
+		law11Own[part] = nil
 		part.CFrame = PARK
 		local shape = part:GetAttribute("Shape") or "block"
 		partFree[shape] = partFree[shape] or {}
@@ -205,13 +492,22 @@ local function freeOwn(cast)
 	end
 	table.clear(cast.own)
 	cast.ownCount = 0
+	if cast.lineSet then
+		pcall(Line.End, cast.lineSet)
+	end
+	if cast.orbSet then
+		pcall(Orb.End, cast.orbSet)
+	end
+	cast.lineSet, cast.orbSet = nil, nil
 end
 
 -- ── Pool and flipbook wrappers ───────────────────────────────────────────────────────────────────
 local function acquire(cast, name, opts)
 	opts.castId = cast.id
 	opts.quality = qualityOf(cast)
-	opts.lifetime = math.max(4, cast.k.tailUntil - serverNow() + 2)
+	-- The pool's real-time expiry is only a leak guard (batch 1, G19): endCast on the cast clock releases everything,
+	-- and a Director hold (gate tool) pauses that clock, so held frames keep their meshes.
+	opts.lifetime = 120
 	local ok, h = pcall(Pool.Acquire, name, opts)
 	if ok and h then
 		table.insert(cast.handles, h)
@@ -339,6 +635,9 @@ local function spike(cast, p, height, riseAt, holdUntil, sinkEnd, rnd)
 		h:PivotTo(CFrame.new(base + UP * lift) * tilt)
 		if t > holdUntil then
 			h:SetColor(cast.palette.saturated:Lerp(cast.palette.dark, down * 0.6))
+		end
+		if t >= sinkEnd then
+			h:PivotTo(PARK) -- batch 1: a sunk spike leaves the floor instead of waiting under it for the cast to end
 		end
 		return t < sinkEnd
 	end)
@@ -950,20 +1249,26 @@ function M.E(cast)
 		local n = if reduced then 4 else 10
 		local origin = cast.casterFloor
 		local aim = (lanes[1] and lanes[1].direction) or Vector3.zAxis
+		aim = Vector3.new(aim.X, 0, aim.Z).Unit
+		-- Law 10 (batch 1): the speed lines burst forward inside the first lane, spread across its width, instead of
+		-- radially round the caster (the gate read 116% past the lane, behind the caster).
+		local laneWidth = (lanes[1] and lanes[1].width) or 20
+		local laneLength = (lanes[1] and lanes[1].length) or 60
+		local side = right(aim)
 		local lines = {}
 		for i = 1, n do
-			local a = (i / n) * math.pi * 2
-			local d = (CFrame.Angles(0, a, 0) * aim)
+			local x = ((i - 0.5) / n - 0.5) * (laneWidth - 4)
+			local d = aim
 			local h = acquire(cast, "StreakSheaf", { material = Enum.Material.Neon, color = if i % 2 == 0 then pal.core else pal.saturated, outline = false, size = Vector3.new(2.6, 1.6, 16), cframe = PARK })
 			if h then
-				table.insert(lines, { h = h, d = d })
+				table.insert(lines, { h = h, d = d, side = side * x })
 			end
 		end
 		local t0 = k.releaseAt
 		element(cast, function(t)
 			local u = clamp((t - t0) / 0.32, 0, 1)
 			for _, line in lines do
-				local p = origin + line.d * (6 + 34 * (1 - (1 - u) ^ 2)) + UP * 1.2
+				local p = origin + line.side + line.d * math.min(10 + 34 * (1 - (1 - u) ^ 2), laneLength - 9) + UP * 1.2
 				line.h:PivotTo(CFrame.lookAt(p, p + line.d))
 				line.h:SetTransparency(u ^ 1.5)
 			end
@@ -976,6 +1281,9 @@ function M.E(cast)
 		end)
 	end)
 	at(cast, k.contactAt + 0.08, function()
+		if cast.casterKind ~= "avatar" or not localPlayer or cast.userId ~= localPlayer.UserId then
+			return
+		end
 		local lamp = ownPart(cast, "block")
 		if not lamp then
 			return
@@ -1003,13 +1311,16 @@ function M.E(cast)
 			local t0, dur = part.at, part.sweep.duration
 			local origin, dir, length, width = lane.origin, lane.direction, lane.length, lane.width
 			local side = right(dir)
-			local height = (if index == 3 then 24 else 22) * (if isEcho then 0.7 else 1)
+			-- Batch 1: the gate measured the ridges at 22.4-24.9 against the E minimum of 24, so each ridge now heaves 26-28.
+			local height = (if index == 3 then 28 else 26) * (if isEcho then 0.7 else 1)
 			local theta = 64
 			local ls = height / math.sin(rad(theta))
 			at(cast, t0 - 0.05, function()
 				-- The floor splits behind each ridge: one hot seam per ridge, offset across the lane; the centre one
 				-- (first ridge) stays white-hot: the fracture from the caster to the breach.
-				local seamX = (index - 2) * width * 0.28
+				-- Law 10 (batch 1): the side seams sit 0.2 of the width off centre (was 0.28, which let their jag cross the
+				-- lane edge by ~1 stud, p95 0.11).
+				local seamX = (index - 2) * width * 0.2
 				if index == 1 and not isEcho then
 					crack(cast, origin + dir * 1.5, origin + dir * (length - (if pileFp then 10 else 0)), t0, dur, k.tailUntil - 0.3, 0.3, { salt = 69, jag = 1.4, segments = if reduced then 6 else 12, width = 0.9, white = true })
 				end
@@ -1019,7 +1330,7 @@ function M.E(cast)
 					for j = 1, across do
 						local a, b = ridgeTent(cast, width / across * 0.96, ls, theta, heroBrick(cast, floorColor))
 						-- Coral emissive along the crest where the slabs meet, with a white-hot core where the ridge breaks.
-						local glow, core = ownPart(cast, "block"), ownPart(cast, "block")
+						local glow, core = ownPart(cast, "block", "beam"), ownPart(cast, "block", "beam")
 						for _, bar in { glow, core } do
 							bar.Material = Enum.Material.Neon
 						end
@@ -1036,15 +1347,16 @@ function M.E(cast)
 				local seams = {}
 				if not isEcho then
 					for j = 0, across do
-						local bar = ownPart(cast, "block")
+						local bar = ownPart(cast, "block", "beam")
 						if bar then
 							bar.Material = Enum.Material.Neon
 							bar.Color = if j % 2 == 0 then pal.core else pal.saturated
-							table.insert(seams, { part = bar, x = (j - across / 2) * width / across })
+							-- Batch 1 law 10: the outermost seams sat on the lane edge (p95 0.11); inset them to the tents' 0.96 span.
+							table.insert(seams, { part = bar, x = (j - across / 2) * width / across * 0.9 })
 						end
 						-- Diagonal fractures across the camera-facing slab (one per tent, alternating lean).
 						if j < across and not reduced then
-							local diag = ownPart(cast, "block")
+							local diag = ownPart(cast, "block", "beam")
 							if diag then
 								diag.Material = Enum.Material.Neon
 								diag.Color = pal.saturated:Lerp(pal.core, 0.35)
@@ -1104,14 +1416,17 @@ function M.E(cast)
 					local lsNow = ls * rise * (0.2 + 0.8 * ramp(s, 3, 18))
 					local topY = lsNow * math.sin(rad(theta))
 					local spanBack = lsNow * math.cos(rad(theta)) * 0.5
+					-- Batch 1 law 10: never set the seams or the back wake behind the lane's start (at the first damaging frame the
+					-- ridge has barely left the caster, and the 1.1-stud set-back put 11 seam bars behind it: p95 0.11).
+					local seamBack = math.min(spanBack * 0.55 + 1.1, math.max(0, s - 0.6))
 					for _, seam in seams do
-						local mid = base + side * seam.x - dir * (spanBack * 0.55 + 1.1) + UP * (topY * 0.5)
+						local mid = base + side * seam.x - dir * seamBack + UP * (topY * 0.5)
 						seam.part.Size = Vector3.new(if seam.lean then 0.6 else 1.0, topY * (if seam.lean then 0.8 else 0.95), 0.7)
 						seam.part.CFrame = CFrame.lookAt(mid, mid + dir) * CFrame.Angles(rad(-(90 - theta) * 0.9), 0, rad(seam.lean or 0))
 					end
 					if backH then
 						backH:SetSize(Vector3.new(width * 0.98, math.max(1, topY * 0.75), 5))
-						local back = base - dir * (spanBack + 1.5)
+						local back = base - dir * math.min(spanBack + 1.5, math.max(0, s - 2.6))
 						backH:PivotTo(CFrame.lookAt(back, back - dir))
 					end
 					for _, tent in tents do
@@ -1249,7 +1564,8 @@ function M.F(cast)
 					local endAt = (cast.partAt(2, isEcho) or (t0 + 0.4)) + 0.05
 					element(cast, function(t)
 						local u = outBack((t - t0) / 0.12)
-						local d = radius * 2 * scale * math.max(0.15, u)
+						-- Batch 1 law 10: 0.95 so the ring's dark outline shell stays inside the disc (Reduced p95 0.11).
+						local d = radius * 2 * scale * 0.95 * math.max(0.15, u)
 						if ring then
 							ring:SetSize(Vector3.new(d, 1.2, d))
 							ring:PivotTo(CFrame.new(base + UP * 0.1))
@@ -1454,7 +1770,7 @@ function M.R(cast)
 						cframe = PARK,
 						outline = false,
 					})
-					local cap = (not isEcho) and ownPart(cast, "block")
+					local cap = (not isEcho) and ownPart(cast, "block", "pane")
 					if cap then
 						cap.Material = Enum.Material.Neon
 						cap.Color = pal.saturated
@@ -1525,6 +1841,13 @@ function M.Q(cast)
 				p = floorAt(cast, cast.model.PrimaryPart.Position)
 			end
 			local d = 6 + 14 * grow + 2 * pulse
+			-- Law 10 (batch 1): the glow sits just ahead of the caster inside the first lane, not centred on it, so no
+			-- part of it lies behind the caster where the Q lands nothing (the gate read 45% past the first lane).
+			local laneDir = (fpParts[1] and fpParts[1].direction) or cast.fp.direction or Vector3.zAxis
+			laneDir = Vector3.new(laneDir.X, 0, laneDir.Z).Unit
+			local halfWidth = ((fpParts[1] and fpParts[1].width) or 34) * 0.5 - 1.5
+			d = math.min(d, halfWidth * 2)
+			p = p + laneDir * (d * 0.5 + 1)
 			if glow then
 				glow:SetSize(Vector3.new(d, 0.8, d))
 				glow:PivotTo(CFrame.new(p + UP * 0.1))
@@ -1681,7 +2004,7 @@ function M.Q(cast)
 				local width = math.min((fpParts[1] and fpParts[1].width or 34) * 1.42, (fp.radius or 22) * 2.2)
 				local curl = acquire(cast, "WaveCurl", { material = Enum.Material.Neon, color = pal.saturated:Lerp(pal.core, 0.15), outlineColor = pal.dark, size = Vector3.new(width, height, height * 0.95), cframe = PARK, transparency = if isEcho then 0.35 else 0 })
 				-- The white-hot lip along the curl's crest.
-				local lip = (not isEcho) and ownPart(cast, "block")
+				local lip = (not isEcho) and ownPart(cast, "block", "beam")
 				if lip then
 					lip.Material = Enum.Material.Neon
 					lip.Color = pal.core
@@ -1727,7 +2050,9 @@ function M.Q(cast)
 				if not reduced then
 					burst(cast, "Impact", "DustSkirt", { at = base, size = 40, color = { emissive = pal.saturated, dark = floorColor } })
 				end
-				local lamp = ownPart(cast, "block")
+				local lamp = if cast.casterKind == "avatar" and localPlayer and cast.userId == localPlayer.UserId
+					then ownPart(cast, "block")
+					else nil
 				if lamp then
 					lamp.Transparency, lamp.Size = 1, Vector3.new(0.2, 0.2, 0.2)
 					lamp.CFrame = CFrame.new(base + UP * 10)
@@ -1875,6 +2200,7 @@ local function step()
 					table.remove(cast.elements, i)
 				end
 			end
+			law11Pass(cast)
 			if t > cast.k.tailUntil + 0.15 then
 				endCast(cast)
 			end
@@ -1883,7 +2209,7 @@ local function step()
 end
 
 local function onEvent(kind, payload)
-	if not enabled() or type(payload) ~= "table" then
+	if type(payload) ~= "table" then
 		return
 	end
 	if kind == "CastAccepted" then
@@ -1928,9 +2254,6 @@ function Species.Start()
 	end)
 	-- Load the kit's meshes and flipbooks once the overhaul is on, so the first cast has them.
 	local function warm()
-		if not enabled() then
-			return
-		end
 		task.spawn(function()
 			pcall(Pool.Prewarm, MESHES, 2)
 		end)
@@ -1941,7 +2264,6 @@ function Species.Start()
 		})
 	end
 	warm()
-	ReplicatedStorage:GetAttributeChangedSignal("AbilityOverhaul"):Connect(warm)
 end
 
 -- Studio probes.

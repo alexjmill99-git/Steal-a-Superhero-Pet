@@ -8,12 +8,16 @@ local Starters = require(ReplicatedStorage.Shared.Pets.Starters)
 local RatchetPath = require(ReplicatedStorage.Shared.Pets.RatchetPath)
 local AreaFlight = require(ReplicatedStorage.Shared.Pets.AreaFlight)
 local BodyProfiles = require(ReplicatedStorage.Shared.Pets.StarterBodyProfile)
+local EvolutionScale = require(ReplicatedStorage.Shared.Pets.EvolutionScale)
 local Targeting = require(ReplicatedStorage.Shared.BatTargeting)
 local Geometry = require(script.Parent.BatCombatGeometry)
+local RequestLimiter = require(script.Parent.RequestLimiter)
 local RosterLane = require(script.Parent.RosterLaneCombat)
 local Motion = require(script.Parent.CompanionMotion)
 local Tuning = require(ReplicatedStorage.Shared.CompanionTuning)
 local Enemies = require(script.Parent.EnemyService)
+local CastAdvisor = require(script.Parent.PetCastAdvisor)
+local Lane = require(script.Parent.TeamCastLane)
 -- Pet ability overhaul: migrated kits only, behind ReplicatedStorage.AbilityOverhaul (package 2).
 local Mechanics = require(script.Parent.AbilityMechanics)
 
@@ -31,7 +35,6 @@ local SOLO_DAMAGE = 0.75 -- owner: 14-superhero-pets.md
 local CRIT_CHANCE, CRIT_MULTIPLIER = 0.10, 2 -- proposal: echowing/combat.md
 local HAND_OFFSET = Vector3.new(0.85, 0.3, -0.8) -- proposal: echowing/combat.md
 local REQUEST_WINDOW, REQUEST_BURST, REQUEST_PER_SECOND = 32, 16, 12
-local OBSERVER_DISTANCE = 180
 
 local function remote(folder, name)
 	local existing = folder:FindFirstChild(name)
@@ -157,9 +160,13 @@ local function socketProxy(root, move, params, fromPet)
 		end
 	end
 	if fromPet then
-		local body = BodyProfiles[root.id]
+		-- Evolution size: CompanionMotion stamps the follower's body scale on its record.
+		local body = EvolutionScale.Profile(BodyProfiles[root.id], root.evoScale or 1)
 		local base = if body.Flying then 0 else body.GroundLift - Tuning.PivotHeight
 		offset = body.CastOrigin + Vector3.yAxis * base
+		-- Pets pass through walls (owner 11 Dec 2026), so a pet standing in a wall still casts from its own
+		-- cast socket instead of fizzling on that wall; the cast's own sweep still stops at walls further on.
+		return root.CFrame:PointToWorldSpace(offset), false
 	end
 	return Geometry.LegalOrigin(position, root.CFrame:PointToWorldSpace(offset), move.probe or 0, params)
 end
@@ -230,9 +237,13 @@ local function share(cast, kind, payload)
 			table.remove(studioEvents, 1)
 		end
 	end
+	local spectator
 	for _, observer in cast.audience do
 		if observer.Parent == Players then
-			fxRemote:FireClient(observer, kind, payload)
+			if observer ~= cast.owner then
+				spectator = spectator or Enemies.ObserverPayload(payload, cast.info.ownerId)
+			end
+			fxRemote:FireClient(observer, kind, if observer == cast.owner then payload else spectator)
 		end
 	end
 end
@@ -259,6 +270,7 @@ local function resolve(cast, now, outcome, point, normal, center, targets)
 		hitsAlreadyShown = cast.move.lane ~= nil,
 	})
 	active[info.castId] = nil
+	CastAdvisor.ClearCast(info.castId)
 end
 
 local function apply(cast, now, enemy, hitPoint)
@@ -277,10 +289,11 @@ local function apply(cast, now, enemy, hitPoint)
 	cast.criticals[enemy.id] = crit
 	local before = enemy.hp
 	local damage = math.max(1, math.floor(cast.damage * (if crit then CRIT_MULTIPLIER else 1) + 0.5))
-	damage = Enemies.Damage(enemy, generation, cast.owner, damage, now)
+	damage = Enemies.Damage(enemy, generation, cast.owner, damage, now, cast.info)
 	if damage == 0 then
 		return nil
 	end
+	CastAdvisor.RecordHit(cast.info.castId, enemy, damage)
 	-- A landed avatar hit directs the team. A miss or an autonomous attack leaves focus alone.
 	-- With multiple enemies in one AoE prefer the aimed enemy, then the nearest living hit.
 	local state = sessions[cast.owner]
@@ -438,7 +451,7 @@ local function release(cast, root, now, params)
 	-- A player can move or pass another enemy during wind-up. Commit to the nearest at release.
 	local target = liveTarget(cast)
 	if not cast.fromPet or not target or Targeting.Distance(root.Position, target.hull.CFrame, target.hull.Size) > move.distance then
-		target = chooseTarget(root, Enemies.Candidates(info.zone, cast.generations), move.distance)
+		target = chooseTarget(root, Enemies.Candidates(cast.owner, info.zone, cast.generations), move.distance)
 	end
 	cast.target = target
 	local origin, blocked = proxy(root, move, params, cast.fromPet)
@@ -558,7 +571,7 @@ local function release(cast, root, now, params)
 				wall.Position,
 				wall.Normal,
 				nil,
-				Enemies.Candidates(info.zone, cast.generations),
+				Enemies.Candidates(cast.owner, info.zone, cast.generations),
 				params
 			)
 		else
@@ -575,7 +588,7 @@ local function stepBeats(cast, now, params)
 		table.clear(cast.applications)
 		local point = cast.centers[cast.beat]
 		local center = if move.sector then cast.areaOrigin else point
-		local hits = areaHits(cast, now, center, Enemies.Candidates(info.zone, cast.generations), nil, nil, params)
+		local hits = areaHits(cast, now, center, Enemies.Candidates(cast.owner, info.zone, cast.generations), nil, nil, params)
 		local ground = Geometry.Floor(point, params)
 		if cast.beat == #cast.centers then
 			resolve(cast, now, if #hits > 0 then "enemy" else "air", ground, Vector3.yAxis, ground, hits)
@@ -614,7 +627,7 @@ local function stepRosterLane(cast, now, params)
 			end
 			cast.applications = applications
 			cast.beat = sweep.beat
-			candidates = candidates or Enemies.Candidates(info.zone, cast.generations)
+			candidates = candidates or Enemies.Candidates(cast.owner, info.zone, cast.generations)
 			local newHits = {}
 			for _, hit in RosterLane.Query(sweep, previous or 0, progress, candidates, applications, params) do
 				local result = apply(cast, now, hit.enemy, hit.point)
@@ -696,7 +709,7 @@ local function stepLane(cast, now, params, root)
 	end
 	local right = direction:Cross(Vector3.yAxis).Unit
 	local half = move.lane * 0.5
-	local candidates = Enemies.Candidates(cast.info.zone, cast.generations)
+	local candidates = Enemies.Candidates(cast.owner, cast.info.zone, cast.generations)
 	local newHits = {}
 	for _, enemy in candidates do
 		if not cast.applications[enemy.id] then
@@ -750,7 +763,7 @@ local function stepProjectile(cast, now, params, root)
 		return stepLane(cast, now, params, root)
 	end
 	local total = math.min(cast.maxDistance, (now - cast.releaseAt) * cast.speed)
-	local candidates = Enemies.Candidates(cast.info.zone, cast.generations)
+	local candidates = Enemies.Candidates(cast.owner, cast.info.zone, cast.generations)
 	-- Home on the locked target's current hull centre, turning at most Targeting.HomingTurn.
 	-- Long ticks are split into 1/30 s pieces so the swept solid test and the curve stay accurate.
 	local piece = cast.speed / 30
@@ -832,6 +845,14 @@ end
 local function accept(player, state, request, move, root, now, petTarget)
 	local equipRevision = player:GetAttribute("BatEquipRevision")
 	local fromPet = petTarget ~= nil
+	-- Only the follower gets the extra travel. Never modify the shared avatar move.
+	if fromPet and (root.reachBonus or 0) > 0 then
+		move = table.clone(move)
+		move.distance += root.reachBonus
+		if move.fixedCenter and move.disc then
+			move.disc += root.reachBonus
+		end
+	end
 	local pet = Starters.Get(if fromPet then root.id else player:GetAttribute("BatKit"))
 	local soloPlayer = player:GetAttribute("BatRole") ~= "Primary" or player:GetAttribute("PetDown" .. pet.Id)
 	local actor = if fromPet then pet.Key else "Player"
@@ -844,6 +865,7 @@ local function accept(player, state, request, move, root, now, petTarget)
 	else
 		state.deadlines[move.slot] = expiry
 		state.lockUntil = now + SHARED_LOCK
+		Lane.PlayerCast(state, now)
 		roles.SetCooldown(player, move.id, expiry, state.lockUntil)
 		player:SetAttribute("BatCooldown" .. move.slot, expiry)
 		player:SetAttribute("BatSharedLock", state.lockUntil)
@@ -863,8 +885,8 @@ local function accept(player, state, request, move, root, now, petTarget)
 	damage *= move.damage * (player:GetAttribute("BatDamageMultiplier") or 1) * (if soloPlayer and not fromPet then SOLO_DAMAGE else 1)
 	local params = Geometry.SolidParams()
 	local origin = proxy(root, move, params, fromPet)
-	local generations, audience = {}, {}
-	local enemies = Enemies.Candidates(state.zone)
+	local generations = {}
+	local enemies = Enemies.Candidates(player, state.zone)
 	for _, enemy in enemies do
 		generations[enemy.id] = enemy.generation
 	end
@@ -874,13 +896,7 @@ local function accept(player, state, request, move, root, now, petTarget)
 	end
 	-- The aim point means the target's hull centre, or 100 studs along the avatar's horizontal look.
 	local aim = if target then target.hull.Position else root.Position + lookFacing(root) * 100
-	for _, observer in Players:GetPlayers() do
-		local nearby = Enemies.Character(observer)
-		if observer == player or (nearby and ((nearby.Position - origin).Magnitude <= OBSERVER_DISTANCE
-			or (target and (nearby.Position - aim).Magnitude <= OBSERVER_DISTANCE))) then
-			table.insert(audience, observer)
-		end
-	end
+	local audience = Enemies.CastAudience(player, state.zone)
 	local info = {
 		castId = castPrefix .. ":" .. castSerial,
 		ownerId = player.UserId,
@@ -918,13 +934,17 @@ local function accept(player, state, request, move, root, now, petTarget)
 		criticals = {},
 		target = target,
 	}
+	if fromPet and target then
+		CastAdvisor.TrackCast(info.castId, target, CastAdvisor.LegacyMoveDamage(player, pet.Id, move), now + math.max((move.delay or 0) + 1.5, 2.5))
+	end
 	local ownerInfo = table.clone(info)
 	ownerInfo.sequence = request and request.sequence
 	ownerInfo.token = state.token
 	ownerInfo.expiresAt = expiry
 	ownerInfo.lockExpiresAt = state.lockUntil
+	local spectator = if #audience > 1 then Enemies.ObserverPayload(info, player.UserId) else nil
 	for _, observer in audience do
-		fxRemote:FireClient(observer, "CastAccepted", if observer == player then ownerInfo else info)
+		fxRemote:FireClient(observer, "CastAccepted", if observer == player then ownerInfo else spectator)
 	end
 	if isStudio then
 		table.insert(studioEvents, { kind = "CastAccepted", at = now, payload = ownerInfo })
@@ -946,11 +966,52 @@ local function tryPetCast(player, state, pet, now)
 	local distance = Targeting.Distance(pet.Position, target.hull.CFrame, target.hull.Size)
 	local moves = Starters.Get(pet.id).Moves
 	local level = player:GetAttribute("PetLevel" .. pet.id) or 1
-	for slot = #moves, 1, -1 do
+	local cdMod = math.max(0.35, player:GetAttribute("BatCooldownMultiplier") or 1)
+	local candidates = {}
+	for slot = 1, #moves do
 		local move = moves[slot]
-		if distance <= move.distance and level >= move.level and now >= (state.petDeadlines[move.id] or 0) then
-			accept(player, state, nil, move, pet, now, target)
+		if level >= move.level then
+			local modifier = if slot == 1 then 1 else cdMod
+			table.insert(candidates, {
+				item = move,
+				slot = slot,
+				damage = CastAdvisor.LegacyMoveDamage(player, pet.id, move),
+				cooldown = (move.cooldown or 1) * modifier,
+				ready = now >= (state.petDeadlines[move.id] or 0),
+				inRange = distance <= move.distance + (pet.reachBonus or 0),
+			})
+		end
+	end
+	local ownM1 = CastAdvisor.PetM1Damage(player, pet.id, nil)
+	local teamM1 = CastAdvisor.TeamM1Damage(player, state, target, Mechanics.PetKit)
+	-- Team cast lane (TeamCastLane): a special the lane holds back is dropped for this tick and the
+	-- advisor picks again, so the pet keeps its basics going while it waits.
+	while #candidates > 0 do
+		local chosen = CastAdvisor.Select({
+			petId = pet.id,
+			target = target,
+			now = now,
+			ownM1Damage = ownM1,
+			teamM1Damage = teamM1,
+			moves = candidates,
+		})
+		if not chosen then
 			return
+		end
+		if Lane.Allow(player, state, pet.id, chosen.slot, now) then
+			accept(player, state, nil, chosen, pet, now, target)
+			local waited = Lane.Commit(player, state, pet.id, chosen.slot, now, now + (chosen.delay or 0))
+			if waited > 0 then
+				state.petDeadlines[chosen.id] -= waited
+				roles.SetCooldown(player, "pet:" .. chosen.id, state.petDeadlines[chosen.id])
+			end
+			return
+		end
+		for i = #candidates, 1, -1 do
+			if candidates[i].item == chosen then
+				table.remove(candidates, i)
+				break
+			end
 		end
 	end
 end
@@ -971,19 +1032,23 @@ local function stepTeam(player, state, root, now, elapsed, params)
 			state.pets[id] = nil
 		end
 	end
-	local candidates = Enemies.Candidates(state.zone)
+	local candidates = Enemies.Candidates(player, state.zone)
 	local target = Motion.SelectEnemy(player, root, candidates, state.focus, state.teamTarget)
 	if state.focus and (target ~= state.focus.enemy or target.generation ~= state.focus.generation) then
 		state.focus = nil
 	end
 	state.teamTarget = target
+	local rate = target and Motion.TeamRate(player, team, target)
 	for index, id in team do
 		state.pets[id] = Mechanics.StepPetMotion(player, state.pets[id], id, now)
-			or Motion.Step(player, state.pets[id], id, index, #team, root, target, candidates, now, elapsed, params)
+			or Motion.Step(player, state.pets[id], id, index, #team, root, target, candidates, now, elapsed, params, rate)
 	end
 end
 
 local function onRequest(player, request)
+	if not RequestLimiter.Allow(player, "Combat") then
+		return
+	end
 	local state = sessions[player]
 	if not state or type(request) ~= "table" or request.token ~= state.token then
 		return
@@ -1016,6 +1081,7 @@ local function onRequest(player, request)
 	local reason = if sequence <= state.sequence or sequence > state.sequence + REQUEST_WINDOW
 		then "sequence"
 		else validate(player, state, request, move, root, now)
+	roles.Attempt(player, move, reason)
 	if reason then
 		local payload = {
 			sequence = sequence,
@@ -1139,6 +1205,8 @@ function Combat.Start()
 				local player = ...
 				local state = sessions[player]
 				return state and state.lastTarget
+			elseif command == "castAdvisor" then
+				return CastAdvisor.Debug(...)
 			end
 			return nil
 		end

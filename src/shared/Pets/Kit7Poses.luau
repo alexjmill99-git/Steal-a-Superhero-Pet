@@ -10,6 +10,8 @@
 -- BodyPlanPose profiles; this module keeps only the two hand-authored kit-7 species.
 
 local BodyPlanPose = require(script.Parent.BodyPlanPose)
+local S02Poses = require(script.Parent.S02EchowingPoses) -- ability overhaul: migrated S02 casts only
+local S01Poses = require(script.Parent.S01SpringbackPoses) -- ability overhaul: migrated S01 casts only
 
 local Kit7Poses = {}
 
@@ -236,7 +238,7 @@ local function springback(r, state, p, now, dt, move)
 	add(p, "TailBase", 0, 14 * tn, 0)
 	add(p, "TailArc", 0, 8 * tn, 0)
 	if move then
-		local fn = spring[move.action]
+		local fn = S01Poses.For(move) or spring[move.action]
 		if fn then
 			local t = now - move.release
 			local wind = smooth((now - move.start) / max(0.05, move.release - move.start))
@@ -375,7 +377,7 @@ local function echowing(r, state, p, now, dt, move)
 		add(p, "EarL", 18 * f, -swivel + 16 * tn, 0)
 		add(p, "EarR", 18 * f, 12 * sin(now * 0.9 + 1.7) * (1 - f) * busy + 16 * tn, 0)
 		if move then
-			local fn = bat[move.action]
+			local fn = S02Poses.For(move) or bat[move.action]
 			if fn then
 				local t = now - move.release
 				local wind = smooth((now - move.start) / max(0.05, move.release - move.start))

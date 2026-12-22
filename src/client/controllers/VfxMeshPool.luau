@@ -21,7 +21,7 @@
 -- Highlight outline instead, within the Highlight budget; past it they go without an outline.
 -- Expiry: a cast's geometry is released LIFETIME seconds (default 20, opts.lifetime) after its
 -- latest Acquire even if the caller never calls ReleaseCast, so effect geometry cannot outlive a cast.
--- Everything is gated on ReplicatedStorage attribute AbilityOverhaul == true.
+-- The pool warms on startup in every environment.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local AssetService = game:GetService("AssetService")
@@ -69,7 +69,7 @@ local function warnOnce(key: string, message: string)
 end
 
 function VfxMeshPool.Enabled(): boolean
-	return ReplicatedStorage:GetAttribute("AbilityOverhaul") == true
+	return true
 end
 
 local function getFolder(): Folder
@@ -1095,22 +1095,6 @@ function VfxMeshPool.Test(action: string, args: { [string]: any }?)
 	error("unknown test " .. tostring(action))
 end
 
-if VfxMeshPool.Enabled() then
-	task.defer(VfxMeshPool.Prewarm, nil, "auto")
-end
-ReplicatedStorage:GetAttributeChangedSignal("AbilityOverhaul"):Connect(function()
-	if VfxMeshPool.Enabled() then
-		task.defer(VfxMeshPool.Prewarm, nil, "auto")
-	else
-		-- Switched off mid-session: hide every live cast's geometry at once.
-		local ids = {}
-		for id in casts do
-			table.insert(ids, id)
-		end
-		for _, id in ids do
-			VfxMeshPool.ReleaseCast(id)
-		end
-	end
-end)
+task.defer(VfxMeshPool.Prewarm, nil, "auto")
 
 return VfxMeshPool

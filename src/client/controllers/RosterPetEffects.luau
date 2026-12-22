@@ -6,6 +6,10 @@ local Geometry = require(script.Parent.RosterPetGeometry)
 local Pets = require(script.Parent.PetController)
 local CastDirector = require(script.Parent.CastDirector) -- migrated casts only (AbilityOverhaul gate)
 
+local CastAudio = require(game.ReplicatedStorage.Shared.Pets.CastSoundPalettes)
+local Sound = require(script.Parent.Parent.feedback.Sound)
+CastAudio.Register(Sound)
+
 local Effects = {}
 local active, predictions = {}, {}
 local localPlayer = Players.LocalPlayer
@@ -37,6 +41,10 @@ local function getSocket(state, name)
 	return Pets.GetSocket(p.ownerId, name or "CastOrigin", state.pet.Id)
 end
 
+local function castSound(state, phase, position)
+	CastAudio.Phase(Sound, state, phase, position)
+end
+
 local function pose(p)
 	Pets.Pose(p.ownerId, p.action, p.acceptedAt, p.releaseAt, p.actor, p.aim, p.solo, p.targetId)
 end
@@ -47,6 +55,9 @@ local function finish(key)
 		return
 	end
 	active[key] = nil
+	if not state.resolved then
+		CastAudio.Stop(state.castVoices)
+	end
 	for _, stop in ipairs(state.cleanup) do
 		stop()
 	end
@@ -66,6 +77,8 @@ local function start(key, payload, pet)
 			or false,
 		expires = payload.releaseAt + 1.8,
 		cleanup = {},
+		chargeVoices = {},
+		castVoices = {},
 		contacted = {},
 	}
 	state.socket = function(name)
@@ -118,6 +131,7 @@ local function plantedLaneContact(state, sweep)
 		return false
 	end
 	state.contacted[sweep.beat] = true
+	castSound(state, "Thump", sweep.start:Lerp(sweep.finish, 0.5))
 	local stations = if state.reduced then 3 else 5
 	local scale = math.clamp(sweep.width * 0.44, 4.4, 9.6)
 	for station = 1, stations do
@@ -141,6 +155,7 @@ local function contact(state, p, resolved)
 	-- head travels. Keep sparks on its visible edge and accent each beat once.
 	if not state.contacted[beat] or (resolved and p.outcome == "wall") then
 		state.contacted[beat] = true
+		castSound(state, "Thump", p.point)
 		local at = p.impactAt or p.resolvedAt or Workspace:GetServerTimeNow()
 		local ready = Geometry.ContactFrame(state, p.point)
 		cue(state, "contact", ready, at, if state.move.slot == 1 then 0.16 else 0.28, if state.move.slot == 1 then 3.4 else 5.4)
@@ -162,6 +177,11 @@ local function render()
 		local release = state.release
 		local source = if release then nil else state.socket()
 		Geometry.Draw(state, now, source)
+		if source then
+			for _, voice in state.chargeVoices do
+				voice.SetPosition(source.Position)
+			end
+		end
 		if not release then
 			if source and not state.sourceCued and now < state.accept.releaseAt then
 				state.sourceCued = true
@@ -261,8 +281,10 @@ function Effects.Event(kind, payload, pet)
 			active[key] = state
 		else
 			pose(payload)
-			start(key, payload, pet)
+			state = start(key, payload, pet)
 		end
+		local source = state.socket()
+		castSound(state, "Riser", if source then source.Position else payload.origin)
 		return
 	end
 
@@ -274,6 +296,9 @@ function Effects.Event(kind, payload, pet)
 		local launch = state.socket()
 		state.launchFrame = launch or CFrame.lookAlong(payload.launchOrigin or payload.origin, payload.direction)
 		state.release = payload
+		CastAudio.Stop(state.chargeVoices)
+		castSound(state, "Crack", state.launchFrame.Position)
+		castSound(state, "Sting", state.launchFrame.Position)
 		Pets.SyncRelease(
 			state.accept.ownerId,
 			state.accept.acceptedAt,
@@ -298,6 +323,7 @@ function Effects.Event(kind, payload, pet)
 			state.resolved = payload
 			state.expires = at + tails[state.move.slot]
 			if payload.point then
+				castSound(state, "Tail", payload.point)
 				cue(
 					state,
 					"decay",

@@ -149,14 +149,14 @@ return {
 				plantDelay = 0.31,
 			},
 			{
-				id = "S17BreakwaterRing", name = "Breakwater ring",
+				id = "S17BreakwaterRing", name = "Bubble burst",
 				level = 1, rhythm = "ring",
 				delay = 0.34, cooldown = 18, damage = 3.65,
 				disc = 17, distance = 32,
 				plantDelay = 0.38,
 			},
 			{
-				id = "S17Floodgate", name = "Floodgate",
+				id = "S17Floodgate", name = "Battering pane",
 				level = 1, rhythm = "tidal",
 				delay = 0.28, cooldown = 7.8, damage = 1.9,
 				lane = 18, distance = 36,
@@ -165,14 +165,14 @@ return {
 				},
 			},
 			{
-				id = "S17SurgeTank", name = "Surge tank",
+				id = "S17SurgeTank", name = "Containment",
 				level = 3, rhythm = "press",
 				delay = 0.38, cooldown = 11.8, damage = 2.3,
 				disc = 16, distance = 29,
 				plantDelay = 0.35,
 			},
 			{
-				id = "S17HarborMouth", name = "Harbor mouth",
+				id = "S17HarborMouth", name = "Pressure dome",
 				level = 5, rhythm = "merge",
 				delay = 0.46, cooldown = 30, damage = 4.65,
 				sector = 120, distance = 24,
@@ -462,14 +462,14 @@ return {
 		Priority = 1,
 		Moves = {
 			{
-				id = "S24ShelfShard", name = "Shelf shard",
+				id = "S24ShelfShard", name = "Board cut",
 				level = 1, rhythm = "throw",
 				delay = 0.09, cooldown = 0.59, damage = 1.02,
 				sector = 120, distance = 18,
 				plantDelay = 0.23,
 			},
 			{
-				id = "S24DriftShelf", name = "Drift shelf",
+				id = "S24DriftShelf", name = "Star surf",
 				level = 1, rhythm = "railSegments",
 				delay = 0.3, cooldown = 18, damage = 3.65,
 				lane = 18, distance = 36,
@@ -480,21 +480,21 @@ return {
 				},
 			},
 			{
-				id = "S24ShelfBreak", name = "Shelf break",
+				id = "S24ShelfBreak", name = "Board toss",
 				level = 1, rhythm = "drop",
 				delay = 0.27, cooldown = 7.8, damage = 1.9,
 				disc = 14, distance = 24,
 				plantDelay = 0.49,
 			},
 			{
-				id = "S24CamberIce", name = "Camber ice",
+				id = "S24CamberIce", name = "Cosmic blast",
 				level = 3, rhythm = "roll",
 				delay = 0.35, cooldown = 11.8, damage = 2.3,
 				sector = 120, distance = 20,
 				plantDelay = 0.33,
 			},
 			{
-				id = "S24ContinentalDrift", name = "Continental drift",
+				id = "S24ContinentalDrift", name = "Herald's run",
 				level = 5, rhythm = "merge",
 				delay = 0.46, cooldown = 30, damage = 4.65,
 				disc = 21, distance = 34,
@@ -597,21 +597,21 @@ return {
 		Priority = 6,
 		Moves = {
 			{
-				id = "S27BellNote", name = "Bell note",
+				id = "S27BellNote", name = "Tide call",
 				level = 1, rhythm = "click",
 				delay = 0.09, cooldown = 0.59, damage = 1.02,
 				sector = 120, distance = 18,
 				plantDelay = 0.2,
 			},
 			{
-				id = "S27SoundingBell", name = "Sounding bell",
+				id = "S27SoundingBell", name = "Shark run",
 				level = 1, rhythm = "buried",
 				delay = 0.34, cooldown = 18, damage = 3.65,
 				disc = 16, distance = 31,
 				plantDelay = 0.54,
 			},
 			{
-				id = "S27BottomEcho", name = "Bottom echo",
+				id = "S27BottomEcho", name = "Whirlpool",
 				level = 1, rhythm = "deepReturn",
 				delay = 0.24, cooldown = 7.8, damage = 1.9,
 				lane = 18, distance = 36,
@@ -620,7 +620,7 @@ return {
 				},
 			},
 			{
-				id = "S27DepthInterval", name = "Depth interval",
+				id = "S27DepthInterval", name = "Sea wall",
 				level = 3, rhythm = "riseDouble",
 				delay = 0.35, cooldown = 11.8, damage = 1.15,
 				disc = 17, distance = 30,
@@ -628,7 +628,7 @@ return {
 				beats = { 0, 0.36 },
 			},
 			{
-				id = "S27OceanFloor", name = "Ocean floor",
+				id = "S27OceanFloor", name = "Release the deep",
 				level = 5, rhythm = "tripleRecall",
 				delay = 0.46, cooldown = 30, damage = 1.55,
 				disc = 21, distance = 34,
@@ -731,21 +731,21 @@ return {
 		Priority = 3,
 		Moves = {
 			{
-				id = "S30ElbowBrace", name = "Elbow brace",
+				id = "S30ElbowBrace", name = "Mace swing",
 				level = 1, rhythm = "lift",
 				delay = 0.15, cooldown = 0.63, damage = 1.02,
 				sector = 120, distance = 18,
 				plantDelay = 0.28,
 			},
 			{
-				id = "S30DownburstPress", name = "Downburst press",
+				id = "S30DownburstPress", name = "Stoop",
 				level = 1, rhythm = "press",
 				delay = 0.39, cooldown = 18, damage = 3.65,
 				disc = 17, distance = 32,
 				plantDelay = 0.35,
 			},
 			{
-				id = "S30CeilingDrop", name = "Ceiling drop",
+				id = "S30CeilingDrop", name = "Mace throw",
 				level = 1, rhythm = "dropLane",
 				delay = 0.29, cooldown = 7.8, damage = 1.9,
 				lane = 18, distance = 36,
@@ -754,14 +754,14 @@ return {
 				},
 			},
 			{
-				id = "S30PressureReversal", name = "Pressure reversal",
+				id = "S30PressureReversal", name = "Wing buffet",
 				level = 3, rhythm = "rebound",
 				delay = 0.38, cooldown = 11.8, damage = 2.3,
 				disc = 16, distance = 29,
 				plantDelay = 0.46,
 			},
 			{
-				id = "S30CollapsedSky", name = "Collapsed sky",
+				id = "S30CollapsedSky", name = "Hammer of the sky",
 				level = 5, rhythm = "tripleVertical",
 				delay = 0.49, cooldown = 30, damage = 1.55,
 				disc = 21, distance = 34,
@@ -914,14 +914,14 @@ return {
 		Priority = 2,
 		Moves = {
 			{
-				id = "S34BeaconTap", name = "Beacon tap",
+				id = "S34BeaconTap", name = "Quick draw",
 				level = 1, rhythm = "click",
 				delay = 0.09, cooldown = 0.59, damage = 1.02,
 				sector = 120, distance = 18,
 				plantDelay = 0.2,
 			},
 			{
-				id = "S34TwinMastArc", name = "Twin-mast arc",
+				id = "S34TwinMastArc", name = "Explosive tip",
 				level = 1, rhythm = "lateralFall",
 				delay = 0.37, cooldown = 18, damage = 3.65,
 				lane = 18, distance = 36,
@@ -930,14 +930,14 @@ return {
 				},
 			},
 			{
-				id = "S34SignalLoss", name = "Signal loss",
+				id = "S34SignalLoss", name = "Net arrow",
 				level = 1, rhythm = "interrupt",
 				delay = 0.2, cooldown = 7.8, damage = 1.9,
 				disc = 14, distance = 24,
 				plantDelay = 0.47,
 			},
 			{
-				id = "S34BearingSweep", name = "Bearing sweep",
+				id = "S34BearingSweep", name = "Boxing glove",
 				level = 3, rhythm = "turnDouble",
 				delay = 0.33, cooldown = 11.8, damage = 1.15,
 				disc = 17, distance = 30,
@@ -945,57 +945,12 @@ return {
 				beats = { 0, 0.31 },
 			},
 			{
-				id = "S34BeaconArray", name = "Beacon array",
+				id = "S34BeaconArray", name = "Arrow storm",
 				level = 5, rhythm = "tripleEven",
 				delay = 0.47, cooldown = 30, damage = 1.55,
 				disc = 21, distance = 34,
 				plantDelay = 0.31,
 				beats = { 0, 0.3, 0.6 },
-			},
-		},
-	},
-	S35 = {
-		Power = "Luck and probability",
-		Priority = 1,
-		Moves = {
-			{
-				id = "S35DialChip", name = "Dial chip",
-				level = 1, rhythm = "chip",
-				delay = 0.12, cooldown = 0.59, damage = 1.02,
-				sector = 120, distance = 18,
-				plantDelay = 0.24,
-			},
-			{
-				id = "S35Snowclock", name = "Snowclock",
-				level = 1, rhythm = "tripleEven",
-				delay = 0.35, cooldown = 18, damage = 1.2167,
-				disc = 16, distance = 31,
-				plantDelay = 0.31,
-				beats = { 0, 0.3, 0.6 },
-			},
-			{
-				id = "S35QuarterTurn", name = "Quarter turn",
-				level = 1, rhythm = "skate",
-				delay = 0.26, cooldown = 7.8, damage = 1.9,
-				lane = 18, distance = 36,
-				sweeps = {
-					{ motion = "forward", duration = 0.48, after = 0.07 },
-				},
-			},
-			{
-				id = "S35PausedWinter", name = "Paused winter",
-				level = 3, rhythm = "still",
-				delay = 0.35, cooldown = 11.8, damage = 2.3,
-				disc = 17, distance = 30,
-				plantDelay = 0.65,
-			},
-			{
-				id = "S35LastHour", name = "Last hour",
-				level = 5, rhythm = "tripleAdvance",
-				delay = 0.48, cooldown = 30, damage = 1.55,
-				disc = 21, distance = 34,
-				plantDelay = 0.41,
-				beats = { 0, 0.47, 0.8 },
 			},
 		},
 	},
@@ -1138,14 +1093,14 @@ return {
 		Priority = 5,
 		Moves = {
 			{
-				id = "S39ReedSpit", name = "Reed spit",
+				id = "S39ReedSpit", name = "Heron form",
 				level = 1, rhythm = "seed",
 				delay = 0.09, cooldown = 0.6429, damage = 1.02,
 				disc = 13, distance = 24,
 				plantDelay = 0.29,
 			},
 			{
-				id = "S39FenCurtain", name = "Fen curtain",
+				id = "S39FenCurtain", name = "Thousand beaks",
 				level = 1, rhythm = "gateStages",
 				delay = 0.37, cooldown = 18, damage = 3.65,
 				lane = 18, distance = 36,
@@ -1156,7 +1111,7 @@ return {
 				},
 			},
 			{
-				id = "S39FilterBed", name = "Filter bed",
+				id = "S39FilterBed", name = "One-inch wing",
 				level = 1, rhythm = "riseDouble",
 				delay = 0.26, cooldown = 7.8, damage = 0.95,
 				disc = 14, distance = 24,
@@ -1164,14 +1119,14 @@ return {
 				beats = { 0, 0.36 },
 			},
 			{
-				id = "S39MarshFan", name = "Marsh fan",
+				id = "S39MarshFan", name = "Crane's balance",
 				level = 3, rhythm = "rake",
 				delay = 0.32, cooldown = 11.8, damage = 2.3,
 				sector = 120, distance = 20,
 				plantDelay = 0.21,
 			},
 			{
-				id = "S39RisingFen", name = "Rising fen",
+				id = "S39RisingFen", name = "Jade dragon",
 				level = 5, rhythm = "reveal",
 				delay = 0.47, cooldown = 30, damage = 4.65,
 				disc = 21, distance = 34,
@@ -1184,14 +1139,14 @@ return {
 		Priority = 4,
 		Moves = {
 			{
-				id = "S40VaneFlick", name = "Vane flick",
+				id = "S40VaneFlick", name = "Quick change",
 				level = 1, rhythm = "snap",
 				delay = 0.08, cooldown = 0.59, damage = 1.02,
 				sector = 120, distance = 18,
 				plantDelay = 0.14,
 			},
 			{
-				id = "S40CrosscutGale", name = "Crosscut gale",
+				id = "S40CrosscutGale", name = "Rhino rush",
 				level = 1, rhythm = "crossPair",
 				delay = 0.36, cooldown = 18, damage = 1.825,
 				lane = 18, distance = 36,
@@ -1201,14 +1156,14 @@ return {
 				},
 			},
 			{
-				id = "S40WakeCapture", name = "Wake capture",
+				id = "S40WakeCapture", name = "Hawk form",
 				level = 1, rhythm = "rotate",
 				delay = 0.25, cooldown = 7.8, damage = 1.9,
 				disc = 14, distance = 24,
 				plantDelay = 0.43,
 			},
 			{
-				id = "S40RudderStall", name = "Rudder stall",
+				id = "S40RudderStall", name = "Gorilla slam",
 				level = 3, rhythm = "lateDouble",
 				delay = 0.34, cooldown = 11.8, damage = 1.15,
 				sector = 120, distance = 20,
@@ -1216,7 +1171,7 @@ return {
 				beats = { 0, 0.41 },
 			},
 			{
-				id = "S40WeavingSquall", name = "Weaving squall",
+				id = "S40WeavingSquall", name = "Apex form",
 				level = 5, rhythm = "alternatingThree",
 				delay = 0.48, cooldown = 30, damage = 1.55,
 				lane = 22, distance = 44,
@@ -1233,21 +1188,21 @@ return {
 		Priority = 3,
 		Moves = {
 			{
-				id = "S41LobePress", name = "Lobe press",
+				id = "S41LobePress", name = "Ghost glide",
 				level = 1, rhythm = "roll",
 				delay = 0.14, cooldown = 0.67, damage = 1.02,
 				sector = 120, distance = 18,
 				plantDelay = 0.33,
 			},
 			{
-				id = "S41MoontideBulwark", name = "Moontide bulwark",
+				id = "S41MoontideBulwark", name = "Solid again",
 				level = 1, rhythm = "collapse",
 				delay = 0.38, cooldown = 18, damage = 3.65,
 				disc = 17, distance = 32,
 				plantDelay = 0.53,
 			},
 			{
-				id = "S41NeapPull", name = "Neap pull",
+				id = "S41NeapPull", name = "Phase wall",
 				level = 1, rhythm = "invert",
 				delay = 0.25, cooldown = 7.8, damage = 1.9,
 				lane = 18, distance = 36,
@@ -1256,14 +1211,14 @@ return {
 				},
 			},
 			{
-				id = "S41TiltedTide", name = "Tilted tide",
+				id = "S41TiltedTide", name = "Reach through",
 				level = 3, rhythm = "rotate",
 				delay = 0.34, cooldown = 11.8, damage = 2.3,
 				disc = 16, distance = 29,
 				plantDelay = 0.43,
 			},
 			{
-				id = "S41SpringTide", name = "Spring tide",
+				id = "S41SpringTide", name = "The other side",
 				level = 5, rhythm = "merge",
 				delay = 0.46, cooldown = 30, damage = 4.65,
 				disc = 21, distance = 34,
@@ -1369,14 +1324,14 @@ return {
 		Priority = 6,
 		Moves = {
 			{
-				id = "S44WaterlineCall", name = "Waterline call",
+				id = "S44WaterlineCall", name = "One-two",
 				level = 1, rhythm = "shore",
 				delay = 0.13, cooldown = 0.6, damage = 1.02,
 				sector = 120, distance = 18,
 				plantDelay = 0.27,
 			},
 			{
-				id = "S44ZenithSounding", name = "Zenith sounding",
+				id = "S44ZenithSounding", name = "Heat vision",
 				level = 1, rhythm = "reflectDouble",
 				delay = 0.35, cooldown = 18, damage = 1.825,
 				disc = 16, distance = 31,
@@ -1384,7 +1339,7 @@ return {
 				beats = { 0, 0.49 },
 			},
 			{
-				id = "S44ShoreReply", name = "Shore reply",
+				id = "S44ShoreReply", name = "Freeze breath",
 				level = 1, rhythm = "echoReturn",
 				delay = 0.22, cooldown = 7.8, damage = 1.9,
 				lane = 18, distance = 36,
@@ -1393,7 +1348,7 @@ return {
 				},
 			},
 			{
-				id = "S44SplitHorizon", name = "Split horizon",
+				id = "S44SplitHorizon", name = "Lift and throw",
 				level = 3, rhythm = "riseDouble",
 				delay = 0.35, cooldown = 11.8, damage = 1.15,
 				sector = 120, distance = 20,
@@ -1401,7 +1356,7 @@ return {
 				beats = { 0, 0.36 },
 			},
 			{
-				id = "S44StillwaterAnswer", name = "Stillwater answer",
+				id = "S44StillwaterAnswer", name = "From orbit",
 				level = 5, rhythm = "tripleRecall",
 				delay = 0.46, cooldown = 30, damage = 1.55,
 				disc = 21, distance = 34,
@@ -1461,14 +1416,14 @@ return {
 		Priority = 5,
 		Moves = {
 			{
-				id = "S46GillDew", name = "Gill dew",
+				id = "S46GillDew", name = "Tail lash",
 				level = 1, rhythm = "seed",
 				delay = 0.09, cooldown = 0.6429, damage = 1.02,
 				disc = 13, distance = 24,
 				plantDelay = 0.29,
 			},
 			{
-				id = "S46AuroraWash", name = "Aurora wash",
+				id = "S46AuroraWash", name = "Overgrowth",
 				level = 1, rhythm = "sheetPair",
 				delay = 0.36, cooldown = 18, damage = 1.825,
 				lane = 18, distance = 36,
@@ -1478,14 +1433,14 @@ return {
 				},
 			},
 			{
-				id = "S46BleachedBand", name = "Bleached band",
+				id = "S46BleachedBand", name = "Shed skin",
 				level = 1, rhythm = "sweep",
 				delay = 0.23, cooldown = 7.8, damage = 1.9,
 				sector = 120, distance = 18,
 				plantDelay = 0.25,
 			},
 			{
-				id = "S46SpectralMolt", name = "Spectral molt",
+				id = "S46SpectralMolt", name = "Adapt",
 				level = 3, rhythm = "tripleEven",
 				delay = 0.34, cooldown = 11.8, damage = 0.7667,
 				disc = 16, distance = 29,
@@ -1493,7 +1448,7 @@ return {
 				beats = { 0, 0.3, 0.6 },
 			},
 			{
-				id = "S46PolarDaylight", name = "Polar daylight",
+				id = "S46PolarDaylight", name = "Hydra",
 				level = 5, rhythm = "merge",
 				delay = 0.46, cooldown = 30, damage = 4.65,
 				disc = 21, distance = 34,
@@ -1597,21 +1552,21 @@ return {
 		Priority = 3,
 		Moves = {
 			{
-				id = "S49JawPress", name = "Jaw press",
+				id = "S49JawPress", name = "Smash",
 				level = 1, rhythm = "press",
 				delay = 0.17, cooldown = 0.72, damage = 1.02,
 				sector = 120, distance = 18,
 				plantDelay = 0.35,
 			},
 			{
-				id = "S49HighwaterLine", name = "Highwater line",
+				id = "S49HighwaterLine", name = "Thunderclap",
 				level = 1, rhythm = "drop",
 				delay = 0.37, cooldown = 18, damage = 3.65,
 				disc = 17, distance = 32,
 				plantDelay = 0.49,
 			},
 			{
-				id = "S49Spillway", name = "Spillway",
+				id = "S49Spillway", name = "Leap",
 				level = 1, rhythm = "tidal",
 				delay = 0.28, cooldown = 7.8, damage = 1.9,
 				lane = 18, distance = 36,
@@ -1620,7 +1575,7 @@ return {
 				},
 			},
 			{
-				id = "S49FloodMark", name = "Flood mark",
+				id = "S49FloodMark", name = "Hurl",
 				level = 3, rhythm = "riseDouble",
 				delay = 0.35, cooldown = 11.8, damage = 1.15,
 				disc = 16, distance = 29,
@@ -1628,7 +1583,7 @@ return {
 				beats = { 0, 0.36 },
 			},
 			{
-				id = "S49ReservoirBreach", name = "Reservoir breach",
+				id = "S49ReservoirBreach", name = "Strongest there is",
 				level = 5, rhythm = "breach",
 				delay = 0.49, cooldown = 30, damage = 4.65,
 				lane = 22, distance = 44,
@@ -1689,14 +1644,14 @@ return {
 		Priority = 2,
 		Moves = {
 			{
-				id = "S51FangSpark", name = "Fang spark",
+				id = "S51FangSpark", name = "Swaying strike",
 				level = 1, rhythm = "snap",
 				delay = 0.08, cooldown = 0.59, damage = 1.02,
 				sector = 120, distance = 18,
 				plantDelay = 0.14,
 			},
 			{
-				id = "S51CrownCircuit", name = "Crown circuit",
+				id = "S51CrownCircuit", name = "Look into my eyes",
 				level = 1, rhythm = "rail",
 				delay = 0.34, cooldown = 18, damage = 3.65,
 				lane = 18, distance = 36,
@@ -1705,14 +1660,14 @@ return {
 				},
 			},
 			{
-				id = "S51CoilCapacitor", name = "Coil capacitor",
+				id = "S51CoilCapacitor", name = "Sleep",
 				level = 1, rhythm = "gather",
 				delay = 0.26, cooldown = 7.8, damage = 1.9,
 				disc = 14, distance = 24,
 				plantDelay = 0.45,
 			},
 			{
-				id = "S51HoodShutter", name = "Hood shutter",
+				id = "S51HoodShutter", name = "Puppet strings",
 				level = 3, rhythm = "turnDouble",
 				delay = 0.33, cooldown = 11.8, damage = 1.15,
 				sector = 120, distance = 20,
@@ -1720,7 +1675,7 @@ return {
 				beats = { 0, 0.31 },
 			},
 			{
-				id = "S51CrownedInduction", name = "Crowned induction",
+				id = "S51CrownedInduction", name = "All hail the king",
 				level = 5, rhythm = "revolve",
 				delay = 0.47, cooldown = 30, damage = 4.65,
 				disc = 21, distance = 34,
@@ -1778,14 +1733,14 @@ return {
 		Priority = 5,
 		Moves = {
 			{
-				id = "S53BellDrop", name = "Bell drop",
+				id = "S53BellDrop", name = "Unseen sting",
 				level = 1, rhythm = "seed",
 				delay = 0.09, cooldown = 0.6429, damage = 1.02,
 				disc = 13, distance = 24,
 				plantDelay = 0.29,
 			},
 			{
-				id = "S53GlassrainBank", name = "Glassrain bank",
+				id = "S53GlassrainBank", name = "Now you see me",
 				level = 1, rhythm = "crawl",
 				delay = 0.35, cooldown = 18, damage = 3.65,
 				lane = 18, distance = 36,
@@ -1794,21 +1749,21 @@ return {
 				},
 			},
 			{
-				id = "S53Anneal", name = "Anneal",
+				id = "S53Anneal", name = "Vanish",
 				level = 1, rhythm = "rebound",
 				delay = 0.29, cooldown = 7.8, damage = 1.9,
 				disc = 14, distance = 24,
 				plantDelay = 0.46,
 			},
 			{
-				id = "S53ViscosityFall", name = "Viscosity fall",
+				id = "S53ViscosityFall", name = "Invisible wall",
 				level = 3, rhythm = "drop",
 				delay = 0.36, cooldown = 11.8, damage = 2.3,
 				sector = 120, distance = 20,
 				plantDelay = 0.49,
 			},
 			{
-				id = "S53RainKiln", name = "Rain kiln",
+				id = "S53RainKiln", name = "Nothing there",
 				level = 5, rhythm = "tripleEven",
 				delay = 0.47, cooldown = 30, damage = 1.55,
 				disc = 21, distance = 34,
@@ -2006,14 +1961,14 @@ return {
 		Priority = 4,
 		Moves = {
 			{
-				id = "S58CrownSweep", name = "Crown sweep",
+				id = "S58CrownSweep", name = "Wing blades",
 				level = 1, rhythm = "sweep",
 				delay = 0.11, cooldown = 0.59, damage = 1.02,
 				sector = 120, distance = 18,
 				plantDelay = 0.25,
 			},
 			{
-				id = "S58KiteGyre", name = "Kite gyre",
+				id = "S58KiteGyre", name = "Missile run",
 				level = 1, rhythm = "twinInward",
 				delay = 0.35, cooldown = 18, damage = 3.65,
 				lane = 18, distance = 36,
@@ -2023,14 +1978,14 @@ return {
 				},
 			},
 			{
-				id = "S58TailRudder", name = "Tail rudder",
+				id = "S58TailRudder", name = "Afterburner",
 				level = 1, rhythm = "rotate",
 				delay = 0.25, cooldown = 7.8, damage = 1.9,
 				disc = 14, distance = 24,
 				plantDelay = 0.43,
 			},
 			{
-				id = "S58FeatherVane", name = "Feather vane",
+				id = "S58FeatherVane", name = "Drone net",
 				level = 3, rhythm = "tripleCross",
 				delay = 0.35, cooldown = 11.8, damage = 0.7667,
 				sector = 120, distance = 20,
@@ -2038,7 +1993,7 @@ return {
 				beats = { 0, 0.31, 0.69 },
 			},
 			{
-				id = "S58SplitStorm", name = "Split storm",
+				id = "S58SplitStorm", name = "Air superiority",
 				level = 5, rhythm = "closeDouble",
 				delay = 0.49, cooldown = 30, damage = 2.325,
 				disc = 21, distance = 34,
@@ -2096,14 +2051,14 @@ return {
 		Priority = 4,
 		Moves = {
 			{
-				id = "L02BillSweep", name = "Bill sweep",
+				id = "L02BillSweep", name = "En garde",
 				level = 1, rhythm = "cut",
 				delay = 0.1, cooldown = 0.59, damage = 1.02,
 				sector = 120, distance = 18,
 				plantDelay = 0.18,
 			},
 			{
-				id = "L02SquallSpindle", name = "Squall spindle",
+				id = "L02SquallSpindle", name = "Flèche",
 				level = 1, rhythm = "tidal",
 				delay = 0.38, cooldown = 18, damage = 3.65,
 				lane = 18, distance = 36,
@@ -2112,14 +2067,14 @@ return {
 				},
 			},
 			{
-				id = "L02ReefTack", name = "Reef tack",
+				id = "L02ReefTack", name = "Riposte",
 				level = 1, rhythm = "roll",
 				delay = 0.26, cooldown = 7.8, damage = 1.9,
 				disc = 14, distance = 24,
 				plantDelay = 0.33,
 			},
 			{
-				id = "L02FullSail", name = "Full sail",
+				id = "L02FullSail", name = "Signature",
 				level = 3, rhythm = "tripleDown",
 				delay = 0.37, cooldown = 11.8, damage = 0.7667,
 				sector = 120, distance = 20,
@@ -2127,7 +2082,7 @@ return {
 				beats = { 0, 0.28, 0.64 },
 			},
 			{
-				id = "L02BreakingReach", name = "Breaking reach",
+				id = "L02BreakingReach", name = "A thousand cuts",
 				level = 5, rhythm = "twoSegments",
 				delay = 0.47, cooldown = 30, damage = 4.65,
 				lane = 22, distance = 44,
@@ -2232,14 +2187,14 @@ return {
 		Priority = 6,
 		Moves = {
 			{
-				id = "L05ClapperPulse", name = "Clapper pulse",
+				id = "L05ClapperPulse", name = "Night bite",
 				level = 1, rhythm = "click",
 				delay = 0.09, cooldown = 0.59, damage = 1.02,
 				sector = 120, distance = 18,
 				plantDelay = 0.2,
 			},
 			{
-				id = "L05DuskToll", name = "Dusk toll",
+				id = "L05DuskToll", name = "Colony",
 				level = 1, rhythm = "riseDouble",
 				delay = 0.36, cooldown = 18, damage = 1.825,
 				disc = 16, distance = 31,
@@ -2247,7 +2202,7 @@ return {
 				beats = { 0, 0.36 },
 			},
 			{
-				id = "L05BelfryReturn", name = "Belfry return",
+				id = "L05BelfryReturn", name = "Mist form",
 				level = 1, rhythm = "echoReturn",
 				delay = 0.22, cooldown = 7.8, damage = 1.9,
 				lane = 18, distance = 36,
@@ -2256,14 +2211,14 @@ return {
 				},
 			},
 			{
-				id = "L05MutedBronze", name = "Muted bronze",
+				id = "L05MutedBronze", name = "Thrall gaze",
 				level = 3, rhythm = "shore",
 				delay = 0.34, cooldown = 11.8, damage = 2.3,
 				sector = 120, distance = 20,
 				plantDelay = 0.27,
 			},
 			{
-				id = "L05NightCarillon", name = "Night carillon",
+				id = "L05NightCarillon", name = "Night feast",
 				level = 5, rhythm = "tripleEven",
 				delay = 0.47, cooldown = 30, damage = 1.55,
 				disc = 21, distance = 34,
@@ -2366,21 +2321,21 @@ return {
 		Priority = 2,
 		Moves = {
 			{
-				id = "L08CombSpark", name = "Comb spark",
+				id = "L08CombSpark", name = "Ember spurs",
 				level = 1, rhythm = "snap",
 				delay = 0.08, cooldown = 0.59, damage = 1.02,
 				sector = 120, distance = 18,
 				plantDelay = 0.14,
 			},
 			{
-				id = "L08DawnPeal", name = "Dawn peal",
+				id = "L08DawnPeal", name = "Firebird dive",
 				level = 1, rhythm = "rise",
 				delay = 0.37, cooldown = 18, damage = 3.65,
 				disc = 16, distance = 31,
 				plantDelay = 0.4,
 			},
 			{
-				id = "L08DayLine", name = "Day line",
+				id = "L08DayLine", name = "Ash step",
 				level = 1, rhythm = "ridge",
 				delay = 0.25, cooldown = 7.8, damage = 1.9,
 				lane = 18, distance = 36,
@@ -2389,14 +2344,14 @@ return {
 				},
 			},
 			{
-				id = "L08FirstLight", name = "First light",
+				id = "L08FirstLight", name = "Wing of flame",
 				level = 3, rhythm = "bloom",
 				delay = 0.31, cooldown = 11.8, damage = 2.3,
 				sector = 120, distance = 20,
 				plantDelay = 0.37,
 			},
 			{
-				id = "L08HighMorning", name = "High morning",
+				id = "L08HighMorning", name = "Rise",
 				level = 5, rhythm = "tripleCross",
 				delay = 0.48, cooldown = 30, damage = 1.55,
 				disc = 21, distance = 34,
@@ -2410,21 +2365,21 @@ return {
 		Priority = 3,
 		Moves = {
 			{
-				id = "L09ChestBrace", name = "Chest brace",
+				id = "L09ChestBrace", name = "Slapstick",
 				level = 1, rhythm = "lift",
 				delay = 0.15, cooldown = 0.63, damage = 1.02,
 				sector = 120, distance = 18,
 				plantDelay = 0.28,
 			},
 			{
-				id = "L09FloePlate", name = "Floe plate",
+				id = "L09FloePlate", name = "Big top mallet",
 				level = 1, rhythm = "hinge",
 				delay = 0.38, cooldown = 18, damage = 3.65,
 				disc = 17, distance = 32,
 				plantDelay = 0.34,
 			},
 			{
-				id = "L09Underfloater", name = "Underfloater",
+				id = "L09Underfloater", name = "Cannon shot",
 				level = 1, rhythm = "breach",
 				delay = 0.27, cooldown = 7.8, damage = 1.9,
 				lane = 18, distance = 36,
@@ -2433,7 +2388,7 @@ return {
 				},
 			},
 			{
-				id = "L09IceRaftRoll", name = "Ice raft roll",
+				id = "L09IceRaftRoll", name = "Jack-in-the-box",
 				level = 3, rhythm = "flipDouble",
 				delay = 0.36, cooldown = 11.8, damage = 1.15,
 				disc = 16, distance = 29,
@@ -2441,7 +2396,7 @@ return {
 				beats = { 0, 0.33 },
 			},
 			{
-				id = "L09PackIceSwell", name = "Pack-ice swell",
+				id = "L09PackIceSwell", name = "Greatest show",
 				level = 5, rhythm = "roll",
 				delay = 0.48, cooldown = 30, damage = 4.65,
 				disc = 21, distance = 34,
@@ -2454,14 +2409,14 @@ return {
 		Priority = 1,
 		Moves = {
 			{
-				id = "L10SleetPad", name = "Sleet pad",
+				id = "L10SleetPad", name = "Steel paws",
 				level = 1, rhythm = "chip",
 				delay = 0.12, cooldown = 0.59, damage = 1.02,
 				sector = 120, distance = 18,
 				plantDelay = 0.24,
 			},
 			{
-				id = "L10ShingleFall", name = "Shingle fall",
+				id = "L10ShingleFall", name = "Cannonball",
 				level = 1, rhythm = "tripleDown",
 				delay = 0.38, cooldown = 18, damage = 1.2167,
 				disc = 16, distance = 31,
@@ -2469,7 +2424,7 @@ return {
 				beats = { 0, 0.28, 0.64 },
 			},
 			{
-				id = "L10SlabRelease", name = "Slab release",
+				id = "L10SlabRelease", name = "Fastball",
 				level = 1, rhythm = "skate",
 				delay = 0.26, cooldown = 7.8, damage = 1.9,
 				lane = 18, distance = 36,
@@ -2478,7 +2433,7 @@ return {
 				},
 			},
 			{
-				id = "L10SecondCoat", name = "Second coat",
+				id = "L10SecondCoat", name = "Unmovable",
 				level = 3, rhythm = "splitDouble",
 				delay = 0.31, cooldown = 11.8, damage = 1.15,
 				sector = 120, distance = 20,
@@ -2486,7 +2441,7 @@ return {
 				beats = { 0, 0.29 },
 			},
 			{
-				id = "L10AvalancheMolt", name = "Avalanche molt",
+				id = "L10AvalancheMolt", name = "Juggernaut of steel",
 				level = 5, rhythm = "tripleVertical",
 				delay = 0.49, cooldown = 30, damage = 1.55,
 				disc = 21, distance = 34,
@@ -2544,21 +2499,21 @@ return {
 		Priority = 6,
 		Moves = {
 			{
-				id = "L12MelonNote", name = "Melon note",
+				id = "L12MelonNote", name = "Psi bolt",
 				level = 1, rhythm = "shore",
 				delay = 0.13, cooldown = 0.6, damage = 1.02,
 				sector = 120, distance = 18,
 				plantDelay = 0.27,
 			},
 			{
-				id = "L12IcebergSounding", name = "Iceberg sounding",
+				id = "L12IcebergSounding", name = "Brain blast",
 				level = 1, rhythm = "buried",
 				delay = 0.34, cooldown = 18, damage = 3.65,
 				disc = 16, distance = 31,
 				plantDelay = 0.54,
 			},
 			{
-				id = "L12SubsurfaceBounce", name = "Subsurface bounce",
+				id = "L12SubsurfaceBounce", name = "Mind over matter",
 				level = 1, rhythm = "bounceRail",
 				delay = 0.25, cooldown = 7.8, damage = 1.9,
 				lane = 18, distance = 36,
@@ -2567,14 +2522,14 @@ return {
 				},
 			},
 			{
-				id = "L12FocalShift", name = "Focal shift",
+				id = "L12FocalShift", name = "Psychic scream",
 				level = 3, rhythm = "sweep",
 				delay = 0.32, cooldown = 11.8, damage = 2.3,
 				sector = 120, distance = 20,
 				plantDelay = 0.25,
 			},
 			{
-				id = "L12DeepReturn", name = "Deep return",
+				id = "L12DeepReturn", name = "Big idea",
 				level = 5, rhythm = "tripleRecall",
 				delay = 0.46, cooldown = 30, damage = 1.55,
 				disc = 21, distance = 34,
@@ -2588,14 +2543,14 @@ return {
 		Priority = 1,
 		Moves = {
 			{
-				id = "L13GlassGaze", name = "Glass gaze",
+				id = "L13GlassGaze", name = "Reflected strike",
 				level = 1, rhythm = "cut",
 				delay = 0.1, cooldown = 0.59, damage = 1.02,
 				sector = 120, distance = 18,
 				plantDelay = 0.18,
 			},
 			{
-				id = "L13WinterglassFall", name = "Winterglass fall",
+				id = "L13WinterglassFall", name = "Hall of mirrors",
 				level = 1, rhythm = "tripleClose",
 				delay = 0.37, cooldown = 18, damage = 1.2167,
 				disc = 16, distance = 31,
@@ -2603,7 +2558,7 @@ return {
 				beats = { 0, 0.35, 0.62 },
 			},
 			{
-				id = "L13ShutterSweep", name = "Shutter sweep",
+				id = "L13ShutterSweep", name = "Through the glass",
 				level = 1, rhythm = "lateralFall",
 				delay = 0.27, cooldown = 7.8, damage = 1.9,
 				lane = 18, distance = 36,
@@ -2612,7 +2567,7 @@ return {
 				},
 			},
 			{
-				id = "L13PolarAperture", name = "Polar aperture",
+				id = "L13PolarAperture", name = "Trapped",
 				level = 3, rhythm = "splitDouble",
 				delay = 0.31, cooldown = 11.8, damage = 1.15,
 				sector = 120, distance = 20,
@@ -2620,7 +2575,7 @@ return {
 				beats = { 0, 0.29 },
 			},
 			{
-				id = "L13FullOcclusion", name = "Full occlusion",
+				id = "L13FullOcclusion", name = "Shattered world",
 				level = 5, rhythm = "reveal",
 				delay = 0.47, cooldown = 30, damage = 4.65,
 				disc = 21, distance = 34,
@@ -2821,14 +2776,14 @@ return {
 		Priority = 6,
 		Moves = {
 			{
-				id = "L18TymbalNote", name = "Tymbal note",
+				id = "L18TymbalNote", name = "Gilding buzz",
 				level = 1, rhythm = "click",
 				delay = 0.09, cooldown = 0.59, damage = 1.02,
 				sector = 120, distance = 18,
 				plantDelay = 0.2,
 			},
 			{
-				id = "L18FoilChorus", name = "Foil chorus",
+				id = "L18FoilChorus", name = "Gold rush",
 				level = 1, rhythm = "riseDouble",
 				delay = 0.36, cooldown = 18, damage = 1.825,
 				disc = 16, distance = 31,
@@ -2836,7 +2791,7 @@ return {
 				beats = { 0, 0.36 },
 			},
 			{
-				id = "L18SoundTrellis", name = "Sound trellis",
+				id = "L18SoundTrellis", name = "Coin toss",
 				level = 1, rhythm = "raiseField",
 				delay = 0.3, cooldown = 7.8, damage = 1.9,
 				lane = 18, distance = 36,
@@ -2845,14 +2800,14 @@ return {
 				},
 			},
 			{
-				id = "L18ResonantRoof", name = "Resonant roof",
+				id = "L18ResonantRoof", name = "Statue garden",
 				level = 3, rhythm = "collapse",
 				delay = 0.37, cooldown = 11.8, damage = 2.3,
 				sector = 120, distance = 20,
 				plantDelay = 0.53,
 			},
 			{
-				id = "L18ChoirVault", name = "Choir vault",
+				id = "L18ChoirVault", name = "Treasury",
 				level = 5, rhythm = "revolve",
 				delay = 0.47, cooldown = 30, damage = 4.65,
 				disc = 21, distance = 34,
@@ -2865,14 +2820,14 @@ return {
 		Priority = 7,
 		Moves = {
 			{
-				id = "F01CoilJab", name = "Coil jab",
+				id = "F01CoilJab", name = "Claw flurry",
 				level = 1, rhythm = "jab",
 				delay = 0.13, cooldown = 0.59, damage = 1.02,
 				sector = 120, distance = 18,
 				plantDelay = 0.17,
 			},
 			{
-				id = "F01CyclonePress", name = "Cyclone press",
+				id = "F01CyclonePress", name = "Feral pounce",
 				level = 1, rhythm = "pressRail",
 				delay = 0.39, cooldown = 18, damage = 3.65,
 				lane = 18, distance = 36,
@@ -2881,14 +2836,14 @@ return {
 				},
 			},
 			{
-				id = "F01EyePin", name = "Eye pin",
+				id = "F01EyePin", name = "Lunge",
 				level = 1, rhythm = "eye",
 				delay = 0.26, cooldown = 7.8, damage = 1.9,
 				disc = 15, distance = 25,
 				plantDelay = 0.64,
 			},
 			{
-				id = "F01TorqueExchange", name = "Torque exchange",
+				id = "F01TorqueExchange", name = "Whirling claws",
 				level = 3, rhythm = "turnDouble",
 				delay = 0.33, cooldown = 11.8, damage = 1.15,
 				sector = 120, distance = 20,
@@ -2896,7 +2851,7 @@ return {
 				beats = { 0, 0.31 },
 			},
 			{
-				id = "F01DoubleEyewall", name = "Double eyewall",
+				id = "F01DoubleEyewall", name = "Berserker barrage",
 				level = 5, rhythm = "slowDouble",
 				delay = 0.48, cooldown = 30, damage = 2.325,
 				disc = 21, distance = 34,

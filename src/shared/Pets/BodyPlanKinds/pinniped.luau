@@ -105,7 +105,7 @@ local function pinniped(p, state, input, add)
 	end
 	finish(p, add, {
 		listen = listen * plant,
-		step = s,
+		step = s * f, -- the walk sway stops at rest (owner 11 Dec)
 		travel = f,
 		idle = 1 - f,
 		accent = acc,

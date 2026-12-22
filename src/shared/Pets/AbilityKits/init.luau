@@ -1,9 +1,8 @@
 -- Loader for migrated ability kits (pet ability overhaul). A species is migrated when a child module
 -- named for its ID exists here and IsMigrated(id) returns true. Seam:
 -- reference-analysis/build/production/pet-ability-overhaul/foundation-interfaces.md ("Gating").
--- Every new path also needs ReplicatedStorage attribute AbilityOverhaul == true (Kits.Enabled()).
+-- The current kits are permanent in production and Studio.
 -- T00 is a Studio-only fixture; no real species is migrated in Phases 0 and 1.
-local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
 local Tokens = require(script.Parent.FootprintTokens)
@@ -13,7 +12,8 @@ local Kits = {}
 -- Request slot order matches the legacy move tables: 1 basic, 2 E, 3 F, 4 R, 5 Q.
 Kits.SLOTS = table.freeze({ "M1", "E", "F", "R", "Q" })
 Kits.SLOT_INDEX = table.freeze({ M1 = 1, E = 2, F = 3, R = 4, Q = 5 })
-Kits.LEVELS = table.freeze({ M1 = 1, E = 1, F = 1, R = 3, Q = 5 }) -- owner: MB1/E/F at Lv 1, R at Lv 3, Q at Lv 5
+local unlock = require(script.Parent.Evolution).Unlocks
+Kits.LEVELS = table.freeze({ M1 = unlock[1], E = unlock[2], F = unlock[3], R = unlock[4], Q = unlock[5] }) -- owner: MB1/E/F at Lv 1, R at Lv 3, Q at Lv 5
 Kits.TIERS = table.freeze({ M1 = "Light", F = "Medium", R = "Medium", E = "Heavy", Q = "Ultimate" }) -- design: scale-by-slot juice tier
 Kits.TEMPOS = table.freeze({ Rapid = true, Standard = true, Heavy = true })
 Kits.ARCHETYPES = table.freeze({
@@ -35,7 +35,7 @@ local STUDIO_ONLY = { T00 = true }
 local cache = {}
 
 function Kits.Enabled()
-	return ReplicatedStorage:GetAttribute("AbilityOverhaul") == true
+	return true
 end
 
 function Kits.IsMigrated(id)

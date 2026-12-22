@@ -141,7 +141,7 @@ end
 
 -- ── Gating and quality ───────────────────────────────────────────────────────────────────────────
 local function enabled()
-	return ReplicatedStorage:GetAttribute("AbilityOverhaul") == true
+	return true
 end
 GroundReaction.Enabled = enabled
 
@@ -509,6 +509,7 @@ end
 
 -- ── Law 11: enemy warnings win ───────────────────────────────────────────────────────────────────
 local warnings = {} -- [BasePart] = shape cache
+local settleAll -- set with the effect registry below; run when a warning arrives
 local pinnedCache = setmetatable({}, { __mode = "k" }) -- review-hold copies, kept apart from live warnings
 local function readWarning(part, store)
 	store = store or warnings
@@ -552,9 +553,9 @@ local function insideWarning(part, position, anyHeight, store)
 	if w.shape == "Disc" or w.shape == "Ring" then
 		local center = w.origin or part.Position
 		local d = Vector3.new(position.X - center.X, 0, position.Z - center.Z).Magnitude
-		local radius = if w.radius > 0 then w.radius else math.max(part.Size.Y, part.Size.Z) * 0.5
+		local radius = if (w.radius or 0) > 0 then w.radius else math.max(part.Size.Y, part.Size.Z) * 0.5
 		if w.shape == "Ring" then
-			return d <= radius and d >= w.inner
+			return d <= radius and d >= (w.inner or 0)
 		end
 		return d <= radius
 	elseif w.shape == "Lane" then
@@ -569,6 +570,37 @@ end
 
 -- 0.35 inside an active enemy warning footprint and below 4 studs over its floor, else 1. With
 -- `anyHeight`, any height up to 40 studs counts (for callers that test a whole column).
+-- The live warning (or review-hold copy) whose footprint holds `position`, or nil.
+local function warningAt(position: Vector3, anyHeight: boolean?): BasePart?
+	for part in warnings do
+		if part.Parent and insideWarning(part, position, anyHeight) then
+			return part
+		end
+	end
+	if isStudio and Workspace:GetAttribute("ReactionFrozenAt") ~= nil then
+		local pinned = Workspace:FindFirstChild("EnemyFxPinnedWarnings")
+		if pinned then
+			for _, part in pinned:GetChildren() do
+				if part:IsA("BasePart") and insideWarning(part, position, anyHeight, pinnedCache) then
+					return part
+				end
+			end
+		end
+	end
+	return nil
+end
+
+-- True while a warning returned by warningAt is still live (tagged and in the world, or a held copy).
+local function warningLive(part: BasePart): boolean
+	if not part.Parent then
+		return false
+	end
+	if warnings[part] then
+		return true
+	end
+	return isStudio and Workspace:GetAttribute("ReactionFrozenAt") ~= nil and part.Parent.Name == "EnemyFxPinnedWarnings"
+end
+
 function GroundReaction.WarningFactor(position: Vector3, anyHeight: boolean?): number
 	if typeof(position) ~= "Vector3" then
 		return 1
@@ -763,8 +795,18 @@ local function track(effect, part, base, ground)
 end
 
 local frameDt = 1 / 60 -- real frame time: law 11 fades keep easing while a review hold freezes the clock
+-- Law 11: a piece drops to the warning fade on the frame it meets a live warning (an eased drop left it opaque
+-- over the warning for about a quarter of a second) and eases back up only after the warning has gone.
+local function easeFactor(piece)
+	if piece.target < piece.factor then
+		piece.factor = piece.target
+	else
+		piece.factor += (piece.target - piece.factor) * math.min(1, frameDt * 14)
+	end
+end
+
 local function applyFactor(piece, _dt)
-	piece.factor += (piece.target - piece.factor) * math.min(1, frameDt * 14)
+	easeFactor(piece)
 	local opacity = (1 - piece.base) * piece.factor
 	piece.part.Transparency = 1 - opacity
 end
@@ -795,6 +837,38 @@ local function endEffect(effect)
 	stats.ended += 1
 end
 
+-- Law 11 target for one piece (see step): latch onto the live warning whose footprint holds it.
+local function refreshPiece(piece, anyWarning)
+	local hit = nil
+	if anyWarning then
+		local span = piece.span
+		if span then
+			-- A film covers the footprint: it fades whole if any of nine points is inside a warning.
+			for ix = -1, 1 do
+				for iz = -1, 1 do
+					local p = span.cframe:PointToWorldSpace(Vector3.new(ix * span.x * 0.9, 0, iz * span.z * 0.9))
+					hit = hit or warningAt(p, false)
+				end
+			end
+		else
+			-- Centre or underside: a tumbling brick whose centre clears 4 studs can still hang low.
+			local part = piece.part
+			local pos = part.Position
+			local size = part.Size
+			local half = math.max(size.X, size.Y, size.Z) * 0.5
+			hit = warningAt(pos, false) or warningAt(Vector3.new(pos.X, pos.Y - half, pos.Z), false)
+		end
+	end
+	-- Once inside a warning a piece stays faded for that warning's whole life, so a brick bouncing
+	-- across its edge does not flicker.
+	if hit then
+		piece.latch = hit
+	elseif piece.latch and not warningLive(piece.latch) then
+		piece.latch = nil
+	end
+	piece.target = if piece.latch then WARNING_FADE else 1
+end
+
 local lastT
 local function step(dt)
 	local t = now()
@@ -803,7 +877,10 @@ local function step(dt)
 	local simDt = if lastT then math.clamp(t - lastT, 0, 0.05) else dt
 	lastT = t
 	factorClock += dt
-	local refresh = factorClock >= 0.1
+	-- While any enemy warning is live, every piece is checked every frame, so nothing sits opaque inside a
+	-- warning that has just appeared; with none live, the cheap 0.1 s refresh only clears old latches.
+	local anyWarning = next(warnings) ~= nil or (isStudio and Workspace:GetAttribute("ReactionFrozenAt") ~= nil)
+	local refresh = anyWarning or factorClock >= 0.1
 	if refresh then
 		factorClock = 0
 	end
@@ -814,20 +891,7 @@ local function step(dt)
 		else
 			for _, piece in effect.pieces do
 				if refresh then
-					local span = piece.span
-					if span then
-						-- A film covers the footprint: it fades whole if any of nine points is inside a warning.
-						local target = 1
-						for ix = -1, 1 do
-							for iz = -1, 1 do
-								local p = span.cframe:PointToWorldSpace(Vector3.new(ix * span.x * 0.9, 0, iz * span.z * 0.9))
-								target = math.min(target, GroundReaction.WarningFactor(p, false))
-							end
-						end
-						piece.target = target
-					else
-						piece.target = GroundReaction.WarningFactor(piece.part.Position, false)
-					end
+					refreshPiece(piece, anyWarning)
 				end
 				if not piece.manual then
 					applyFactor(piece, dt)
@@ -841,9 +905,34 @@ local function step(dt)
 	end
 end
 
+-- Settle the law 11 fade of an effect's pieces at once, outside the frame step.
+local function settle(effect)
+	for _, piece in effect.pieces do
+		refreshPiece(piece, true)
+		if not piece.manual then
+			applyFactor(piece, frameDt)
+		end
+	end
+end
+
+-- A new enemy warning can replicate after this frame's step has run; fade everything under it on arrival
+-- instead of one frame later.
+settleAll = function()
+	for effect in effects do
+		if not effect.done then
+			settle(effect)
+		end
+	end
+end
+
 local function register(effect)
 	effect.pieces = effect.pieces or {}
 	effects[effect] = true
+	-- Pieces are placed before the first frame step; settle their law 11 fade now, so none sits opaque inside a
+	-- live warning for the frame between placement and that step.
+	if next(warnings) ~= nil or (isStudio and Workspace:GetAttribute("ReactionFrozenAt") ~= nil) then
+		settle(effect)
+	end
 	if not loop then
 		loop = RunService.RenderStepped:Connect(step)
 	end
@@ -1370,7 +1459,7 @@ local function markUpdate(effect, t, dt)
 					frame.BackgroundTransparency = 1 - (1 - base) * opacity
 				end
 			end
-			piece.factor += (piece.target - piece.factor) * math.min(1, frameDt * 14)
+			easeFactor(piece)
 		end
 	end
 	if #moves.parts > 0 then
@@ -1556,7 +1645,7 @@ local function burstUpdate(effect, t, dt)
 					frame.BackgroundTransparency = 1 - (1 - (frame:GetAttribute("Base") or 0.8)) * opacity
 				end
 			end
-			piece.factor += (piece.target - piece.factor) * math.min(1, frameDt * 14)
+			easeFactor(piece)
 		end
 	end
 	if #moves.parts > 0 then
@@ -1982,7 +2071,7 @@ local function sigilUpdate(effect, t, _dt)
 			end
 		end
 	end
-	piece.factor += (piece.target - piece.factor) * math.min(1, frameDt * 14)
+	easeFactor(piece)
 	return age < effect.lifetime + 0.3
 end
 
@@ -2082,6 +2171,9 @@ local function startWarnings()
 	CollectionService:GetInstanceAddedSignal(WARNING_TAG):Connect(function(part)
 		if part:IsA("BasePart") then
 			warnings[part] = warnings[part] or {}
+			if settleAll then
+				settleAll()
+			end
 		end
 	end)
 	CollectionService:GetInstanceRemovedSignal(WARNING_TAG):Connect(function(part)

@@ -12,6 +12,10 @@ local Pangolin = require(script.Parent.PangolinEffects)
 local Energy = require(script.Parent.StarterEnergy)
 local CastDirector = require(script.Parent.CastDirector) -- migrated casts only (AbilityOverhaul gate)
 
+local Sound = require(script.Parent.Parent.feedback.Sound)
+local CastAudio = require(game.ReplicatedStorage.Shared.Pets.CastSoundPalettes)
+CastAudio.Register(Sound)
+
 local Effects = {}
 local predictions, active = {}, {}
 local indigo, ice = Color3.fromRGB(128, 120, 251), Color3.fromRGB(137, 250, 248)
@@ -265,6 +269,9 @@ end
 local function close(id)
 	local s = active[id]
 	if s then
+		if not s.audioResolved then
+			CastAudio.Stop(s.castVoices)
+		end
 		s.folder:Destroy()
 		active[id] = nil
 	end
@@ -304,6 +311,11 @@ local function render()
 		end
 		local attached = not s.release or s.move.returning or (s.move.guard and now < s.accept.acceptedAt + s.move.guard)
 		local socket = if attached then socketFor(s) else nil
+		if socket and not s.release then
+			for _, voice in s.chargeVoices do
+				voice.SetPosition(socket.Position)
+			end
+		end
 		if not s.release and socket and s.energy then
 			s.energy.anchor.Position = socket.Position
 		end
@@ -389,12 +401,14 @@ function Effects.Event(kind, p, pet)
 			accept = p,
 			folder = folder,
 			lines = {},
+			chargeVoices = {}, castVoices = {}, audioBeats = {},
 			crystals = {},
 			clearance = {},
 			expires = p.releaseAt + 2,
 			reduced = reduced,
 		}
 		local socket = Pets.GetSocket(p.ownerId, if p.actor == "Player" then "Hand" else "CastOrigin", pet.Id)
+		CastAudio.Phase(Sound, active[p.castId], "Riser", if socket then socket.Position else p.origin)
 		Energy.Gather(active[p.castId], if socket then socket.Position else p.origin)
 		if not bound then
 			bound = true
@@ -429,15 +443,9 @@ function Effects.Event(kind, p, pet)
 		elseif p.impactAt then
 			s.expires = p.impactAt + (if s.move.beats then s.move.beats[#s.move.beats] else 0) + 2
 		end
-		local sound = Instance.new("Sound")
-		sound.SoundId = if pet.Id == "S01"
-			then "rbxasset://sounds/action_jump_land.mp3"
-			else "rbxasset://sounds/volume_slider.ogg"
-		sound.Volume = if p.slot == 1 then 0.22 else 0.36
-		sound.PlaybackSpeed = if pet.Id == "S01" then 1.4 - p.slot * 0.11 else 1.65 - p.slot * 0.13
-		sound.RollOffMaxDistance = 65
-		sound.Parent = source
-		sound:Play()
+		CastAudio.Stop(s.chargeVoices)
+		CastAudio.Phase(Sound, s, "Crack", source.Position)
+		CastAudio.Phase(Sound, s, "Sting", source.Position)
 		burst(s, if socket then socket.Position else p.origin, if s.move.slot == 1 then 3.2 else 5.2, 0.24)
 	elseif kind == "CastPulse" or kind == "CastResolved" then
 		if p.outcome == "canceled" then
@@ -447,6 +455,15 @@ function Effects.Event(kind, p, pet)
 		if s.move.returning and kind == "CastResolved" and p.normal.Magnitude > 0 then
 			s.stoppedAt = p.point
 			s.stoppedAge = p.resolvedAt - s.release.releaseAt
+		end
+		local beat = p.beat or 1
+		if p.point and not s.audioBeats[beat] then
+			s.audioBeats[beat] = true
+			CastAudio.Phase(Sound, s, "Thump", p.point)
+		end
+		if kind == "CastResolved" and p.point then
+			s.audioResolved = true
+			CastAudio.Phase(Sound, s, "Tail", p.point)
 		end
 		Energy.Contact(s, p)
 		if kind == "CastPulse" or not s.move.lane then

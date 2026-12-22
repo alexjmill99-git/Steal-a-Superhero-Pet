@@ -37,13 +37,16 @@ local ROUTES = {
 	ChestReady = { "Loot", "RewardProps" },
 	ChestOpened = { "Loot", "RewardProps" },
 	Banked = { "Flights", "Store" },
+	HubPacksGranted = { "ActivityFeedback" },
+	PurchaseGranted = { "ActivityFeedback" },
 	Teleport = { "World", "ScreenFx" },
 	Death = { "World", "ScreenFx", "Toasts" },
 	GateOpened = { "World", "Toasts" },
 	ZoneEntered = { "Toasts" },
 	Notice = { "Toasts" },
 	Placed = { "Flights", "Toasts" },
-	Evolved = { "Flights", "Toasts" },
+	Evolved = { "Flights" },
+	ShardChange = { "ActivityFeedback" },
 	Upgraded = { "Toasts", "World" },
 	GearChanged = { "Toasts" },
 	Reborn = { "Store", "ScreenFx", "World", "Toasts" },
@@ -130,6 +133,11 @@ local function onReceipt(receipt)
 	end
 	if not remember(receipt.id) then
 		counts.duplicates += 1
+		return
+	end
+	-- The automatic join snapshot can arrive before the session exists. The
+	-- splash owns this wait; a queued error would outlive it on the first HUD.
+	if receipt.kind == "Notice" and receipt.code == "Snapshot" and receipt.text == "Loading your pets…" then
 		return
 	end
 	present(receipt)

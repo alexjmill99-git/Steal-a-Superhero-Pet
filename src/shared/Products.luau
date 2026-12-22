@@ -3,7 +3,164 @@
 -- 2026-11-28. Source of record: world/art/cosmetics/products.json. Prices live in Shared.Progression; a product
 -- is keyed by the Robux price of the band it sells, or by the item it sells. CommerceManager maps a receipt's
 -- product back to its grant.
+-- Owner P05. Both products activate the same single entitlement.
+local bossLoot = "6 packs per win · +1 bag slot"
 local Products = {
+	-- Creator catalog, universe 10779405190. Keys bind shop selections to immutable Roblox IDs.
+	-- Creator catalog, 12 Dec 2026. All offers enabled. Preserve grants and pass restoration.
+	Shop = {
+		-- Owner, 12 Dec 2026. One additional credit for this return only.
+		offlineDouble = { name = "Double Offline Cash", price = 9, id = 3744644564, offlineDouble = true },
+		-- A 11:36–11:41, owner approved for every nonempty defeat.
+		recovery = { name = "Recover Lost Packs", price = 19, id = 3744636975, recovery = true, seconds = 8 },
+		["pass/slot4"] = { name = "Pet Team Slot 4", price = 399, id = 2122239078, benefit = "slot4", gamePass = true },
+		["pass/slot5"] = { name = "Pet Team Slot 5", price = 399, id = 2120595001, benefit = "slot5", gamePass = true },
+		["pass/damage"] = { name = "Double Damage", price = 189, id = 2109790259, benefit = "damage", gamePass = true },
+		["gift/damage"] = { name = "Gift Double Damage", price = 189, id = 3738770999, benefit = "damage", gift = true },
+		["pass/luck"] = { name = "Double Luck", price = 49, id = 2108932572, benefit = "luck", gamePass = true },
+		["gift/luck"] = { name = "Gift Double Luck", price = 49, id = 3738771003, benefit = "luck", gift = true },
+		["pass/boss"] = { name = "Double Boss Loot", price = 199, id = 2109430362, benefit = "boss", description = bossLoot, gamePass = true },
+		["gift/boss"] = { name = "Gift Double Boss Loot", price = 199, id = 3738771007, benefit = "boss", description = bossLoot, gift = true },
+		["pass/P01"] = { name = "Quasar Red Panda", price = 799, id = 2109454368, benefit = "P01", gamePass = true },
+		["gift/P01"] = { name = "Gift Quasar Red Panda", price = 799, id = 3738771028, benefit = "P01", gift = true },
+		["pass/P02"] = { name = "Spearwing Gyrfalcon", price = 649, id = 2107607464, benefit = "P02", gamePass = true },
+		["gift/P02"] = { name = "Gift Spearwing Gyrfalcon", price = 649, id = 3738771053, benefit = "P02", gift = true },
+		["pack/Three Tempests/1"] = { name = "Three Tempests x1", price = 299, id = 3738771071, pack = "Three Tempests", n = 1, chance = true },
+		["giftpack/Three Tempests/1"] = { name = "Gift Three Tempests x1", price = 299, id = 3738771088, pack = "Three Tempests", n = 1, gift = true, chance = true },
+		["pack/Three Tempests/3"] = { name = "Three Tempests x3", price = 599, id = 3738771108, pack = "Three Tempests", n = 3, chance = true },
+		["giftpack/Three Tempests/3"] = { name = "Gift Three Tempests x3", price = 599, id = 3738771128, pack = "Three Tempests", n = 3, gift = true, chance = true },
+		["pack/Three Tempests/10"] = { name = "Three Tempests x10", price = 1099, id = 3738771138, pack = "Three Tempests", n = 10, chance = true },
+		["giftpack/Three Tempests/10"] = { name = "Gift Three Tempests x10", price = 1099, id = 3738771161, pack = "Three Tempests", n = 10, gift = true, chance = true },
+		["level10/L01"] = { name = "Stormray - Level 10", price = 599, id = 3738771175, pet = "L01", level = 10 },
+		["level10/L02"] = { name = "Rapierfin - Level 10", price = 909, id = 3738771193, pet = "L02", level = 10 },
+		["level10/L03"] = { name = "Stillwind - Level 10", price = 1759, id = 3738771212, pet = "L03", level = 10 },
+		["pack/Bell Tower Court/1"] = { name = "Bell Tower Court x1", price = 149, id = 3738771229, pack = "Bell Tower Court", n = 1, chance = true },
+		["giftpack/Bell Tower Court/1"] = { name = "Gift Bell Tower Court x1", price = 149, id = 3738771237, pack = "Bell Tower Court", n = 1, gift = true, chance = true },
+		["pack/Bell Tower Court/3"] = { name = "Bell Tower Court x3", price = 299, id = 3738771254, pack = "Bell Tower Court", n = 3, chance = true },
+		["giftpack/Bell Tower Court/3"] = { name = "Gift Bell Tower Court x3", price = 299, id = 3738771264, pack = "Bell Tower Court", n = 3, gift = true, chance = true },
+		["pack/Bell Tower Court/10"] = { name = "Bell Tower Court x10", price = 749, id = 3738771286, pack = "Bell Tower Court", n = 10, chance = true },
+		["giftpack/Bell Tower Court/10"] = { name = "Gift Bell Tower Court x10", price = 749, id = 3738771299, pack = "Bell Tower Court", n = 10, gift = true, chance = true },
+		["level10/L04"] = { name = "Ashbell - Level 10", price = 299, id = 3738771318, pet = "L04", level = 10 },
+		["level10/L05"] = { name = "Duskfang - Level 10", price = 599, id = 3738771331, pet = "L05", level = 10 },
+		["level10/L06"] = { name = "Belltusk - Level 10", price = 989, id = 3738771337, pet = "L06", level = 10 },
+		["level10/L07"] = { name = "Reapjack - Level 10", price = 2129, id = 3738771347, pet = "L07", level = 10 },
+		["level10/L08"] = { name = "Dawnpyre - Level 10", price = 4969, id = 3738771359, pet = "L08", level = 10 },
+		["pack/Polar Soundings/1"] = { name = "Polar Soundings x1", price = 129, id = 3738771370, pack = "Polar Soundings", n = 1, chance = true },
+		["giftpack/Polar Soundings/1"] = { name = "Gift Polar Soundings x1", price = 129, id = 3738771379, pack = "Polar Soundings", n = 1, gift = true, chance = true },
+		["pack/Polar Soundings/3"] = { name = "Polar Soundings x3", price = 249, id = 3738771390, pack = "Polar Soundings", n = 3, chance = true },
+		["giftpack/Polar Soundings/3"] = { name = "Gift Polar Soundings x3", price = 249, id = 3738771409, pack = "Polar Soundings", n = 3, gift = true, chance = true },
+		["pack/Polar Soundings/10"] = { name = "Polar Soundings x10", price = 649, id = 3738771420, pack = "Polar Soundings", n = 10, chance = true },
+		["giftpack/Polar Soundings/10"] = { name = "Gift Polar Soundings x10", price = 649, id = 3738771432, pack = "Polar Soundings", n = 10, gift = true, chance = true },
+		["level10/L09"] = { name = "Bigtop - Level 10", price = 259, id = 3738771452, pet = "L09", level = 10 },
+		["level10/L10"] = { name = "Steelcoat - Level 10", price = 519, id = 3738771468, pet = "L10", level = 10 },
+		["level10/L11"] = { name = "Icewire - Level 10", price = 859, id = 3738771484, pet = "L11", level = 10 },
+		["level10/L12"] = { name = "Melonmind - Level 10", price = 1839, id = 3738771499, pet = "L12", level = 10 },
+		["level10/L13"] = { name = "Silverglass - Level 10", price = 4299, id = 3738771513, pet = "L13", level = 10 },
+		["pack/Sunfoil Guild/1"] = { name = "Sunfoil Guild x1", price = 79, id = 3738771529, pack = "Sunfoil Guild", n = 1, chance = true },
+		["giftpack/Sunfoil Guild/1"] = { name = "Gift Sunfoil Guild x1", price = 79, id = 3738771546, pack = "Sunfoil Guild", n = 1, gift = true, chance = true },
+		["pack/Sunfoil Guild/3"] = { name = "Sunfoil Guild x3", price = 159, id = 3738771566, pack = "Sunfoil Guild", n = 3, chance = true },
+		["giftpack/Sunfoil Guild/3"] = { name = "Gift Sunfoil Guild x3", price = 159, id = 3738771571, pack = "Sunfoil Guild", n = 3, gift = true, chance = true },
+		["pack/Sunfoil Guild/10"] = { name = "Sunfoil Guild x10", price = 399, id = 3738771587, pack = "Sunfoil Guild", n = 10, chance = true },
+		["giftpack/Sunfoil Guild/10"] = { name = "Gift Sunfoil Guild x10", price = 399, id = 3738771598, pack = "Sunfoil Guild", n = 10, gift = true, chance = true },
+		["level10/L14"] = { name = "Foilroll - Level 10", price = 159, id = 3738771609, pet = "L14", level = 10 },
+		["level10/L15"] = { name = "Sunstreak - Level 10", price = 319, id = 3738771624, pet = "L15", level = 10 },
+		["level10/L16"] = { name = "Foilwing - Level 10", price = 529, id = 3738771641, pet = "L16", level = 10 },
+		["level10/L17"] = { name = "Sunbastion - Level 10", price = 1579, id = 3738771654, pet = "L17", level = 10 },
+		["level10/L18"] = { name = "Goldchirr - Level 10", price = 1579, id = 3738771673, pet = "L18", level = 10 },
+		["pack/Crown Vault/1"] = { name = "Crown Vault x1", price = 179, id = 3738771689, pack = "Crown Vault", n = 1, chance = true },
+		["pack/Crown Vault/3"] = { name = "Crown Vault x3", price = 349, id = 3738771709, pack = "Crown Vault", n = 3, chance = true },
+		["pack/Crown Vault/10"] = { name = "Crown Vault x10", price = 899, id = 3738771724, pack = "Crown Vault", n = 10, chance = true },
+		["level10/S33"] = { name = "Cairnshell - Level 10", price = 359, id = 3738771725, pet = "S33", level = 10 },
+		["level10/S52"] = { name = "Orbithorn - Level 10", price = 719, id = 3738771729, pet = "S52", level = 10 },
+		["level10/S55"] = { name = "Lodestar - Level 10", price = 1189, id = 3738771733, pet = "S55", level = 10 },
+		["level10/S57"] = { name = "Sunwheel - Level 10", price = 2559, id = 3738771737, pet = "S57", level = 10 },
+		["level10/S51"] = { name = "Crownfang - Level 10", price = 5969, id = 3738771739, pet = "S51", level = 10 },
+		["pack/Canopy Signal/1"] = { name = "Canopy Signal x1", price = 129, id = 3738771749, pack = "Canopy Signal", n = 1, chance = true },
+		["pack/Canopy Signal/3"] = { name = "Canopy Signal x3", price = 249, id = 3738771762, pack = "Canopy Signal", n = 3, chance = true },
+		["pack/Canopy Signal/10"] = { name = "Canopy Signal x10", price = 649, id = 3738771771, pack = "Canopy Signal", n = 10, chance = true },
+		["level10/S39"] = { name = "Jadestance - Level 10", price = 259, id = 3738771772, pet = "S39", level = 10 },
+		["level10/S40"] = { name = "Shifttail - Level 10", price = 519, id = 3738771775, pet = "S40", level = 10 },
+		["level10/S34"] = { name = "Bowhorn - Level 10", price = 859, id = 3738771778, pet = "S34", level = 10 },
+		["level10/S38"] = { name = "Chimecrest - Level 10", price = 1839, id = 3738771779, pet = "S38", level = 10 },
+		["level10/S50"] = { name = "Sevenbell - Level 10", price = 4299, id = 3738771781, pet = "S50", level = 10 },
+		["pack/Weatherfront/1"] = { name = "Weatherfront x1", price = 299, id = 3738771792, pack = "Weatherfront", n = 1, chance = true },
+		["pack/Weatherfront/3"] = { name = "Weatherfront x3", price = 799, id = 3738771803, pack = "Weatherfront", n = 3, chance = true },
+		["pack/Weatherfront/10"] = { name = "Weatherfront x10", price = 2499, id = 3738771814, pack = "Weatherfront", n = 10, chance = true },
+		["level10/S26"] = { name = "Zephyroo - Level 10", price = 749, id = 3738771816, pet = "S26", level = 10 },
+		["level10/S36"] = { name = "Sirocco - Level 10", price = 1199, id = 3738771818, pet = "S36", level = 10 },
+		["level10/S30"] = { name = "Macewing - Level 10", price = 1659, id = 3738771820, pet = "S30", level = 10 },
+		["level10/S31"] = { name = "Blueflash - Level 10", price = 2499, id = 3738771826, pet = "S31", level = 10 },
+		["level10/S54"] = { name = "Typhoon - Level 10", price = 5979, id = 3738771827, pet = "S54", level = 10 },
+		["pack/Night Sky/1"] = { name = "Night Sky x1", price = 299, id = 3738771848, pack = "Night Sky", n = 1, chance = true },
+		["pack/Night Sky/3"] = { name = "Night Sky x3", price = 799, id = 3738771866, pack = "Night Sky", n = 3, chance = true },
+		["pack/Night Sky/10"] = { name = "Night Sky x10", price = 2499, id = 3738771880, pack = "Night Sky", n = 10, chance = true },
+		["level10/S42"] = { name = "Meridart - Level 10", price = 749, id = 3738771882, pet = "S42", level = 10 },
+		["level10/S45"] = { name = "Starlace - Level 10", price = 1199, id = 3738771885, pet = "S45", level = 10 },
+		["level10/S43"] = { name = "Eclipsa - Level 10", price = 1659, id = 3738771888, pet = "S43", level = 10 },
+		["level10/S44"] = { name = "Zenith - Level 10", price = 2499, id = 3738771890, pet = "S44", level = 10 },
+		["level10/S56"] = { name = "Longnight - Level 10", price = 5979, id = 3738771893, pet = "S56", level = 10 },
+		["pack/Apprentice/1"] = { name = "Apprentice Hero Pack", price = 16, id = 3738771907, pack = "Apprentice", n = 1, chance = true },
+		["pack/Relay/1"] = { name = "Relay Hero Pack", price = 49, id = 3738771926, pack = "Relay", n = 1, chance = true },
+		["pack/Field/1"] = { name = "Field Hero Pack", price = 69, id = 3738771939, pack = "Field", n = 1, chance = true },
+		["pack/Warden/1"] = { name = "Warden Hero Pack", price = 89, id = 3738771955, pack = "Warden", n = 1, chance = true },
+		["pack/Horizon/1"] = { name = "Horizon Hero Pack", price = 99, id = 3738771971, pack = "Horizon", n = 1, chance = true },
+		["pack/Meridian/1"] = { name = "Meridian Hero Pack", price = 129, id = 3738771986, pack = "Meridian", n = 1, chance = true },
+		["pack/Zenith/1"] = { name = "Zenith Hero Pack", price = 149, id = 3738772004, pack = "Zenith", n = 1, chance = true },
+		["pack/Nightwatch/1"] = { name = "Nightwatch Hero Pack", price = 249, id = 3738772021, pack = "Nightwatch", n = 1, chance = true },
+		["pack/Orbit/1"] = { name = "Orbit Hero Pack", price = 399, id = 3738772034, pack = "Orbit", n = 1, chance = true },
+		["pack/Crown/1"] = { name = "Crown Hero Pack", price = 599, id = 3738772047, pack = "Crown", n = 1, chance = true },
+		["cash/25000"] = { name = "Cash 25000", price = 49, id = 3738772050, cash = 25000 },
+		["cash/150000"] = { name = "Cash 150000", price = 199, id = 3738772051, cash = 150000 },
+		["cash/1000000"] = { name = "Cash 1000000", price = 699, id = 3738772053, cash = 1000000 },
+		["starter"] = { name = "Starter Cache", price = 25, id = 3738772057, pack = "Relay", n = 3, cash = 50000, boost = "power", starter = true, chance = true },
+		["server"] = { name = "Server Luck - 15 Minutes", price = 199, id = 3738772061, serverLuck = 900, chance = true },
+		["edition/F01"] = { name = "Razorlynx - Limited Edition", price = 999, id = 3738772076, pet = "F01", level = 1, stock = 1499 },
+		["giftedition/F01"] = { name = "Gift Razorlynx", price = 999, id = 3738772090, pet = "F01", level = 1, stock = 1499, gift = true },
+		["edition/E01"] = { name = "Hollowhoof - Limited Edition", price = 499, id = 3738772093, pet = "E01", level = 1, stock = 999 },
+		["edition/E02"] = { name = "Brickwright Beaver - Limited Edition", price = 899, id = 3738772096, pet = "E02", level = 1, stock = 999 },
+		["edition/E03"] = { name = "Fission Newt - Limited Edition", price = 699, id = 3738772097, pet = "E03", level = 1, stock = 1499 },
+		["edition/E04"] = { name = "Fracture Hound - Limited Edition", price = 749, id = 3738772098, pet = "E04", level = 1, stock = 999 },
+		["edition/E05"] = { name = "Nullcrow - Limited Edition", price = 666, id = 3738772099, pet = "E05", level = 1, stock = 666 },
+		["edition/E06"] = { name = "Cindermimic - Limited Edition", price = 599, id = 3738772101, pet = "E06", level = 1, stock = 999 },
+		["power/40"] = { name = "Power +40%", price = 49, id = 3738772104, pct = 40, min = 15000 },
+		["power/150"] = { name = "Power +150%", price = 199, id = 3738772105, pct = 150, min = 60000 },
+		["power/600"] = { name = "Power +600%", price = 799, id = 3738772132, pct = 600, min = 250000 },
+		-- A 04:20, Fresh 07:31–38 and reference catalog 10770228857.
+		-- Owner approved 13 Dec. Self and gift products grant the absolute tier.
+		["boost/power"] = { name = "Double Power", price = 3, id = 3738772133, boost = "power", factor = 2 },
+		["giftboost/power"] = { name = "Gift Double Power", price = 3, id = 3738772136, boost = "power", factor = 2, gift = true },
+		["boost/cash"] = { name = "Double Cash", price = 3, id = 3738772169, boost = "cash", factor = 2 },
+		["giftboost/cash"] = { name = "Gift Double Cash", price = 3, id = 3738772171, boost = "cash", factor = 2, gift = true },
+		["boost/power/4"] = { name = "4x Power", price = 9, id = 3745416533, boost = "power", factor = 4 },
+		["giftboost/power/4"] = { name = "Gift 4x Power", price = 9, id = 3745416555, boost = "power", factor = 4, gift = true },
+		["boost/cash/4"] = { name = "4x Cash", price = 9, id = 3745416584, boost = "cash", factor = 4 },
+		["giftboost/cash/4"] = { name = "Gift 4x Cash", price = 9, id = 3745416620, boost = "cash", factor = 4, gift = true },
+		["boost/power/8"] = { name = "8x Power", price = 29, id = 3745416678, boost = "power", factor = 8 },
+		["giftboost/power/8"] = { name = "Gift 8x Power", price = 29, id = 3745416703, boost = "power", factor = 8, gift = true },
+		["boost/cash/8"] = { name = "8x Cash", price = 29, id = 3745416738, boost = "cash", factor = 8 },
+		["giftboost/cash/8"] = { name = "Gift 8x Cash", price = 29, id = 3745416780, boost = "cash", factor = 8, gift = true },
+		["boost/power/16"] = { name = "16x Power", price = 79, id = 3745416823, boost = "power", factor = 16 },
+		["giftboost/power/16"] = { name = "Gift 16x Power", price = 79, id = 3745416848, boost = "power", factor = 16, gift = true },
+		["boost/cash/16"] = { name = "16x Cash", price = 79, id = 3745416873, boost = "cash", factor = 16 },
+		["giftboost/cash/16"] = { name = "Gift 16x Cash", price = 79, id = 3745416909, boost = "cash", factor = 16, gift = true },
+		["boost/power/32"] = { name = "32x Power", price = 199, id = 3745416944, boost = "power", factor = 32 },
+		["giftboost/power/32"] = { name = "Gift 32x Power", price = 199, id = 3745416970, boost = "power", factor = 32, gift = true },
+		["boost/cash/32"] = { name = "32x Cash", price = 199, id = 3745416995, boost = "cash", factor = 32 },
+		["giftboost/cash/32"] = { name = "Gift 32x Cash", price = 199, id = 3745417033, boost = "cash", factor = 32, gift = true },
+		["boost/power/64"] = { name = "64x Power", price = 499, id = 3745417069, boost = "power", factor = 64 },
+		["giftboost/power/64"] = { name = "Gift 64x Power", price = 499, id = 3745417103, boost = "power", factor = 64, gift = true },
+		["boost/cash/64"] = { name = "64x Cash", price = 499, id = 3745417120, boost = "cash", factor = 64 },
+		["giftboost/cash/64"] = { name = "Gift 64x Cash", price = 499, id = 3745417154, boost = "cash", factor = 64, gift = true },
+		["boost/power/128"] = { name = "128x Power", price = 999, id = 3745417195, boost = "power", factor = 128 },
+		["giftboost/power/128"] = { name = "Gift 128x Power", price = 999, id = 3745417240, boost = "power", factor = 128, gift = true },
+		["boost/cash/128"] = { name = "128x Cash", price = 999, id = 3745417265, boost = "cash", factor = 128 },
+		["giftboost/cash/128"] = { name = "Gift 128x Cash", price = 999, id = 3745417300, boost = "cash", factor = 128, gift = true },
+		["ladder/2"] = { name = "Supply Ladder - 15000 Cash", price = 9, id = 3738772173, cash = 15000, step = 2 },
+		["ladder/3"] = { name = "Supply Ladder - Skyrush", price = 19, id = 3738772203, pet = "S14", level = 1, step = 3 },
+		["ladder/4"] = { name = "Supply Ladder - Mystery Pack", price = 39, id = 3738772221, pack = "Mystery", n = 1, step = 4, chance = true },
+		["ladder/1"] = { name = "+5K Power", price = 0, freePower = 5000, step = 1 },
+		["ladder/5"] = { name = "+5K Power", price = 0, freePower = 5000, step = 5 },
+	} :: { [string]: any },
 	-- One lift level, keyed by the band price (Progression.StationRobux).
 	Lift = {
 		[1] = 3737198594,
@@ -102,5 +259,24 @@ local Products = {
 		[59] = 3737200680,
 	} :: { [number]: number },
 }
+
+-- These historic IDs remain indexed for receipt retries. The current five-stage
+-- evolution rules cannot deliver the advertised level. Settle old receipts at
+-- Lv5 and record the original entitlement with the purchase ID. No new prompts.
+for _, offer in Products.Shop do
+	if offer.pet and offer.level == 10 then
+		offer.offSale = true
+		offer.receiptLevel = 5
+	end
+end
+
+function Products.NextBoost(player: Player, kind: string, gift: boolean): string?
+	local factor = (player:GetAttribute("PaidBoost_" .. kind .. "Tier") or 1) * 2
+	local key = (if gift then "giftboost/" else "boost/") .. kind
+	if factor > 2 then
+		key ..= "/" .. tostring(factor)
+	end
+	return if Products.Shop[key] then key else nil
+end
 
 return Products

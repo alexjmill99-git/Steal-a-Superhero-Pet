@@ -16,6 +16,8 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
 local Roster = require(ReplicatedStorage.Shared.Enemies.Roster)
+local Floors = require(ReplicatedStorage.Shared.FloorProgression)
+local Journey = require(script.Parent.JourneyMetrics)
 local Roles = require(script.Parent.PetRoleManager)
 local Feedback = require(script.Parent.FeedbackReceipts)
 
@@ -27,13 +29,13 @@ local Config = {
 	StreakSeconds = 5, -- proposal: build/01 upgrade table, Streak Time base 5 s
 	StreakStep = 0.02, -- proposal: build/01, +2 pp per extra kill in the window; a 12× streak reads +22% (matches the filmed counter)
 	StreakCap = 1.0, -- proposal: build/01, streak bonus capped at +100%
-	LevelStep = 0.08, -- proposal: build/01, ordinary base × (1 + 0.08 × (enemy level − field minimum))
-	WrappersPerChest = 1, -- ref: Fresh 01:29.5 (1/5) and 05:54.5 (2/5), one wrapper per eligible K.O.; 2× Boss Loot is not built
-	PriorClearPassesLiveGuardian = false, -- proposal: build/02 gate ownership, a live guardian on a new run is fought for clearance
+	LevelStep = 0.08, -- proposal: build/01, ordinary base × (1 + 0.08 × pocket bonus steps)
 	-- ref: the chest opens itself. K.O. → open = client landing 0.4 s (Loot.ChestDelay) + landing →
 	-- open 1.0 s (A 02:43.2→02:44.2, Fresh 05:54.8→05:55.8, Fresh 21:31.4→21:32.3 with the avatar
 	-- ~10 studs away and no input). No recording shows a chest prompt.
 	ChestOpenDelay = 1.4,
+	-- The tower chest (BossChest) opens with its own beats: the long show once, then a short one
+	TowerChestDelay = { first = 1.2, again = 0.6 },
 	BeaconReach = 8, -- proposal: same reach as the prior Yard beacon
 	-- inferred: a tap. Prompt-to-wash 0.6 s (Fresh 06:26.4→06:27.0), 0.4 s (39:42.8→39:43.2) and
 	-- 1.1 s (A 02:49.9→02:51.0) with no hold ring on the key badge.
@@ -43,79 +45,52 @@ local Config = {
 }
 Rewards.Config = Config
 
--- Base payouts before modifiers. [zone] = { ordinary cash, ordinary Power, boss cash, boss Power }.
--- Zones 1–4 are the build/01 "Encounter payouts and extraction" table, kept as tuning fixtures.
-local FIXTURE = {
-	{ 15, 360, 320, 180 }, -- proposal: build/01 (Ruins); boss $320/≈180 Power also read at ref Fresh 01:29.5–01:36
-	{ 26, 55, 595, 125 }, -- proposal: build/01 (Forest)
-	{ 48, 110, 1610, 760 }, -- proposal: build/01 (Desert)
-	{ 95, 420, 3000, 1750 }, -- proposal: build/01 (Frozen Peaks)
-}
--- Zones 5–10 extend zone 4 with a labeled proposal curve:
---   cash × CASH_STEP per zone. derived: Fresh 25:23 Infernus pickup +$30.8K ÷ Fresh 15:41 Frigidus
---     +$9.33K ≈ 3.3, both on a modified account; equal cash modifiers are assumed, unverified.
---   Power × 1.15^(level − zone-4 level), the ordinary field minimum or the guardian level. derived:
---     XP fit required(L) = 100 × 1.15^(L−1) (build/01), so a kill stays the same fraction of a level.
--- Rounded to three significant figures. Every 5–10 value is a proposal and stays Open for parity.
-local CASH_STEP = 3.3
-local POWER_STEP = 1.15
+-- ref: Fresh 25:46.8 unlocks the Shrine on the first defeat of this guardian.
+local SHRINE_GUARDIAN = "W1.Infernus"
 
--- Chest wrapper tiers, rolled once per reservation. production/04 §04.3 "Personal wrapper roll".
+local Progression = require(ReplicatedStorage.Shared.Progression)
 local Catalog = require(game:GetService("ReplicatedStorage").Shared.Pets.PackCatalog)
 
 local TAG_RETURN_PROMPT = "BatYardReturnPrompt" -- existing client tag; RewardZone scopes it per court
 local TAG_ART = "EncounterRewardArt"
 local TAG_BARRIER = "EncounterGateBarrier"
-local NOTICE_FULL = "Pack bag full — return home" -- ref copy: build/02 full bag
 
 -- ── Payout table ───────────────────────────────────────────────────────────────────────────────
 
-local function sig3(n)
-	if n < 1000 then
-		return math.floor(n + 0.5)
-	end
-	local step = 10 ^ (math.floor(math.log10(n)) - 2)
-	return math.floor(n / step + 0.5) * step
+-- Keep the economy independent of enemy HP and level. Each pocket keeps its previous
+-- bonus steps above the ordinary base. LevelStep and the streak multiply that base at grant time.
+local function payoutRow(ordinaryCash, ordinaryPower, bossCash, bossPower, pocketSteps, source)
+	return {
+		ordinaryCash = ordinaryCash, ordinaryPower = ordinaryPower,
+		bossCash = bossCash, bossPower = bossPower,
+		pocketSteps = pocketSteps, source = source,
+	}
 end
 
-local function minFieldLevel(def)
-	local lowest = math.huge
-	for _, pocket in def.field.pockets do
-		lowest = math.min(lowest, pocket.level)
-	end
-	return lowest
-end
-
-local PAYOUTS = {}
-do
-	local anchor = Roster.Zones[4]
-	local base = FIXTURE[4]
-	for index, def in Roster.Zones do
-		local fixed = FIXTURE[index]
-		if fixed then
-			PAYOUTS[index] = {
-				ordinaryCash = fixed[1],
-				ordinaryPower = fixed[2],
-				bossCash = fixed[3],
-				bossPower = fixed[4],
-				source = "build/01 fixture",
-			}
-		else
-			PAYOUTS[index] = {
-				ordinaryCash = sig3(base[1] * CASH_STEP ^ (index - 4)),
-				ordinaryPower = sig3(base[2] * POWER_STEP ^ (minFieldLevel(def) - minFieldLevel(anchor))),
-				bossCash = sig3(base[3] * CASH_STEP ^ (index - 4)),
-				bossPower = sig3(base[4] * POWER_STEP ^ (def.guardian.level - anchor.guardian.level)),
-				source = "proposal curve",
-			}
-		end
-	end
-end
+local PAYOUTS = {
+	-- proposal: $27 Yard ordinary cash targets Fresh 01:09–01:26 ($100 to $575).
+	-- ref: Fresh 01:29.5–01:36 gives $320 and approximately 180 Power for the first guardian.
+	payoutRow(27, 360, 320, 180, { 0, 0, 0 }, "Yard calibration"),
+	-- proposal: fund the next earned field from neutral groups. Relay's former 55 Power per mob
+	-- missed 14.9K even after 65 s. Fresh 05:57–06:00 supports retaining its guardian payout.
+	payoutRow(42, 480, 595, 125, { 0, 2, 4 }, "proposal: Relay field"),
+	-- proposal: about 16 Sunwell and 16 Rime first-pocket kills at the first 1.5x aura,
+	-- before streaks, bridge the filmed 14.9K → 84.8K → 467K pre-guardian Power checkpoints.
+	payoutRow(48, 2900, 1610, 760, { 0, 3, 6 }, "proposal: Sunwell field"),
+	payoutRow(95, 16000, 3000, 1750, { 0, 5, 9 }, "proposal: Rime field"),
+	-- proposal: prior zone 5–10 outputs, rounded to three significant figures. The old curve
+	-- extended Rime by 3.3 per zone for cash and 1.15 per enemy level for Power.
+	payoutRow(314, 27800, 9900, 233000, { 0, 5, 10 }, "proposal curve"),
+	payoutRow(1030, 3.7e6, 32700, 126e6, { 0, 8, 16 }, "proposal curve"),
+	payoutRow(3410, 8.07e9, 108000, 274e9, { 0, 7, 15 }, "proposal curve"),
+	payoutRow(11300, 4.35e12, 356000, 297e12, { 0, 8, 16 }, "proposal curve"),
+	payoutRow(37200, 4.71e15, 1.17e6, 321e15, { 0, 8, 16 }, "proposal curve"),
+	payoutRow(123000, 5.11e18, 3.87e6, 348e18, { 0, 8, 16 }, "proposal curve"),
+}
 Rewards.Payouts = PAYOUTS
 
 -- ── State ──────────────────────────────────────────────────────────────────────────────────────
 
-local random = Random.new()
 local entries = {} -- [zoneKey] = bound court props
 local runs = {} -- [player] = expedition
 local streaks = {} -- [player] = { count, endsAt, carry }
@@ -159,11 +134,12 @@ end
 
 -- tone: "info" | "error" | "milestone" | "warning" | "hint" (FeedbackContract.Tones). The attributes
 -- stay for compatibility; the client presents the Notice receipt only.
-local function notice(player, text, tone, code)
+local function notice(player, text, tone, code, encounterId, detail)
 	if player.Parent == Players then
 		player:SetAttribute("RewardNotice", text)
 		player:SetAttribute("RewardNoticeAt", Workspace:GetServerTimeNow())
-		Feedback.Emit(player, "Notice", nil, { tone = tone or "info", code = code or "", text = text })
+		Feedback.Emit(player, "Notice", nil, { tone = tone or "info", code = code or "", text = text,
+			encounterId = encounterId, detail = detail })
 	end
 end
 
@@ -216,7 +192,7 @@ local function ensureRun(player)
 			cleared = {},
 			admitted = {},
 			wrappers = {},
-			sealed = {}, -- [zone] = true from the K.O. until that chest opens itself
+			sealed = {}, -- [zone] = award receipt from the K.O. until that chest opens itself
 			banking = false,
 		}
 		runs[player] = run
@@ -309,6 +285,7 @@ local function publish(player)
 		setAttribute(player, "ClearedGuardians", ids)
 		setAttribute(player, "NextZoneUnlocked", nextZone)
 		setAttribute(player, "WorldComplete", count == #Roster.Zones)
+		setAttribute(player, "ShrineUnlocked", ledger.clears[SHRINE_GUARDIAN] ~= nil)
 	end
 end
 
@@ -326,10 +303,9 @@ local function streakSeconds(player)
 	return if type(seconds) == "number" and seconds > 0 then seconds else Config.StreakSeconds
 end
 
-local function ordinaryPayout(player, def, level)
+local function ordinaryPayout(player, def, pocket)
 	local payout = PAYOUTS[def.index]
-	local floorLevel = minFieldLevel(def)
-	local scale = 1 + Config.LevelStep * math.max(0, (tonumber(level) or floorLevel) - floorLevel)
+	local scale = 1 + Config.LevelStep * (payout.pocketSteps[pocket or 1] or 0)
 	local now = os.clock()
 	local streak = streaks[player]
 	local count = if streak and now <= streak.endsAt then streak.count + 1 else 1
@@ -352,54 +328,171 @@ end
 
 local openChest
 
-local function grantGuardian(player, def, rewardId, firstClear)
+-- One transient theft per expedition. The prior wrappers remain untouched
+-- throughout wake and combat. Only a confirmed kill may spend this reservation.
+function Rewards.TowerAttempt(player)
+	local run = runs[player]
+	return run and run.theft
+end
+
+function Rewards.BeginTower(player, floor, root, onFinish)
+	local state = Rewards.TowerState(player)
+	if not state.ready or state.locked or state.won then
+		return
+	end
+	local run = ensureRun(player)
+	local a = {
+		id = HttpService:GenerateGUID(false),
+		floor = floor,
+		root = root,
+		wakeAt = Workspace:GetServerTimeNow(),
+		phase = "Waking",
+		pending = Catalog.GuardianAward(floor / 2)[1],
+		onFinish = onFinish,
+	}
+	run.theft = a
+	publish(player)
+	return a
+end
+
+local function finishTheft(player, a, result)
+	local run = runs[player]
+	if not run or run.theft ~= a then
+		return
+	end
+	run.theft = nil
+	a.outcome = result
+	a.onFinish(player, a, result)
+end
+
+-- A failed actor start or exhausted server credit retry must not forfeit the bag.
+function Rewards.CancelTower(player, id)
+	local a = Rewards.TowerAttempt(player)
+	if a and a.id == id then
+		finishTheft(player, a, "Canceled")
+	end
+end
+
+-- Allocate the whole award at once. Original bag order breaks ties, then the
+-- original grant index. Sorting never renumbers a stolen pack or its bonuses.
+local function rankAward(held, incoming, capacity)
+	local candidates = table.clone(held)
+	for _, item in incoming do
+		table.insert(candidates, item)
+	end
+	local order, rank = {}, {}
+	for i, item in candidates do
+		order[item] = i
+		rank[item] = if item.tutorialEpic then math.huge else table.find(Catalog.PackOrder, item.tier) or 0
+	end
+	table.sort(candidates, function(a, b)
+		if rank[a] == rank[b] then
+			return order[a] < order[b]
+		end
+		return rank[a] > rank[b]
+	end)
+	-- Owner P00 C: losing eligibility cannot shrink an existing haul. A
+	-- stronger award can still trade up, but cannot grow an over-capacity bag.
+	local keep = {}
+	for i = 1, math.min(#candidates, math.max(#held, capacity)) do
+		keep[candidates[i]] = true
+	end
+	local bag, displaced, added = {}, {}, {}
+	for _, item in held do
+		table.insert(if keep[item] then bag else displaced, item)
+	end
+	for _, item in incoming do
+		if keep[item] then
+			table.insert(bag, item)
+			table.insert(added, item)
+		end
+	end
+	return bag, displaced, added
+end
+
+local function prizeOrigin(def, theft)
+	if theft then
+		local room = Workspace.Tower.Interiors:FindFirstChild(Floors.Zones[def.index].courtRoom)
+		local floor = room and room:FindFirstChild("Floor")
+		local pedestal = floor and floor:FindFirstChild("Pedestal")
+		if pedestal then
+			return pedestal.WorldPosition
+		end
+	end
+	return cofferPosition(def.key)
+end
+
+local function grantGuardian(player, def, rewardId, info, earned, theft)
 	local run = ensureRun(player)
 	run.returnZones[def.key] = true
 	run.cleared[def.key] = true
-	run.sealed[def.key] = true
+	if player:GetAttribute("TowerFloor") == 2 * def.index then
+		run.wonFloor = 2 * def.index
+	end
 	local capacity = capacityOf(player)
-	local entitled = Config.WrappersPerChest
-	local fit = math.clamp(capacity - #run.wrappers, 0, entitled)
-	local granted = {}
-	for grantIndex = 1, fit do
-		local chest = Catalog.Chests[def.index]
-		local tier = Catalog.RollTier(if firstClear and chest.firstClear then chest.firstClear else chest.wrapperPercent, random)
-		table.insert(granted, tier)
-		table.insert(run.wrappers, {
-			id = ("%s:%d:%d"):format(rewardId, player.UserId, grantIndex),
+	local doubled = Progression.HasDoubleBossLoot(player)
+	local award = Catalog.GuardianAward(def.index)
+	if theft then
+		award[1] = theft.pending
+	end
+	if doubled then
+		for _, tier in Catalog.GuardianAward(def.index) do
+			table.insert(award, tier)
+		end
+	end
+	local incoming = {}
+	for index, tier in award do
+		table.insert(incoming, {
+			id = ("%s:%d:%d"):format(rewardId, player.UserId, index),
+			ownerId = player.UserId,
 			rewardId = rewardId,
-			grantIndex = grantIndex,
+			grantIndex = index,
+			earned = earned,
 			tier = tier,
 			zone = def.key,
 			guardianId = def.guardianId,
 			revealed = false,
 		})
 	end
-	-- A chest drops on every K.O., even with a full bag (Fresh 21:31.4 at 5/5): it still opens and
-	-- the home portal still follows. The full-bag notice arrives with the open (Fresh 21:33.5).
-	local carried, reserved = counts(run)
-	Feedback.Emit(player, "ChestReady", rewardId .. ":chest", {
+	local bag, displaced, added = rankAward(run.wrappers, incoming, capacity)
+	run.wrappers = bag
+	local receipt = {
+		rewardId = rewardId,
 		zoneKey = def.key,
-		origin = cofferPosition(def.key),
-		wrappers = granted,
-		carried = carried + reserved,
+		origin = prizeOrigin(def, theft),
+		award = award,
+		haul = tierList(bag),
+		wrappers = tierList(added),
+		replaced = tierList(displaced),
+		excess = #incoming - #added,
+		doubled = doubled,
+		first = info.firstClear == true,
+		carried = #bag,
 		capacity = capacity,
-	})
-	if fit > 0 and fit < entitled then
-		notice(player, ("Bag space for %d of %d packs — return home"):format(fit, entitled), "warning", "BagPartial")
-	elseif fit > 0 then
-		local template = Roster.Templates[def.guardian.template]
-		notice(
-			player,
-			("%s defeated"):format(if template then template.displayName else def.title),
-			"milestone",
-			"GuardianDefeated"
-		)
+		cash = info.cash,
+		power = info.power,
+	}
+	run.sealed[def.key] = receipt
+	run.lastAward = receipt
+	if receipt.excess > 0 or #displaced > 0 then
+		Roles.Tip(player, "carry")
 	end
-	local runId = run.id
-	task.delay(Config.ChestOpenDelay, function()
-		local current = runs[player]
-		if current and current.id == runId and player.Parent == Players then
+	Journey.Grant(player, def.index, info.firstClear, #incoming, #added)
+	Feedback.Emit(player, "ChestReady", rewardId .. ":chest", receipt)
+	local template = Roster.Templates[def.guardian.template]
+	notice(
+		player,
+		("%s defeated"):format(if template then template.displayName else def.title),
+		"milestone",
+		"GuardianDefeated",
+		rewardId
+	)
+	if info.firstClear and def.guardianId == SHRINE_GUARDIAN then
+		notice(player, "First Cinder Works clear!", "milestone", "ShrineUnlocked")
+	end
+	local tower = Config.TowerChestDelay
+	task.delay(if not theft then Config.ChestOpenDelay elseif info.firstClear then tower.first else tower.again, function()
+		if runs[player] == run and run.sealed[def.key] == receipt and player.Parent == Players then
 			openChest(player, def.key)
 		end
 	end)
@@ -412,7 +505,7 @@ function Rewards.CreditKill(player, grant)
 	if typeof(player) ~= "Instance" or not player:IsA("Player") or player.Parent ~= Players then
 		return false
 	end
-	if type(grant) ~= "table" then
+	if type(grant) ~= "table" or grant.ownerId ~= player.UserId then
 		return false
 	end
 	local rewardId = grant.rewardId
@@ -427,17 +520,45 @@ function Rewards.CreditKill(player, grant)
 		return true
 	end
 	local guardian = grant.guardian == true
+	local run = runs[player]
+	if guardian and run and (run.banking or run.sealed[def.key]) then
+		return false
+	end
+	local theft = Rewards.TowerAttempt(player)
+	if grant.towerAttempt or (guardian and theft) then
+		if not guardian or not theft or theft.id ~= grant.towerAttempt or theft.floor ~= def.index * 2 then
+			return false
+		end
+		-- Claim the final hit before handing off credit. Only that receipt
+		-- may retry. A stale hit cannot settle a later visit or follow surrender.
+		if theft.rewardId then
+			if theft.rewardId ~= rewardId then
+				return false
+			end
+		elseif theft.removed or theft.phase ~= "Fighting" or character(player) ~= theft.root
+			or player:GetAttribute("TowerFloor") ~= theft.floor then
+			return false
+		else
+			theft.rewardId = rewardId
+		end
+	elseif guardian and (player:GetAttribute("TowerFloor") or 0) > 0
+		and not (RunService:IsStudio() and grant.fixture) then
+		return false
+	end
 	local payout = PAYOUTS[def.index]
 	local cash, power, streak
 	if guardian then
 		cash, power = payout.bossCash, payout.bossPower
 	else
-		cash, power, streak = ordinaryPayout(player, def, grant.level)
+		cash, power, streak = ordinaryPayout(player, def, grant.pocket)
 	end
 	local ok, info = Roles.CreditEncounter(player, rewardId, {
 		cash = cash,
 		power = power,
 		guardianId = if guardian then def.guardianId else nil,
+		scout = not guardian and def.key == "RelayGrove",
+		salvager = not guardian and def.key == "SunwellBasin",
+		defeatedAt = grant.defeatedAt,
 	})
 	if not ok then
 		return false
@@ -448,6 +569,7 @@ function Rewards.CreditKill(player, grant)
 	end
 	cash, power = info.cash, info.power
 	if not guardian then
+		streak.eligible = player:GetAttribute("TipsReady") == true
 		streaks[player] = streak
 		publishStreak(player, streak)
 	end
@@ -468,7 +590,10 @@ function Rewards.CreditKill(player, grant)
 		powerTotal = if ledger then ledger.power else player:GetAttribute("BatPower") or 0,
 	})
 	if guardian then
-		grantGuardian(player, def, rewardId, info.firstClear)
+		grantGuardian(player, def, rewardId, info, grant.defeatedAt ~= nil and not grant.fixture, theft)
+		if theft then
+			finishTheft(player, theft, "Win")
+		end
 	end
 	publish(player)
 	return true
@@ -480,7 +605,7 @@ end
 
 -- ── Chest, bank and loss ───────────────────────────────────────────────────────────────────────
 
-local function describe(wrappers)
+local function describe(wrappers, compact)
 	local order, tally = {}, {}
 	for _, wrapper in wrappers do
 		if not tally[wrapper.tier] then
@@ -490,149 +615,159 @@ local function describe(wrappers)
 	end
 	local parts = {}
 	for _, tier in order do
-		table.insert(parts, ("%s ×%d"):format(if Catalog.Packs[tier] then Catalog.Packs[tier].name else tier, tally[tier]))
+		local name = if Catalog.Packs[tier] then Catalog.Packs[tier].name else tier
+		table.insert(parts, if compact then ("+%d %s"):format(tally[tier], name) else ("%s ×%d"):format(name, tally[tier]))
 	end
 	return table.concat(parts, ", ")
 end
 
--- The automatic open (Config.ChestOpenDelay after the K.O.) marks this court's reservations
--- revealed. A full bag still opens the chest, empty; a replay (Studio) reports what it held.
+-- Fresh 21:31.4–21:33.5. The chest is presentation only, even at capacity.
+-- A stale timer cannot open the next chest or issue another receipt.
 function openChest(player, zoneKey)
 	local run = runs[player]
-	if not run or not run.returnZones[zoneKey] or run.banking then
+	local receipt = run and run.sealed[zoneKey]
+	if not receipt or run.banking then
 		return false
 	end
 	run.sealed[zoneKey] = nil
-	local fresh, earlier = {}, {}
 	for _, wrapper in run.wrappers do
-		if wrapper.zone == zoneKey then
-			if wrapper.revealed then
-				table.insert(earlier, wrapper)
-			else
-				wrapper.revealed = true
-				table.insert(fresh, wrapper)
-			end
+		if wrapper.rewardId == receipt.rewardId then
+			wrapper.revealed = true
 		end
 	end
-	local carried, reserved = counts(run)
-	local capacity = capacityOf(player)
-	if #fresh > 0 then
-		Feedback.Emit(player, "ChestOpened", ("%s:open:%s:%s"):format(run.id, zoneKey, fresh[1].rewardId or ""), {
-			zoneKey = zoneKey,
-			origin = cofferPosition(zoneKey),
-			wrappers = tierList(fresh),
-			carried = carried + reserved,
-			capacity = capacity,
-		})
-		notice(
-			player,
-			("%s · %d/%d carried"):format(describe(fresh), carried + reserved, capacity),
-			"info",
-			"ChestOpened"
-		)
-	elseif carried + reserved >= capacity then
-		-- L5: an empty ChestOpened tells the client to leave the uncollectable pack on the ground.
-		Feedback.Emit(player, "ChestOpened", ("%s:full:%s:%d"):format(run.id, zoneKey, os.clock() * 10 // 1), {
-			zoneKey = zoneKey,
-			origin = cofferPosition(zoneKey),
-			wrappers = {},
-			carried = carried + reserved,
-			capacity = capacity,
-		})
-		notice(player, NOTICE_FULL, "warning", "BagFull")
-	elseif #earlier > 0 then
-		notice(player, ("Chest already opened · %s"):format(describe(earlier)), "info", "ChestAlreadyOpened")
-	else
-		notice(player, "This chest has nothing for you", "info", "ChestEmpty")
+	local fresh = {}
+	for _, item in run.wrappers do
+		if item.rewardId == receipt.rewardId then
+			table.insert(fresh, item)
+		end
 	end
+	Journey.Units(player, fresh, true, "Reveal")
+	Feedback.Emit(player, "ChestOpened", run.id .. ":open:" .. receipt.rewardId, receipt)
+	local parts = { if receipt.doubled then "2× loot" else "Loot" }
+	table.insert(parts, ("%d kept"):format(#receipt.wrappers))
+	if #receipt.replaced > 0 then
+		table.insert(parts, ("%d replaced"):format(#receipt.replaced))
+	end
+	if receipt.excess > 0 then
+		table.insert(parts, ("%d left"):format(receipt.excess))
+	end
+	table.insert(parts, ("%d/%d"):format(#run.wrappers, capacityOf(player)))
+	local detail = table.concat(parts, " · ")
+	notice(player, detail, "info", "ChestOpened", receipt.rewardId, detail)
 	publish(player)
-	return #fresh > 0
+	return #receipt.wrappers > 0
 end
 
 local resolveLoss
 
--- Bank every revealed wrapper once, release unopened reservations and end the expedition.
+-- Hold this exact manifest while a write is unresolved. Only a confirmed
+-- receipt clears it. A late acknowledgement never initiates travel.
 local function bank(player)
 	local run = runs[player]
-	if not run or run.banking then
+	if not run or run.theft or run.banking or next(run.sealed) then
 		return false
 	end
-	local revealed = {}
-	for _, wrapper in run.wrappers do
-		if wrapper.revealed then
-			table.insert(revealed, wrapper)
+	local manifest = run.wrappers
+	local bankId = "bank:" .. run.id
+	run.banking = true
+	local function settle(ok, receipt)
+		if runs[player] ~= run or not run.banking then
+			return false
 		end
-	end
-	local ok = true
-	if #revealed > 0 then
-		run.banking = true
-		ok = Roles.BankWrappers(player, "bank:" .. run.id, revealed)
 		run.banking = false
-	end
-	if runs[player] ~= run then
-		return ok
-	end
-	if not ok then
-		if run.died then
-			resolveLoss(player, run)
-		else
-			run.bankRetryAt = os.clock() + 5
-			notice(player, "Banking could not be saved. Try again.", "error", "BankFailed")
+		if not ok then
+			Journey.Units(player, manifest, true, "BankFailed")
+			if run.died then
+				resolveLoss(player, run)
+			else
+				run.bankRetryAt = os.clock() + 5
+				notice(player, "Banking could not be saved. Try again.", "error", "BankFailed")
+			end
+			return false
 		end
-		return false
+		endRun(player)
+		if not run.died then
+			Roles.NoteReturn(player)
+		end
+		if #manifest > 0 then
+			local ledger = Roles.Ledger(player)
+			local packs = ledger and ledger.packs
+			Feedback.Emit(player, "Banked", bankId, {
+				count = receipt.count,
+				ids = receipt.ids,
+				tiers = tierList(manifest),
+				packCount = if packs then (packs.Yard or 0) + (packs.Guardian or 0) else 0,
+			})
+			notice(player, ("Banked %s"):format(describe(manifest)), "info", "Banked")
+		end
+		return true, not run.died
 	end
-	endRun(player)
-	if #revealed > 0 then
-		local ledger = Roles.Ledger(player)
-		local packs = ledger and ledger.packs
-		Feedback.Emit(player, "Banked", "bank:" .. run.id, {
-			count = #revealed,
-			tiers = tierList(revealed),
-			packCount = if packs then (packs.Yard or 0) + (packs.Guardian or 0) else 0,
-		})
-		notice(player, ("Banked %s"):format(describe(revealed)), "info", "Banked")
+	if #manifest == 0 then
+		return settle(true)
 	end
-	return true, not run.died
+	local ok, receipt, pending = Roles.BankWrappers(player, bankId, manifest, settle)
+	if pending then
+		notice(player, "Checking bank receipt…", "info", "BankPending")
+		return false, false, true
+	end
+	return settle(ok, receipt)
 end
 
--- fromDeath: the Death receipt already told the player (C6 toast), so skip the duplicate notice.
-function resolveLoss(player, run, fromDeath)
-	if runs[player] == run then
-		runs[player] = nil
+-- The death cue reports the loss immediately. Recovery always waits for a choice.
+function resolveLoss(player, run, reportedLoss)
+	if runs[player] ~= run then return end
+	runs[player] = nil
+	-- Won items are recoverable during the reveal too. The theft never entered this array.
+	local revealed = run.wrappers
+	for _, item in revealed do
+		item.revealed = true
 	end
-	local revealed = {}
-	for _, wrapper in run.wrappers do
-		if wrapper.revealed then
-			table.insert(revealed, wrapper)
-		end
-	end
+	Journey.Units(player, revealed, true, "Lost")
 	publish(player)
 	if #revealed > 0 then
-		if not fromDeath then
-			notice(
-				player,
-				("Lost %d carried pack%s"):format(#revealed, if #revealed == 1 then "" else "s"),
-				"error",
-				"PacksLost"
-			)
-		end
-		task.spawn(Roles.RecordLoss, player, "loss:" .. run.id, revealed)
+		task.spawn(function()
+			local saved, pending = Roles.RecordLoss(player, "loss:" .. run.id, revealed, true)
+			local packs = ("%d pack%s"):format(#revealed, if #revealed == 1 then "" else "s")
+			if pending then
+				return
+			elseif not saved then
+				Journey.Units(player, revealed, true, "LossFailed")
+				notice(player, "Couldn’t confirm pack recovery.", "error", "LossFailed")
+			elseif not reportedLoss then
+				notice(player, "Lost " .. packs, "error", "PacksLost")
+			end
+		end)
 	end
+end
+
+-- Surrender is loss without a synthetic Humanoid death. Actual deaths
+-- and character resets go through the same idempotent run removal.
+function Rewards.ForfeitTower(player, id, reason)
+	local a = Rewards.TowerAttempt(player)
+	if not a or a.id ~= id or a.rewardId or (a.removed and reason ~= "Reset") then
+		return false
+	end
+	local run = runs[player]
+	finishTheft(player, a, reason)
+	resolveLoss(player, run)
+	return true
 end
 
 local function onDeath(player)
+	local a = Rewards.TowerAttempt(player)
+	if a then
+		if a.rewardId then
+			return -- final hit already owns the outcome
+		end
+		finishTheft(player, a, "Death")
+	end
+	Roles.NoteDeath(player)
 	streaks[player] = nil
 	publishStreak(player, nil)
 	local run = runs[player]
+	Journey.Death(player, counts(run))
 	-- A bank in flight resolves first, so its packs are not reported lost here.
-	local lost = 0
-	if run and not run.banking then
-		for _, wrapper in run.wrappers do
-			if wrapper.revealed then
-				lost += 1
-			end
-		end
-	end
+	local lost = if run and not run.banking then #run.wrappers else 0
 	local lossId = if run and lost > 0 then "loss:" .. run.id else nil
 	Feedback.Emit(player, "Death", lossId, { origin = rootPosition(player), lost = lost, lossId = lossId })
 	if not run then
@@ -643,13 +778,57 @@ local function onDeath(player)
 		run.died = true
 		return
 	end
-	resolveLoss(player, run, true)
+	resolveLoss(player, run, lost > 0)
+end
+
+-- Only TowerService chooses and validates destinations. The session owns access,
+-- the expedition owns cargo, and a court visit owns its victory exits.
+function Rewards.TowerState(player)
+	local profile = Roles.TowerProfile(player)
+	local clears = {}
+	if profile then
+		for _, def in Roster.Zones do
+			if profile.clears[def.guardianId] then
+				clears[def.guardianId] = true
+			end
+		end
+	end
+	local run = runs[player]
+	local floor = player:GetAttribute("TowerFloor") or 0
+	local won = run ~= nil and run.wonFloor == floor
+	return {
+		ready = profile ~= nil and profile.ready,
+		clears = clears,
+		slots = if profile then profile.slots else 1,
+		won = won,
+		needsBank = profile ~= nil and profile.needsBank,
+		firstWin = won and floor == 2 and profile ~= nil and profile.needsBank,
+		settling = won and next(run.sealed) ~= nil,
+		locked = (run ~= nil and run.theft ~= nil) or Journey.ActiveFight(player) ~= nil
+			or (run ~= nil and (run.banking or run.died == true or next(run.sealed) ~= nil)),
+	}
+end
+
+function Rewards.TowerHome(player)
+	local state = Rewards.TowerState(player)
+	if not state.ready or state.locked or not character(player) then
+		return false
+	end
+	if not runs[player] then
+		Roles.NoteReturn(player)
+		return true
+	end
+	local saved, alive, pending = bank(player)
+	return saved == true and alive == true, pending
 end
 
 local function returnHome(player, zoneKey, skipReach)
 	local root = character(player)
 	local run = runs[player]
 	local entry = entries[zoneKey]
+	if (player:GetAttribute("TowerFloor") or 0) > 0 then
+		return false -- legacy beacon must not bypass the tower or its travel lock
+	end
 	if not root or not run or not run.returnZones[zoneKey] or run.banking then
 		return false
 	end
@@ -683,33 +862,18 @@ end
 
 -- ── Forward gates ──────────────────────────────────────────────────────────────────────────────
 
-local function guardianAlive(zoneKey, cache)
-	if cache[zoneKey] ~= nil then
-		return cache[zoneKey]
-	end
-	local actors = Workspace:FindFirstChild("EnemyActors")
-	local folder = actors and actors:FindFirstChild(zoneKey)
-	local id = Roster.SlotId(zoneKey)
-	local alive = false
-	for _, model in (if folder then folder:GetChildren() else {}) do
-		if model:GetAttribute("EnemyId") == id then
-			alive = model:GetAttribute("EnemyDefeated") ~= true
-			break
-		end
-	end
-	cache[zoneKey] = alive
-	return alive
+-- Owner: a credited guardian is permanent, independent of the current run or respawn.
+local function gateOpen(player, def)
+	return Roles.HasClear(player, def.guardianId) == true
 end
 
-local function gateOpen(player, def, cache)
-	local run = runs[player]
-	if run and (run.cleared[def.key] or run.admitted[def.key]) then
+-- Also checked at combat time, before the periodic gate pushback can run.
+function Rewards.CanFight(player, index)
+	if index == 1 or not enforcing() then
 		return true
 	end
-	if Roles.HasClear(player, def.guardianId) then
-		return Config.PriorClearPassesLiveGuardian or not guardianAlive(def.key, cache)
-	end
-	return false
+	local previous = Roster.Zones[index - 1]
+	return previous ~= nil and gateOpen(player, previous)
 end
 
 local function zoneIndexAt(position)
@@ -756,11 +920,12 @@ local function watchEdges(player, open, zoneNow)
 		return
 	end
 	-- T3 is a milestone: announce a gate once per session, only when its guardian is cleared
-	-- (not on Studio admission or when a shared guardian's respawn flips the gate).
+	-- (not on Studio admission or when their guardian's respawn flips the gate).
 	local run = runs[player]
 	local function cleared(def)
 		return (run ~= nil and run.cleared[def.key] == true) or Roles.HasClear(player, def.guardianId) == true
 	end
+	Journey.Visit(player, zoneNow)
 	local memo = watched[player]
 	if not memo then
 		local announced = {}
@@ -775,6 +940,10 @@ local function watchEdges(player, open, zoneNow)
 	for _, def in Roster.Zones do
 		if open[def.key] and not memo.announced[def.key] and cleared(def) then
 			memo.announced[def.key] = true
+			local nextZone = Floors.Zones[def.index + 1]
+			if player:GetAttribute("TowerFloor") ~= nil and (not nextZone or not nextZone.ready) then
+				continue -- A saved checkpoint need not be an open destination.
+			end
 			local entry = entries[def.key]
 			local barrier = entry and entry.barrier
 			Feedback.Emit(player, "GateOpened", nil, {
@@ -796,13 +965,28 @@ local function watchEdges(player, open, zoneNow)
 end
 
 local function step()
-	local cache = {}
 	for _, player in Players:GetPlayers() do
 		local root = character(player)
 		local run = runs[player]
+		local denied, denial
 		local zoneNow = nil
-		if root then
+		local home = false
+		local streak = streaks[player]
+		if streak and not streak.expired and os.clock() >= streak.endsAt then
+			streak.expired = true
+			if player:GetAttribute("TipsReady") and streak.eligible then Roles.Tip(player, "streak") end
+		end
+		local floor = player:GetAttribute("TowerFloor") or 0
+		if root and floor > 0 then
+			-- Separate rooms have their own authoritative location. Never infer
+			-- Home or grant an automatic bank from a streamed room's coordinates.
+			zoneNow = math.ceil(floor / 2)
+		elseif root then
 			local position = root.Position
+			local plots = campus and campus.Parent:FindFirstChild("Plots")
+			local plot = plots and plots:FindFirstChild(("Plot%02d"):format(player:GetAttribute("PlotNumber") or 0))
+			home = contains(campus, position) or (plot ~= nil and plot:GetAttribute("OwnerUserId") == player.UserId
+				and (contains(plot:FindFirstChild("PlotApron"), position) or contains(plot:FindFirstChild("PenFloor"), position)))
 			if campus and contains(campus, position) then
 				-- Physical return: entering the hub on foot banks revealed wrappers (build/01).
 				if run and not run.banking and not (run.bankRetryAt and os.clock() < run.bankRetryAt) then
@@ -810,6 +994,7 @@ local function step()
 						task.spawn(bank, player)
 					else
 						endRun(player)
+						Roles.NoteReturn(player)
 					end
 				end
 			else
@@ -818,12 +1003,14 @@ local function step()
 				if index and index >= 2 then
 					local previous = Roster.Zones[index - 1]
 					if not (run and run.admitted[previous.key]) then
-						if gateOpen(player, previous, cache) or not enforcing() then
+						if Rewards.CanFight(player, index) then
 							run = ensureRun(player)
 							for j = 1, index - 1 do
 								run.admitted[Roster.Zones[j].key] = true
 							end
 						else
+							denied = previous.index
+							denial = if Roles.HasClear(player, previous.guardianId) then "GuardianAlive" else "MissingClear"
 							pushBack(player, root, previous)
 							zoneNow = nil -- pushed back: never title a zone the player can't enter
 						end
@@ -833,10 +1020,26 @@ local function step()
 		end
 		local open = {}
 		for _, def in Roster.Zones do
-			if gateOpen(player, def, cache) then
+			if gateOpen(player, def) then
 				open[def.key] = true
 			end
 		end
+		-- Locked client barriers normally prevent crossing the floor boundary.
+		-- Count entry into the narrow contact band once, including a server pushback.
+		local def = zoneNow and Roster.Zones[zoneNow]
+		if floor == 0 and root and def and not open[def.key] and enforcing() then
+			local barrier = entries[def.key].barrier
+			if barrier then
+				local pos = barrier.CFrame:PointToObjectSpace(root.Position)
+				local half = barrier.Size * 0.5
+				if math.abs(pos.X) <= half.X and math.abs(pos.Y) <= half.Y and math.abs(pos.Z) <= half.Z + 2 then
+					denied = def.index
+					denial = if Roles.HasClear(player, def.guardianId) then "GuardianAlive" else "MissingClear"
+				end
+			end
+		end
+		Roles.Location(player, zoneNow, home and not runs[player], Journey.ActiveFight(player))
+		Journey.Gate(player, denied, denial)
 		setAttribute(player, "OpenGates", joinZones(open))
 		watchEdges(player, open, zoneNow)
 	end
@@ -986,6 +1189,17 @@ local function hookCharacter(player, model)
 end
 
 local function joined(player)
+	for _, key in { "DoubleBossLoot", "PaidLuckEligible" } do
+		player:GetAttributeChangedSignal(key):Connect(function()
+			publish(player)
+		end)
+	end
+	player:GetAttributeChangedSignal("TowerFloor"):Connect(function()
+		local run = runs[player]
+		if run and run.wonFloor ~= player:GetAttribute("TowerFloor") then
+			run.wonFloor = nil -- Previous / Continue retain the wrappers, not the victory screen.
+		end
+	end)
 	player.CharacterAdded:Connect(function(model)
 		hookCharacter(player, model)
 	end)
@@ -1033,6 +1247,18 @@ function Rewards.Init()
 		joined(player)
 	end
 	Players.PlayerRemoving:Connect(function(player)
+		local a = Rewards.TowerAttempt(player)
+		if a then
+			finishTheft(player, a, "Disconnect")
+		end
+		Journey.Visit(player, nil, "Disconnect")
+		local run = runs[player]
+		if run then
+			Journey.Units(player, run.wrappers, false, "Release")
+			if not run.banking then
+				Journey.Units(player, run.wrappers, true, "Abandoned")
+			end
+		end
 		-- Disconnect abandons transient cargo and releases reservations (build/01 proposal).
 		runs[player] = nil
 		streaks[player] = nil
@@ -1057,7 +1283,7 @@ local function ledgerOf(player)
 	local carried, reserved = counts(run)
 	local wrappers = {}
 	for _, wrapper in (if run then run.wrappers else {}) do
-		table.insert(wrappers, { id = wrapper.id, tier = wrapper.tier, zone = wrapper.zone, revealed = wrapper.revealed })
+		table.insert(wrappers, table.clone(wrapper))
 	end
 	local count, ids, nextZone = clearSummary(if ledger then ledger.clears else {})
 	local streak = streaks[player]
@@ -1075,6 +1301,8 @@ local function ledgerOf(player)
 		carried = carried,
 		reserved = reserved,
 		wrappers = wrappers,
+		banks = ledger and ledger.banks,
+		lastAward = run and run.lastAward,
 		clears = count,
 		cleared = ids,
 		nextZone = nextZone,
@@ -1119,6 +1347,8 @@ function Rewards.Studio(command, ...)
 		return ledgerOf(player)
 	elseif command == "Credit" then
 		local grant = table.clone(select(2, ...) or {})
+		grant.fixture = true
+		grant.ownerId = grant.ownerId or player.UserId
 		grant.rewardId = grant.rewardId or ("studio:%s"):format(HttpService:GenerateGUID(false))
 		local def = Roster.ZoneByKey[grant.zoneKey] or Roster.Zones[grant.zoneIndex or 1]
 		grant.zoneKey = def.key

@@ -1,0 +1,230 @@
+return {
+	kind = "quadruped_jointed",
+	note = "Batch b04. Minimal distinct cast entries only (abilities belong to the ability overhaul). The shovel forepaws lead every cast.",
+	lead_joint = "FrontR",
+	cycle = {
+		idle_s = 0.85,
+		travel_s = 0.46,
+	},
+	breath = {
+		amp = 0.035,
+		period_s = 2.6,
+	},
+	bob = {
+		travel = 0.07,
+	},
+	gait = {
+		front_swing_deg = 14.0,
+		hind_swing_deg = 12.0,
+		front_lower_flex_deg = 10.5,
+		front_paw_flex_deg = 0.0,
+		front_toe_off_deg = -6.5,
+		hind_lower_flex_deg = -4.5,
+		hind_paw_flex_deg = 4.0,
+		hind_toe_off_deg = -5.0,
+		front_stance_comp = 0.8,
+		hind_stance_comp = 0,
+		paw_flat = 0.6,
+	},
+	gait_note = "Per-species keys from the paw-height sweep (pet-forge/S32/scripts/gait_sweep.py, bob 0.07, swing 14/12, paw_flat 0.6): swinging paws +0.044..+0.12, planted paws -0.021..+0.08 studs. The template defaults left stance at -0.07..+0.30.",
+	secondary = { {
+			bone = "Body",
+			angles = { 0, 0, 5.0 },
+			source = "stride",
+			mirror = false,
+		}, {
+			bone = "Body",
+			angles = { 0, 3.0, 0 },
+			source = "stride",
+			mirror = false,
+		}, {
+			bone = "Head",
+			angles = { 3.5, 0, 0 },
+			source = "listen",
+		}, {
+			bone = "Head",
+			angles = { 0, -5, -4 },
+			source = "step",
+			mirror = false,
+		}, {
+			bone = "Head",
+			angles = { -5, 0, 0 },
+			source = "travel",
+		}, {
+			bone = "TailBase",
+			angles = { 0, 16, 0 },
+			source = "step",
+			mirror = false,
+		}, {
+			bone = "TailBase",
+			angles = { 10, 0, 0 },
+			source = "listen",
+		}, {
+			bone = "TailBase",
+			angles = { 8, 0, 0 },
+			source = "travel",
+		} },
+	secondary_note = "A low scuttle: quick short steps, the round body rolls from shovel to shovel and the nose sweeps low across the trail.",
+	turn = {
+		style = "head_first",
+		full_rate = 2.8,
+		lean_deg = 7,
+		head_lead_deg = 16,
+		tail_counter_deg = 18,
+	},
+	idle_accent = {
+		name = "nose test and paw pat",
+		period_s = 5.5,
+		delay_s = 2.2,
+		duration_s = 1.3,
+		pose = {
+			Head = { 12, 14, 0 },
+			FrontR = { 10, 0, 6 },
+			FrontLowerR = { 8, 0, 0 },
+			FrontPawR = { -18, 0, 0 },
+		},
+	},
+	recovery = {
+		body_drop = 0.7,
+		breath_amp = 0.03,
+		breath_period_s = 3.2,
+		pose = {
+			Head = { -4, 10, 0 },
+			["Front{S}"] = { 35, 0, 0 },
+			["FrontLower{S}"] = { 10, 0, 0 },
+			["FrontPaw{S}"] = { -45, 0, 0 },
+			["HindLower{S}"] = { -50, 0, 0 },
+			["HindPaw{S}"] = { 50, 0, 0 },
+		},
+	},
+	casts = {
+		S32ShovelSlap = {
+			slot = 1,
+			lead = "FrontR",
+			socket = "CastOrigin",
+			timing = {
+				clock = "server",
+				note = "right shovel lifts out and slaps down across",
+			},
+			windup = {
+				FrontR = { 26, 0, -12 },
+				FrontLowerR = { 16, 0, 0 },
+				FrontPawR = { -22, 0, 0 },
+				Head = { -6, -12, 0 },
+			},
+			follow = {
+				FrontR = { -6, 0, 14 },
+				FrontLowerR = { -8, 0, 0 },
+				FrontPawR = { 12, 0, 0 },
+				Head = { 4, 10, 0 },
+			},
+			body = {
+				windup = { 0.12, 0.06, 0.14 },
+				follow = { -0.08, -0.12, -0.3 },
+			},
+		},
+		S32FaultShove = {
+			slot = 2,
+			lead = "Front{S}",
+			socket = "CastOrigin",
+			timing = {
+				clock = "server",
+				note = "both shovels load back, then bulldoze forward along the ground",
+			},
+			windup = {
+				["Front{S}"] = { -16, 0, 0 },
+				["FrontLower{S}"] = { 20, 0, 0 },
+				["FrontPaw{S}"] = { -8, 0, 0 },
+				Head = { -16, 0, 0 },
+			},
+			follow = {
+				["Front{S}"] = { 28, 0, 0 },
+				["FrontLower{S}"] = { -10, 0, 0 },
+				["FrontPaw{S}"] = { -16, 0, 0 },
+				Head = { 8, 0, 0 },
+			},
+			body = {
+				windup = { 0, -0.2, 0.26 },
+				follow = { 0, -0.1, -0.45 },
+			},
+		},
+		S32BlindTunnel = {
+			slot = 3,
+			lead = "Head",
+			socket = "CastOrigin",
+			timing = {
+				clock = "server",
+				note = "nose dives and both shovels scoop inward, then the head pops up",
+			},
+			windup = {
+				Head = { -28, 0, 0 },
+				Body = { -8, 0, 0 },
+				["Front{S}"] = { 14, 0, -12 },
+				["FrontLower{S}"] = { 22, 0, 0 },
+			},
+			follow = {
+				Head = { 14, 0, 0 },
+				Body = { 5, 0, 0 },
+				["Front{S}"] = { -10, 0, 10 },
+			},
+			body = {
+				windup = { 0, -0.34, -0.12 },
+				follow = { 0, 0.14, 0 },
+			},
+		},
+		S32OffsetFault = {
+			slot = 4,
+			lead = "FrontL",
+			socket = "CastOrigin",
+			timing = {
+				clock = "server",
+				note = "one shovel drags forward and one back, then they swap across the body",
+			},
+			windup = {
+				FrontL = { 24, 0, 6 },
+				FrontR = { -18, 0, -6 },
+				Body = { 0, 9, 0 },
+				Head = { 0, -14, 0 },
+			},
+			follow = {
+				FrontL = { -18, 0, 0 },
+				FrontR = { 24, 0, 0 },
+				Body = { 0, -9, 0 },
+				Head = { 0, 14, 0 },
+			},
+			body = {
+				windup = { 0.1, -0.12, 0.08 },
+				follow = { -0.1, -0.08, -0.14 },
+			},
+		},
+		S32Epicenter = {
+			slot = 5,
+			lead = "Front{S}",
+			socket = "CastOrigin",
+			timing = {
+				clock = "server",
+				note = "chest rears up, both palms slam flat together",
+			},
+			windup = {
+				Body = { 13, 0, 0 },
+				["Hind{S}"] = { -13, 0, 0 },
+				["Front{S}"] = { 36, 0, -10 },
+				["FrontPaw{S}"] = { -18, 0, 0 },
+				Head = { 8, 0, 0 },
+			},
+			follow = {
+				Body = { -7, 0, 0 },
+				["Hind{S}"] = { 7, 0, 0 },
+				["Front{S}"] = { -8, 0, 8 },
+				["FrontPaw{S}"] = { 10, 0, 0 },
+				Head = { -14, 0, 0 },
+			},
+			body = {
+				windup = { 0, 0.26, 0.16 },
+				follow = { 0, -0.32, -0.2 },
+			},
+		},
+	},
+	drives = { "Body", "Head", "FrontL", "FrontLowerL", "FrontPawL", "FrontR", "FrontLowerR", "FrontPawR", "HindL", "HindLowerL", "HindPawL", "HindR", "HindLowerR", "HindPawR", "TailBase", "TailArc", "TailTip" },
+	rig = "FaultlineRig",
+}

@@ -1,10 +1,10 @@
 --!nonstrict
 
--- Stud-sized world floaters (build/phases/15a §5, §6; AGENTS.md world-space UI rule).
+-- Fixed-size world floaters (build/phases/15a §5, §6).
 --
 -- WorldText.Spawn(role, target, segments, opts) → handle
 --   role      FeedbackContract.WorldRoles key: Pickup, Training, KillReward, Streak, Carry,
---             LevelGhost, PenChip. Sets the root size in studs and the MaxDistance.
+--             LevelGhost, PenChip. Sets the layout dimensions and character range.
 --   target    BasePart | Attachment (follows it) or Vector3 (fixed point).
 --   segments  { { text, color?, icon?, line?, weight? } }. Each segment is its own TextLabel
 --             (or ImageLabel for icon) so values can tween. line (default 1) stacks rows; the
@@ -18,10 +18,8 @@
 -- handle: :Update(segments, opts?) rewrites the labels in place and re-pops (restarts life);
 --         :Label(i) → TextLabel|ImageLabel; :Release(); :Alive(); :Age(); .key
 --
--- Every root: Size = UDim2.fromScale(widthStuds, heightStuds) with zero offsets, explicit
--- MaxDistance from the role, AlwaysOnTop = false, LightInfluence = 0, no UIScale and no distance
--- scaling, so apparent size stays proportional to the world as the camera backs away and the
--- label hides at the cutoff. Pool cap 24; the oldest floater is recycled past it.
+-- WorldUI resolves layout units to pixels.
+-- Pool cap 24. The oldest floater is recycled past it.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
@@ -44,6 +42,8 @@ local pool
 local keyed = {} -- [replaceKey] = handle
 local liveHandles = {} -- [floater] = handle
 local loop
+
+WorldText.OverheadOffset = Vector3.new(0, 3.6, 0)
 
 local function container()
 	if not world or not world.Parent then
@@ -202,7 +202,14 @@ function Handle:Release()
 	end
 end
 
+local overheadSizes = { Streak = Vector2.new(94, 84), Carry = Vector2.new(48, 20) }
+
 local function size(handle, scale)
+	local bounds = overheadSizes[handle.roleName]
+	if bounds then
+		handle.floater.gui.Size = UDim2.fromOffset(bounds.X * scale, bounds.Y * scale)
+		return
+	end
 	local role = handle.role
 	handle.floater.gui.Size = UDim2.fromScale(role.width * scale, role.height * handle.lines * scale)
 end
@@ -223,6 +230,7 @@ end
 
 local function step()
 	local clock = os.clock()
+	local carry = keyed.LootCarry
 	for floater, handle in liveHandles do
 		local opts = handle.opts
 		local age = clock - handle.born
@@ -244,6 +252,12 @@ local function step()
 		elseif handle.popping then
 			handle.popping = false
 			size(handle, 1)
+		end
+		-- Pin the bottom of each billboard above the avatar. Leave room for
+		-- the live carry count even during its pop animation.
+		if handle.roleName == "Streak" then
+			local gap = if carry then carry.floater.gui.Size.Y.Offset + 4 else 0
+			floater.gui.SizeOffset = Vector2.new(0, 0.5 + gap / floater.gui.Size.Y.Offset)
 		end
 		local fade = if opts.hold or t < opts.fadeFrom
 			then 0
@@ -297,7 +311,7 @@ function WorldText.Spawn(role: string, target, segments, opts)
 	gui.MaxDistance = spec.maxDistance
 	gui.StudsOffsetWorldSpace = merged.offset
 	gui.StudsOffset = Vector3.zero
-	gui.SizeOffset = Vector2.zero
+	gui.SizeOffset = if overheadSizes[role] then Vector2.new(0, 0.5) else Vector2.zero
 	local handle = setmetatable({
 		floater = floater,
 		role = spec,

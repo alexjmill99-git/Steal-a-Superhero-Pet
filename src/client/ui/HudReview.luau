@@ -1,13 +1,16 @@
 local React = require(game.ReplicatedStorage.Packages.React)
 local K = require(script.Parent.HudKit)
 local F = require(script.Parent.HudFixtures)
+local G = require(script.Parent.HudGroups)
+local RunService = game:GetService("RunService")
+local PlayerSettings = require(script.Parent.PlayerSettings)
 local c = K.colors
 local e = React.createElement
 
 -- A route handoff displays its HUD context until the full U1 destination is mounted.
 local function summary(route)
 	local values = {
-		["Starter cache"] = { "Rewards", "Starter cache", "Timed pack offer" },
+		["Starter cache"] = { "Rewards", "Starter cache", "One-time pack offer" },
 	}
 	if values[route] then
 		return table.unpack(values[route])
@@ -20,56 +23,28 @@ local function summary(route)
 end
 
 return function(p)
-	local code, setCode = React.useState("")
-	local result, setResult = React.useState("")
+	if p.route == "Settings" then
+		return e(PlayerSettings, p)
+	elseif p.route == "HUD review" and not RunService:IsStudio() then
+		return nil
+	end
 	local w = math.min(350, p.width - 24)
-	local h = if p.route == "Settings"
+	local h = if p.route == "HUD review"
 		then 290
 		elseif p.route == "Boosts" or p.route == "Menu" then 240
-		elseif p.route == "Codes" then 205
 		else 166
 	local inside = {
 		Case = K.plate(c.Deep, 12, false),
 		Title = K.label(p.route, 16, 8, w - 78, 36, 25, { TextXAlignment = Enum.TextXAlignment.Left }),
 		Close = K.button("Close", w - 55, 9, 44, 38, c.Health, { Text = K.label("×", 0, -1, 44, 36, 27) }, p.back),
 	}
-	local function item(name, x, y, width, icon, color, action)
+	local function item(name, x, y, width, icon, color, action, caption)
 		inside[name] = K.button(name, x, y, width, 43, color, {
 			Art = K.icon(icon, 3, 2, 39, 39),
-			Label = K.label(name, 41, 0, width - 43, 43, 15),
+			Label = K.label(caption or name, 41, 0, width - 43, 43, 15, { TextWrapped = true }),
 		}, action)
 	end
-	if p.route == "Codes" then
-		inside.Field = e("TextBox", {
-			Position = UDim2.fromOffset(16, 64),
-			Size = UDim2.fromOffset(w - 32, 44),
-			Text = code,
-			ClearTextOnFocus = false,
-			PlaceholderText = "Enter a reward code",
-			Font = Enum.Font.GothamBold,
-			TextSize = 18,
-			BackgroundColor3 = K.ink,
-			TextColor3 = c.Sand,
-			PlaceholderColor3 = Color3.fromRGB(196, 205, 212),
-			[React.Change.Text] = function(node)
-				setCode(node.Text)
-				setResult("")
-			end,
-		}, { Round = K.corner(7) })
-		inside.Result = K.label(result, 16, 112, w - 32, 24, 14)
-		inside.Redeem = K.button(
-			"Redeem",
-			16,
-			146,
-			w - 32,
-			44,
-			c.Upgrades,
-			{ Text = K.label("Redeem", 0, 0, w - 32, 44, 18) },
-			function()
-				setResult(if code:match("%S") then "No active code matches this entry." else "Enter a code first.")
-			end
-		)
-	elseif p.route == "Settings" then
+	if p.route == "HUD review" and RunService:IsStudio() then
 		inside.Section = K.label(
 			"HUD review",
 			16,
@@ -103,23 +78,28 @@ return function(p)
 			then F.routes
 			else { "Starter cache", "2× Power", "2× Cash", "+15K Power", "+60K Power", "+250K Power" }
 		local bw = (w - 42) / 2
-		for i, name in entries do
-			if name ~= "Rewards" or p.state.mature then
+		local offers = G.offerState()
+		local i = 0
+		for _, name in entries do
+			if (name ~= "Rewards" or p.state.mature) and offers[name] ~= false then
+				i += 1
 				local icon = if K.icons[name]
 					then name
 					elseif name == "Starter cache" then "Rewards"
 					elseif name == "2× Cash" then "Cash"
 					else "Power"
+				local route = if name == "2× Power" or name == "2× Cash" then G.boostRoute(icon) else name
 				item(
-					name,
+					route,
 					16 + (i - 1) % 2 * (bw + 10),
 					61 + math.floor((i - 1) / 2) * 56,
 					bw,
 					icon,
 					c[icon] or c.Shop,
 					function()
-						p.open(name)
-					end
+						p.open(route)
+					end,
+					G.powerLabel(route)
 				)
 			end
 		end
@@ -146,15 +126,12 @@ return function(p)
 		end
 	end
 	return K.frame(0, 0, p.width, p.height, {
-		Scrim = e("TextButton", {
+		Scrim = e("Frame", {
 			Size = UDim2.fromScale(1, 1),
-			Text = "",
-			Selectable = false,
-			AutoButtonColor = false,
+			Active = true,
 			BackgroundColor3 = K.ink,
 			BackgroundTransparency = 0.44,
 			BorderSizePixel = 0,
-			[React.Event.Activated] = p.back,
 		}),
 		Dialog = K.frame(
 			(p.width - w) / 2,

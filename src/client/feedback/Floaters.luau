@@ -2,8 +2,8 @@
 
 -- Floating-text presenters over WorldText (build/phases/15a §3, catalog F1, F2, F4, F5).
 --
---   F1 TrainingTick  "+N" with the Power star, ringed around the avatar, max 10 alive.
---   F2 KillReward    "+$N" over "+N Power", one floater: a value within 0.3 s merges, later replaces.
+--   F1 TrainingTick  "+N Power" with the Power star, ringed around the avatar, max 10 alive.
+--   F2 KillReward    first loot arrival goes to the screen-space reward presenter.
 --   F4 streak        italic "Nx" + drain bar + "+N% MULT", driven by the KillStreak* attributes.
 --   F5 Level         "LEVEL UP" ghost over the head with two trailing copies and the ring burst.
 --
@@ -14,7 +14,6 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
-local CollectionService = game:GetService("CollectionService")
 
 local Contract = require(ReplicatedStorage.Shared.Net.FeedbackContract)
 local Flags = require(script.Parent.Flags)
@@ -29,7 +28,7 @@ local player = Players.LocalPlayer
 local Colors = Contract.Colors
 
 local MAX_TRAINING = 10
-local MERGE_WINDOW = 0.3
+local RewardHud = require(script.Parent.RewardHud)
 local STREAK_MIN = 2
 
 -- Number abbreviation shared with the HUD (K/M/B/T).
@@ -113,69 +112,17 @@ local function presentTraining(receipt)
 			icon.ImageRectSize = starSize
 		end
 	end
-	Sound.Play("TrainingRep")
 end
 
 -- ── F2 · kill reward ───────────────────────────────────────────────────────────────────────────
 
-local reward = { at = -1, cash = 0, power = 0 }
-
-local function rewardSegments()
-	local segments = {}
-	local line = 1
-	-- One label per line: split equal-width segments drifted apart at close range ("+$    17").
-	-- The whole label re-pops when the value changes, which is how F2 reads in the reference.
-	if reward.cash > 0 then
-		table.insert(segments, { text = "+$" .. abbreviate(reward.cash), color = Colors.Cash, line = line })
-		line += 1
-	end
-	if reward.power > 0 then
-		table.insert(
-			segments,
-			{ text = "+" .. abbreviate(reward.power) .. " Power", color = Colors.Power, line = line }
-		)
-	end
-	return segments
-end
-
 local function presentReward(receipt)
-	local cash = math.floor(tonumber(receipt.cash) or 0)
-	local power = math.floor(tonumber(receipt.power) or 0)
-	if cash <= 0 and power <= 0 then
-		return
-	end
-	local anchor = target(receipt)
-	if not anchor then
-		return
-	end
-	local now = os.clock()
-	local handle = WorldText.Get("KillReward")
-	local reduced = Settings.Reduced()
-	if handle and now - reward.at <= MERGE_WINDOW then
-		-- A second kill inside the window adds into the live floater and pops again.
-		reward.cash += cash
-		reward.power += power
-		reward.at = now
-		handle:Update(rewardSegments(), { pop = not reduced })
-		return
-	end
-	-- Outside the window the new value replaces the old floater: it never stacks.
-	reward.cash, reward.power, reward.at = cash, power, now
-	WorldText.Spawn("KillReward", anchor, rewardSegments(), {
-		replaceKey = "KillReward",
-		-- Stack order from A 02:15.2 (top→bottom): LEVEL UP, +$N, +N Power at chest height.
-		offset = Vector3.new(0, 2.7, 0),
-		rise = if reduced then 0.4 else 0.8,
-		life = 0.9,
-		fadeFrom = 0.55,
-		pop = not reduced,
-	})
+	RewardHud.Gain(receipt.cash, receipt.power)
 end
 
 -- ── F4 · streak ────────────────────────────────────────────────────────────────────────────────
 
-local streak = { handle = nil, count = 0, window = 5, fill = nil, loop = nil, hint = nil, checkedAt = 0 }
-local STREAK_RECHECK = 0.2
+local streak = { handle = nil, count = 0, window = 5, fill = nil, loop = nil, hint = nil }
 
 local function streakColor(count)
 	local t = math.clamp((count - STREAK_MIN) / 20, 0, 1)
@@ -243,34 +190,6 @@ local function hideStreak()
 	streak.handle, streak.fill, streak.count, streak.anchor = nil, nil, 0, nil
 end
 
-local STREAK_REACH = 30
-
--- Nearest live BatEnemy root within reach of the avatar, with a label height above its plate.
-local function streakAnchor()
-	local avatar = root()
-	if not avatar then
-		return nil, 0
-	end
-	local best, bestDistance, bestHeight = nil, STREAK_REACH, 0
-	for _, model in CollectionService:GetTagged("BatEnemy") do
-		if model:IsA("Model") and model:GetAttribute("EnemyDefeated") ~= true then
-			local part = model.PrimaryPart or model:FindFirstChild("HumanoidRootPart")
-			if part and part:IsA("BasePart") then
-				local distance = (part.Position - avatar.Position).Magnitude
-				if distance < bestDistance then
-					local size = model:GetExtentsSize()
-					best, bestDistance = part, distance
-					bestHeight = (model:GetPivot().Position.Y - part.Position.Y) + size.Y * 0.5 + 3.2
-				end
-			end
-		end
-	end
-	if best then
-		return best, bestHeight
-	end
-	return avatar, 8.4 -- above the kill-reward text when no enemy is in reach
-end
-
 local function showStreak(count, bonus, endsAt)
 	local percent = math.floor(bonus * 100 + 0.5)
 	local segments = {
@@ -279,9 +198,7 @@ local function showStreak(count, bonus, endsAt)
 		{ text = ("+%d%% MULT"):format(percent), color = Colors.PaleIce, line = 3 },
 	}
 	local pop = not Settings.Reduced()
-	-- Reference A 02:24: the "12x" chip rides over the enemy being fought, beside its plate,
-	-- not over the avatar. Use the nearest live enemy; fall back to the avatar.
-	local anchor, height = streakAnchor()
+	local anchor = root()
 	if not anchor then
 		return
 	end
@@ -295,7 +212,7 @@ local function showStreak(count, bonus, endsAt)
 		handle = WorldText.Spawn("Streak", anchor, segments, {
 			hold = true,
 			pop = pop,
-			offset = Vector3.new(0, height, 0),
+			offset = WorldText.OverheadOffset,
 		})
 		streak.handle, streak.anchor = handle, anchor
 	end
@@ -318,16 +235,11 @@ local function streakStep()
 	end
 	if count ~= streak.count or not (streak.handle and streak.handle:Alive()) then
 		showStreak(count, bonus, endsAt)
-	elseif now - streak.checkedAt >= STREAK_RECHECK then
-		-- ~5 Hz: if the anchored enemy was defeated or removed, re-anchor (showStreak respawns the chip).
-		streak.checkedAt = now
-		local anchor = streak.anchor
-		local model = anchor and anchor:FindFirstAncestorOfClass("Model")
-		if anchor and (not anchor.Parent or (model and model:GetAttribute("EnemyDefeated") == true)) then
-			local window = streak.window
-			showStreak(count, bonus, endsAt)
-			streak.window = window
-		end
+	elseif streak.anchor ~= root() then
+		local window = streak.window
+		hideStreak()
+		showStreak(count, bonus, endsAt)
+		streak.window = window
 	end
 	if streak.fill and endsAt then
 		streak.fill.Size = UDim2.fromScale(math.clamp((endsAt - now) / streak.window, 0, 1), 1)
@@ -395,6 +307,7 @@ local function presentLevel(receipt)
 	end
 	local cframe = feetCFrame(receipt)
 	if cframe then
+		Sound.Play("LevelPillar", { origin = cframe.Position })
 		local ok, VfxPlayer = pcall(function()
 			return require(script.Parent.Parent.controllers.VfxPlayer)
 		end)
@@ -409,13 +322,14 @@ end
 
 local lastLevel
 
+Floaters.RewardArrived = presentReward
+
 function Floaters.Present(receipt)
 	ensureStreakLoop()
 	local kind = receipt.kind
 	if kind == "TrainingTick" then
 		presentTraining(receipt)
 	elseif kind == "KillReward" then
-		presentReward(receipt)
 		local count = tonumber(receipt.streak) or 0
 		streak.hint = {
 			at = os.clock(),
@@ -433,7 +347,7 @@ end
 function Floaters.DebugState()
 	return {
 		training = #WorldText.Live("Training"),
-		reward = { cash = reward.cash, power = reward.power, alive = WorldText.Get("KillReward") ~= nil },
+		reward = RewardHud.DebugState(),
 		streak = { count = streak.count, visible = streak.handle ~= nil and streak.handle:Alive() },
 		lastLevel = lastLevel,
 	}
